@@ -597,7 +597,17 @@ async function sendCommunityWelcome(email, name, abDatum) {
   } catch (e) { console.error('sendCommunityWelcome', e); }
 }
 
-async function sendVerlaengerung(email, name, tier, inv) {
+/* Erste echte Abbuchung nach den 3 Gratis-Tagen? Stripe nennt sie
+   subscription_cycle wie jede Verlaengerung. Wir erkennen sie daran,
+   dass die Rechnung rund um das Ende der Testzeit entsteht. */
+function ersteNachTest(sub, inv) {
+  const te = sub && sub.trial_end;
+  if (!te || !inv || inv.billing_reason !== 'subscription_cycle') return false;
+  const d = (Number(inv.created) || 0) - te;
+  return d > -86400 && d < 4 * 86400;
+}
+
+async function sendVerlaengerung(email, name, tier, inv, nachTest) {
   try {
     if (!email || !process.env.BREVO_API_KEY) return;
     const site = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
@@ -620,6 +630,14 @@ async function sendVerlaengerung(email, name, tier, inv) {
     const knopf = istPremium
       ? `<a href="${site}/schuelerbereich#kalender" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Stunde im Sprechclub aussuchen</a>`
       : `<a href="${site}/schuelerbereich" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Zum Sch&uuml;lerbereich</a>`;
+    const kopf = nachTest
+      ? `<span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Willkommen im Club</span>
+        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Sch&ouml;n, dass du nach dem Test dabeibleibst &#128153;</h1>`
+      : `<span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Mitgliedschaft verl&auml;ngert</span>
+        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Danke, dass du weiterhin im Club bist &#128153;</h1>`;
+    const einleitung = nachTest
+      ? `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">deine 3 Testtage sind vorbei &ndash; und du bleibst. Das freut uns sehr! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>`
+      : `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">danke, dass du weiterhin im Club bist! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>`;
     const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
   <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
     <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
@@ -628,10 +646,9 @@ async function sendVerlaengerung(email, name, tier, inv) {
       </td></tr>
       <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
       <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Mitgliedschaft verl&auml;ngert</span>
-        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Danke, dass du weiterhin im Club bist &#128153;</h1>
+        ${kopf}
         <p style="font-size:16px;line-height:1.6;margin:0 0 12px">${hallo}</p>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">danke, dass du weiterhin im Club bist! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>
+        ${einleitung}
         <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Deine Zahlung ist angekommen, die Rechnung hast du in einer eigenen Mail bekommen. Du musst nichts weiter tun.</p>
         ${summe}
         <div style="background:#E9FBF7;border:1px solid #BDEFE5;border-radius:14px;padding:14px 16px;margin:14px 0">
@@ -659,7 +676,7 @@ async function sendVerlaengerung(email, name, tier, inv) {
         sender: { name: 'deutschoderwas club', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
         replyTo: { name: 'Julia', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
         to: [ await anLernende(email, vorname) ],
-        subject: 'Danke, dass du weiterhin im Club bist 💙',
+        subject: nachTest ? 'Schön, dass du dabeibleibst 💙' : 'Danke, dass du weiterhin im Club bist 💙',
         htmlContent: html,
       }),
     });
@@ -1056,7 +1073,7 @@ export default async function handler(req, res) {
           if (ersteZahlung) {
             await sendCommunityWelcome((cp && cp.email) || invEmail, cp && cp.name, abCom);
           } else {
-            await sendVerlaengerung((cp && cp.email) || invEmail, cp && cp.name, 'community', inv);
+            await sendVerlaengerung((cp && cp.email) || invEmail, cp && cp.name, 'community', inv, ersteNachTest(sub, inv));
           }
         } else {
           // Premium + alte Pässe: Stunden gutschreiben (grant setzt auch pass_until fürs Buchen).
@@ -1087,7 +1104,7 @@ export default async function handler(req, res) {
              ihre Stunden-Mail, dort ist sie die eigentliche Nachricht. */
           if (tier === 'premium' && inv.billing_reason !== 'subscription_create') {
             const { data: pp } = await sb.from('profiles').select('email,name').eq('id', userId).maybeSingle();
-            await sendVerlaengerung((pp && pp.email) || invEmail, pp && pp.name, 'premium', inv);
+            await sendVerlaengerung((pp && pp.email) || invEmail, pp && pp.name, 'premium', inv, ersteNachTest(sub, inv));
           } else {
             await sendPaymentMail(sub, inv);
           }
