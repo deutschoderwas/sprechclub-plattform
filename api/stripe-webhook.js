@@ -603,6 +603,11 @@ async function sendCommunityWelcome(email, name, abDatum) {
 function ersteNachTest(sub, inv) {
   const te = sub && sub.trial_end;
   if (!te || !inv || inv.billing_reason !== 'subscription_cycle') return false;
+  /* NUR echte 3-Tage-Testzeit (create-checkout setzt metadata.testzeit).
+     Wichtig: Auch die Fruehbucher (Abbuchung auf 01.12. verschoben) und
+     von Hand verschobene Abos haben ein trial_end — die sollen die
+     normale "weiterhin im Club"-Mail bekommen. */
+  if (!(sub.metadata && sub.metadata.testzeit)) return false;
   const d = (Number(inv.created) || 0) - te;
   return d > -86400 && d < 4 * 86400;
 }
