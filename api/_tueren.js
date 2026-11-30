@@ -23,7 +23,10 @@ export const TUEREN_ZU_AB = Date.parse('2026-11-01T00:00:00+01:00');
    (nach 3 Tagen wird automatisch abgebucht) ... Erst ab dem 01.12."
    Die Tueren gehen am Dienstag, 1.12. um 0 Uhr Berliner Zeit von allein
    auf und bleiben offen. Niemand muss nachts etwas umstellen. */
-export const TUEREN_AUF   = Date.parse('2026-12-01T00:00:00+01:00');
+/* Julia, 30.11.2026 21:51: "heute um Mitternacht die Registrierung schliessen
+   und erst ab dem 10.12 wieder oeffnen und die 3 Tage Gratis ... oeffnen.
+   Jetzt bis zum 10.12 erstmal bitte nur Warteliste fuer den Newsletter" */
+export const TUEREN_AUF   = Date.parse('2026-12-10T00:00:00+01:00');
 
 /* 3 Tage kostenlos testen - Sprechclub monatlich UND Halbjahr
    (Julia, 26.11. 21:41: "doch halbjahres haben auch 3 tage"),

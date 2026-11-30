@@ -74,7 +74,7 @@
      Serverseitig dieselben Daten in api/_tueren.js.
      ------------------------------------------------------------ */
   var O = {
-    ab: Date.parse('2026-12-01T00:00:00+01:00'),
+    ab: Date.parse('2026-12-10T00:00:00+01:00'),   /* Julia 30.11.: erst ab 10.12. */
     tage: 3,
     preis: 139,
     vorschau: VORSCHAU,

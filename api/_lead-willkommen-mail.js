@@ -108,9 +108,9 @@ export function willkommenHtml(vorname, jetzt = Date.now()) {
     </table>`;
 
   return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${zu ? 'Die T&uuml;ren &ouml;ffnen am 23. November' : 'Sch&ouml;n, dass du da bist'}</title></head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${zu ? 'Die T&uuml;ren &ouml;ffnen am 10. Dezember' : 'Sch&ouml;n, dass du da bist'}</title></head>
 <body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">${zu ? 'Der Sprechclub ist voll &middot; am 23. November &ouml;ffnen wir noch einmal f&uuml;r eine Woche' : 'Start am 1. November' + (rabatt ? ' &middot; Rabatt nur bis 31. Oktober' : '')}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${zu ? 'Der Sprechclub ist voll &middot; am 10. Dezember &ouml;ffnen wir wieder' : 'Start am 1. November' + (rabatt ? ' &middot; Rabatt nur bis 31. Oktober' : '')}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:26px 12px"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
 
@@ -128,7 +128,7 @@ export function willkommenHtml(vorname, jetzt = Date.now()) {
     </h1>
     <p style="font-size:16px;line-height:1.65;margin:0 0 18px">
       ${zu
-        ? 'Die Anmeldung f&uuml;r den Sprechclub ist immer nur f&uuml;r eine bestimmte Zeit offen, weil wir begrenzte Pl&auml;tze haben. <b>Kurz vor Weihnachten</b> machen wir sie wieder auf &ndash; mit einem sch&ouml;nen Rabatt. Du stehst auf der Liste und h&ouml;rst als Erste davon.'
+        ? 'Die Anmeldung f&uuml;r den Sprechclub ist immer nur f&uuml;r eine bestimmte Zeit offen, weil wir begrenzte Pl&auml;tze haben. <b>Am 10. Dezember</b> machen wir sie wieder auf &ndash; dann kannst du den Sprechclub 3 Tage kostenlos testen. Du stehst auf der Liste und h&ouml;rst als Erste davon.'
         : aktion
         ? 'Die Anmeldung ist gerade offen. Sobald du Mitglied bist, kannst du den Unterricht <b>sofort buchen</b> &ndash; du kannst also noch heute in deiner ersten Stunde sitzen. Das Wichtigste in drei S&auml;tzen:'
         : 'Du hast dich f&uuml;r den Sprechclub eingetragen &ndash; danke daf&uuml;r. Zwei Dinge sind jetzt wichtig f&uuml;r dich:'}
@@ -138,7 +138,7 @@ export function willkommenHtml(vorname, jetzt = Date.now()) {
   <tr><td style="padding:0 30px">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
       <tr><td style="padding:16px 18px">
-        <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">${zu ? '&#127876; Kurz vor Weihnachten geht die Anmeldung wieder auf'
+        <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">${zu ? '&#127876; Am 10. Dezember geht die Anmeldung wieder auf'
           : aktion ? '&#128483;&#65039; Jeden Tag sprechen, Montag bis Sonntag' : '&#128197; Der Unterricht startet am 1. November'}</div>
         <div style="font-size:15px;line-height:1.55;color:#06403A">${zu
           ? '<b>Wir sagen dir rechtzeitig Bescheid</b>, damit du deinen Platz sicher bekommst &ndash; und zwar mit einem sch&ouml;nen Rabatt. Du musst nichts weiter tun.'
