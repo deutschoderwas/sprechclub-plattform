@@ -3,6 +3,7 @@
 // Events: checkout.session.completed, invoice.paid, customer.subscription.deleted
 // Benötigt ENV: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 import Stripe from 'stripe';
+import { GRUPPEN_LINK } from './_whatsapp-gruppe-mail.js';
 /* Die WhatsApp-Gruppe gehoert seit dem 31.10.2026 in jede
    Begruessungsmail — Julia: "Das ist ganz wichtig." */
 import { gruppeBlockHtml } from './_whatsapp-gruppe-mail.js';
@@ -627,12 +628,17 @@ async function sendVerlaengerung(email, name, tier, inv) {
       </td></tr>
       <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
       <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Zahlung best&auml;tigt</span>
-        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Deine Mitgliedschaft l&auml;uft weiter &#128153;</h1>
+        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Mitgliedschaft verl&auml;ngert</span>
+        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Danke, dass du weiterhin im Club bist &#128153;</h1>
         <p style="font-size:16px;line-height:1.6;margin:0 0 12px">${hallo}</p>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">deine Zahlung ist angekommen, alles l&auml;uft ganz normal weiter &ndash; du musst nichts tun.</p>
+        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">danke, dass du weiterhin im Club bist! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>
+        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Deine Zahlung ist angekommen, die Rechnung hast du in einer eigenen Mail bekommen. Du musst nichts weiter tun.</p>
         ${summe}
-        ${nutzen}
+        <div style="background:#E9FBF7;border:1px solid #BDEFE5;border-radius:14px;padding:14px 16px;margin:14px 0">
+          <p style="font-size:15px;line-height:1.6;margin:0 0 10px"><b>Denk an unsere WhatsApp-Gruppe!</b> Falls du noch nicht drin bist, komm gern dazu &ndash; dort gibt es Infos, Tipps und Austausch mit den anderen.</p>
+          <a href="${GRUPPEN_LINK}" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;font-size:15px;text-decoration:none;padding:11px 22px;border-radius:999px">Zur WhatsApp-Gruppe</a>
+        </div>
+        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Ansonsten: Viel Spa&szlig; im Unterricht! Und wenn du Fragen hast, melde dich sofort bei uns &ndash; antworte einfach auf diese Mail.</p>
       </td></tr>
       <tr><td align="center" style="padding:14px 32px 4px">${knopf}</td></tr>
       <tr><td style="padding:12px 32px 4px">
@@ -653,7 +659,7 @@ async function sendVerlaengerung(email, name, tier, inv) {
         sender: { name: 'deutschoderwas club', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
         replyTo: { name: 'Julia', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
         to: [ await anLernende(email, vorname) ],
-        subject: 'Zahlung bestätigt – deine Mitgliedschaft läuft weiter',
+        subject: 'Danke, dass du weiterhin im Club bist 💙',
         htmlContent: html,
       }),
     });
