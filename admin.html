@@ -1906,17 +1906,18 @@ async function planAtt(id){
   const rows=data||[];
   if(!rows.length){ box.innerHTML='<div class="muted" style="background:var(--bg);border-radius:10px;padding:10px 12px">Für diese Stunde hat noch niemand gebucht.</div>'; return; }
   // Niveau der gebuchten Schüler laden (level vom Lehrer/Schüler > stufe aus Einstufungstest > target_level)
-  const lv={};
+  const lv={}, lvEcht={};
   try{
     const uids=[...new Set(rows.map(r=>r.user_id).filter(Boolean))];
-    if(uids.length){ const { data:pf } = await sb.from('profiles').select('id,level,stufe,target_level').in('id',uids); (pf||[]).forEach(p=>{ lv[p.id]=p.level||p.stufe||p.target_level||null; }); }
+    if(uids.length){ const { data:pf } = await sb.from('profiles').select('id,level,stufe,target_level').in('id',uids); (pf||[]).forEach(p=>{ lv[p.id]=p.level||p.stufe||p.target_level||null; lvEcht[p.id]=p.level||''; }); }
   }catch(e){}
   box.innerHTML = `<div style="background:var(--bg);border-radius:10px;padding:10px 12px">
     <b style="font-size:13px">✅ Anwesenheit & Niveau — wer war da?</b>
-    <p class="muted" style="margin:3px 0 8px">Diese Schüler haben die Stunde gebucht. Das farbige Badge zeigt ihr Niveau (gelb A2/B1 · blau B1/B2 · grün B2/C1 · grau kein Test).</p>
+    <p class="muted" style="margin:3px 0 8px">Diese Schüler haben die Stunde gebucht. Das farbige Badge zeigt ihr Niveau (gelb A2/B1 · blau B1/B2 · grün B2/C1 · grau kein Test). <b>Niveau ändern:</b> rechts im Feld auswählen – wird sofort gespeichert.</p>
     ${rows.map(r=>`<div class="tn" style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:5px 0">
       ${nivBadge(lv[r.user_id])}
       <span style="flex:1">👤 ${esc(r.name||'')} <span class="muted">${esc(r.email||'')}</span></span>
+      ${r.user_id?`<select title="Niveau ändern" onchange="setNivLehrer('${id}','${r.user_id}',this)" style="padding:3px 6px;font-size:12px;border-radius:8px;border:1px solid var(--border)"><option value="" ${lvEcht[r.user_id]?'':'selected'}>Niveau …</option>${['A1','A2','B1','B2','C1','C2'].map(l=>`<option ${String(lvEcht[r.user_id]||'').toUpperCase()===l?'selected':''}>${l}</option>`).join('')}</select><span id="nivok-${r.user_id}" style="font-size:12px;min-width:18px"></span>`:''}
       <button class="btn ${r.attendance==='present'?'btn-primary':'btn-ghost'}" style="padding:4px 12px;font-size:12px;${r.attendance==='present'?'background:#13A89A':''}" onclick="markAttP('${id}','${r.user_id}',true)">Da</button>
       <button class="btn ${r.attendance==='absent'?'btn-primary':'btn-ghost'}" style="padding:4px 12px;font-size:12px" onclick="markAttP('${id}','${r.user_id}',false)">Fehlt</button>
     </div>`).join('')}
@@ -1930,6 +1931,13 @@ function nivBadge(v){
   const C={ g:['#FFF2C2','#7A5B00','#E8C34D','A2/B1'], b:['#D9E8FF','#0B4C8C','#6FA8E8','B1/B2'], n:['#D7F2DF','#176B36','#5FBE7E','B2/C1'], x:['#ECECEC','#777','#CFCFCF','kein Test'] };
   const c=C[nivBand(v)]; const m=String(v||'').toUpperCase().match(/[ABC][12](?:\s*\/\s*[ABC][12])?/); const t=m?m[0].replace(/\s+/g,''):'–';
   return `<span title="${c[3]}" style="display:inline-block;min-width:30px;text-align:center;font-weight:800;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;background:${c[0]};color:${c[1]};border:1px solid ${c[2]};white-space:nowrap">${t}</span>`;
+}
+async function setNivLehrer(classId,userId,sel){
+  const v=sel.value||null; const ok=document.getElementById('nivok-'+userId);
+  const { error }=await sb.rpc('teacher_set_student_level',{ p_user_id:userId, p_level:v });
+  if(error){ alert('Niveau konnte nicht gespeichert werden: '+error.message); return; }
+  if(ok){ ok.textContent='✓'; ok.style.color='#13A89A'; }
+  const box=document.getElementById('patt-'+classId); setTimeout(()=>{ box.style.display='none'; planAtt(classId); },700);
 }
 async function markAttP(classId,userId,present){
   const { error }=await sb.rpc('mark_attendance',{ p_class_id:classId, p_user_id:userId, p_present:present });

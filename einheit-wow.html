@@ -7027,7 +7027,7 @@ if(T.bloecke){
   if(T.nivWahl && !BIB){ NW_IDX=SL.length; SL.push(()=>`<div class="slide niv-wahl">
     <span class="kicker">Jetzt wählt ihr</span>
     <div class="s-h">Welches Niveau nehmt ihr?</div>
-    <p class="s-sub">Entscheidet zusammen – dann tippt <b>jede Person selbst</b> auf dasselbe Niveau. Danach kommen eure Regeln, Übungen und Fragen.</p>
+    <p class="s-sub">Entscheidet zusammen und tippt an. Im Klassenraum bekommt <b>eure ganze Gruppe</b> automatisch dasselbe Niveau. Danach kommen eure Regeln, Übungen und Fragen.</p>
     <p class="nw-hinweis" id="nwHinweis">Bitte erst euer Niveau antippen 👆</p>
     <div class="nw-grid">${['ab','bb','bc'].filter(k=>EINHEITEN[curThema]&&EINHEITEN[curThema][k]).map(k=>`<button class="nw-k ${k}${(NIV_OK&&k===curNiv)?' sel':''}" onclick="waehleNiv('${k}')">
       <span class="nw-lv">${NIV[k].label}</span><b class="nw-name">${NIV_NAME[k]}</b><span class="nw-t">${(EINHEITEN[curThema][k].nivText||'')}</span><span class="nw-go">${(NIV_OK&&k===curNiv)?'✓ gewählt – weiter':'Los ›'}</span></button>`).join('')}</div></div>`); }
@@ -7470,9 +7470,20 @@ function fitBald(){ requestAnimationFrame(fitSlide); setTimeout(fitSlide,120); s
   try{ stage.querySelectorAll('img').forEach(im=>{ if(!im.complete) im.addEventListener('load',fitSlide,{once:true}); }); }catch(e){} }
 window.addEventListener('resize',fitBald);
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#stage')) setTimeout(fitSlide,60); },true);
-function waehleNiv(k){ if(!EINHEITEN[curThema]||!EINHEITEN[curThema][k]) return;
+function waehleNiv(k,still){ if(!EINHEITEN[curThema]||!EINHEITEN[curThema][k]) return;
+  const warAuf=cur; const gleich=(NIV_OK&&curNiv===k);
   curNiv=k; NIV_OK=true; T=EINHEITEN[curThema][k]; T.niveau=NIV[k].label;
-  buildSL(); buildDots(); show(Math.min(NW_IDX+1,SL.length-1)); }
+  /* Kleingruppe: Wahl an alle in derselben Gruppe weitergeben (Klassenraum leitet weiter) */
+  if(!still){ try{ if(window.parent!==window) window.parent.postMessage({type:'dow-niv-wahl',thema:curThema,niv:k},'*'); }catch(e){} }
+  if(still&&gleich) return;
+  buildSL(); buildDots();
+  if(still) show(Math.min(warAuf,SL.length-1)); else show(Math.min(NW_IDX+1,SL.length-1)); }
+/* Nachrichten aus dem Klassenraum: Gruppe hat ein Niveau gewählt / fragt nach dem Niveau */
+window.addEventListener('message',ev=>{ const d=ev.data; if(!d||!T||BIB||!T.nivWahl) return;
+  if(d.type==='dow-niv-set' && d.thema===curThema && d.niv) waehleNiv(d.niv,true);
+  else if(d.type==='dow-niv-frage' && d.thema===curThema && NIV_OK){ try{ window.parent.postMessage({type:'dow-niv-wahl',thema:curThema,niv:curNiv},'*'); }catch(e){} } });
+/* Beim Start: Gruppe fragen, ob schon ein Niveau gewählt wurde (für Nachzügler) */
+setTimeout(()=>{ try{ if(window.parent!==window && T && T.nivWahl && !BIB && !NIV_OK) window.parent.postMessage({type:'dow-niv-frage',thema:curThema},'*'); }catch(e){} },2500);
 /* „Die Präsi darf nicht verschwinden“: Thema, Niveau und Folie merken → nach Neuladen genau dort weiter */
 function merkStand(){ try{ if(BIB&&curThema&&!document.body.classList.contains('home')) bibMerk({view:'unit',niv:curNiv,thema:curThema,cur:cur}); if(document.body.classList.contains('direkt')&&curThema) sessionStorage.setItem('ew-stand-'+curThema, JSON.stringify({niv:curNiv, cur:cur, gew:NIV_OK})); }catch(e){} }
 function buildDots(){dots.innerHTML='';SL.forEach((_,i)=>{const d=document.createElement('div');d.className='dot';d.onclick=()=>show(i);dots.appendChild(d);});}
