@@ -7448,7 +7448,7 @@ function homeThemen(k){ if(BIB) return bibThemen(k||curNiv); if(document.body.cl
       ).join('')}</div>`).join('')}</div>
   </div>`;
 }
-function startUnit(id){
+function startUnit(id,still){
   const theme=THEMEN.find(t=>t.id===id);
   if(BIB){ if(!bibFertig(id,curNiv)) return; } else if(!theme||!fertig(id,curNiv)) return;
   curThema=id; NIV_OK=false; T=EINHEITEN[id][curNiv]; T.niveau=NIV[curNiv].label; buildSL(); buildDots(); cur=0;
@@ -7457,6 +7457,7 @@ function startUnit(id){
   bd.querySelector('.lv').textContent=NIV[curNiv].label;
   GROUP.score=0;document.getElementById('pts').textContent='0';startTimer();
   show(0);
+  if(BIB&&!still) nivSenden();
 }
 /* ============ ENGINE ============ */
 let cur=0;
@@ -7479,11 +7480,20 @@ function waehleNiv(k,still){ if(!EINHEITEN[curThema]||!EINHEITEN[curThema][k]) r
   buildSL(); buildDots();
   if(still) show(Math.min(warAuf,SL.length-1)); else show(Math.min(NW_IDX+1,SL.length-1)); }
 /* Nachrichten aus dem Klassenraum: Gruppe hat ein Niveau gewählt / fragt nach dem Niveau */
-window.addEventListener('message',ev=>{ const d=ev.data; if(!d||!T||BIB||!T.nivWahl) return;
+function inUnit(){ return !!(curThema && T && !document.body.classList.contains('home')); }
+function nivSenden(){ try{ if(window.parent!==window) window.parent.postMessage({type:'dow-niv-wahl',thema:curThema,niv:curNiv,bib:!!BIB},'*'); }catch(e){} }
+window.addEventListener('message',ev=>{ const d=ev.data; if(!d||typeof d!=='object') return;
+  if(BIB){ /* Bibliothek: Niveau + Thema für die ganze Gruppe gleich */
+    if(d.type==='dow-niv-set' && d.bib && d.thema && d.niv && bibFertig(d.thema,d.niv) && !(inUnit()&&curThema===d.thema&&curNiv===d.niv)){ curNiv=d.niv; startUnit(d.thema,true); }
+    else if(d.type==='dow-niv-frage' && inUnit()) nivSenden();
+    return; }
+  if(!T||!T.nivWahl) return;
   if(d.type==='dow-niv-set' && d.thema===curThema && d.niv) waehleNiv(d.niv,true);
-  else if(d.type==='dow-niv-frage' && d.thema===curThema && NIV_OK){ try{ window.parent.postMessage({type:'dow-niv-wahl',thema:curThema,niv:curNiv},'*'); }catch(e){} } });
-/* Beim Start: Gruppe fragen, ob schon ein Niveau gewählt wurde (für Nachzügler) */
-setTimeout(()=>{ try{ if(window.parent!==window && T && T.nivWahl && !BIB && !NIV_OK) window.parent.postMessage({type:'dow-niv-frage',thema:curThema},'*'); }catch(e){} },2500);
+  else if(d.type==='dow-niv-frage' && d.thema===curThema && NIV_OK) nivSenden(); });
+/* Beim Start: Gruppe fragen, ob schon gewählt wurde (für Nachzügler) */
+setTimeout(()=>{ try{ if(window.parent===window) return;
+  if(BIB) window.parent.postMessage({type:'dow-niv-frage'},'*');
+  else if(T && T.nivWahl) window.parent.postMessage({type:'dow-niv-frage',thema:curThema},'*'); }catch(e){} },2500);
 /* „Die Präsi darf nicht verschwinden“: Thema, Niveau und Folie merken → nach Neuladen genau dort weiter */
 function merkStand(){ try{ if(BIB&&curThema&&!document.body.classList.contains('home')) bibMerk({view:'unit',niv:curNiv,thema:curThema,cur:cur}); if(document.body.classList.contains('direkt')&&curThema) sessionStorage.setItem('ew-stand-'+curThema, JSON.stringify({niv:curNiv, cur:cur, gew:NIV_OK})); }catch(e){} }
 function buildDots(){dots.innerHTML='';SL.forEach((_,i)=>{const d=document.createElement('div');d.className='dot';d.onclick=()=>show(i);dots.appendChild(d);});}
@@ -7544,8 +7554,8 @@ addEventListener('keydown',e=>{if(document.body.classList.contains('home'))retur
 (function(){ try{ const q=new URLSearchParams(location.search); const t=q.get('thema');
   if(BIB){ let st=null; try{ st=JSON.parse(sessionStorage.getItem('ew-bib')||'null'); }catch(e){}
     const qn=q.get('niv');
-    if(t && qn && bibFertig(t,qn)){ curNiv=qn; startUnit(t); if(st&&st.view==='unit'&&st.thema===t&&st.niv===qn&&st.cur>0) show(st.cur); return; }
-    if(st&&st.view==='unit'&&st.thema&&bibFertig(st.thema,st.niv)){ curNiv=st.niv; startUnit(st.thema); if(st.cur>0) show(st.cur); return; }
+    if(t && qn && bibFertig(t,qn)){ curNiv=qn; startUnit(t,true); if(st&&st.view==='unit'&&st.thema===t&&st.niv===qn&&st.cur>0) show(st.cur); return; }
+    if(st&&st.view==='unit'&&st.thema&&bibFertig(st.thema,st.niv)){ curNiv=st.niv; startUnit(st.thema,true); if(st.cur>0) show(st.cur); return; }
     if(st&&st.view==='themen'&&st.niv) return bibThemen(st.niv);
     if(qn&&GBIB[qn]) return bibThemen(qn);
     return bibNiveau(); }
