@@ -835,6 +835,22 @@ function wartelisteSenden(){
   knopf.disabled = true; knopf.textContent = 'Einen Moment \u2026';
   hinweis.style.color = ''; hinweis.textContent = 'Kostenlos und unverbindlich.';
 
+  /* Julia, 30.11.2026: "ganz wichtig unsere Warteliste und die Doc auch".
+     Wie auf der Startseite (wlSubmit) geht der Eintrag zusaetzlich in
+     das Google-Formular -> Tabelle "Club Warteliste". Vorher kam von
+     dieser Seite nichts in der Tabelle an. */
+  try {
+    var gd = new URLSearchParams();
+    gd.append('entry.1037402757', niveau);
+    gd.append('entry.1983630373', '');
+    gd.append('entry.42050814', 'INTERESSE: Sprechclub (Premium) \u2014 von club.html');
+    gd.append('entry.74465314', name);
+    gd.append('entry.2044225365', mail);
+    gd.append('entry.708834629', '-');   /* Pflichtfeld im Google-Formular - leer wird verworfen */
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSeQp6oVCYWISkw4ChG0-Y4fACRkWn7XMpycMKOeUlGSGYJQsg/formResponse',
+      { method: 'POST', mode: 'no-cors', body: gd }).catch(function(){});
+  } catch (e) {}
+
   fetch('/api/waitlist', {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ name: name, email: mail, niveau: niveau,

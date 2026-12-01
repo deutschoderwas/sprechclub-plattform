@@ -29,6 +29,7 @@
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { abschiedHtml, abschiedBetreff, abschiedDatum } from './_abschied-mail.js';
+import { zahlungOffenHtml, ZAHLUNG_OFFEN_BETREFF } from './_zahlung-offen-mail.js';
 import { ablaufMail } from './_abo-ablauf-mail.js';
 
 import { kundeSuchen } from './_stripe-kunde.js';
@@ -212,6 +213,9 @@ export default async function handler(req, res) {
   }
 
   const abschiedListe = [];
+  /* Julia, 01.12.2026: geplatzte Zahlung = keine Abschiedsmail, sondern
+     "Zahlung nicht durchgegangen, bitte Karte pruefen". */
+  const zahlungListe = [];
   /* Wer bald auslaeuft, weil gekuendigt wurde, soll das vorher
      erfahren — nicht erst, wenn die Tuer schon zu ist. */
   const vorwarnListe = [];
@@ -520,6 +524,10 @@ export default async function handler(req, res) {
            hatten. Der naechtliche Lauf sieht beide weiterhin an (die
            zweite Abfrage oben), eine durchgegangene Nachzahlung macht
            also weiterhin von allein wieder auf. */
+        /* Julia, 01.12.2026: Ist nur die Zahlung geplatzt (Stripe versucht es
+           noch), heisst das nicht 'gegangen' - dann keine Abschiedsmail und kein
+           Eintrag auf der Lead-Liste, sondern die Mail 'Zahlung nicht durchgegangen'. */
+        const zahlungOffen = (subs.data || []).some(x => ['past_due', 'unpaid', 'incomplete'].includes(x.status));
         if (!trocken) {
           /* Der Fehler wird jetzt angesehen. supabase-js wirft nicht,
              es gibt { error } zurueck — und das stand hier nirgends.
@@ -547,7 +555,7 @@ export default async function handler(req, res) {
             vorher:  { status: p.status, tier: p.tier },
             nachher: { status: 'gekuendigt', tier: null },
           });
-          await alsLeadVermerken(p, abo.abo_ende);
+          if (!zahlungOffen) await alsLeadVermerken(p, abo.abo_ende);
           /* Und die Stunden, die nach dem Ende noch gebucht sind, weg.
 
              Julia, 4.11.2026: "sie koennen zwar vorbuchen, aber SOBALD
@@ -573,7 +581,8 @@ export default async function handler(req, res) {
            auch wirklich geklappt hat. Die Mail geht nach dem Durchlauf
            raus, damit ein haengender Mailserver nicht den ganzen
            Abgleich ausbremst. */
-        abschiedListe.push({ id: p.id, name: p.name, email: p.email,
+        if (zahlungOffen) zahlungListe.push({ id: p.id, name: p.name, email: p.email, bis: abo.abo_ende || null });
+        else abschiedListe.push({ id: p.id, name: p.name, email: p.email,
                              tier: p.tier || '', bis: abo.abo_ende || null });
       } else if (!sollAktiv && istAktiv) {
         /* Hier landet, wer bei Stripe NUR verworfene Kaufversuche hat —
@@ -1200,7 +1209,43 @@ export default async function handler(req, res) {
         bericht.fehler.push({ name: a.name || a.email, fehler: 'Abschiedsmail: ' + String((e && e.message) || e) });
       }
     }
+    /* Zahlung geplatzt: einmal pro Person und Monat die Bitte, die Karte
+       zu pruefen (Julia, 01.12.2026). */
+    bericht.zahlung_offen_gesendet = [];
+    for (const z of zahlungListe) {
+      try {
+        if (!z.email) continue;
+        const ref = 'zahlung_offen:' + z.id + ':' + new Date().toISOString().slice(0, 7);
+        const { data: schon } = await sb.from('email_log').select('id')
+          .eq('user_id', z.id).eq('kind', 'zahlung_offen').eq('ref', ref).maybeSingle();
+        if (schon) continue;
+        const { data: notiz, error: notizErr } = await sb.from('email_log')
+          .insert({ user_id: z.id, kind: 'zahlung_offen', ref }).select('id').maybeSingle();
+        if (notizErr || !notiz) { bericht.fehler.push({ name: z.name || z.email, fehler: 'Zahlungs-Mail: Mail-Log misslang' }); continue; }
+        const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+          method: 'POST',
+          headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sender: { name: 'Julia · deutschoderwas', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
+            replyTo: { email: 'deutschoderwas@gmail.com', name: 'Julia' },
+            to: [{ email: z.email, name: z.name || z.email }],
+            subject: ZAHLUNG_OFFEN_BETREFF,
+            htmlContent: zahlungOffenHtml(z.name),
+          }),
+        });
+        if (!r.ok) {
+          await sb.from('email_log').delete().eq('id', notiz.id);
+          bericht.fehler.push({ name: z.name || z.email, fehler: 'Zahlungs-Mail: HTTP ' + r.status });
+          continue;
+        }
+        bericht.zahlung_offen_gesendet.push({ name: z.name || z.email, email: z.email });
+      } catch (e) {
+        bericht.fehler.push({ name: z.name || z.email, fehler: 'Zahlungs-Mail: ' + String((e && e.message) || e) });
+      }
+    }
   } else if (trocken) {
+    bericht.abschied_gesendet = abschiedListe.map(
+    bericht.zahlung_offen_gesendet = zahlungListe.map(z => ({ name: z.name || z.email, email: z.email, hinweis: 'Probelauf — nichts verschickt' }));
     bericht.abschied_gesendet = abschiedListe.map(a => ({ name: a.name || a.email, email: a.email, tier: a.tier || '—', hinweis: 'Probelauf — nichts verschickt' }));
   }
 
