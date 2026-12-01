@@ -5,104 +5,100 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nachbereitung · deutschoderwas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dow-design.css">
 <style>
-  :root{
-    --ink:#1a1a1a; --muted:#6f6a62; --cream:#fdf8f1; --card:#ffffff;
-    --red:#dd0000; --gold:#ffce00; --teal:#35AFD0; --teal-dark:#138a8a;
-    --teal-soft:#E6F8FC; --gold-soft:#fff6da; --line:#ece5d8; --green:#127a44;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:var(--cream); line-height:1.55; padding-bottom:48px; -webkit-font-smoothing:antialiased;}
-  h1,h2,h3,.brand-name{font-family:'Space Grotesk','Inter',sans-serif;}
-  header{background:#fff; border-bottom:1px solid var(--line); padding:0 22px 20px;}
-  .accent-bar{height:5px; margin:0 -22px 18px; background:linear-gradient(135deg,var(--red),var(--gold));}
-  .brand{display:flex; align-items:center; gap:11px; padding-top:16px;}
-  .logo-dot{width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--red),var(--gold)); flex:none;}
-  .brand-name{font-weight:700; font-size:1.05rem; letter-spacing:-.3px;}
-  .brand-tag{font-size:.72rem; color:var(--muted);}
-  .back{margin-left:auto; font-size:.8rem; font-weight:700; color:var(--teal-dark); text-decoration:none; border:1.5px solid var(--line); padding:6px 12px; border-radius:50px;}
-  .handout-title{font-weight:700; font-size:1.5rem; margin-top:18px; letter-spacing:-.5px; line-height:1.15;}
-  .handout-sub{color:var(--muted); font-size:.86rem; margin-top:5px; font-weight:500;}
-  nav{position:sticky; top:0; z-index:50; display:flex; gap:8px; overflow-x:auto; padding:12px 16px; background:rgba(253,248,241,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); scrollbar-width:none;}
-  nav::-webkit-scrollbar{display:none;}
-  nav button{flex:none; font-family:inherit; font-weight:700; font-size:.8rem; color:var(--ink); background:#fff; border:1.5px solid var(--line); padding:8px 15px; border-radius:50px; cursor:pointer; white-space:nowrap; transition:.12s;}
-  nav button:hover{border-color:var(--red);}
-  nav button.active{background:var(--red); border-color:var(--red); color:#fff;}
-  .tab-content{display:none; max-width:720px; margin:0 auto; padding:22px 16px;}
-  .tab-content.active{display:block;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin-bottom:16px; box-shadow:0 6px 20px rgba(50,35,10,.05);}
-  .card h2{font-size:1.12rem; font-weight:700; letter-spacing:-.3px; margin-bottom:12px; display:flex; gap:9px; align-items:center;}
-  .card p{font-size:.94rem;}
-  .card.a-red{border-left:5px solid var(--red);}
-  .card.a-teal{border-left:5px solid var(--teal);}
-  .card.a-gold{border-left:5px solid var(--gold);}
-  .card.a-ink{border-left:5px solid var(--ink);}
-  .satz-list{list-style:none;}
-  .satz-list li{background:#faf6ef; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:10px; padding:11px 13px; margin-bottom:9px; font-size:.92rem;}
-  .satz-list li strong{color:var(--teal-dark);}
-  strong{font-weight:700;}
-  .box{border-radius:14px; padding:14px 16px; margin-bottom:10px; border:1px solid var(--line);}
-  .box.mint{background:var(--teal-soft); border-color:#cdeae5;}
-  .box.sun{background:var(--gold-soft); border-color:#f3e4b0;}
-  .box .box-label{font-size:.73rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--teal-dark); margin-bottom:6px;}
-  .box.sun .box-label{color:#a9750a;}
-  .box p{font-size:.9rem;}
-  table{width:100%; border-collapse:separate; border-spacing:0; font-size:.88rem; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
-  th{background:var(--ink); color:#fff; text-align:left; padding:10px 11px; font-weight:700; font-family:'Space Grotesk',sans-serif;}
-  td{padding:9px 11px; border-top:1px solid var(--line); vertical-align:top;}
-  tbody tr:nth-child(even){background:#faf6ef;}
-  td strong{color:var(--red);}
-  details{background:#fff; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; padding:13px 15px; margin-bottom:10px; cursor:pointer;}
-  details summary{font-weight:700; font-size:.92rem; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center;}
-  details summary::after{content:"ansehen"; font-size:.72rem; font-weight:700; color:#fff; background:var(--teal); padding:3px 11px; border-radius:50px; white-space:nowrap;}
-  details[open] summary::after{content:"zu"; background:var(--muted);}
-  details .answer{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line); font-size:.95rem; line-height:1.6;}
-  .exercise{margin-bottom:20px;}
-  .exercise p{font-weight:700; font-size:.92rem; margin-bottom:8px;}
-  select{font-family:'Inter',sans-serif; font-size:.9rem; padding:6px 9px; border:1.5px solid #d8d2c6; border-radius:9px; background:#fff; color:var(--ink); font-weight:600; cursor:pointer;}
-  select.correct{border-color:var(--green); background:#eafaf1;}
-  select.wrong{border-color:var(--red); background:#fdeaea;}
-  .fehler-card{background:#fff; border:1px solid var(--line); border-left:5px solid var(--red); border-radius:14px; padding:14px 16px; margin-bottom:12px;}
-  .fehler-card .falsch{color:var(--red); font-weight:700; font-size:.92rem; margin-bottom:6px;}
-  .fehler-card .falsch span{text-decoration:line-through; opacity:.6;}
-  .fehler-card .richtig{color:var(--green); font-weight:700; font-size:.92rem; margin-bottom:6px;}
-  .fehler-card .richtig .hl{background:#eafaf1; border-radius:5px; padding:1px 5px;}
-  .fehler-card .erklaerung{color:#555; font-size:.84rem; font-style:italic; margin-top:6px; line-height:1.5;}
-  .center{max-width:560px; margin:0 auto; text-align:center; padding:4rem 1.4rem; color:var(--muted);}
-  .center a{color:var(--teal-dark); font-weight:700;}
-  .vtrainer{display:block; text-align:center; margin:4px auto 0; max-width:720px; padding:0 16px;}
-  .vtrainer a{display:inline-block; background:linear-gradient(135deg,var(--teal),var(--teal-dark)); color:#063b35; font-weight:800; text-decoration:none; padding:12px 22px; border-radius:50px; font-size:.92rem;}
-  /* ===== Präsi-Stil: goldene Markierungen für Kernwörter ===== */
-  .hl{background:linear-gradient(180deg,transparent 58%,#ffe38a 58%); padding:0 2px; font-weight:700;}
-  .handout-title .hl{background:var(--gold); padding:2px 12px; border-radius:9px; -webkit-box-decoration-break:clone; box-decoration-break:clone;}
-  .kern{background:linear-gradient(135deg,#fff,#fffaf0); border:1.6px solid var(--gold); border-radius:18px; padding:18px 20px; margin-bottom:16px; box-shadow:0 6px 20px rgba(255,206,0,.10);}
-  .kern p{font-size:.96rem;}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
-  .chip{background:var(--gold-soft); border:1px solid #f3e4b0; border-radius:50px; padding:6px 13px; font-size:.85rem; font-weight:700; color:#8a6400;}
-  .chip.teal{background:var(--teal-soft); border-color:#cdeae5; color:var(--teal-dark);}
-  .satz-list li .hl{background:linear-gradient(180deg,transparent 58%,#ffe38a 58%);}
-  /* interaktive Lücken */
-  .gapline{display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
-  .gapline input{font-family:'Inter',sans-serif; font-size:.95rem; padding:7px 10px; border:1.5px solid #d8d2c6; border-radius:9px; width:150px; font-weight:700; color:var(--ink);}
-  .gapline input.correct{border-color:var(--green); background:#eafaf1;}
-  .gapline input.wrong{border-color:var(--red); background:#fdeaea;}
-  .gapline button{font-family:inherit; font-weight:700; font-size:.82rem; background:var(--teal); color:#063b35; border:none; padding:8px 14px; border-radius:50px; cursor:pointer;}
-  .ex-hint{font-size:.8rem; color:var(--muted); font-weight:700;}
-  .ex-intro{font-size:.86rem; color:var(--muted); margin-bottom:14px;}
+/* Nachbereitung im Präsi-Design (Julia 01.12.2026): eine übersichtliche Seite in 4 Schritten */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:var(--dow-ink,#14181B);--gold:var(--dow-gold-hell,#FFCE00);--soft:var(--dow-soft,#5F6B76);--tue:var(--dow-tuerkis,#1B9BC0);--tued:var(--dow-tuerkis-dunkel,#0E6D85);--rot:var(--dow-rot,#D42A21);--gruen:var(--dow-gruen,#2E7D43)}
+body{font-family:var(--dow-ff-b,Inter,sans-serif);background:var(--dow-bg,#FAF6EC);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.top{height:6px;background:linear-gradient(90deg,#14181B 0 25%,#D42A21 25% 50%,#FFCE00 50% 75%,#1B9BC0 75%)}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px}
+.kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kicker{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:50px;padding:5px 13px;font:700 .72rem/1 var(--dow-ff-h,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+.back{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:6px 13px;border-radius:50px;background:#fff}
+h1{font:400 clamp(1.9rem,5.5vw,2.5rem)/1.08 'Alfa Slab One',serif;margin:14px 0 4px}
+.sub{color:var(--soft);font-size:.95rem;margin-bottom:14px}
+nav.schritte{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--dow-bg,#FAF6EC);margin-bottom:8px;scrollbar-width:none}
+nav.schritte::-webkit-scrollbar{display:none}
+nav.schritte a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:50px;padding:6px 13px;font-weight:700;font-size:.85rem;box-shadow:2px 2px 0 var(--ink)}
+nav.schritte a:hover{background:var(--gold)}
+.k{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 20px;margin:14px 0 26px;scroll-margin-top:64px}
+.k>h2{font:700 1.25rem/1.2 var(--dow-ff-h,sans-serif);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.nr{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:.95rem;flex:none}
+.k>.info{color:var(--soft);font-size:.92rem;margin-bottom:12px}
+.leer{color:var(--soft);font-style:italic}
+.pill{font:inherit;font-weight:700;font-size:.86rem;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:50px;padding:6px 13px;cursor:pointer}
+.pill.an{background:var(--ink);color:#fff}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+/* Live-Tafel */
+.tafel{background:#FFFDF5;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;font-size:1rem;line-height:1.75;min-height:80px;background-image:repeating-linear-gradient(transparent 0 27px,#efe6cf 27px 28px)}
+.tafel :is(ul,ol){padding-left:22px}
+.tafel-pane{display:none}.tafel-pane.an{display:block}
+.fehler{border-left:5px solid var(--rot);background:var(--dow-rot-soft,#FDECEA);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:.95rem}
+.fehler s{opacity:.6}.fehler b{color:var(--gruen)}
+/* Vokabeln */
+.vok{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:11px 14px;margin-bottom:9px;background:#fff}
+.vok .w{font:700 1.08rem/1.2 var(--dow-ff-h,sans-serif)}
+.vok .w span{background:var(--gold);padding:0 5px;border-radius:5px}
+.vok .b{grid-column:1;color:var(--soft);font-size:.92rem}
+.vok .bsp{grid-column:1;font-style:italic;font-size:.95rem;border-left:4px solid var(--tue);padding-left:9px;margin-top:3px}
+.vok .bsp .hl{background:var(--gold);font-style:normal;font-weight:700;padding:0 3px;border-radius:3px}
+.vok.mehr{display:none}#vokabeln.offen .vok.mehr{display:grid}
+.vok .add{grid-column:2;grid-row:1/span 3;align-self:center}
+.add{font:inherit;font-weight:800;font-size:.82rem;background:var(--dow-tuerkis-soft,#E6F8FC);color:var(--tued);border:2px solid var(--tued);border-radius:50px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.add.drin{background:var(--dow-gruen-soft,#E6F6EA);color:var(--gruen);border-color:var(--gruen);cursor:default}
+.alle{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.btn{font:inherit;font-weight:800;font-size:.95rem;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:50px;padding:9px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn.dunkel{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.regelbox{background:var(--dow-gold-soft,#FFF3C4);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+/* Übungen */
+.ue{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.ue .s{font-weight:600;font-size:1.02rem;margin-bottom:8px}
+.luecke{display:inline-block;min-width:60px;border-bottom:3px dashed var(--rot);text-align:center;font-weight:800}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{font:inherit;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:50px;padding:6px 15px;cursor:pointer}
+.opt.richtig{background:var(--dow-gruen-soft,#E6F6EA);border-color:var(--gruen);color:var(--gruen)}
+.opt.falsch{background:var(--dow-rot-soft,#FDECEA);border-color:var(--rot);color:var(--rot)}
+.warum{display:none;margin-top:8px;font-size:.92rem;background:var(--dow-gold-soft,#FFF3C4);border-radius:10px;padding:7px 11px}
+.ue.fertig .warum{display:block}
+.ergebnis{font-weight:800;margin-top:6px}
+.gap input{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;width:150px}
+.gap input.richtig{border-color:var(--gruen);background:var(--dow-gruen-soft,#E6F6EA)}.gap input.falsch{border-color:var(--rot);background:var(--dow-rot-soft,#FDECEA)}
+/* Hausaufgabe */
+.aufgabe{background:var(--dow-gold-soft,#FFF3C4);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;font-size:1.05rem;font-weight:600;margin-bottom:12px}
+.aufgabe small{display:block;font-weight:500;color:var(--soft);margin-top:6px;font-size:.9rem}
+.modus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.modus button{font:inherit;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 8px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.modus button.an{background:var(--gold)}
+.modus button span{display:block;font-size:1.5rem}
+textarea{width:100%;min-height:140px;font:inherit;line-height:1.6;border:2px solid var(--ink);border-radius:12px;padding:10px 12px}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rec video,.rec audio{max-width:100%;border-radius:12px;border:2px solid var(--ink)}
+.rec video{width:100%;max-height:340px;background:#000}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--rot);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.status{font-weight:700;margin-left:4px}
+.ok{color:var(--gruen)}.warn{color:#b45309}
+.abg{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.abg audio,.abg video{width:100%;margin-top:8px;border-radius:10px}
+.center{max-width:560px;margin:0 auto;text-align:center;padding:4rem 1.4rem;color:var(--soft)}
+.center a{color:var(--tued);font-weight:700}
+.klein{font-size:.85rem;color:var(--soft)}
+@media (max-width:560px){.k{padding:15px 13px}.vok{grid-template-columns:1fr}.vok .add{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}.modus button span{font-size:1.25rem}}
 </style>
 </head>
 <body>
+<div class="top"></div>
 <div id="app"><div class="center">Lädt …</div></div>
 
 <script src="config.js"></script>
+<script src="nachbereitung-pakete.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const CFG = window.SPRECHCLUB_CONFIG;
-let sb;
+let sb, ST = {};
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-// Rohe Gruppen-Mitschrift (contenteditable-HTML) sicher anzeigen: Skripte/Handler raus, Formatierung bleibt.
 function sanitizeNotes(html){
   var s=String(html||'');
   s=s.replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,'');
@@ -110,329 +106,302 @@ function sanitizeNotes(html){
   s=s.replace(/javascript:/gi,'');
   return s;
 }
-// Kernwörter (Vokabeln) im Text gold markieren – wie in den Präsentationen.
-function hlText(text, words){
-  var s = String(text==null?'':text);
-  var used = {};
-  (words||[]).forEach(function(w){
-    var clean = String(w||'').replace(/^(der|die|das|den|dem|ein|eine|zu|sich)\s+/i,'').replace(/[().]/g,'').trim();
-    if(clean.length<4 || used[clean.toLowerCase()]) return;
-    used[clean.toLowerCase()]=1;
-    var re = new RegExp('('+clean.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');
-    s = s.replace(re, '@@HL@@$1@@_HL@@');
-  });
-  return esc(s).split('@@HL@@').join('<span class="hl">').split('@@_HL@@').join('</span>');
+const hatText=h=>sanitizeNotes(h).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim().length>0;
+/* Wort im Beispielsatz gold markieren */
+function markWort(text, wort){
+  const s=esc(text||''); const w=String(wort||'').replace(/^(der|die|das|sich|jemandem|jemanden)\s+/i,'').split(/\s+/)[0];
+  if(!w || w.length<3) return s;
+  const stamm=w.replace(/(en|n|e)$/,'').slice(0,Math.max(4,w.length-2));
+  try{ return s.replace(new RegExp('(\\b'+stamm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-zäöüß]*)','i'),'<span class="hl">$1</span>'); }catch(e){ return s; }
 }
-function checkGap(btn){ const inp=btn.parentElement.querySelector('input'); if(!inp) return; const ans=(inp.dataset.answer||'').trim().toLowerCase(); const val=(inp.value||'').trim().toLowerCase(); inp.className = val ? (val===ans?'correct':'wrong') : ''; }
+function paketFuer(c){
+  const P=window.NB_PAKETE||{}; const url=String((c&&c.material_live)||'');
+  const m=url.match(/[?&]thema=([a-z0-9_-]+)/i); if(m && P[m[1]]) return P[m[1]];
+  const t=String((c&&(c.topic||c.title))||'').toLowerCase();
+  for(const k in P){ if(t.indexOf(String(P[k].titel||k).toLowerCase())>=0) return P[k]; }
+  return null;
+}
 
 async function init(){
-  const app = document.getElementById('app');
-  const id = new URLSearchParams(location.search).get('id');
+  const app=document.getElementById('app');
+  const id=new URLSearchParams(location.search).get('id');
   if(!id){ app.innerHTML='<div class="center">Keine Stunde angegeben.</div>'; return; }
-  sb = supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  sb=supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
   const { data:{ session } } = await sb.auth.getSession();
   if(!session){ app.innerHTML='<div class="center">Bitte zuerst einloggen, um deine Nachbereitung zu sehen.<br><br><a href="index.html?login=1">Zum Login →</a></div>'; return; }
-  window._uid = session.user.id;
+  window._uid=session.user.id;
   const [{ data:c }, { data:cn }, { data:sn }, { data:gm }, { data:ha }, { data:abg }, { data:prof }] = await Promise.all([
-    sb.from('classes').select('title,level,topic,starts_at').eq('id',id).maybeSingle(),
+    sb.from('classes').select('title,level,topic,starts_at,material_live').eq('id',id).maybeSingle(),
     sb.from('class_notes').select('post_content,notes').eq('class_id',id).maybeSingle(),
     sb.from('student_nachbereitung').select('post_content').eq('class_id',id).eq('user_id',session.user.id).maybeSingle(),
     sb.from('class_group_members').select('grp').eq('class_id',id).eq('user_id',session.user.id).maybeSingle(),
     sb.from('hausaufgaben').select('aufgabe,hinweis,auto').eq('class_id',id).maybeSingle(),
-    sb.from('hausaufgaben_abgaben').select('text,submitted_at,updated_at,korrektur,korrigiert_at').eq('class_id',id).eq('user_id',session.user.id).maybeSingle(),
+    sb.from('hausaufgaben_abgaben').select('text,submitted_at,updated_at,korrektur,korrigiert_at,medien_pfad,medien_typ').eq('class_id',id).eq('user_id',session.user.id).maybeSingle(),
     sb.from('profiles').select('is_teacher,is_admin').eq('id',session.user.id).maybeSingle()
   ]);
   if(!c){ app.innerHTML='<div class="center">Stunde nicht gefunden.</div>'; return; }
-  const isTeacher = !!(prof && (prof.is_teacher || prof.is_admin));
-  window._isTeacher = isTeacher;
-  // Lehrer: alle Abgaben der Gruppe laden
-  let subs = null;
+  const isTeacher=!!(prof && (prof.is_teacher || prof.is_admin));
+  window._isTeacher=isTeacher;
+  let subs=null;
   if(isTeacher){
     try{
-      const { data:rows } = await sb.from('hausaufgaben_abgaben').select('user_id,text,submitted_at,updated_at,korrektur').eq('class_id',id);
+      const { data:rows } = await sb.from('hausaufgaben_abgaben').select('user_id,text,submitted_at,updated_at,korrektur,medien_pfad,medien_typ').eq('class_id',id);
       if(rows && rows.length){
         const { data:profs } = await sb.from('profiles').select('id,name').in('id', rows.map(r=>r.user_id));
         const nm={}; (profs||[]).forEach(p=>nm[p.id]=p.name);
-        subs = rows.map(r=>({ uid:r.user_id, name:nm[r.user_id]||'Schüler:in', text:r.text, when:r.updated_at||r.submitted_at, korrektur:r.korrektur||'' })).sort((a,b)=>new Date(b.when)-new Date(a.when));
+        subs=rows.map(r=>({ uid:r.user_id, name:nm[r.user_id]||'Schüler', text:r.text||'', when:r.updated_at||r.submitted_at, korrektur:r.korrektur||'', pfad:r.medien_pfad, typ:r.medien_typ })).sort((a,b)=>new Date(b.when)-new Date(a.when));
       } else subs=[];
     }catch(e){ subs=[]; }
   }
-  // Live-Mitschriften: HAUPTTAFEL (Hauptraum) liegt in class_notes.notes; die GRUPPEN-Tafeln in group_notes (grp>0).
-  // Reihenfolge für die Live-Tafel: zuerst Hauptraum, dann die Gruppen (nicht durcheinander).
-  let gnRaw='', hnRaw=(cn && cn.notes) || '', grp=(gm && gm.grp) || null, allNotes=[], gnList=[];
-  const _hat=function(h){ return String(h||'').replace(/<[^>]+>/g,'').trim().length; };
-  if(_hat(hnRaw)) allNotes.push({ grp:0, notes:hnRaw });
+  /* Live-Tafel: Hauptraum (class_notes.notes) + Gruppen (group_notes grp>0) + frühere Runden */
+  const tafeln=[]; const meine=new Set(); const grp=(gm && gm.grp) || null;
+  if(grp && Number(grp)>0) meine.add(Number(grp));
+  if(hatText(cn && cn.notes)) tafeln.push({ key:'h', label:'🏛️ Hauptraum', notes:cn.notes, grp:0 });
   try{
     const { data:gnRows } = await sb.from('group_notes').select('grp,notes').eq('class_id',id);
-    const byGrp={}; (gnRows||[]).forEach(r=>{ if(Number(r.grp)>0) byGrp[String(r.grp)]=r.notes||''; });
-    (gnRows||[]).filter(r=> Number(r.grp)>0 && _hat(r.notes)).sort((a,b)=>a.grp-b.grp)
-      .forEach(r=> allNotes.push({ grp:Number(r.grp), notes:r.notes }));
-    if(grp && Number(grp)>0) gnRaw = byGrp[String(grp)] || '';
-    /* Fix 26.11.2026 (Natalia): ALLE eigenen Gruppen dieser Stunde (auch mehrere Runden).
-       Quelle: class_group_history (Verlauf, inkl. aus Daily rekonstruiert) + class_group_members. */
-    try{
-      const { data:hRows } = await sb.from('class_group_history').select('grp').eq('class_id',id).eq('user_id',session.user.id);
-      const meine = new Set((hRows||[]).map(r=>Number(r.grp)).filter(g=>g>0));
-      if(grp && Number(grp)>0) meine.add(Number(grp));
-      [...meine].sort((a,b)=>a-b).forEach(g=>{ const n=byGrp[String(g)]; if(_hat(n)) gnList.push({ grp:g, notes:n, label:'Gruppe '+g }); });
-      // frühere Runden (beim Neu-Mischen archiviert) – RLS liefert nur, wo ich Mitglied war
-      const { data:aRows } = await sb.from('group_notes_archiv').select('grp,notes,notes_updated_at,archived_at').eq('class_id',id).order('archived_at');
-      (aRows||[]).filter(r=>_hat(r.notes)).forEach(r=>{
-        const t=new Date(r.notes_updated_at||r.archived_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-        gnList.push({ grp:Number(r.grp), notes:r.notes, label:'Gruppe '+r.grp+' · frühere Runde (bis '+t+' Uhr)' });
-        allNotes.push({ grp:Number(r.grp), notes:r.notes, frueher:t });
-      });
-    }catch(e){}
+    try{ const { data:hRows } = await sb.from('class_group_history').select('grp').eq('class_id',id).eq('user_id',session.user.id); (hRows||[]).forEach(r=>{ if(Number(r.grp)>0) meine.add(Number(r.grp)); }); }catch(e){}
+    (gnRows||[]).filter(r=>Number(r.grp)>0 && hatText(r.notes)).sort((a,b)=>a.grp-b.grp)
+      .forEach(r=> tafeln.push({ key:'g'+r.grp, label:(meine.has(Number(r.grp))?'⭐ Deine Gruppe ':'👥 Gruppe ')+r.grp, notes:r.notes, grp:Number(r.grp), mein:meine.has(Number(r.grp)) }));
+    const { data:aRows } = await sb.from('group_notes_archiv').select('grp,notes,notes_updated_at,archived_at').eq('class_id',id).order('archived_at');
+    (aRows||[]).filter(r=>hatText(r.notes)).forEach((r,i)=>{
+      const t=new Date(r.notes_updated_at||r.archived_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      tafeln.push({ key:'a'+i, label:'👥 Gruppe '+r.grp+' · Runde bis '+t, notes:r.notes, grp:Number(r.grp), mein:meine.has(Number(r.grp)) });
+    });
   }catch(e){}
-  /* Was ich im Unterricht mit „Für mich speichern“ gesichert habe (oder automatisch beim Gruppenende) */
-  let mitschrift=[];
+  /* Was ich im Unterricht mit „Für mich speichern“ gesichert habe – geht nicht verloren */
   try{
-    if(c && c.starts_at){
-      const t0=new Date(new Date(c.starts_at).getTime()-30*60000).toISOString();
-      const t1=new Date(new Date(c.starts_at).getTime()+4*3600000).toISOString();
+    if(c.starts_at){
+      const t0=new Date(new Date(c.starts_at).getTime()-30*60000).toISOString(), t1=new Date(new Date(c.starts_at).getTime()+4*3600000).toISOString();
       const { data:mRows } = await sb.from('amanda_mitschrift').select('text,art,erstellt').eq('user_id',session.user.id).in('art',['tafel','gruppe']).gte('erstellt',t0).lte('erstellt',t1).order('erstellt');
-      mitschrift = (mRows||[]).filter(r=>String(r.text||'').trim());
+      const ms=(mRows||[]).filter(r=>String(r.text||'').trim());
+      if(ms.length) tafeln.push({ key:'m', label:'📌 Für mich gespeichert', notes:ms.map(r=>'<p>'+esc(r.text).replace(/\n/g,'<br>')+'</p>').join(''), grp:-1 });
     }
   }catch(e){}
-  // Eigene (pro Gruppe personalisierte) Version bevorzugen, sonst die gemeinsame
-  const pc = (sn && sn.post_content) ? sn.post_content : (cn && cn.post_content);
-  if(!pc && !gnRaw && !hnRaw && !(allNotes&&allNotes.length) && !gnList.length && !mitschrift.length && !ha){ app.innerHTML='<div class="center">📋 Die Nachbereitung für diese Stunde ist noch nicht fertig.<br>Schau später nochmal vorbei.<br><br><a href="konto.html#stunden">← Zu meinen Stunden</a></div>'; return; }
-  render(id, c, pc || {}, { gnRaw, hnRaw, allNotes, gnList, mitschrift, grp, ha, abgabe:abg, isTeacher, subs });
+  const pc=(sn && sn.post_content) ? sn.post_content : ((cn && cn.post_content) || {});
+  const paket=paketFuer(c);
+  if(!tafeln.length && !(pc.vocab&&pc.vocab.length) && !(pc.exercises&&pc.exercises.length) && !paket && !ha){
+    app.innerHTML='<div class="center">📋 Die Nachbereitung für diese Stunde ist noch nicht fertig.<br>Schau später nochmal vorbei.<br><br><a href="konto.html#stunden">← Zu meinen Stunden</a></div>'; return;
+  }
+  ST={ id, c, pc, paket, tafeln, ha, abgabe:abg, isTeacher, subs };
+  render();
+  ladeTrainerStand();
 }
 
-function render(id, c, pc, extra){
-  extra = extra || {};
-  const when = c.starts_at ? new Date(c.starts_at).toLocaleString('de-DE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr' : '';
-  const tabs = [];
+function render(){
+  const { id, c, pc, paket, tafeln, ha, isTeacher } = ST;
+  const when=c.starts_at ? new Date(c.starts_at).toLocaleString('de-DE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr' : '';
+  const titel=c.topic||c.title||'';
+  /* Vokabeln: Paket + KI aus der Live-Tafel, ohne Doppelte */
+  const seen=new Set(), vocab=[];
+  [].concat((paket&&paket.vocab)||[], pc.vocab||[]).forEach(v=>{ const k=String(v.de||'').toLowerCase().trim(); if(k && !seen.has(k)){ seen.add(k); vocab.push(v); } });
+  ST.vocab=vocab;
+  const aufgabe=(ha&&ha.aufgabe) || (paket&&paket.hausaufgabe) || '';
+  const hinweis=(ha&&ha.hinweis) || (paket&&paket.hinweis) || '';
+  ST.aufgabe=aufgabe;
 
-  // Kernwörter für die Markierungen
-  const vocabWords = (pc.vocab||[]).map(v=>v.de).filter(Boolean);
+  let h=`<div class="wrap">
+  <div class="kopf"><span class="kicker">Nachbereitung</span><a class="back" href="konto.html#stunden">← Meine Stunden</a></div>
+  <h1>${esc(titel)}</h1>
+  <p class="sub">${esc(when)}</p>
+  <nav class="schritte"><a href="#tafel">① Live-Tafel</a><a href="#vokabeln">② Vokabeln</a><a href="#uebungen">③ Abschlussübungen</a><a href="#hausaufgabe">④ Hausaufgabe</a></nav>`;
 
-  // 📎 Hausaufgabe — Aufgabe steht FEST; Schüler reichen ein, Lehrer korrigiert (auch per KI)
-  if(extra.ha && extra.ha.aufgabe){
-    const ha = extra.ha, ab = extra.abgabe, eingereicht = !!(ab && ab.text);
-    const wann = eingereicht ? new Date(ab.updated_at||ab.submitted_at).toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) : '';
-    const taStyle = 'width:100%;min-height:140px;font:inherit;line-height:1.6;border:1.5px solid #d9d2c2;border-radius:12px;padding:10px 12px;box-sizing:border-box';
-    const btn = 'font:inherit;font-weight:800;font-size:14px;background:#0E7C8C;color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer';
-    const btnGold = 'font:inherit;font-weight:800;font-size:14px;background:#C79A00;color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer';
-    let h = `<div class="kern"><h2>📎 Hausaufgabe</h2><p>${hlText(ha.aufgabe, vocabWords)}</p>${ha.hinweis?`<p style="color:var(--muted);font-size:.9rem">💡 ${esc(ha.hinweis)}</p>`:''}</div>`;
-    if(extra.isTeacher){
-      const subs = extra.subs||[];
-      h += `<div class="card a-teal"><h2>📥 Abgaben (${subs.length})</h2>`+(subs.length? subs.map(s=>{
-        const uid=esc(s.uid), hat=!!(s.korrektur&&s.korrektur.trim());
-        return `<div class="fehler-card"><div style="font-weight:700">${esc(s.name)} <span style="color:var(--muted);font-weight:400;font-size:.82rem">· ${esc(new Date(s.when).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>${hat?' <span style="color:#127a44;font-weight:700;font-size:.8rem">· ✅ korrigiert</span>':''}</div>`
-          +`<div style="white-space:pre-wrap;margin:4px 0 10px">${esc(s.text)}</div>`
-          +`<div style="border-top:1px dashed #d9d2c2;padding-top:10px">`
-          +`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button style="${btnGold}" onclick="dowHaKI('${esc(id)}','${uid}',this)">✨ Korrektur erstellen</button><span id="haki-${uid}" style="font-weight:700"></span></div>`
-          +`<textarea id="hak-${uid}" placeholder="Korrektur — „Korrektur erstellen", prüfen, anpassen, dann senden …" style="${taStyle};min-height:120px">${esc(s.korrektur||'')}</textarea>`
-          +`<div style="margin-top:8px"><button style="${btn}" onclick="dowHaKorrSenden('${esc(id)}','${uid}',this)">📨 An Schüler senden</button> <span id="haks-${uid}" style="font-weight:700;margin-left:8px"></span></div>`
-          +`</div></div>`;
-      }).join('') : '<p class="muted">Noch keine Abgaben.</p>')+`</div>`;
-    } else {
-      h += `<div class="card a-teal"><h2>${eingereicht?'✅ Deine Abgabe':'✍️ Deine Lösung'}</h2>${eingereicht?`<p style="color:#127a44;font-weight:700;margin:0 0 8px">✓ Eingereicht am ${esc(wann)} — du kannst sie noch ändern.</p>`:'<p style="color:var(--muted);font-size:.88rem;margin:0 0 8px">Schreib deine Lösung und klick auf „Einreichen". Deine Lehrerin sieht sie dann und schickt dir die Korrektur zurück.</p>'}<textarea id="haAbgabe" placeholder="Hier schreiben …" style="${taStyle}">${esc(eingereicht?ab.text:'')}</textarea><div style="margin-top:10px"><button style="${btn}" onclick="dowHaEinreichen('${esc(id)}')">📤 ${eingereicht?'Abgabe aktualisieren':'Einreichen'}</button> <span id="haOk" style="font-weight:700;margin-left:8px"></span></div></div>`;
-      if(ab && ab.korrektur && ab.korrektur.trim()){
-        h += `<div class="card a-gold"><h2>✅ Deine Korrektur</h2><div style="font-size:.98rem;line-height:1.7">${sanitizeNotes(ab.korrektur)}</div></div>`;
-      }
-    }
-    tabs.push({ label:'📎 Hausaufgabe', html:h });
-  }
-
-  // 0a · Deine LIVE-Mitschrift — EIGENE Kleingruppe UND Hauptraum, roh wie in der Stunde geschrieben (nichts geht verloren).
-  const gnList = (extra.gnList && extra.gnList.length) ? extra.gnList : (extra.gnRaw ? [{ grp:extra.grp, notes:extra.gnRaw, label: extra.grp ? 'Gruppe '+extra.grp : '' }] : []);
-  const mitschrift = extra.mitschrift || [];
-  const gnHat = gnList.some(x=> sanitizeNotes(x.notes).replace(/<[^>]+>/g,'').trim().length);
-  const hnHat = extra.hnRaw && sanitizeNotes(extra.hnRaw).replace(/<[^>]+>/g,'').trim().length;
-  if(gnHat || hnHat){
-    let gh = `<div class="kern"><h2>📝 Deine Live-Mitschrift</h2><p style="color:var(--muted);font-size:.86rem;margin:0">Genau das, was im Unterricht live mitgeschrieben wurde — damit nichts verloren geht.</p></div>`;
-    gnList.forEach(x=>{ if(!sanitizeNotes(x.notes).replace(/<[^>]+>/g,'').trim()) return;
-      gh += `<div class="card a-teal"><h2 style="font-size:1.02rem;margin:0 0 6px">👥 Eure Kleingruppe${x.label?` (${esc(x.label)})`:''}</h2><div class="gnraw" style="font-size:.97rem;line-height:1.75">${sanitizeNotes(x.notes)}</div></div>`; });
-    if(hnHat){ gh += `<div class="card a-red"><h2 style="font-size:1.02rem;margin:0 0 6px">🏛️ Aus dem Hauptraum (alle zusammen)</h2><div class="gnraw" style="font-size:.97rem;line-height:1.75">${sanitizeNotes(extra.hnRaw)}</div></div>`; }
-    tabs.push({ label:'📝 Deine Mitschrift', html:gh });
-  }
-
-  // 0b · LIVE-TAFEL im Original — alle Gruppen + Hauptraum, wählbar
-  if(extra.allNotes && extra.allNotes.length){
-    const ordered = extra.allNotes.slice().sort((a,b)=> (Number(a.grp)||0)-(Number(b.grp)||0));
-    const btnStil = (an)=>`font:inherit;font-weight:700;font-size:13px;border:1.5px solid #0E7C8C;border-radius:999px;padding:6px 14px;cursor:pointer;background:${an?'#0E7C8C':'#fff'};color:${an?'#fff':'#0E7C8C'}`;
-    const btns = ordered.map((r,i)=>{ const g=Number(r.grp)||0; const lbl=g===0?'🏛️ Hauptraum':('👥 Gruppe '+g+(r.frueher?' (bis '+r.frueher+')':'')); return `<button type="button" class="lt-btn" style="${btnStil(i===0)}" onclick="ltShow('${esc(id)}',${i},this)">${lbl}</button>`; }).join('');
-    const panes = ordered.map((r,i)=>{ const g=Number(r.grp)||0; return `<div class="lt-pane" id="lt-${esc(id)}-${i}" style="display:${i===0?'block':'none'}"><div class="gnraw" style="font-size:.97rem;line-height:1.75">${sanitizeNotes(r.notes)}</div></div>`; }).join('');
-    const lth=`<div class="kern"><h2>🧑‍🏫 Live-Tafel im Original</h2><p style="color:var(--muted);font-size:.86rem;margin:0">Die Original-Mitschrift aus der Stunde — wähl den Hauptraum oder eine Gruppe.</p></div><div class="card a-teal"><div class="lt-tabs" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">${btns}</div>${panes}</div>`;
-    tabs.push({ label:'🧑‍🏫 Live-Tafel', html:lth });
-  }
-
-  // 0 · Deine Gruppe (nur in der persönlichen Version vorhanden)
-  if(pc.gruppe && (pc.gruppe.text || (pc.gruppe.punkte && pc.gruppe.punkte.length))){
-    const g = pc.gruppe;
-    let h = `<div class="kern"><h2>👥 Aus deiner Gruppe${g.nr?` (Gruppe ${esc(String(g.nr))})`:''}</h2>${g.text?`<p>${hlText(g.text, vocabWords)}</p>`:''}</div>`;
-    if(g.punkte && g.punkte.length) h += `<div class="card a-gold"><h2>✍️ Eure Notizen & Korrekturen</h2><ul class="satz-list">`+g.punkte.map(s=>`<li>${hlText(s, vocabWords)}</li>`).join('')+`</ul></div>`;
-    tabs.push({ label:'👥 Deine Gruppe', html:h });
-  }
-
-  // 1 · Zusammenfassung — mit „Das Wichtigste auf einen Blick"
-  if(pc.thema || (pc.saetze && pc.saetze.length) || (pc.vocab && pc.vocab.length)){
-    let h = '';
-    const topVok = (pc.vocab||[]).slice(0,6).map(v=>`<span class="chip teal">${esc(v.de)}</span>`).join('');
-    const gramChip = (pc.grammar && pc.grammar.title) ? `<span class="chip">⚡ ${esc(pc.grammar.title)}</span>` : '';
-    if(pc.thema || topVok || gramChip){
-      h += `<div class="kern"><h2>⭐ Das Wichtigste auf einen Blick</h2>${pc.thema?`<p>${hlText(pc.thema, vocabWords)}</p>`:''}${(gramChip||topVok)?`<div class="chips">${gramChip}${topVok}</div>`:''}</div>`;
-    }
-    if(pc.saetze && pc.saetze.length) h += `<div class="card a-teal"><h2>🗣️ Wichtige Sätze</h2><ul class="satz-list">`+pc.saetze.map(s=>`<li>${hlText(s, vocabWords)}</li>`).join('')+`</ul></div>`;
-    tabs.push({ label:'📋 Zusammenfassung', html:h });
-  }
-  // 2 · Vokabeln (Kernwort gold markiert, Beispiel mit Markierung)
-  if(pc.vocab && pc.vocab.length){
-    const rows = pc.vocab.map(v=>`<tr><td><strong class="hl">${esc(v.de)}</strong></td><td>${esc(v.info||v.en||'')}</td><td>${hlText(v.example||'', [v.de])}</td></tr>`).join('');
-    tabs.push({ label:'📖 Vokabeln', html:`<div class="card a-teal"><h2>📖 Wortschatz der Stunde</h2><table><thead><tr><th>Wort</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>${rows}</tbody></table></div>` });
-  }
-  // Dialoge
-  if(pc.dialoge && pc.dialoge.length){
-    const dl = pc.dialoge.map(d=>`<div class="card a-teal"><h2>💬 ${esc(d.titel||'Dialog')}</h2><div class="dialog" style="line-height:1.7">`+(d.zeilen||[]).map(z=>`<p style="margin:4px 0">${esc(z)}</p>`).join('')+`</div></div>`).join('');
-    tabs.push({ label:'💬 Dialoge', html:dl });
-  }
-  // 3 · Grammatik
-  if(pc.grammar && (pc.grammar.title || (pc.grammar.rows&&pc.grammar.rows.length) || (pc.grammar.tips&&pc.grammar.tips.length))){
-    const g = pc.grammar; let h = '';
-    let inner = '';
-    if(g.rows && g.rows.length){
-      const head = (g.headers&&g.headers.length)?`<thead><tr>${g.headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>`:'';
-      inner += `<table>${head}<tbody>${g.rows.map(r=>`<tr>${r.map(c2=>`<td>${esc(c2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    }
-    h += `<div class="card a-red"><h2>⚡ ${esc(g.title||'Grammatik')}</h2>${inner||'<p class="muted">Merkpunkte unten 👇</p>'}</div>`;
-    if(g.tips && g.tips.length){
-      h += `<div class="card a-gold"><h2>🔑 Merkpunkte</h2>`+g.tips.map((t,i)=>`<div class="box ${i%2?'sun':'mint'}"><div class="box-label">${esc(t.label||('Tipp '+(i+1)))}</div><p>${esc(t.text)}</p></div>`).join('')+`</div>`;
-    }
-    tabs.push({ label:'⚡ Grammatik', html:h });
-  }
-  // 4 · Übungen
-  if(pc.exercises && pc.exercises.length){
-    const ex = pc.exercises.map((e,i)=>{
-      if(e.type==='choice' || e.type==='listen'){
-        const correct = e.options[(typeof e.answer==='number')?e.answer:0];
-        const opts = ['<option value="">— wählen —</option>'].concat(shuffle(e.options.slice()).map(o=>`<option>${esc(o)}</option>`)).join('');
-        return `<div class="exercise"><p>${i+1}. ${esc(e.q)}</p><select onchange="checkSelect(this,'${esc(correct).replace(/'/g,"&#39;")}')">${opts}</select></div>`;
-      }
-      if(e.type==='gap'){
-        const parts = esc(e.text).split('___');
-        const before = parts[0]||'', after = parts.slice(1).join('___')||'';
-        return `<div class="exercise"><p>${i+1}.</p><div class="gapline"><span>${before}</span><input data-answer="${esc(e.answer).replace(/"/g,'&quot;')}" placeholder="…" onkeydown="if(event.key==='Enter'){checkGap(this.nextElementSibling);}"><span>${after}</span><button onclick="checkGap(this)">prüfen</button>${e.hint?`<span class="ex-hint">💡 ${esc(e.hint)}</span>`:''}</div><details style="margin-top:8px"><summary>Lösung</summary><div class="answer">✅ ${esc(e.answer)}</div></details></div>`;
-      }
-      if(e.type==='order'){
-        return `<div class="exercise"><p>${i+1}. Bring in die richtige Reihenfolge${e.hint?' · 💡 '+esc(e.hint):''}:</p><details><summary>Lösung</summary><div class="answer">✅ ${esc(e.answer)}</div></details></div>`;
-      }
-      if(e.type==='match'){
-        const pairs = (e.pairs||[]).map(p=>`<li><strong>${esc(p.l)}</strong> → ${esc(p.r)}</li>`).join('');
-        return `<div class="exercise"><p>${i+1}. ${esc(e.intro||'Ordne zu:')}</p><ul class="satz-list">${pairs}</ul></div>`;
-      }
-      return '';
-    }).join('');
-    tabs.push({ label:'✏️ Übungen', html:`<div class="card a-teal"><h2>✏️ Übungen zu den wichtigsten Punkten</h2><p class="ex-intro">${pc.exercises.length} Aufgaben — tippe in die Lücken und drück „prüfen" oder öffne die Lösung. 💪</p>${ex}</div>` });
-  }
-  // 5 · Sprechen
-  if(pc.speaking && pc.speaking.length){
-    const sp = pc.speaking.map((s,i)=>`<div class="exercise"><p>${i+1}. ${esc(s.task)}</p>${s.example?`<details><summary>Beispiel</summary><div class="answer">${esc(s.example)}</div></details>`:''}</div>`).join('');
-    tabs.push({ label:'💬 Sprechen', html:`<div class="card a-teal"><h2>💬 Sprechen &amp; freie Übungen</h2>${sp}</div>` });
-  }
-  // 6 · Fehler
+  /* ① Live-Tafel */
+  h+=`<section class="k" id="tafel"><h2><span class="nr">1</span>Live-Tafel</h2><p class="info">Genau das, was in der Stunde mitgeschrieben wurde – in deiner Gruppe und im Hauptraum.</p>`;
+  if(tafeln.length){
+    const start=(tafeln.find(t=>t.mein)||tafeln[0]).key;
+    h+=`<div class="pills">${tafeln.map(t=>`<button class="pill${t.key===start?' an':''}" onclick="tafelZeig('${t.key}',this)">${esc(t.label)}</button>`).join('')}</div>`;
+    h+=tafeln.map(t=>`<div class="tafel-pane${t.key===start?' an':''}" data-k="${t.key}"><div class="tafel">${sanitizeNotes(t.notes)}</div></div>`).join('');
+  } else h+=`<p class="leer">Für diese Stunde wurde an der Tafel nichts mitgeschrieben.</p>`;
   if(pc.errors && pc.errors.length){
-    const fc = pc.errors.map(e=>`<div class="fehler-card"><div class="falsch">❌ Falsch: <span>${esc(e.falsch)}</span></div><div class="richtig">✅ Richtig: <span class="hl">${esc(e.richtig)}</span></div>${e.erklaerung?`<div class="erklaerung">${esc(e.erklaerung)}</div>`:''}</div>`).join('');
-    tabs.push({ label:'🔴 Fehler', html:`<div class="card a-red"><h2>🔴 Fehlerkorrektur</h2><p style="font-size:.85rem;color:var(--muted)">Häufige Fehler aus dieser Stunde — lern aus den Korrekturen!</p></div>${fc}` });
+    h+=`<h3 style="font:700 1rem var(--dow-ff-h,sans-serif);margin:16px 0 4px">🔴 Fehler aus der Stunde – so ist es richtig</h3>`+pc.errors.slice(0,6).map(e=>`<div class="fehler"><s>${esc(e.falsch)}</s> → <b>${esc(e.richtig)}</b>${e.erklaerung?`<div class="klein">${esc(e.erklaerung)}</div>`:''}</div>`).join('');
   }
+  h+=`</section>`;
 
-  if(!tabs.length){ document.getElementById('app').innerHTML='<div class="center">Diese Nachbereitung enthält noch keine Inhalte.</div>'; return; }
+  /* ② Vokabeln */
+  h+=`<section class="k" id="vokabeln"><h2><span class="nr">2</span>Deine Vokabelliste</h2><p class="info">Die wichtigsten Wörter der Stunde mit Beispiel. Tipp auf „＋ In den Trainer“, dann übst du sie im Vokabeltrainer.</p>`;
+  if(paket && paket.regel) h+=`<div class="regelbox">📌 ${esc(paket.regel)}</div>`;
+  else if(pc.grammar && pc.grammar.title) h+=`<div class="regelbox">📌 ${esc(pc.grammar.title)}${(pc.grammar.tips&&pc.grammar.tips[0])?' – '+esc(pc.grammar.tips[0].text||''):''}</div>`;
+  if(vocab.length){
+    h+=`<div class="alle"><button class="btn dunkel" id="alleBtn" onclick="alleInTrainer(this)">＋ Alle ${vocab.length} in den Vokabeltrainer</button><a class="klein" href="konto.html#vokabeln" style="font-weight:700;color:var(--tued)">Zum Vokabeltrainer →</a></div>`;
+    h+=vocab.map((v,i)=>`<div class="vok${i>=6?' mehr':''}"><div class="w"><span>${esc(v.de)}</span></div>${(v.info||v.en)?`<div class="b">${esc(v.info||v.en)}</div>`:''}${v.example?`<div class="bsp">${markWort(v.example,v.de)}</div>`:''}<button class="add" data-i="${i}" onclick="inTrainer(${i},this)">＋ In den Trainer</button></div>`).join('');
+    if(vocab.length>6) h+=`<button class="pill" id="mehrBtn" onclick="document.getElementById('vokabeln').classList.add('offen');this.remove()">Alle ${vocab.length} Wörter zeigen ↓</button>`;
+  } else h+=`<p class="leer">Die Vokabelliste kommt, sobald die Mitschrift ausgewertet ist.</p>`;
+  h+=`</section>`;
 
-  const navHtml = tabs.map((t,i)=>`<button class="${i===0?'active':''}" onclick="switchTab(${i})">${t.label}</button>`).join('');
-  const panels = tabs.map((t,i)=>`<div class="tab-content ${i===0?'active':''}" id="tab${i}">${t.html}</div>`).join('');
-  const vtrainer = (pc.vocab && pc.vocab.length) ? `<div class="vtrainer"><a href="konto.html#vokabeln">🎯 ${pc.vocab.length} Vokabeln im Trainer üben →</a></div>` : '';
+  /* ③ Abschlussübungen */
+  h+=`<section class="k" id="uebungen"><h2><span class="nr">3</span>Abschlussübungen</h2>`;
+  if(paket && paket.stufen){
+    let st='g'; try{ st=localStorage.getItem('vb-rel-stufe')||localStorage.getItem('nb-stufe')||'g'; }catch(e){}
+    if(!paket.stufen.some(s=>s.id===st)) st=paket.stufen[0].id;
+    h+=`<p class="info">5 kurze Aufgaben – wähl deine Stufe.</p><div class="pills">${paket.stufen.map(s=>`<button class="pill${s.id===st?' an':''}" onclick="stufeZeig('${s.id}',this)">${esc(s.name)} <span style="font-weight:500;opacity:.75">· ${esc(s.klein)}</span></button>`).join('')}</div>`;
+    h+=paket.stufen.map(s=>`<div class="stufe" data-s="${s.id}" style="display:${s.id===st?'block':'none'}">${s.ue.map(u=>{const t=esc(u[0]).replace('___','<span class="luecke">…</span>');return `<div class="ue"><div class="s">${t}</div><div class="opts">${u[1].map((o,j)=>`<button class="opt" data-i="${j}" onclick="antwort(this,${u[2]})">${esc(o)}</button>`).join('')}</div><div class="warum">💡 ${esc(u[3])}</div></div>`}).join('')}<p class="ergebnis">0 von ${s.ue.length} gemacht</p></div>`).join('');
+  } else if(pc.exercises && pc.exercises.length){
+    const ex=pc.exercises.slice(0,6);
+    h+=`<p class="info">${ex.length} kurze Aufgaben zu den wichtigsten Punkten.</p><div class="stufe" style="display:block">`+ex.map(e=>{
+      if((e.type==='choice'||e.type==='listen') && e.options){ const r=(typeof e.answer==='number')?e.answer:0; return `<div class="ue"><div class="s">${esc(e.q)}</div><div class="opts">${e.options.map((o,j)=>`<button class="opt" data-i="${j}" onclick="antwort(this,${r})">${esc(o)}</button>`).join('')}</div>${e.hint?`<div class="warum">💡 ${esc(e.hint)}</div>`:''}</div>`; }
+      if(e.type==='gap'){ const p=esc(e.text||'').split('___'); return `<div class="ue gap"><div class="s">${p[0]||''} <input data-a="${esc(e.answer)}" placeholder="…" onkeydown="if(event.key==='Enter')luecke(this)"> ${p.slice(1).join('___')}</div><div class="opts"><button class="opt" onclick="luecke(this.closest('.ue').querySelector('input'))">prüfen</button></div><div class="warum">✅ ${esc(e.answer)}${e.hint?' · 💡 '+esc(e.hint):''}</div></div>`; }
+      if(e.type==='match' && e.pairs){ return `<div class="ue"><div class="s">${esc(e.intro||'Was passt zusammen?')}</div>${e.pairs.map(p=>`<div>${esc(p.l)} → <b>${esc(p.r)}</b></div>`).join('')}</div>`; }
+      return '';
+    }).join('')+`</div>`;
+  } else h+=`<p class="leer">Die Übungen kommen, sobald die Stunde ausgewertet ist.</p>`;
+  h+=`</section>`;
 
-  document.getElementById('app').innerHTML = `
-    <header>
-      <div class="accent-bar"></div>
-      <div class="brand">
-        <div class="logo-dot"></div>
-        <div><div class="brand-name">deutschoderwas</div><div class="brand-tag">Deutsch lernen mit Spaß</div></div>
-        <a class="back" href="konto.html#stunden">← Meine Stunden</a>
-      </div>
-      <h1 class="handout-title">Nachbereitung: <span class="hl">${esc(c.topic||c.title||'')}</span></h1>
-      <p class="handout-sub">${esc(c.level||'')}${when?' · '+esc(when):''}</p>
-    </header>
-    <nav>${navHtml}</nav>
-    ${vtrainer}
-    <div class="panels">${panels}</div>`;
-  try{ var tp=new URLSearchParams(location.search).get('tab');
-    var want=({tafel:'Live-Tafel',mitschrift:'Deine Mitschrift',hausaufgabe:'Hausaufgabe'})[tp];
-    if(want){ var btns=[].slice.call(document.querySelectorAll('nav button'));
-      var ix=btns.findIndex(function(b){ return b.textContent.indexOf(want)>=0; });
-      if(ix>=0) switchTab(ix); }
+  /* ④ Hausaufgabe */
+  h+=`<section class="k" id="hausaufgabe"><h2><span class="nr">4</span>Hausaufgabe</h2>`;
+  if(!aufgabe){ h+=`<p class="leer">Für diese Stunde gibt es keine Hausaufgabe.</p>`; }
+  else if(isTeacher){ h+=`<div class="aufgabe">${esc(aufgabe)}${hinweis?`<small>💡 ${esc(hinweis)}</small>`:''}</div>`+abgabenLehrer(); }
+  else h+=`<div class="aufgabe">${esc(aufgabe)}${hinweis?`<small>💡 ${esc(hinweis)}</small>`:''}</div>`+abgabeSchueler();
+  h+=`</section></div>`;
+  document.getElementById('app').innerHTML=h;
+  if(!isTeacher && aufgabe) modus(ST.abgabe&&ST.abgabe.medien_typ ? ST.abgabe.medien_typ : 'text', true);
+  if(isTeacher) ladeLehrerMedien();
+  else if(ST.abgabe && ST.abgabe.medien_pfad) zeigEigeneAufnahme();
+  try{ const tp=new URLSearchParams(location.search).get('tab'); const z={tafel:'tafel',mitschrift:'tafel',hausaufgabe:'hausaufgabe',vokabeln:'vokabeln',uebungen:'uebungen'}[tp]; if(z) setTimeout(()=>document.getElementById(z).scrollIntoView(),50); }catch(e){}
+}
+
+function tafelZeig(k,btn){ btn.parentElement.querySelectorAll('.pill').forEach(b=>b.classList.toggle('an',b===btn)); document.querySelectorAll('.tafel-pane').forEach(p=>p.classList.toggle('an',p.dataset.k===k)); }
+function stufeZeig(s,btn){ try{localStorage.setItem('nb-stufe',s)}catch(e){} btn.parentElement.querySelectorAll('.pill').forEach(b=>b.classList.toggle('an',b===btn)); document.querySelectorAll('#uebungen .stufe').forEach(d=>d.style.display=d.dataset.s===s?'block':'none'); }
+function antwort(btn,r){
+  const ue=btn.closest('.ue'); if(ue.classList.contains('fertig')) return;
+  ue.classList.add('fertig'); const os=ue.querySelectorAll('.opt'); os.forEach((o,j)=>{ if(j===r) o.classList.add('richtig'); });
+  if(+btn.dataset.i!==r) btn.classList.add('falsch');
+  const l=ue.querySelector('.luecke'); if(l && os[r]) l.textContent=os[r].textContent;
+  ergebnis(btn.closest('.stufe'));
+}
+function luecke(inp){ if(!inp) return; const ok=inp.value.trim().toLowerCase()===String(inp.dataset.a||'').trim().toLowerCase(); inp.className=inp.value.trim()?(ok?'richtig':'falsch'):''; if(inp.value.trim()) inp.closest('.ue').classList.add('fertig'); }
+function ergebnis(st){ if(!st) return; const e=st.querySelector('.ergebnis'); if(!e) return; const n=st.querySelectorAll('.ue').length, f=st.querySelectorAll('.ue.fertig').length, r=[...st.querySelectorAll('.ue.fertig')].filter(u=>!u.querySelector('.opt.falsch')).length; e.textContent= f===n ? (r===n?'🎉 Alles richtig – super!':`✔ ${r} von ${n} richtig – schau dir die Erklärungen an.`) : `${f} von ${n} gemacht`; }
+
+/* ---------- Vokabeltrainer (Tabelle vokabel_eigene, wie im Trainer) ---------- */
+function vokId(w){ return 'eig-'+String(w).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60); }
+async function ladeTrainerStand(){
+  try{ const { data } = await sb.from('vokabel_eigene').select('vok_id').eq('user_id',window._uid).limit(3000);
+    const drin=new Set((data||[]).map(r=>r.vok_id)); ST.drin=drin;
+    document.querySelectorAll('.vok .add').forEach(b=>{ const v=ST.vocab[+b.dataset.i]; if(v && drin.has(vokId(v.de))) markDrin(b); });
+    zaehleAlle();
   }catch(e){}
 }
+function markDrin(b){ b.classList.add('drin'); b.textContent='✓ Im Trainer'; b.disabled=true; }
+function zaehleAlle(){ const b=document.getElementById('alleBtn'); if(!b) return; const rest=document.querySelectorAll('.vok .add:not(.drin)').length; if(!rest){ b.textContent='✓ Alle Wörter sind im Trainer'; b.disabled=true; } }
+async function inTrainer(i,btn){
+  const v=ST.vocab[i]; if(!v || btn.classList.contains('drin')) return;
+  btn.textContent='…';
+  const art=(String(v.de).match(/^(der|die|das)\s/i)||[])[1]||null;
+  const zeile={ user_id:window._uid, vok_id:vokId(v.de), de:String(v.de), wort:String(v.de), artikel:art, art:'wort', em:'', bsp:v.example||'', bedeutung:v.info||v.en||'', niveau:'B1', thema:ST.c.topic||ST.c.title||'Aus dem Unterricht', quelle:'nachbereitung' };
+  try{
+    const { error } = await sb.from('vokabel_eigene').insert(zeile);
+    if(error && !(error.code==='23505' || /duplicate/i.test(error.message||''))) throw error;
+    markDrin(btn); zaehleAlle(); return true;
+  }catch(e){ btn.textContent='Nochmal versuchen'; return false; }
+}
+async function alleInTrainer(b){ b.disabled=true; b.textContent='Wird hinzugefügt …'; const bs=[...document.querySelectorAll('.vok .add:not(.drin)')]; for(const x of bs){ await inTrainer(+x.dataset.i,x); } zaehleAlle(); if(document.querySelectorAll('.vok .add:not(.drin)').length){ b.disabled=false; b.textContent='＋ Rest nochmal versuchen'; } }
 
-function switchTab(i){
-  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active', j===i));
-  document.querySelectorAll('.tab-content').forEach((p,j)=>p.classList.toggle('active', j===i));
-  window.scrollTo({top:0, behavior:'smooth'});
+/* ---------- Hausaufgabe: Schreiben / Audio / Video ---------- */
+function abgabeSchueler(){
+  const ab=ST.abgabe, eingereicht=!!(ab && ((ab.text&&ab.text.trim()) || ab.medien_pfad));
+  const wann=eingereicht ? new Date(ab.updated_at||ab.submitted_at).toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) : '';
+  let h=`<p style="font-weight:700;margin-bottom:8px">Wie möchtest du abgeben?</p>
+  <div class="modus"><button data-m="text" onclick="modus('text')"><span>✍️</span>Schreiben</button><button data-m="audio" onclick="modus('audio')"><span>🎙️</span>Audio</button><button data-m="video" onclick="modus('video')"><span>🎥</span>Video</button></div>
+  <div id="m-text" class="mpane"><textarea id="haAbgabe" placeholder="Hier schreiben …">${esc(ab&&ab.text||'')}</textarea></div>
+  <div id="m-rec" class="mpane" style="display:none"><div class="rec" id="recBox"></div></div>
+  <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="haSend" onclick="einreichen()">📤 ${eingereicht?'Abgabe aktualisieren':'Einreichen'}</button><span id="haOk" class="status"></span></div>
+  ${eingereicht?`<p class="ok" style="font-weight:700;margin-top:8px">✓ Eingereicht am ${esc(wann)} – du kannst sie noch ändern.</p>`:'<p class="klein" style="margin-top:8px">Deine Lehrerin sieht deine Abgabe und schickt dir eine Korrektur zurück.</p>'}
+  <div id="eigeneAufnahme"></div>`;
+  if(ab && ab.korrektur && ab.korrektur.trim()) h+=`<div class="aufgabe" style="background:var(--dow-gruen-soft,#E6F6EA);margin-top:14px"><b>✅ Deine Korrektur</b><div style="font-weight:500;margin-top:6px;line-height:1.7">${sanitizeNotes(ab.korrektur)}</div></div>`;
+  return h;
 }
-function checkSelect(el, correct){ el.className = el.value===correct ? 'correct' : (el.value!=='' ? 'wrong' : ''); }
-function dowSaveNotiz(el){ try{ localStorage.setItem(el.getAttribute('data-nk'), el.value); var s=el.parentElement.querySelector('.notiz-ok'); if(s){ s.textContent='✓ gespeichert'; clearTimeout(window._nzT); window._nzT=setTimeout(()=>{s.textContent='';},1500);} }catch(e){} }
-function dowLoadNotiz(id){ try{ return localStorage.getItem('dow-mynotiz-'+id)||''; }catch(e){ return ''; } }
-function ltShow(id,g,btn){
-  var root=btn.closest('.card'); if(!root) return;
-  root.querySelectorAll('.lt-pane').forEach(function(p){ p.style.display='none'; });
-  var pane=document.getElementById('lt-'+id+'-'+g); if(pane) pane.style.display='block';
-  root.querySelectorAll('.lt-btn').forEach(function(b){ b.style.background='#fff'; b.style.color='#0E7C8C'; });
-  btn.style.background='#0E7C8C'; btn.style.color='#fff';
+let REC={ m:'text', stream:null, rec:null, teile:[], blob:null, t0:0, timer:null };
+function modus(m, still){
+  REC.m=m; document.querySelectorAll('.modus button').forEach(b=>b.classList.toggle('an',b.dataset.m===m));
+  document.getElementById('m-text').style.display=m==='text'?'block':'none';
+  document.getElementById('m-rec').style.display=m==='text'?'none':'block';
+  stoppStream();
+  if(m!=='text'){ REC.blob=null; document.getElementById('recBox').innerHTML=`<button class="btn dunkel" onclick="aufnahmeStart()">${m==='audio'?'🎙️':'🎥'} Aufnahme starten</button><span class="klein">${m==='audio'?'Max. 3 Minuten. Dein Browser fragt nach dem Mikrofon.':'Max. 2 Minuten. Dein Browser fragt nach Kamera und Mikrofon.'}</span>`; }
 }
-async function dowHaEinreichen(id){
-  const ta=document.getElementById('haAbgabe'); const ok=document.getElementById('haOk');
-  const txt=(ta && ta.value||'').trim();
-  if(!txt){ ok.style.color='#b45309'; ok.textContent='Bitte zuerst etwas schreiben.'; return; }
-  ok.style.color='#127a44'; ok.textContent='…';
+function stoppStream(){ try{ if(REC.rec && REC.rec.state!=='inactive') REC.rec.stop(); }catch(e){} try{ REC.stream && REC.stream.getTracks().forEach(t=>t.stop()); }catch(e){} REC.stream=null; clearInterval(REC.timer); }
+function mimeFuer(video){ const l=video?['video/webm;codecs=vp9,opus','video/webm','video/mp4']:['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg']; for(const t of l){ try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t; }catch(e){} } return ''; }
+async function aufnahmeStart(){
+  const video=REC.m==='video', box=document.getElementById('recBox');
+  if(!navigator.mediaDevices || !window.MediaRecorder){ box.innerHTML='<span class="warn">Dein Browser kann hier nicht aufnehmen. Bitte nimm „Schreiben“ oder einen anderen Browser.</span>'; return; }
+  try{ REC.stream=await navigator.mediaDevices.getUserMedia(video?{audio:true,video:{width:{ideal:640},height:{ideal:480}}}:{audio:true}); }
+  catch(e){ box.innerHTML='<span class="warn">Kein Zugriff auf '+(video?'Kamera/Mikrofon':'das Mikrofon')+'. Bitte im Browser erlauben und nochmal versuchen.</span> <button class="btn" onclick="modus(\''+REC.m+'\')">Nochmal</button>'; return; }
+  const mt=mimeFuer(video); REC.teile=[]; REC.rec=new MediaRecorder(REC.stream, mt?{mimeType:mt}:undefined);
+  REC.rec.ondataavailable=e=>{ if(e.data && e.data.size) REC.teile.push(e.data); };
+  REC.rec.onstop=()=>{ REC.blob=new Blob(REC.teile,{type:(REC.rec.mimeType||mt||(video?'video/webm':'audio/webm')).split(';')[0]}); try{ REC.stream && REC.stream.getTracks().forEach(t=>t.stop()); }catch(e){} zeigVorschau(); };
+  REC.rec.start(); REC.t0=Date.now();
+  box.innerHTML=(video?'<video id="live" autoplay muted playsinline></video>':'')+`<span class="dot"></span><b id="zeit">0:00</b><button class="btn" onclick="aufnahmeStopp()">⏹ Stopp</button>`;
+  if(video){ const v=document.getElementById('live'); v.srcObject=REC.stream; }
+  const max=video?120:180;
+  REC.timer=setInterval(()=>{ const s=Math.floor((Date.now()-REC.t0)/1000); const z=document.getElementById('zeit'); if(z) z.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); if(s>=max) aufnahmeStopp(); },500);
+}
+function aufnahmeStopp(){ clearInterval(REC.timer); try{ REC.rec && REC.rec.state!=='inactive' && REC.rec.stop(); }catch(e){} }
+function zeigVorschau(){
+  const url=URL.createObjectURL(REC.blob), video=REC.m==='video';
+  document.getElementById('recBox').innerHTML=(video?`<video src="${url}" controls playsinline></video>`:`<audio src="${url}" controls></audio>`)+`<span class="ok" style="font-weight:700">✓ Aufgenommen – anhören und dann einreichen.</span><button class="pill" onclick="modus('${REC.m}')">↺ Neu aufnehmen</button>`;
+}
+async function einreichen(){
+  const ok=document.getElementById('haOk'), btn=document.getElementById('haSend'), id=ST.id;
+  const txt=(document.getElementById('haAbgabe')||{}).value||'';
+  const now=new Date().toISOString(); let pfad=(ST.abgabe&&ST.abgabe.medien_pfad)||null, typ=(ST.abgabe&&ST.abgabe.medien_typ)||null;
+  if(REC.m==='text'){ if(!txt.trim()){ ok.className='status warn'; ok.textContent='Bitte zuerst etwas schreiben.'; return; } pfad=null; typ=null; }
+  else { if(!REC.blob){ ok.className='status warn'; ok.textContent='Bitte zuerst aufnehmen.'; return; } }
+  btn.disabled=true; ok.className='status'; ok.textContent='Wird hochgeladen …';
   try{
-    const now=new Date().toISOString();
-    const { error } = await sb.from('hausaufgaben_abgaben').upsert({ class_id:id, user_id:window._uid, text:txt, submitted_at:now, updated_at:now }, { onConflict:'class_id,user_id' });
+    if(REC.m!=='text'){
+      const ext=(REC.blob.type.indexOf('mp4')>=0?'mp4':(REC.blob.type.indexOf('ogg')>=0?'ogg':'webm'));
+      pfad=window._uid+'/'+id+'/'+Date.now()+'.'+ext; typ=REC.m;
+      const up=await sb.storage.from('hausaufgaben').upload(pfad, REC.blob, { contentType:REC.blob.type||undefined, upsert:false });
+      if(up.error) throw up.error;
+    }
+    const zeile={ class_id:id, user_id:window._uid, text:REC.m==='text'?txt.trim():(txt.trim()||''), submitted_at:(ST.abgabe&&ST.abgabe.submitted_at)||now, updated_at:now, medien_pfad:pfad, medien_typ:typ };
+    const { error } = await sb.from('hausaufgaben_abgaben').upsert(zeile, { onConflict:'class_id,user_id' });
     if(error) throw error;
-    ok.textContent='✓ Eingereicht! Danke 🎉';
-    try{ const sess=await sb.auth.getSession(); const tok=sess&&sess.data&&sess.data.session&&sess.data.session.access_token; if(tok) fetch('/api/notify-hausaufgabe',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({class_id:id})}).catch(()=>{}); }catch(e){}
-  }catch(e){ ok.style.color='#b45309'; ok.textContent='Konnte nicht speichern — bitte nochmal.'; }
+    ST.abgabe=Object.assign({}, ST.abgabe||{}, zeile);
+    ok.className='status ok'; ok.textContent='✓ Eingereicht! Danke 🎉'; btn.textContent='📤 Abgabe aktualisieren';
+    try{ const s=await sb.auth.getSession(); const tok=s&&s.data&&s.data.session&&s.data.session.access_token; if(tok) fetch('/api/notify-hausaufgabe',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({class_id:id})}).catch(()=>{}); }catch(e){}
+    if(pfad) zeigEigeneAufnahme();
+  }catch(e){ ok.className='status warn'; ok.textContent='Konnte nicht speichern – bitte nochmal versuchen.'; }
+  btn.disabled=false;
 }
-async function dowHaSpeichern(id){
-  const ta=document.getElementById('haEdit'); const ok=document.getElementById('haEditOk');
-  const txt=(ta && ta.value||'').trim();
-  if(!txt){ ok.style.color='#b45309'; ok.textContent='Aufgabe darf nicht leer sein.'; return; }
-  ok.style.color='#127a44'; ok.textContent='…';
-  try{
-    const { error } = await sb.from('hausaufgaben').update({ aufgabe:txt, auto:false, updated_at:new Date().toISOString() }).eq('class_id',id);
-    if(error) throw error;
-    ok.textContent='✓ Gespeichert';
-  }catch(e){ ok.style.color='#b45309'; ok.textContent='Konnte nicht speichern.'; }
+async function signed(p){ try{ const { data } = await sb.storage.from('hausaufgaben').createSignedUrl(p, 3600); return data && data.signedUrl; }catch(e){ return null; } }
+async function zeigEigeneAufnahme(){ const ab=ST.abgabe, el=document.getElementById('eigeneAufnahme'); if(!ab||!ab.medien_pfad||!el) return; const u=await signed(ab.medien_pfad); if(!u) return; el.innerHTML=`<div class="abg" style="margin-top:12px"><b>${ab.medien_typ==='video'?'🎥 Deine eingereichte Aufnahme':'🎙️ Deine eingereichte Aufnahme'}</b>${ab.medien_typ==='video'?`<video src="${u}" controls playsinline></video>`:`<audio src="${u}" controls></audio>`}</div>`; }
+
+/* Lehreransicht: alle Abgaben, Aufnahmen abspielen, korrigieren */
+function abgabenLehrer(){
+  const subs=ST.subs||[];
+  return `<h3 style="font:700 1.05rem var(--dow-ff-h,sans-serif);margin:6px 0 10px">📥 Abgaben (${subs.length})</h3>`+(subs.length?subs.map(s=>{
+    const uid=esc(s.uid), hat=!!(s.korrektur&&s.korrektur.trim());
+    return `<div class="abg"><b>${esc(s.name)}</b> <span class="klein">· ${esc(new Date(s.when).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}${s.typ?' · '+(s.typ==='video'?'🎥 Video':'🎙️ Audio'):''}</span>${hat?' <span class="ok klein" style="font-weight:700">· ✅ korrigiert</span>':''}
+      ${s.text?`<div style="white-space:pre-wrap;margin:6px 0">${esc(s.text)}</div>`:''}${s.pfad?`<div class="med" data-p="${esc(s.pfad)}" data-t="${esc(s.typ||'')}"></div>`:''}
+      <div style="border-top:2px dashed #e3dcc8;margin-top:10px;padding-top:10px">
+        ${s.text?`<button class="pill" onclick="dowHaKI('${esc(ST.id)}','${uid}',this)">✨ Korrektur-Vorschlag</button> <span id="haki-${uid}" class="status"></span>`:''}
+        <textarea id="hak-${uid}" style="min-height:100px;margin-top:8px" placeholder="Korrektur schreiben …">${esc(s.korrektur||'')}</textarea>
+        <div style="margin-top:8px"><button class="btn" onclick="dowHaKorrSenden('${esc(ST.id)}','${uid}',this)">📨 An Schüler senden</button> <span id="haks-${uid}" class="status"></span></div>
+      </div></div>`;
+  }).join(''):'<p class="leer">Noch keine Abgaben.</p>');
 }
+async function ladeLehrerMedien(){ for(const d of document.querySelectorAll('.med')){ const u=await signed(d.dataset.p); if(u) d.innerHTML=d.dataset.t==='video'?`<video src="${u}" controls playsinline></video>`:`<audio src="${u}" controls></audio>`; } }
 async function dowHaKI(id, uid, btn){
-  const ta=document.getElementById('hak-'+uid); const info=document.getElementById('haki-'+uid);
-  if(btn) btn.disabled=true; if(info){ info.style.color='#6b7280'; info.textContent='Korrektur wird erstellt …'; }
-  try{
-    const sess=await sb.auth.getSession(); const tok=sess&&sess.data&&sess.data.session&&sess.data.session.access_token;
+  const ta=document.getElementById('hak-'+uid), info=document.getElementById('haki-'+uid);
+  if(btn) btn.disabled=true; if(info){ info.className='status'; info.textContent='Wird erstellt …'; }
+  try{ const s=await sb.auth.getSession(); const tok=s&&s.data&&s.data.session&&s.data.session.access_token;
     const r=await fetch('/api/korrigiere-hausaufgabe',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({class_id:id,user_id:uid})});
     const j=await r.json().catch(()=>({}));
-    if(j&&j.ok&&j.korrektur){ if(ta) ta.value=j.korrektur; if(info){ info.style.color='#127a44'; info.textContent='✓ Vorschlag da — prüfen & senden'; } }
-    else { if(info){ info.style.color='#b45309'; info.textContent=(j&&j.error==='keine_abgabe')?'Keine Abgabe vorhanden.':'Korrektur fehlgeschlagen.'; } }
-  }catch(e){ if(info){ info.style.color='#b45309'; info.textContent='Fehler — nochmal versuchen.'; } }
+    if(j&&j.ok&&j.korrektur){ if(ta) ta.value=j.korrektur; if(info){ info.className='status ok'; info.textContent='✓ Vorschlag da – prüfen & senden'; } }
+    else if(info){ info.className='status warn'; info.textContent=(j&&j.error==='keine_abgabe')?'Keine Abgabe vorhanden.':'Vorschlag fehlgeschlagen.'; }
+  }catch(e){ if(info){ info.className='status warn'; info.textContent='Fehler – nochmal versuchen.'; } }
   if(btn) btn.disabled=false;
 }
 async function dowHaKorrSenden(id, uid, btn){
-  const ta=document.getElementById('hak-'+uid); const info=document.getElementById('haks-'+uid);
-  const korr=(ta&&ta.value||'').trim();
-  if(!korr){ if(info){ info.style.color='#b45309'; info.textContent='Erst Korrektur schreiben oder per KI erstellen.'; } return; }
-  if(btn) btn.disabled=true; if(info){ info.style.color='#6b7280'; info.textContent='Sende …'; }
-  try{
-    const sess=await sb.auth.getSession(); const tok=sess&&sess.data&&sess.data.session&&sess.data.session.access_token;
+  const ta=document.getElementById('hak-'+uid), info=document.getElementById('haks-'+uid), korr=(ta&&ta.value||'').trim();
+  if(!korr){ if(info){ info.className='status warn'; info.textContent='Erst eine Korrektur schreiben.'; } return; }
+  if(btn) btn.disabled=true; if(info){ info.className='status'; info.textContent='Sende …'; }
+  try{ const s=await sb.auth.getSession(); const tok=s&&s.data&&s.data.session&&s.data.session.access_token;
     const r=await fetch('/api/hausaufgabe-korrektur-senden',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({class_id:id,user_id:uid,korrektur:korr})});
     const j=await r.json().catch(()=>({}));
-    if(j&&j.ok){ if(info){ info.style.color='#127a44'; info.textContent='✓ An den Schüler geschickt 🎉'; } }
-    else { if(info){ info.style.color='#b45309'; info.textContent='Konnte nicht senden.'; } }
-  }catch(e){ if(info){ info.style.color='#b45309'; info.textContent='Fehler — nochmal.'; } }
+    if(info){ if(j&&j.ok){ info.className='status ok'; info.textContent='✓ An den Schüler geschickt 🎉'; } else { info.className='status warn'; info.textContent='Konnte nicht senden.'; } }
+  }catch(e){ if(info){ info.className='status warn'; info.textContent='Fehler – nochmal.'; } }
   if(btn) btn.disabled=false;
 }
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-
 init();
 </script>
 </body>
