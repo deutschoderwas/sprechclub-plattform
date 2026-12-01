@@ -706,10 +706,10 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:4
 <button class="to-themen" onclick="homeThemen(curNiv)">‹ Themen</button>
 <div class="hud" id="hud">
   <span class="pill fnr-pill"><span style="opacity:.6;font-weight:600">Folie</span><b id="fnr">1 / 1</b></span>
-  <span class="pill"><span>⭐</span><span class="pts" id="pts">0</span><span style="opacity:.6;font-weight:600">Punkte</span></span>
-  <span class="pill tmr"><span>⏱️</span><span id="tmr">0:00</span></span>
+  <span class="pill" style="display:none"><span>⭐</span><span class="pts" id="pts">0</span><span style="opacity:.6;font-weight:600">Punkte</span></span>
+  <span class="pill tmr" style="display:none"><span>⏱️</span><span id="tmr">0:00</span></span>
 </div>
-<div class="badge-niv"><span class="lv"></span></div>
+<div class="badge-niv" style="display:none"><span class="lv"></span></div>
 <div class="stage" id="stage"></div>
 <div class="nav">
   <button id="prev" onclick="go(-1)">‹</button>
@@ -5794,7 +5794,7 @@ function anwWuerfel(id,btn){const fs=[...document.querySelectorAll('#'+id+' .anw
 function buildSL(){ ANW_N=0; SL=[]; for(const k in ST) delete ST[k];
 // Titel
 SL.push(()=>`<div class="slide">
-  <span class="kicker">${T.bereich} · ${T.niveau}</span>
+  <span class="kicker">${T.bereich}</span>
   <svg class="spark" style="top:17vh;left:40vw" viewBox="0 0 42 42"><line x1="21" y1="3" x2="21" y2="14"/><line x1="5" y1="9" x2="14" y2="18"/><line x1="37" y1="9" x2="28" y2="18"/></svg>
   ${titelBild()?`<figure class="dow-polaroid titel-polaroid"><img src="${titelBild()}" alt="" onerror="this.closest('figure').remove()"><figcaption>${T.titelZuruf||'Und bei euch?'}</figcaption></figure>`:''}
   <div class="big-word titel-final"><h1 class="dow-titel">${T.titel}</h1></div>
@@ -6047,7 +6047,7 @@ else if(T.merk && (T.redemittel||T.bloecke)){ SL.push(()=>`<div class="slide" st
 SL.push(()=>`<div class="slide" style="text-align:center">
   <div style="font-size:4rem">🎉</div>
   <div class="s-h" style="justify-content:center">Super gemacht!</div>
-  <p class="s-sub" style="margin:10px auto 0">Ihr habt zusammen <b style="color:var(--gold);font-size:1.3em">${GROUP.score}</b> Punkte geschafft.</p>
+  <p class="s-sub" style="margin:10px auto 0">Danke fürs Mitmachen – bis zum nächsten Mal!</p>
   </div>`);
 } /* Ende buildSL */
 

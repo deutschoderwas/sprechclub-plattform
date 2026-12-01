@@ -507,6 +507,17 @@
     #notiz{ min-height:60vh; font-size:1.15rem; }   /* Live-Notizen groß auf Handy/iPad */
     .m-hide{ display:none !important; }
   }
+
+  /* 01.12.2026 Julia: Chat + Amanda nicht über der Präsi → am Desktop in die Kopfzeile, getrennt */
+  @media (min-width:1025px){
+    header .sh-btn, header .chat-btn{ position:static; box-shadow:0 2px 8px rgba(0,0,0,.12); flex:0 0 auto; }
+    header .sh-btn{ padding:4px 14px 4px 4px; font-size:.85rem; }
+    header .sh-btn img{ width:28px; height:28px; }
+    header .chat-btn{ padding:7px 14px; font-size:.85rem; margin-left:auto; }
+    body.btn-oben header .spacer{ flex:0 0 230px; }
+    body.btn-oben .sh-panel{ left:22px; top:70px; bottom:auto; max-height:calc(100vh - 90px); }
+    body.btn-oben .chat-panel{ left:auto; right:22px; top:70px; bottom:auto; }
+  }
 </style>
 </head>
 <body>
@@ -2983,5 +2994,17 @@
 <div class="bo-banner" id="bo-banner"><span class="bo-txt"></span><button class="bo-call" id="bo-call" onclick="callTeacher()" style="display:none">🔔 Lehrer rufen</button></div>
 <div class="bo-count" id="bo-count"><span class="boc-t"></span><button class="boc-x" id="boc-now" onclick="boWarnNow()" style="display:none">⏩ Sofort</button><button class="boc-x" id="boc-x" onclick="boCancelWarn()" style="display:none">Abbrechen</button></div>
 <div class="help-alert" id="help-alert"><span class="ha-txt"></span><button class="ha-go">👀 hinschauen</button><button class="ha-x" title="Weg" onclick="document.getElementById('help-alert').classList.remove('show')">✕</button></div>
+<script>
+/* 01.12.2026 Julia: Chat + „Amanda fragen" am Desktop in die Kopfzeile (stören die Präsi nicht) */
+(function(){ try{
+  if(!window.matchMedia('(min-width:1025px)').matches) return;
+  var h=document.querySelector('header'), sp=h&&h.querySelector('.spacer');
+  var a=document.getElementById('sh-btn'), c=document.getElementById('chatBtn');
+  if(!h||!sp) return;
+  if(a) h.insertBefore(a, sp);
+  if(c) h.insertBefore(c, sp);
+  document.body.classList.add('btn-oben');
+}catch(e){} })();
+</script>
 </body>
 </html>
