@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>deutschoderwas · Pünktlichkeit</title>
+<title>deutschoderwas · Präsentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -701,6 +701,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:4
 .nav #dots{flex:0 1 auto;min-width:0;max-width:62%;overflow:hidden;flex-wrap:nowrap}
 .nav #next{width:auto;min-width:46px;padding:0 20px;background:var(--dow-gold-hell,#FFCE00);color:var(--dow-ink,#14181B);border:2px solid var(--dow-ink,#14181B);font-size:1rem}
 .nav #next::after{content:" Weiter";font-weight:800;margin-left:2px}
+
+/* 01.12.2026: Präsi über Link geöffnet (Klassenzimmer) → kein „Themen"-Knopf, sonst landen Schüler in der Themenliste und finden nicht zurück */
+body.direkt .to-themen{display:none!important}
 </style>
 </head>
 <body>
@@ -6279,7 +6282,7 @@ function ohneEmoji(root){ /* Papier-Look: keine Emojis in Überschriften/Etikett
 function go(d){show(cur+d);}
 addEventListener('keydown',e=>{if(document.body.classList.contains('home'))return;if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeGloss();});
 (function(){ try{ const q=new URLSearchParams(location.search); const t=q.get('thema');
-  if(t && EINHEITEN[t]){ const n=q.get('niv'); curNiv=(n&&EINHEITEN[t][n])?n:Object.keys(EINHEITEN[t])[0]; startUnit(t); return; } }catch(e){}
+  if(t && EINHEITEN[t]){ document.body.classList.add('direkt'); const n=q.get('niv'); curNiv=(n&&EINHEITEN[t][n])?n:Object.keys(EINHEITEN[t])[0]; startUnit(t); return; } }catch(e){}
   homeNiveau(); })();
 </script>
 </body>
