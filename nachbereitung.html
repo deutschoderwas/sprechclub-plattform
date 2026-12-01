@@ -193,7 +193,9 @@ function render(){
   const titel=c.topic||c.title||'';
   /* Vokabeln: Paket + KI aus der Live-Tafel, ohne Doppelte */
   const seen=new Set(), vocab=[];
-  [].concat((paket&&paket.vocab)||[], pc.vocab||[]).forEach(v=>{ const k=String(v.de||'').toLowerCase().trim(); if(k && !seen.has(k)){ seen.add(k); vocab.push(v); } });
+  /* nicht überfordern: höchstens 12 Wörter (mit Themenpaket) bzw. 15 (nur aus der Live-Tafel) */
+  const maxV=paket?12:15;
+  [].concat((paket&&paket.vocab)||[], pc.vocab||[]).forEach(v=>{ const k=String(v.de||'').toLowerCase().trim(); if(k && !seen.has(k) && vocab.length<maxV){ seen.add(k); vocab.push(v); } });
   ST.vocab=vocab;
   const aufgabe=(ha&&ha.aufgabe) || (paket&&paket.hausaufgabe) || '';
   const hinweis=(ha&&ha.hinweis) || (paket&&paket.hinweis) || '';
