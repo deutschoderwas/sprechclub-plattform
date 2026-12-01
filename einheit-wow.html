@@ -704,6 +704,17 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:4
 
 /* 01.12.2026: Präsi über Link geöffnet (Klassenzimmer) → kein „Themen"-Knopf, sonst landen Schüler in der Themenliste und finden nicht zurück */
 body.direkt .to-themen{display:none!important}
+
+/* Niveau-Wahl */
+.nw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.nw-k{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:#fff;border:2px solid var(--dow-ink,#14181B);border-radius:18px;box-shadow:5px 5px 0 var(--dow-ink,#14181B);padding:18px;cursor:pointer;font:inherit;color:inherit;transition:transform .1s}
+.nw-k:hover{transform:translate(-2px,-2px)}
+.nw-lv{font:700 1.35rem/1 var(--dow-ff-h,Inter);color:#fff;padding:8px 14px;border-radius:999px;border:2px solid var(--dow-ink,#14181B)}
+.nw-k.ab .nw-lv{background:var(--dow-ab,#1B9BC0)}.nw-k.bb .nw-lv{background:var(--dow-bb,#C9A200)}.nw-k.bc .nw-lv{background:var(--dow-bc,#D42A21)}
+.nw-t{font-size:1rem;line-height:1.4;font-weight:600}
+.nw-go{margin-top:auto;font-weight:800;font-size:.95rem}
+.nw-k.sel{background:var(--dow-gold-soft,#FFF3C4)}
+@media (max-aspect-ratio:6/5){.nw-grid{grid-template-columns:1fr;gap:10px}.nw-k{flex-direction:row;align-items:center;flex-wrap:wrap;padding:12px 14px}.nw-lv{font-size:1.05rem}.nw-t{flex:1 1 60%;font-size:.92rem}.nw-go{margin-top:0}}
 </style>
 </head>
 <body>
@@ -4432,7 +4443,7 @@ stufe('relativsaetze','ab',{
  "emoji": "🔎",
  "bereich": "Grammatikfokus",
  "grammatik": true,
- "intro": "Personen, Dinge und Orte genauer beschreiben – Regel für Regel, mit Übung und sofort sprechen.",
+ "intro": "Personen, Dinge und Orte genauer beschreiben – erst die Regel für alle, dann euer Niveau.",
  "titelBild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
  "titelZuruf": "Wer ist das?",
  "start": {
@@ -4483,36 +4494,12 @@ stufe('relativsaetze','ab',{
  },
  "bloecke": [
   {
-   "titel": "Der Bauplan",
+   "titel": "Nominativ: der · die · das",
    "kurz": "Ein Relativsatz beschreibt ein Nomen genauer. Er steht <b>direkt hinter dem Nomen</b>, beginnt mit <b>Komma + der/die/das</b> – und das <b>Verb steht am Ende</b>.",
-   "bau": {
-    "s1": "Ich habe eine Freundin.",
-    "s2": "<b>Sie</b> kocht sehr gut.",
-    "neu": [
-     "Ich habe",
-     [
-      "eine Freundin",
-      "nomen"
-     ],
-     [
-      ",",
-      "komma"
-     ],
-     [
-      "die",
-      "pron"
-     ],
-     "sehr gut",
-     [
-      "kocht",
-      "verb"
-     ]
-    ]
-   },
    "merk": "Komma auf – der/die/das – Verb ans Ende!",
    "uebung": {
-    "titel": "Macht aus zwei Sätzen einen",
-    "hinweis": "Welcher Satz ist richtig gebaut? Lest laut, dann tippt.",
+    "titel": "der, die oder das?",
+    "hinweis": "Lest den Satz laut. Entscheidet zusammen – dann tippt.",
     "items": [
      {
       "s": "Das ist der Bus. Er fährt zum Bahnhof. → Das ist der Bus, ___",
@@ -4548,215 +4535,6 @@ stufe('relativsaetze','ab',{
       "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
      },
      {
-      "s": "Ich habe einen Nachbarn. Er hat drei Hunde. → Ich habe einen Nachbarn, ___",
-      "o": [
-       "der drei Hunde hat.",
-       "der hat drei Hunde.",
-       "er drei Hunde hat."
-      ],
-      "r": 0,
-      "w": "„er“ → „der“, und „hat“ geht ans Ende.",
-      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
-     },
-     {
-      "s": "Das ist die Bäckerei. Sie öffnet um 6 Uhr. → Das ist die Bäckerei, ___",
-      "o": [
-       "sie um 6 Uhr öffnet.",
-       "die öffnet um 6 Uhr.",
-       "die um 6 Uhr öffnet."
-      ],
-      "r": 2,
-      "w": "„sie“ → „die“, Verb „öffnet“ ans Ende.",
-      "bild": "bilder/landeskunde/dialekte-rp-baecker.webp"
-     },
-     {
-      "s": "Wo ist das Buch? Es lag auf dem Tisch. → Wo ist das Buch, ___",
-      "o": [
-       "das lag auf dem Tisch?",
-       "das auf dem Tisch lag?",
-       "es auf dem Tisch lag?"
-      ],
-      "r": 1,
-      "w": "Auch in der Vergangenheit: Verb ans Ende – „lag“.",
-      "bild": "bilder/thema/wohnen.jpg"
-     }
-    ]
-   },
-   "sprechen": {
-    "titel": "Wer ist das?",
-    "fragen": [
-     {
-      "f": "Wer ist eine Person in deinem Leben, die immer gute Laune hat?",
-      "a": "Das ist meine Schwester, <m>die</m> immer <m>lacht</m>.",
-      "folge": [
-       "Was macht sie, wenn sie gute Laune hat?",
-       "Seit wann kennst du sie?"
-      ],
-      "achtung": "Komma + die – und das Verb ganz ans Ende: „…, die immer <m>lacht</m>.“",
-      "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
-     },
-     {
-      "f": "Wer ist ein Mensch, der dir in Deutschland geholfen hat?",
-      "a": "Das ist mein Nachbar, <m>der</m> mir bei den Formularen <m>geholfen hat</m>.",
-      "folge": [
-       "Wie habt ihr euch kennengelernt?",
-       "Wie hast du dich bedankt?"
-      ],
-      "achtung": "Perfekt: beide Verbteile ans Ende – „<m>geholfen hat</m>“.",
-      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
-     },
-     {
-      "f": "Hast du eine Freundin oder einen Freund, die/der sehr gut kocht?",
-      "a": "Ja, ich habe eine Freundin, <m>die</m> super Pasta <m>kocht</m>.",
-      "folge": [
-       "Was ist ihr bestes Gericht?",
-       "Kochst du auch gern?"
-      ],
-      "achtung": "eine Freundin → <m>die</m> · ein Freund → <m>der</m>",
-      "bild": "bilder/thema/essen.jpg"
-     },
-     {
-      "f": "Wer ist eine Person, die du jeden Tag siehst?",
-      "a": "Das ist die Verkäuferin, <m>die</m> mir jeden Morgen den Kaffee <m>macht</m>.",
-      "folge": [
-       "Was sagt ihr euch?",
-       "Kennst du ihren Namen?"
-      ],
-      "achtung": "Person + <m>der/die</m> – Verb ans Ende.",
-      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
-     }
-    ]
-   },
-   "beispiele": [
-    {
-     "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
-     "satz": [
-      "Das ist",
-      [
-       "der Nachbar",
-       "nomen"
-      ],
-      [
-       ",",
-       "komma"
-      ],
-      [
-       "der",
-       "pron"
-      ],
-      "immer meine Pakete",
-      [
-       "annimmt",
-       "verb"
-      ],
-      "."
-     ]
-    },
-    {
-     "bild": "bilder/landeskunde/puenktlich-sim-bus.webp",
-     "satz": [
-      "Das ist",
-      [
-       "der Bus",
-       "nomen"
-      ],
-      [
-       ",",
-       "komma"
-      ],
-      [
-       "der",
-       "pron"
-      ],
-      "zum Bahnhof",
-      [
-       "fährt",
-       "verb"
-      ],
-      "."
-     ]
-    },
-    {
-     "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp",
-     "satz": [
-      "Wir gehen in",
-      [
-       "ein Café",
-       "nomen"
-      ],
-      [
-       ",",
-       "komma"
-      ],
-      [
-       "das",
-       "pron"
-      ],
-      "bis Mitternacht offen",
-      [
-       "hat",
-       "verb"
-      ],
-      "."
-     ]
-    }
-   ]
-  },
-  {
-   "titel": "Nominativ: der · die · das · die",
-   "kurz": "Wer macht etwas? Dann ist das Relativpronomen <b>genau wie der Artikel</b>. Es nimmt Genus und Zahl vom Nomen.",
-   "tabelle": {
-    "kopf": [
-     "Nomen",
-     "Relativpronomen",
-     "Beispiel"
-    ],
-    "zeilen": [
-     [
-      "der Mann (m)",
-      "der",
-      "der Mann, <b>der</b> nebenan wohnt"
-     ],
-     [
-      "die Frau (f)",
-      "die",
-      "die Frau, <b>die</b> singt"
-     ],
-     [
-      "das Kind (n)",
-      "das",
-      "das Kind, <b>das</b> spielt"
-     ],
-     [
-      "die Leute (Pl.)",
-      "die",
-      "die Leute, <b>die</b> lachen"
-     ]
-    ],
-    "hl": [
-     [
-      0,
-      1
-     ],
-     [
-      1,
-      1
-     ],
-     [
-      2,
-      1
-     ],
-     [
-      3,
-      1
-     ]
-    ]
-   },
-   "merk": "Nominativ = Artikel. Ganz einfach!",
-   "uebung": {
-    "titel": "der, die oder das?",
-    "items": [
-     {
       "s": "Das ist das Restaurant, ___ die beste Pizza macht.",
       "o": [
        "der",
@@ -4788,54 +4566,21 @@ stufe('relativsaetze','ab',{
       "r": 1,
       "w": "Plural → die.",
       "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
-     },
-     {
-      "s": "Kennst du die Frau, ___ dort am Fenster sitzt?",
-      "o": [
-       "der",
-       "die",
-       "das"
-      ],
-      "r": 1,
-      "w": "die Frau → die.",
-      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
-     },
-     {
-      "s": "Das ist der Zug, ___ nach Berlin fährt.",
-      "o": [
-       "der",
-       "die",
-       "das"
-      ],
-      "r": 0,
-      "w": "der Zug → der.",
-      "bild": "bilder/landeskunde/puenktlich-sim-bahnsteig.webp"
-     },
-     {
-      "s": "Das ist das Kind, ___ immer lacht.",
-      "o": [
-       "der",
-       "die",
-       "das"
-      ],
-      "r": 2,
-      "w": "das Kind → das.",
-      "bild": "bilder/thema/familie.jpg"
      }
     ]
    },
    "sprechen": {
-    "titel": "Kennst du jemanden, der …?",
+    "titel": "Wer ist das?",
     "fragen": [
      {
-      "f": "Kennst du jemanden, der jeden Morgen um 5 Uhr aufsteht?",
-      "a": "Ja, mein Vater ist ein Mensch, <m>der</m> jeden Morgen um 5 Uhr <m>aufsteht</m>.",
+      "f": "Wer ist eine Person in deinem Leben, die immer gute Laune hat?",
+      "a": "Das ist meine Schwester, <m>die</m> immer <m>lacht</m>.",
       "folge": [
-       "Warum steht er so früh auf?",
-       "Und wann stehst du auf?"
+       "Was macht sie, wenn sie gute Laune hat?",
+       "Seit wann kennst du sie?"
       ],
-      "achtung": "Trennbare Verben stehen im Relativsatz zusammen am Ende: <m>aufsteht</m>.",
-      "bild": "bilder/landeskunde/dialekte-rp-baecker.webp"
+      "achtung": "Komma + die – und das Verb ganz ans Ende: „…, die immer <m>lacht</m>.“",
+      "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
      },
      {
       "f": "Kennst du ein Restaurant, das richtig gutes Essen hat?",
@@ -4846,26 +4591,6 @@ stufe('relativsaetze','ab',{
       ],
       "achtung": "das Restaurant → <m>das</m> – genau wie der Artikel.",
       "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
-     },
-     {
-      "f": "Kennst du Leute, die mehr als drei Sprachen sprechen?",
-      "a": "Ja, ich kenne eine Kollegin, <m>die</m> fünf Sprachen <m>spricht</m>.",
-      "folge": [
-       "Welche Sprachen?",
-       "Welche Sprache möchtest du noch lernen?"
-      ],
-      "achtung": "Plural → <m>die</m>: „Leute, die … sprechen“.",
-      "bild": "bilder/landeskunde/puenktlich-rp-uni.webp"
-     },
-     {
-      "f": "Kennst du einen Kurs oder eine Schule, die dir sehr geholfen hat?",
-      "a": "Ja, das ist ein Kurs, <m>der</m> mir sehr <m>geholfen hat</m>.",
-      "folge": [
-       "Was hast du dort gelernt?",
-       "Würdest du ihn weiterempfehlen?"
-      ],
-      "achtung": "der Kurs → <m>der</m> · die Schule → <m>die</m>",
-      "bild": "bilder/landeskunde/dialekte-rp-schule.webp"
      }
     ]
    },
@@ -4942,7 +4667,54 @@ stufe('relativsaetze','ab',{
       "."
      ]
     }
-   ]
+   ],
+   "tabelle": {
+    "kopf": [
+     "Nomen",
+     "Relativpronomen",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "der Mann (m)",
+      "der",
+      "der Mann, <b>der</b> nebenan wohnt"
+     ],
+     [
+      "die Frau (f)",
+      "die",
+      "die Frau, <b>die</b> singt"
+     ],
+     [
+      "das Kind (n)",
+      "das",
+      "das Kind, <b>das</b> spielt"
+     ],
+     [
+      "die Leute (Pl.)",
+      "die",
+      "die Leute, <b>die</b> lachen"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
   },
   {
    "titel": "Akkusativ: Nur der Mann ändert sich",
@@ -5140,16 +4912,6 @@ stufe('relativsaetze','ab',{
       "bild": "bilder/thema/medien.jpg"
      },
      {
-      "f": "Was ist ein Essen, das du jede Woche kochst?",
-      "a": "Das ist eine Suppe, <m>die</m> ich jeden Sonntag <m>koche</m>.",
-      "folge": [
-       "Von wem hast du das Rezept?",
-       "Was gehört hinein?"
-      ],
-      "achtung": "die Suppe, das Essen: Im Akkusativ ändert sich nur der → <m>den</m>.",
-      "bild": "bilder/thema/essen.jpg"
-     },
-     {
       "f": "Wer ist ein Mensch, den du sehr bewunderst?",
       "a": "Das ist mein Opa, <m>den</m> ich sehr <m>bewundere</m>.",
       "folge": [
@@ -5158,16 +4920,6 @@ stufe('relativsaetze','ab',{
       ],
       "achtung": "Mann → <m>den</m>, Frau → <m>die</m>: „meine Oma, die ich bewundere“.",
       "bild": "bilder/thema/familie.jpg"
-     },
-     {
-      "f": "Was ist eine Stadt, die du unbedingt sehen möchtest?",
-      "a": "Das ist Wien – eine Stadt, <m>die</m> ich unbedingt <m>sehen möchte</m>.",
-      "folge": [
-       "Warum gerade diese Stadt?",
-       "Mit wem möchtest du hinfahren?"
-      ],
-      "achtung": "Modalverb ganz am Ende: „sehen <m>möchte</m>“.",
-      "bild": "bilder/thema/reisen.jpg"
      }
     ]
    }
@@ -5308,16 +5060,6 @@ stufe('relativsaetze','ab',{
       "bild": "bilder/thema/natur.jpg"
      },
      {
-      "f": "Wer ist eine Person, der du viel verdankst?",
-      "a": "Das ist meine Lehrerin, <m>der</m> ich mein gutes Deutsch <m>verdanke</m>.",
-      "folge": [
-       "Was hat sie für dich getan?",
-       "Hast du ihr schon einmal Danke gesagt?"
-      ],
-      "achtung": "verdanken + Dativ: Frau → <m>der</m>, Mann → <m>dem</m>.",
-      "bild": "bilder/landeskunde/dialekte-rp-schule.webp"
-     },
-     {
       "f": "Wer sind die Leute, mit denen du am meisten lachst?",
       "a": "Das sind meine Freunde, <m>mit denen</m> ich jedes Wochenende <m>grille</m>.",
       "folge": [
@@ -5326,16 +5068,6 @@ stufe('relativsaetze','ab',{
       ],
       "achtung": "Plural Dativ: <m>denen</m> – mit Extra-„en“.",
       "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
-     },
-     {
-      "f": "Was ist ein Ort, an dem du gern arbeiten würdest?",
-      "a": "Das ist ein Krankenhaus, <m>in dem</m> ich als Pflegerin <m>arbeiten möchte</m>.",
-      "folge": [
-       "Warum dort?",
-       "Was brauchst du dafür?"
-      ],
-      "achtung": "Präposition zuerst: <m>bei dem</m> / <m>in dem</m>.",
-      "bild": "bilder/thema/buero.jpg"
      }
     ]
    },
@@ -5415,52 +5147,6 @@ stufe('relativsaetze','ab',{
    ]
   }
  ],
- "spiel": {
-  "titel": "Wer oder was ist das?",
-  "regel": "Eine Person denkt sich etwas aus und beschreibt es mit <b>3 Relativsätzen</b>. Die anderen raten. Dann ist die nächste Person dran.",
-  "kategorien": [
-   "ein Beruf",
-   "ein Tier",
-   "ein Ding in der Küche",
-   "ein Ort in der Stadt",
-   "eine berühmte Person"
-  ],
-  "starter": [
-   "Ich denke an eine Person, die …",
-   "Es ist ein Ding, mit dem man …",
-   "Es ist ein Ort, an dem …"
-  ],
-  "beispiel": "„Es ist ein Ort, an dem man Bücher leiht. Es ist ein Ort, der sehr ruhig ist. Es ist ein Ort, den Studenten oft besuchen.“ – Die Bibliothek!"
- },
- "dialog": {
-  "situation": "Frage und Antwort zum Thema „Meine Lieblingsmenschen und Lieblingsorte“. Lest zu zweit – danach stellt ihr euch dieselben Fragen.",
-  "zeilen": [
-   {
-    "wer": "A",
-    "t": "Wer ist der Mensch, <m>der</m> dich am besten kennt?"
-   },
-   {
-    "wer": "B",
-    "t": "Das ist meine Schwester, <m>die</m> in Polen wohnt. Wir telefonieren jeden Tag."
-   },
-   {
-    "wer": "A",
-    "t": "Und was ist ein Ort, <m>an dem</m> du gern bist?"
-   },
-   {
-    "wer": "B",
-    "t": "Ein kleines Café, <m>in dem</m> es den besten Kuchen gibt."
-   },
-   {
-    "wer": "A",
-    "t": "Gibt es ein Geschenk, <m>das</m> du nie vergisst?"
-   },
-   {
-    "wer": "B",
-    "t": "Ja! Eine Uhr, <m>die</m> mir mein Opa geschenkt hat."
-   }
-  ]
- },
  "challenge": [
   {
    "frage": "Stell deine Familie vor – jede Person mit einem Relativsatz.",
@@ -5490,137 +5176,6 @@ stufe('relativsaetze','ab',{
    ]
   }
  ],
- "quiz": [
-  {
-   "q": "Das ist der Kollege, ___ ich jeden Tag helfe.",
-   "o": [
-    "dem",
-    "den",
-    "der"
-   ],
-   "r": 0,
-   "anschluss": "Wem hilfst du im Alltag?"
-  },
-  {
-   "q": "Die Serie, ___ ich gerade schaue, ist spannend.",
-   "o": [
-    "die",
-    "der",
-    "denen"
-   ],
-   "r": 0,
-   "anschluss": "Welche Serie schaust du gerade?"
-  },
-  {
-   "q": "Das sind die Kinder, ___ der Ball gehört.",
-   "o": [
-    "die",
-    "denen",
-    "dem"
-   ],
-   "r": 1,
-   "anschluss": "Was gehört dir, das du nie verleihen würdest?"
-  },
-  {
-   "q": "Der Mann, ___ ich gestern getroffen habe, war sehr nett.",
-   "o": [
-    "der",
-    "den",
-    "dem"
-   ],
-   "r": 1,
-   "anschluss": "Wen hast du diese Woche Neues getroffen?"
-  },
-  {
-   "q": "Das ist die Stadt, in ___ ich geboren bin.",
-   "o": [
-    "der",
-    "die",
-    "dem"
-   ],
-   "r": 0,
-   "anschluss": "Erzähl kurz von der Stadt, in der du geboren bist."
-  }
- ],
- "anwenden": {
-  "wozu": [
-   {
-    "f": "Stellt euch gegenseitig eine Person aus eurem Leben vor.",
-    "bsp": "Das ist mein Bruder, <m>der</m> in Kanada <m>wohnt</m>.",
-    "folge": [
-     "Was macht er dort?",
-     "Wie oft seht ihr euch?"
-    ],
-    "achtung": "Komma – der/die – Verb ans Ende."
-   },
-   {
-    "f": "Beschreibt ein Ding auf eurem Tisch, ohne das Wort zu sagen. Die anderen raten.",
-    "bsp": "Es ist ein Ding, <m>mit dem</m> man <m>schreibt</m>. – Ein Kuli!",
-    "folge": [
-     "Welche Farbe hat es?",
-     "Wofür benutzt du es noch?"
-    ],
-    "achtung": "„ein Ding, <m>mit dem</m> man …“ hilft immer, wenn dir ein Wort fehlt."
-   },
-   {
-    "f": "Beschreibt einen Ort in eurer Stadt, den ihr mögt.",
-    "bsp": "Das ist ein Markt, <m>der</m> jeden Samstag <m>stattfindet</m>.",
-    "folge": [
-     "Was kaufst du dort?",
-     "Wann warst du zuletzt da?"
-    ],
-    "achtung": "der Markt → der · die Bibliothek → die · das Café → das"
-   }
-  ],
-  "dialog": [
-   {
-    "f": "Stellt euch gegenseitig die Frage aus dem Dialog: Wer kennt dich am besten?",
-    "bsp": "Das ist meine Mutter, <m>die</m> immer <m>weiß</m>, wie es mir geht.",
-    "folge": [
-     "Wie oft sprecht ihr?",
-     "Was weiß sie über dich, was andere nicht wissen?"
-    ],
-    "achtung": "Verb ans Ende: „…, die immer <m>weiß</m>, …“"
-   },
-   {
-    "f": "Welcher Ort ist dein Lieblingsort?",
-    "bsp": "Ein Strand, <m>an dem</m> ich als Kind jeden Sommer <m>war</m>.",
-    "folge": [
-     "Was hast du dort gemacht?",
-     "Möchtest du wieder hin?"
-    ],
-    "achtung": "Ort + Präposition: <m>an dem</m> / <m>in dem</m>."
-   },
-   {
-    "f": "Welches Geschenk vergisst du nie?",
-    "bsp": "Ein Fahrrad, <m>das</m> mir mein Vater zum Geburtstag <m>geschenkt hat</m>.",
-    "folge": [
-     "Wie alt warst du?",
-     "Hast du es noch?"
-    ],
-    "achtung": "Perfekt: „<m>geschenkt hat</m>“ steht ganz am Ende."
-   }
-  ],
-  "quiz": [
-   {
-    "f": "Macht für jede Form einen eigenen Satz über euer Leben: den – dem – denen.",
-    "bsp": "Der Kurs, <m>den</m> ich besuche … · Der Freund, <m>dem</m> ich helfe … · Die Leute, <m>denen</m> ich danke …",
-    "folge": [
-     "Welche Form ist für dich am schwierigsten?",
-     "Warum?"
-    ],
-    "achtung": "<m>den</m> = Akkusativ m · <m>dem</m> = Dativ m/n · <m>denen</m> = Dativ Plural"
-   },
-   {
-    "f": "Jeder sagt einen Satz: „Heute habe ich gelernt, …“ – mit einem Relativsatz darin.",
-    "bsp": "Heute habe ich eine Regel gelernt, <m>die</m> ich jetzt endlich <m>verstehe</m>.",
-    "folge": [
-     "Was willst du nächste Woche üben?"
-    ],
-    "achtung": "Nicht vergessen: Komma vor dem Relativpronomen."
-   }
-  ]
- },
  "merk": "Relativsatz: Komma – der/die/das – Verb ans Ende. Genus vom Nomen, Fall vom Relativsatz. Akkusativ: nur der → den. Dativ: dem · der · dem · denen, Präposition vorne.",
  "tipp": "Wort vergessen? Beschreib es: „das Ding, mit dem man …“ – so sprichst du einfach weiter!",
  "merkVisual": {
@@ -5665,7 +5220,1588 @@ stufe('relativsaetze','ab',{
     "bsp": "die Stadt, <b>in der</b> ich wohne"
    }
   ]
- }
+ },
+ "ohneAblauf": true,
+ "nivWahl": true,
+ "nivText": "der · die · das, den, dem – einfache Sätze aus dem Alltag"
+});
+stufe('relativsaetze','bb',{
+ "titel": "Relativsätze",
+ "emoji": "🔎",
+ "bereich": "Grammatikfokus",
+ "grammatik": true,
+ "intro": "Personen, Dinge und Orte genauer beschreiben – erst die Regel für alle, dann euer Niveau.",
+ "titelBild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+ "titelZuruf": "Wer ist das?",
+ "start": {
+  "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+  "frage": "Zwei Sätze – oder einer?",
+  "s1": "Das ist ein Mann.",
+  "s2": "<b>Er</b> wohnt nebenan.",
+  "neu": [
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ]
+  ],
+  "aufloesung": "Aus zwei Sätzen wird ein Satz. „Er“ wird zu „der“, und das Verb „wohnt“ rutscht ans Ende. So beschreibt man genauer, WER gemeint ist – das ist ein Relativsatz."
+ },
+ "wozu": {
+  "titel": "Wo benutzt man Relativsätze?",
+  "karten": [
+   {
+    "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp",
+    "t": "Personen vorstellen",
+    "bsp": "Das ist meine Kollegin, <b>die</b> aus Spanien kommt."
+   },
+   {
+    "bild": "bilder/thema/wohnen.jpg",
+    "t": "Dinge und Orte genau beschreiben",
+    "bsp": "Ich suche eine Wohnung, <b>die</b> einen Balkon hat."
+   },
+   {
+    "bild": "bilder/thema/einkaufen.jpg",
+    "t": "Wort vergessen? Umschreiben!",
+    "bsp": "Ich suche das Ding, <b>mit dem</b> man Dosen öffnet."
+   }
+  ]
+ },
+ "bloecke": [
+  {
+   "titel": "Akkusativ und Dativ: den · dem · denen",
+   "kurz": "Der Fall kommt aus dem <b>Relativsatz</b>. Fragt das Verb dort: <b>Wen?</b> → Akkusativ (den). <b>Wem?</b> → Dativ (dem · der · denen).",
+   "tabelle": {
+    "kopf": [
+     "",
+     "Nominativ",
+     "Akkusativ",
+     "Dativ"
+    ],
+    "zeilen": [
+     [
+      "maskulin",
+      "der",
+      "den",
+      "dem"
+     ],
+     [
+      "feminin",
+      "die",
+      "die",
+      "der"
+     ],
+     [
+      "neutral",
+      "das",
+      "das",
+      "dem"
+     ],
+     [
+      "Plural",
+      "die",
+      "die",
+      "denen"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/thema/buero.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "der Kollege",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "dem",
+       "pron"
+      ],
+      "ich oft",
+      [
+       "helfe",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/familie.jpg",
+     "satz": [
+      "Das sind",
+      [
+       "die Nachbarn",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "denen",
+       "pron"
+      ],
+      "der Garten",
+      [
+       "gehört",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/einkaufen.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "die Jacke",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "die",
+       "pron"
+      ],
+      "ich gestern",
+      [
+       "gekauft habe",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "Fragt das Verb: wen? → den · wem? → dem / der / denen",
+   "uebung": {
+    "titel": "den, dem oder denen?",
+    "hinweis": "Schaut auf das Verb im Relativsatz: Wen oder wem? Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "Der Kollege, ___ ich bei der Arbeit helfe, ist neu.",
+      "o": [
+       "den",
+       "dem",
+       "denen"
+      ],
+      "r": 1,
+      "w": "helfen + Dativ, der Kollege → dem.",
+      "bild": "bilder/thema/buero.jpg"
+     },
+     {
+      "s": "Die Freunde, ___ ich mein Auto geliehen habe, sind zuverlässig.",
+      "o": [
+       "die",
+       "denen",
+       "den"
+      ],
+      "r": 1,
+      "w": "jemandem etwas leihen → Dativ Plural → denen.",
+      "bild": "bilder/thema/menschen.jpg"
+     },
+     {
+      "s": "Der Film, ___ ich gestern gesehen habe, war spannend.",
+      "o": [
+       "den",
+       "dem",
+       "der"
+      ],
+      "r": 0,
+      "w": "etwas sehen → Akkusativ, der Film → den.",
+      "bild": "bilder/thema/medien.jpg"
+     },
+     {
+      "s": "Die Ärztin, ___ ich vertraue, nimmt sich viel Zeit.",
+      "o": [
+       "die",
+       "der",
+       "denen"
+      ],
+      "r": 1,
+      "w": "vertrauen + Dativ, die Ärztin → der.",
+      "bild": "bilder/thema/gesundheit.jpg"
+     },
+     {
+      "s": "Das Kind, ___ ich Nachhilfe gebe, lernt schnell.",
+      "o": [
+       "das",
+       "dem",
+       "den"
+      ],
+      "r": 1,
+      "w": "jemandem Nachhilfe geben → Dativ, das Kind → dem.",
+      "bild": "bilder/thema/bildung.jpg"
+     },
+     {
+      "s": "Die Kunden, ___ wir angerufen haben, waren zufrieden.",
+      "o": [
+       "die",
+       "denen",
+       "den"
+      ],
+      "r": 0,
+      "w": "jemanden anrufen → Akkusativ Plural → die.",
+      "bild": "bilder/thema/kunden.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Wer ist ein Mensch, dem du blind vertraust?",
+      "a": "Das ist meine Schwester, <m>der</m> ich blind <m>vertraue</m>.",
+      "folge": [
+       "Warum vertraust du ihr / ihm so sehr?",
+       "Seit wann kennt ihr euch?"
+      ],
+      "achtung": "vertrauen + Dativ: Mann → <m>dem</m>, Frau → <m>der</m>, Plural → <m>denen</m>.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "f": "Was ist ein Geschenk, das du nie vergessen wirst?",
+      "a": "Das ist ein Ring, <m>den</m> ich von meiner Oma <m>bekommen habe</m>.",
+      "folge": [
+       "Wann hast du es bekommen?",
+       "Benutzt oder trägst du es noch?"
+      ],
+      "achtung": "etwas bekommen → Akkusativ: der Ring → <m>den</m>, die Uhr → <m>die</m>.",
+      "bild": "bilder/thema/gefuehle.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Präposition + Relativpronomen",
+   "kurz": "Viele Verben haben eine feste Präposition: <b>sich freuen auf</b>, <b>sprechen über</b>, <b>arbeiten mit</b>. Die Präposition steht <b>vor</b> dem Relativpronomen – und sie bestimmt den Fall.",
+   "tabelle": {
+    "kopf": [
+     "Verb + Präposition",
+     "Fall",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "sich freuen auf",
+      "Akkusativ",
+      "der Urlaub, <b>auf den</b> ich mich freue"
+     ],
+     [
+      "sprechen über",
+      "Akkusativ",
+      "das Thema, <b>über das</b> wir sprechen"
+     ],
+     [
+      "arbeiten mit",
+      "Dativ",
+      "die Kollegin, <b>mit der</b> ich arbeite"
+     ],
+     [
+      "träumen von",
+      "Dativ",
+      "die Länder, <b>von denen</b> ich träume"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/thema/reisen.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "der Urlaub",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "auf den",
+       "pron"
+      ],
+      "ich mich so",
+      [
+       "freue",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/buero.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "die Kollegin",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "mit der",
+       "pron"
+      ],
+      "ich jeden Tag",
+      [
+       "arbeite",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/strand.jpg",
+     "satz": [
+      "Das sind",
+      [
+       "die Länder",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "von denen",
+       "pron"
+      ],
+      "ich",
+      [
+       "träume",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "Präposition zuerst: auf den · mit der · von denen",
+   "uebung": {
+    "titel": "Welche Präposition – welcher Fall?",
+    "hinweis": "Welche Präposition braucht das Verb? Dann: Akkusativ oder Dativ? Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "Das ist das Buch, ___ ich dir erzählt habe.",
+      "o": [
+       "von dem",
+       "von der",
+       "von denen"
+      ],
+      "r": 0,
+      "w": "erzählen von + Dativ, das Buch → von dem.",
+      "bild": "bilder/thema/kultur.jpg"
+     },
+     {
+      "s": "Die Prüfung, ___ ich mich lange vorbereitet habe, ist morgen.",
+      "o": [
+       "für die",
+       "auf die",
+       "auf der"
+      ],
+      "r": 1,
+      "w": "sich vorbereiten auf + Akkusativ → auf die.",
+      "bild": "bilder/thema/bildung.jpg"
+     },
+     {
+      "s": "Das ist der Bus, ___ wir schon 20 Minuten warten.",
+      "o": [
+       "auf den",
+       "auf dem",
+       "für den"
+      ],
+      "r": 0,
+      "w": "warten auf + Akkusativ, der Bus → auf den.",
+      "bild": "bilder/landeskunde/puenktlich-sim-bus.webp"
+     },
+     {
+      "s": "Die Kollegen, ___ ich mich gut verstehe, gehen heute essen.",
+      "o": [
+       "mit denen",
+       "mit dem",
+       "mit die"
+      ],
+      "r": 0,
+      "w": "sich verstehen mit + Dativ Plural → mit denen.",
+      "bild": "bilder/thema/buero.jpg"
+     },
+     {
+      "s": "Das ist die Stadt, ___ ich mich verliebt habe.",
+      "o": [
+       "in der",
+       "in die",
+       "an die"
+      ],
+      "r": 1,
+      "w": "sich verlieben in + Akkusativ, die Stadt → in die.",
+      "bild": "bilder/thema/stadt.jpg"
+     },
+     {
+      "s": "Der Job, ___ ich mich beworben habe, ist in Hamburg.",
+      "o": [
+       "um den",
+       "mit dem",
+       "von dem"
+      ],
+      "r": 0,
+      "w": "sich bewerben um + Akkusativ, der Job → um den.",
+      "bild": "bilder/thema/bewerbung.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Was ist etwas, auf das du dich gerade sehr freust?",
+      "a": "Das ist ein Konzert, <m>auf das</m> ich mich schon seit Monaten <m>freue</m>.",
+      "folge": [
+       "Wann ist es so weit?",
+       "Mit wem machst du das?"
+      ],
+      "achtung": "sich freuen <b>auf</b> + Akkusativ: <m>auf den</m> · <m>auf die</m> · <m>auf das</m>.",
+      "bild": "bilder/thema/reisen.jpg"
+     },
+     {
+      "f": "Wer ist ein Mensch, mit dem du über alles sprechen kannst?",
+      "a": "Das ist mein Bruder, <m>mit dem</m> ich über alles <m>sprechen kann</m>.",
+      "folge": [
+       "Worüber sprecht ihr am meisten?",
+       "Wie oft seht ihr euch?"
+      ],
+      "achtung": "Modalverb im Relativsatz ganz am Ende: …, mit dem ich sprechen <m>kann</m>.",
+      "bild": "bilder/thema/menschen.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "wo und was",
+   "kurz": "Bei <b>Orten</b> könnt ihr statt „in dem / in der“ einfach <b>wo</b> sagen. Nach <b>alles, nichts, etwas, vieles</b> und nach <b>das Beste, das Schönste …</b> kommt <b>was</b> – nicht „das“.",
+   "tabelle": {
+    "kopf": [
+     "Bezugswort",
+     "Relativwort",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "ein Ort: die Stadt",
+      "wo",
+      "die Stadt, <b>wo</b> ich wohne"
+     ],
+     [
+      "ein Ort: Berlin",
+      "wo",
+      "Berlin, <b>wo</b> ich studiert habe"
+     ],
+     [
+      "alles · nichts · etwas",
+      "was",
+      "alles, <b>was</b> ich brauche"
+     ],
+     [
+      "das Beste · das Schönste",
+      "was",
+      "das Beste, <b>was</b> mir passiert ist"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp",
+     "satz": [
+      "Das ist",
+      [
+       "das Café",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "wo",
+       "pron"
+      ],
+      "wir uns",
+      [
+       "kennengelernt haben",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/einkaufen.jpg",
+     "satz": [
+      "Hier gibt es",
+      [
+       "alles",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "was",
+       "pron"
+      ],
+      "ich",
+      [
+       "brauche",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/gefuehle.jpg",
+     "satz": [
+      "Das war",
+      [
+       "das Schönste",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "was",
+       "pron"
+      ],
+      "ich je",
+      [
+       "erlebt habe",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "Ort → wo · alles / nichts / das Beste → was",
+   "uebung": {
+    "titel": "wo, was oder das?",
+    "hinweis": "Ist es ein Ort? Oder steht vorne alles, nichts, etwas, das Beste? Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "Ich wohne in einer Stadt, ___ es viele Parks gibt.",
+      "o": [
+       "wo",
+       "was",
+       "die"
+      ],
+      "r": 0,
+      "w": "ein Ort → wo (= in der).",
+      "bild": "bilder/thema/natur.jpg"
+     },
+     {
+      "s": "Das ist alles, ___ ich weiß.",
+      "o": [
+       "das",
+       "was",
+       "wo"
+      ],
+      "r": 1,
+      "w": "nach alles → was.",
+      "bild": "bilder/thema/bildung.jpg"
+     },
+     {
+      "s": "Das ist das Buch, ___ ich gerade lese.",
+      "o": [
+       "was",
+       "das",
+       "wo"
+      ],
+      "r": 1,
+      "w": "das Buch ist ein normales Nomen → das. Nur nach alles / nichts / etwas → was.",
+      "bild": "bilder/thema/kultur.jpg"
+     },
+     {
+      "s": "Es gibt nichts, ___ ich lieber esse als Pizza.",
+      "o": [
+       "was",
+       "das",
+       "wo"
+      ],
+      "r": 0,
+      "w": "nach nichts → was.",
+      "bild": "bilder/thema/essen.jpg"
+     },
+     {
+      "s": "Das Dorf, ___ ich aufgewachsen bin, ist sehr klein.",
+      "o": [
+       "was",
+       "wo",
+       "das"
+      ],
+      "r": 1,
+      "w": "ein Ort → wo (= in dem).",
+      "bild": "bilder/thema/wohnen.jpg"
+     },
+     {
+      "s": "Das war das Beste, ___ du sagen konntest!",
+      "o": [
+       "was",
+       "das",
+       "wo"
+      ],
+      "r": 0,
+      "w": "nach das Beste → was.",
+      "bild": "bilder/thema/gefuehle.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Was ist ein Ort, wo du dich wie zu Hause fühlst?",
+      "a": "Das ist die Küche meiner Oma, <m>wo</m> es immer nach Kuchen <m>riecht</m>.",
+      "folge": [
+       "Was machst du dort am liebsten?",
+       "Wie oft bist du da?"
+      ],
+      "achtung": "<m>wo</m> nur bei Orten – bei Personen nie: „die Frau, <m>die</m> …“.",
+      "bild": "bilder/thema/wohnen.jpg"
+     },
+     {
+      "f": "Was ist das Beste, was du dieses Jahr gelernt hast?",
+      "a": "Das Beste, <m>was</m> ich dieses Jahr <m>gelernt habe</m>, ist Geduld.",
+      "folge": [
+       "Wie hast du das gelernt?",
+       "Was möchtest du nächstes Jahr lernen?"
+      ],
+      "achtung": "nach <b>das Beste</b> immer <m>was</m> – nicht „das“.",
+      "bild": "bilder/thema/bildung.jpg"
+     }
+    ]
+   }
+  }
+ ],
+ "challenge": [
+  {
+   "frage": "Erzähl von deiner Arbeit oder Schule: Menschen, mit denen du zu tun hast, und Dinge, die du dort machst.",
+   "hilfe": [
+    "mit denen",
+    "dem",
+    "den",
+    "wo"
+   ]
+  },
+  {
+   "frage": "Beschreibe eine Stadt, wo du gern leben würdest – und alles, was es dort geben muss.",
+   "hilfe": [
+    "wo",
+    "in der",
+    "was",
+    "die"
+   ]
+  },
+  {
+   "frage": "Erzähl von einem Plan, auf den du dich freust – und von Menschen, denen du davon erzählst.",
+   "hilfe": [
+    "auf den",
+    "auf die",
+    "denen",
+    "mit dem"
+   ]
+  }
+ ],
+ "merk": "Fall aus dem Relativsatz: wen → den, wem → dem/der/denen. Präposition vorne. Ort → wo. alles/nichts/das Beste → was.",
+ "tipp": "Wort vergessen? Beschreib es: „das Ding, mit dem man …“ – so sprichst du einfach weiter!",
+ "merkVisual": {
+  "titel": "Relativsätze – euer Spickzettel",
+  "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+  "bau": [
+   "Das ist",
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ],
+   "."
+  ],
+  "spruch": "Komma auf – der/die/das – Verb ans Ende!",
+  "karten": [
+   {
+    "t": "Akkusativ · wen?",
+    "formen": "<b>den</b> · die · das · die",
+    "bsp": "der Film, <b>den</b> ich sehe"
+   },
+   {
+    "t": "Dativ · wem?",
+    "formen": "<b>dem</b> · der · dem · <b>denen</b>",
+    "bsp": "die Freunde, <b>denen</b> ich helfe"
+   },
+   {
+    "t": "Präposition · wo · was",
+    "formen": "auf den · <b>wo</b> · <b>was</b>",
+    "bsp": "alles, <b>was</b> ich brauche"
+   }
+  ]
+ },
+ "ohneAblauf": true,
+ "nivWahl": true,
+ "nivText": "den · dem · denen, mit Präposition, wo und was"
+});
+stufe('relativsaetze','bc',{
+ "titel": "Relativsätze",
+ "emoji": "🔎",
+ "bereich": "Grammatikfokus",
+ "grammatik": true,
+ "intro": "Personen, Dinge und Orte genauer beschreiben – erst die Regel für alle, dann euer Niveau.",
+ "titelBild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+ "titelZuruf": "Wer ist das?",
+ "start": {
+  "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+  "frage": "Zwei Sätze – oder einer?",
+  "s1": "Das ist ein Mann.",
+  "s2": "<b>Er</b> wohnt nebenan.",
+  "neu": [
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ]
+  ],
+  "aufloesung": "Aus zwei Sätzen wird ein Satz. „Er“ wird zu „der“, und das Verb „wohnt“ rutscht ans Ende. So beschreibt man genauer, WER gemeint ist – das ist ein Relativsatz."
+ },
+ "wozu": {
+  "titel": "Wo benutzt man Relativsätze?",
+  "karten": [
+   {
+    "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp",
+    "t": "Personen vorstellen",
+    "bsp": "Das ist meine Kollegin, <b>die</b> aus Spanien kommt."
+   },
+   {
+    "bild": "bilder/thema/wohnen.jpg",
+    "t": "Dinge und Orte genau beschreiben",
+    "bsp": "Ich suche eine Wohnung, <b>die</b> einen Balkon hat."
+   },
+   {
+    "bild": "bilder/thema/einkaufen.jpg",
+    "t": "Wort vergessen? Umschreiben!",
+    "bsp": "Ich suche das Ding, <b>mit dem</b> man Dosen öffnet."
+   }
+  ]
+ },
+ "bloecke": [
+  {
+   "titel": "Genitiv: dessen und deren",
+   "kurz": "Wem gehört etwas? Dann Genitiv: <b>dessen</b> (maskulin und neutral) und <b>deren</b> (feminin und Plural). Wichtig: Das Bezugswort <b>vorne</b> entscheidet – und das Nomen danach hat <b>keinen Artikel</b>.",
+   "tabelle": {
+    "kopf": [
+     "Bezugswort",
+     "Relativpronomen",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "der Autor (m)",
+      "dessen",
+      "der Autor, <b>dessen</b> Buch ich lese"
+     ],
+     [
+      "die Firma (f)",
+      "deren",
+      "die Firma, <b>deren</b> Chefin ich kenne"
+     ],
+     [
+      "das Land (n)",
+      "dessen",
+      "das Land, <b>dessen</b> Sprache ich lerne"
+     ],
+     [
+      "die Nachbarn (Pl.)",
+      "deren",
+      "die Nachbarn, <b>deren</b> Hund immer bellt"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/thema/kultur.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "die Autorin",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "deren",
+       "pron"
+      ],
+      "Romane ich",
+      [
+       "liebe",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/reisen.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "das Land",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "dessen",
+       "pron"
+      ],
+      "Sprache ich",
+      [
+       "lerne",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/familie.jpg",
+     "satz": [
+      "Das sind",
+      [
+       "die Nachbarn",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "deren",
+       "pron"
+      ],
+      "Kinder so laut",
+      [
+       "sind",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "dessen / deren + Nomen ohne Artikel: „dessen Buch“ – nie „dessen das Buch“",
+   "uebung": {
+    "titel": "dessen oder deren?",
+    "hinweis": "Schaut auf das Bezugswort VORNE – nicht auf das Nomen danach! Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "Der Kollege, ___ Frau Ärztin ist, kommt aus Wien.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 0,
+      "w": "der Kollege (m) → dessen. Dass „Frau“ feminin ist, spielt keine Rolle.",
+      "bild": "bilder/thema/buero.jpg"
+     },
+     {
+      "s": "Die Stadt, ___ Altstadt so schön ist, heißt Bamberg.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 1,
+      "w": "die Stadt (f) → deren.",
+      "bild": "bilder/thema/stadt.jpg"
+     },
+     {
+      "s": "Das Kind, ___ Fahrrad gestohlen wurde, weint.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 0,
+      "w": "das Kind (n) → dessen.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "s": "Die Studenten, ___ Prüfung morgen ist, lernen die ganze Nacht.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 1,
+      "w": "die Studenten (Plural) → deren.",
+      "bild": "bilder/thema/bildung.jpg"
+     },
+     {
+      "s": "Ich habe eine Freundin, ___ Bruder in Kanada lebt.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 1,
+      "w": "eine Freundin (f) → deren – auch wenn „Bruder“ maskulin ist.",
+      "bild": "bilder/thema/menschen.jpg"
+     },
+     {
+      "s": "Das ist der Film, ___ Ende niemand versteht.",
+      "o": [
+       "dessen",
+       "deren"
+      ],
+      "r": 0,
+      "w": "der Film (m) → dessen.",
+      "bild": "bilder/thema/medien.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Wer ist ein Mensch, dessen Meinung dir besonders wichtig ist?",
+      "a": "Das ist mein früherer Chef, <m>dessen</m> Meinung ich sehr <m>schätze</m>.",
+      "folge": [
+       "Wann hast du ihn / sie zuletzt um Rat gefragt?",
+       "Wart ihr einmal nicht einer Meinung?"
+      ],
+      "achtung": "Mann → <m>dessen</m>, Frau → <m>deren</m>: „meine Mentorin, <m>deren</m> Meinung …“",
+      "bild": "bilder/thema/buero.jpg"
+     },
+     {
+      "f": "Welches Land, dessen Kultur dich fasziniert, möchtest du besser kennenlernen?",
+      "a": "Japan ist ein Land, <m>dessen</m> Kultur mich schon lange <m>fasziniert</m>.",
+      "folge": [
+       "Was genau fasziniert dich daran?",
+       "Warst du schon einmal dort?"
+      ],
+      "achtung": "das Land → <m>dessen</m> Kultur – kein Artikel vor „Kultur“!",
+      "bild": "bilder/thema/reisen.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Bezug auf den ganzen Satz: was · worüber · wodurch",
+   "kurz": "Bezieht sich der Relativsatz auf den <b>ganzen Satz</b> davor, nehmt ihr <b>was</b> – oder <b>wo(r) + Präposition</b>: sich ärgern <b>über</b> → <b>worüber</b>.",
+   "tabelle": {
+    "kopf": [
+     "Verb im Relativsatz",
+     "Relativwort",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "ohne Präposition",
+      "was",
+      "Er hat bestanden, <b>was</b> mich sehr freut."
+     ],
+     [
+      "sich ärgern über",
+      "worüber",
+      "Der Zug kam zu spät, <b>worüber</b> sich alle ärgerten."
+     ],
+     [
+      "sich freuen auf",
+      "worauf",
+      "Wir fahren nach Rom, <b>worauf</b> ich mich freue."
+     ],
+     [
+      "Folge / Ergebnis",
+      "wodurch",
+      "Sie hat viel geübt, <b>wodurch</b> sie sicherer wurde."
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-bahnsteig.webp",
+     "satz": [
+      [
+       "Der Zug kam zu spät",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "worüber",
+       "pron"
+      ],
+      "sich alle",
+      [
+       "ärgerten",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/bildung.jpg",
+     "satz": [
+      [
+       "Sie hat jeden Tag geübt",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "wodurch",
+       "pron"
+      ],
+      "sie viel sicherer",
+      [
+       "wurde",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/gefuehle.jpg",
+     "satz": [
+      [
+       "Er hat mich angerufen",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "was",
+       "pron"
+      ],
+      "mich sehr",
+      [
+       "gefreut hat",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "Ganzer Satz als Bezug → was · wor + Präposition (worüber, worauf, wofür)",
+   "uebung": {
+    "titel": "was, worüber, worauf …?",
+    "hinweis": "Welche Präposition braucht das Verb im Relativsatz? Keine → was. Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "Sie hat den Job bekommen, ___ sie sich riesig freut.",
+      "o": [
+       "was",
+       "worüber",
+       "worauf"
+      ],
+      "r": 1,
+      "w": "sich freuen über (ist schon passiert) → worüber.",
+      "bild": "bilder/thema/bewerbung.jpg"
+     },
+     {
+      "s": "Er hat nie Zeit, ___ mich wirklich stört.",
+      "o": [
+       "was",
+       "worüber",
+       "wodurch"
+      ],
+      "r": 0,
+      "w": "stören braucht keine Präposition → was.",
+      "bild": "bilder/thema/gefuehle.jpg"
+     },
+     {
+      "s": "Nächste Woche haben wir Urlaub, ___ ich mich schon lange freue.",
+      "o": [
+       "worüber",
+       "worauf",
+       "was"
+      ],
+      "r": 1,
+      "w": "sich freuen auf (kommt noch) → worauf.",
+      "bild": "bilder/thema/strand.jpg"
+     },
+     {
+      "s": "Wir haben die Wohnung renoviert, ___ sie viel heller geworden ist.",
+      "o": [
+       "wodurch",
+       "worauf",
+       "was"
+      ],
+      "r": 0,
+      "w": "Folge / Ergebnis → wodurch.",
+      "bild": "bilder/thema/wohnen.jpg"
+     },
+     {
+      "s": "Der Chef hat das Meeting abgesagt, ___ sich niemand beschwert hat.",
+      "o": [
+       "worauf",
+       "worüber",
+       "was"
+      ],
+      "r": 1,
+      "w": "sich beschweren über → worüber.",
+      "bild": "bilder/thema/buero.jpg"
+     },
+     {
+      "s": "Sie spricht fünf Sprachen, ___ ich sie sehr bewundere.",
+      "o": [
+       "wofür",
+       "worüber",
+       "was"
+      ],
+      "r": 0,
+      "w": "jemanden bewundern für → wofür.",
+      "bild": "bilder/thema/menschen.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Was ist in letzter Zeit passiert, worüber du dich richtig gefreut hast?",
+      "a": "Meine Schwester hat ein Baby bekommen, <m>worüber</m> ich mich riesig <m>gefreut habe</m>.",
+      "folge": [
+       "Wie hast du davon erfahren?",
+       "Wie habt ihr gefeiert?"
+      ],
+      "achtung": "sich freuen <b>über</b> (schon passiert) → <m>worüber</m> · sich freuen <b>auf</b> (kommt noch) → <m>worauf</m>.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "f": "Welche Gewohnheit hast du geändert – und was hat sich dadurch verbessert?",
+      "a": "Ich lese jeden Abend auf Deutsch, <m>wodurch</m> mein Wortschatz viel größer <m>geworden ist</m>.",
+      "folge": [
+       "Wie lange machst du das schon?",
+       "Was würdest du anderen empfehlen?"
+      ],
+      "achtung": "Folge / Ergebnis → <m>wodurch</m> – das Verb steht trotzdem ganz am Ende.",
+      "bild": "bilder/thema/bildung.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "„Wer …, (der) …“ und das Partizip",
+   "kurz": "<b>Wer</b> = jeder, der … – typisch für allgemeine Aussagen und Sprichwörter. Und im geschriebenen Deutsch wird ein Relativsatz oft zum <b>Partizip vor dem Nomen</b>: kürzer, aber formeller.",
+   "tabelle": {
+    "kopf": [
+     "Relativsatz",
+     "Kurzform"
+    ],
+    "zeilen": [
+     [
+      "Jeder, der viel liest, lernt viel.",
+      "<b>Wer</b> viel liest, (der) lernt viel."
+     ],
+     [
+      "der Mann, der dort steht",
+      "der dort <b>stehende</b> Mann"
+     ],
+     [
+      "das Buch, das gerade erschienen ist",
+      "das gerade <b>erschienene</b> Buch"
+     ],
+     [
+      "die Regeln, die man oft vergisst",
+      "die oft <b>vergessenen</b> Regeln"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/thema/bildung.jpg",
+     "satz": [
+      [
+       "Wer",
+       "pron"
+      ],
+      "jeden Tag",
+      [
+       "übt",
+       "verb"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      "spricht bald sicher."
+     ]
+    },
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-bahnsteig.webp",
+     "satz": [
+      "der",
+      [
+       "verspätete",
+       "verb"
+      ],
+      [
+       "Zug",
+       "nomen"
+      ],
+      "= der Zug, der sich verspätet hat"
+     ]
+    },
+    {
+     "bild": "bilder/thema/familie.jpg",
+     "satz": [
+      "die",
+      [
+       "spielenden",
+       "verb"
+      ],
+      [
+       "Kinder",
+       "nomen"
+      ],
+      "= die Kinder, die spielen"
+     ]
+    }
+   ],
+   "merk": "Wer …, (der) … = jeder, der … · Partizip I = gerade jetzt (spielend) · Partizip II = schon passiert (renoviert)",
+   "uebung": {
+    "titel": "Welche Form passt?",
+    "hinweis": "Lest den Satz laut. Welche Form ist richtig? Entscheidet zusammen – dann tippt.",
+    "items": [
+     {
+      "s": "___ zu spät kommt, muss draußen warten.",
+      "o": [
+       "Wer",
+       "Der",
+       "Was"
+      ],
+      "r": 0,
+      "w": "allgemein: jeder, der … → Wer.",
+      "bild": "bilder/landeskunde/puenktlich-rp-uni.webp"
+     },
+     {
+      "s": "___ nicht wagt, der nicht gewinnt.",
+      "o": [
+       "Was",
+       "Wer",
+       "Der"
+      ],
+      "r": 1,
+      "w": "Sprichwort: Wer nicht wagt, der nicht gewinnt.",
+      "bild": "bilder/thema/redewendungen.jpg"
+     },
+     {
+      "s": "der Zug, der gerade ankommt → der gerade ___ Zug",
+      "o": [
+       "angekommene",
+       "ankommende",
+       "ankommend"
+      ],
+      "r": 1,
+      "w": "passiert gerade jetzt → Partizip I: ankommende.",
+      "bild": "bilder/landeskunde/puenktlich-sim-bahnsteig.webp"
+     },
+     {
+      "s": "die Wohnung, die renoviert wurde → die ___ Wohnung",
+      "o": [
+       "renovierende",
+       "renovierte",
+       "renoviert"
+      ],
+      "r": 1,
+      "w": "ist schon passiert (Passiv) → Partizip II: renovierte.",
+      "bild": "bilder/thema/wohnen.jpg"
+     },
+     {
+      "s": "die Kinder, die im Garten spielen → die im Garten ___ Kinder",
+      "o": [
+       "spielenden",
+       "gespielten",
+       "spielende"
+      ],
+      "r": 0,
+      "w": "Plural nach „die“ → Endung -en: spielenden.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "s": "___ mir hilft, dem helfe ich auch.",
+      "o": [
+       "Wer",
+       "Dem",
+       "Der"
+      ],
+      "r": 0,
+      "w": "Wer …, dem … – „dem“ zeigt den Fall im zweiten Teil (helfen + Dativ).",
+      "bild": "bilder/thema/menschen.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Fragt euch gegenseitig",
+    "fragen": [
+     {
+      "f": "Welche Lebensweisheit mit „Wer …“ findest du richtig? Erkläre sie.",
+      "a": "<m>Wer</m> nie Fehler <m>macht</m>, lernt auch nichts Neues.",
+      "folge": [
+       "Stimmt das für dich? Hast du ein Beispiel?",
+       "Gibt es so ein Sprichwort auch in deiner Sprache?"
+      ],
+      "achtung": "<m>Wer</m> = jeder, der … – das Verb im Wer-Satz steht am Ende.",
+      "bild": "bilder/thema/redewendungen.jpg"
+     },
+     {
+      "f": "Beschreibe dein Viertel mit Partizipien: Was siehst und hörst du dort?",
+      "a": "Ich sehe <m>spielende</m> Kinder, einen <m>bellenden</m> Hund und viele <m>parkende</m> Autos.",
+      "folge": [
+       "Was gefällt dir an deinem Viertel?",
+       "Was würdest du gern ändern?"
+      ],
+      "achtung": "Partizip I = gerade jetzt (spielend) · Partizip II = schon passiert (renoviert) – Endung wie beim Adjektiv!",
+      "bild": "bilder/thema/stadt.jpg"
+     }
+    ]
+   }
+  }
+ ],
+ "challenge": [
+  {
+   "frage": "Erzähl von einem Menschen, dessen Lebensweg dich beeindruckt.",
+   "hilfe": [
+    "dessen",
+    "deren",
+    "der",
+    "dem"
+   ]
+  },
+  {
+   "frage": "Was ist in deinem Leben passiert, worüber du heute lachen kannst?",
+   "hilfe": [
+    "worüber",
+    "was",
+    "wodurch",
+    "wofür"
+   ]
+  },
+  {
+   "frage": "Stell eine Lebensregel auf: „Wer …, (der) …“ – und begründe sie.",
+   "hilfe": [
+    "Wer",
+    "der",
+    "dem",
+    "den"
+   ]
+  }
+ ],
+ "merk": "dessen/deren nach dem Bezugswort vorne. Ganzer Satz → was / wor+Präposition. Wer …, (der) … = jeder, der … Partizip = kurzer Relativsatz.",
+ "tipp": "Wort vergessen? Beschreib es: „das Ding, mit dem man …“ – so sprichst du einfach weiter!",
+ "merkVisual": {
+  "titel": "Relativsätze – euer Spickzettel",
+  "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+  "bau": [
+   "Das ist",
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ],
+   "."
+  ],
+  "spruch": "Komma auf – der/die/das – Verb ans Ende!",
+  "karten": [
+   {
+    "t": "Genitiv · wessen?",
+    "formen": "<b>dessen</b> · <b>deren</b>",
+    "bsp": "die Firma, <b>deren</b> Chefin ich kenne"
+   },
+   {
+    "t": "Bezug auf den ganzen Satz",
+    "formen": "was · <b>wor</b>über · <b>wo</b>durch",
+    "bsp": "Er kam zu spät, <b>worüber</b> sich alle ärgerten."
+   },
+   {
+    "t": "Wer … · Partizip",
+    "formen": "<b>Wer</b> …, (der) … · der <b>stehende</b> Mann",
+    "bsp": "<b>Wer</b> viel liest, lernt viel."
+   }
+  ]
+ },
+ "ohneAblauf": true,
+ "nivWahl": true,
+ "nivText": "dessen · deren, worüber · wodurch, „Wer …“ und Partizip"
 });
 
 /* ===================== ENDE INHALTE ===================== */
@@ -5737,7 +6873,7 @@ const ANW_STANDARD={
   quiz:['Welche Antwort hat euch überrascht? Erzählt, warum.','Stellt euch gegenseitig noch eine eigene Quizfrage.'],
   simulator:['Was hättet ihr im echten Leben gemacht?','Welche Szene war am schwierigsten? Warum?']
 };
-let ANW_N=0;
+let ANW_N=0; let NW_IDX=-1;
 /* Abwechslung (Julia 27.11. abends: „wirkt langweilig, es muss doch abwechslungsreicher sein“):
    „Jetzt ihr!“ kommt jedes Mal in einem anderen Format – Karten ziehen, Blitzrunde mit Uhr,
    Meinungs-Ampel, Würfel, Interview-Kette, Zettel an der Wand. Inhalt = dieselben Fragen. */
@@ -5757,16 +6893,18 @@ function anwKarte(id,i,btn){btn.closest('.anw-karten').querySelectorAll('.anw-ka
 /* Julia 01.12. 08:26: „die Fragen immer einzeln“ + Beispielantworten/Hilfen auch in der Blitzrunde */
 const EINZEL_FMT=[['Blitzrunde','Reihum: Jede Person antwortet in einem ganzen Satz. Startet die Uhr – danach stellt ihr die Folgefragen.','blitz'],
   ['Interview','A fragt B, B fragt C, C fragt A. Antwortet wie im Beispiel und stellt dann die Folgefragen.','int'],
-  ['Karte ziehen','Eine Person liest die Aufgabe laut vor und antwortet zuerst. Dann sind die anderen dran.','karte']];
+  ['Einer fängt an','Eine Person liest die Frage laut vor und antwortet zuerst. Dann antworten die anderen – danach stellt ihr die Folgefragen.','karte']];
 function anwEinzel(liste,kicker){ liste.forEach((x,i)=>{ const nr=ANW_N++; SL.push(()=>{const f=EINZEL_FMT[nr%EINZEL_FMT.length];
   return `<div class="slide anw reich einzel"><span class="kicker">${kicker} · Frage ${i+1} von ${liste.length}</span>
    <div class="s-h">${f[0]}</div><p class="s-sub">${f[1]}</p>
    <div class="einzel-wrap">${anwDetail(x)}${f[2]==='blitz'?`<button class="anw-uhr" onclick="anwUhr(this,60)"><span>60</span><small>Sekunden starten</small></button>`:''}</div></div>`;}); }); }
 function anw(k){ const qq=((T.anwenden&&T.anwenden[k])||ANW_STANDARD[k]||[]);
+  if(!qq.length) return;
   if(qq.some(x=>typeof x==='object'&&(x.bsp||x.folge||x.achtung))) return anwEinzel(qq.map(x=>typeof x==='string'?{f:x}:x),'Jetzt ihr!');
   const nr=ANW_N++; SL.push(()=>{const q=qq;
   const Q=q.map(x=>typeof x==='string'?{f:x}:x); const reich=Q.some(x=>x.bsp||x.folge||x.achtung);
   const txt=x=>typeof x==='string'?x:x.f;
+  const qs=Q.map(txt);
   /* Grammatik: keine Meinungs-Ampel (Ja/Teils/Nein passt nicht zu Uebungsfragen) */
   const FL=T.grammatik?ANW_FORMATE.filter(x=>x!=='ampel'):ANW_FORMATE;
   const f=FL[nr%FL.length]; const id='anw'+nr;
@@ -5811,7 +6949,7 @@ SL.push(()=>`<div class="slide">
   <p class="s-sub">${T.intro||''}</p>
   <div class="dow-hand titel-hand">Zu dritt oder zu viert – los geht's!</div></div>`);
 // So läuft es heute (statt „Wer macht was“ – Julia 27.11.)
-SL.push(()=>{const sch=[];
+if(!T.ohneAblauf) SL.push(()=>{const sch=[];
   if(T.bloecke){ sch.push(['Einstieg','Zwei Sätze – oder einer? Und: Wofür brauche ich das?']); T.bloecke.forEach(b=>sch.push([b.titel,'Regel ansehen · üben · sofort fragen und antworten'])); if(T.spiel) sch.push(['Spiel','Wer oder was ist das? – Beschreiben und raten.']); sch.push(['Dialog & 90 Sekunden','Fragen, antworten, frei sprechen.']); sch.push(['Quiz','Wie fit seid ihr?']); }
   else {
   if(T.einstieg) sch.push(['Einstieg','Ein Foto, eine Frage: Was meint ihr?']);
@@ -5864,6 +7002,14 @@ if(T.bloecke){
     <div class="g-wozu">${T.wozu.karten.map(k=>`<div class="g-wk">${foto(k.bild,'')}<b>${k.t}</b><div class="g-bsp">${k.bsp}</div></div>`).join('')}</div></div>`);
     anw('wozu'); }
 
+  // Niveau-Wahl (Julia 01.12.): Einstieg für alle, dann wählt die Gruppe ihr Niveau
+  if(T.nivWahl){ NW_IDX=SL.length; SL.push(()=>`<div class="slide niv-wahl">
+    <span class="kicker">Jetzt wählt ihr</span>
+    <div class="s-h">Welches Niveau nehmt ihr?</div>
+    <p class="s-sub">Entscheidet zusammen und tippt an. Danach kommen <b>eure</b> Regeln, Übungen und Fragen.</p>
+    <div class="nw-grid">${['ab','bb','bc'].filter(k=>EINHEITEN[curThema]&&EINHEITEN[curThema][k]).map(k=>`<button class="nw-k ${k}${k===curNiv?' sel':''}" onclick="waehleNiv('${k}')">
+      <span class="nw-lv">${NIV[k].label}</span><span class="nw-t">${(EINHEITEN[curThema][k].nivText||'')}</span><span class="nw-go">${k===curNiv?'✓ gewählt – weiter':'Los ›'}</span></button>`).join('')}</div></div>`); }
+
   // Blöcke: Regel → Übung → Sprechen
   T.bloecke.forEach((b,bi)=>{
     SL.push(()=>`<div class="slide g-regel">
@@ -5883,7 +7029,7 @@ if(T.bloecke){
         <div class="g-q">${it.s.replace('___','<span class="g-luecke">___</span>')}</div>
         <div class="g-opts">${it.o.map((o,oi)=>`<button class="opt" onclick="gPruef(${bi},${ii},${oi},this)">${o}</button>`).join('')}</div>
         <div class="g-warum"></div></div></div>`).join('')}</div></div>`); }
-    anwEinzel(b.sprechen.fragen.map(f=>({f:f.f,bsp:f.a,folge:f.folge,achtung:f.achtung,bild:f.bild})),'Fragt euch gegenseitig · '+b.titel.split(':')[0]);
+    anwEinzel(b.sprechen.fragen.map(f=>({f:f.f,bsp:f.a,folge:f.folge,achtung:f.achtung,bild:f.bild})),'Fragt euch gegenseitig · Regel '+(bi+1));
   });
 
   // Spiel: Wer oder was ist das?
@@ -6187,7 +7333,7 @@ const THEMEN=[
 ];
 const fertig=(id,k)=>!!(EINHEITEN[id]&&EINHEITEN[id][k]);
 let curNiv=null;
-function homeNiveau(){
+function homeNiveau(){ if(document.body.classList.contains('direkt')&&curThema){ show(cur); return; }
   document.body.classList.add('home');
   stage.innerHTML=`<div class="slide on">
     <div class="home-head">
@@ -6200,7 +7346,7 @@ function homeNiveau(){
       return `<div class="niv-card ${k}" onclick="homeThemen('${k}')"><div class="top"></div><div class="ring">${n.label.split(' · ')[0]}</div><div class="lab">${n.label}</div><div class="wort">${n.wort}</div><div class="cnt">${c} ${c===1?'Thema':'Themen'}</div></div>`;}).join('')}</div>
   </div>`;
 }
-function homeThemen(k){
+function homeThemen(k){ if(document.body.classList.contains('direkt')&&curThema){ show(cur); return; }
   k=k||curNiv; if(!k) return homeNiveau();
   curNiv=k; document.body.classList.add('home');
   const bereiche=[...new Set(THEMEN.filter(t=>!t.versteckt).map(t=>t.bereich))];
@@ -6229,6 +7375,19 @@ function startUnit(id){
 let cur=0;
 const GROUP={score:0};
 const stage=document.getElementById('stage'),dots=document.getElementById('dots'),counter=document.getElementById('counter');
+/* Julia 01.12.: nichts darf abgeschnitten sein → Folie passt sich automatisch der Höhe an */
+function fitSlide(){ try{ const sl=stage.firstElementChild; if(!sl) return; sl.style.zoom='';
+  const cs=getComputedStyle(stage); const avail=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const h=sl.scrollHeight; if(avail>100&&h>avail+2) sl.style.zoom=Math.max(.6,avail/h).toFixed(3); }catch(e){} }
+function fitBald(){ requestAnimationFrame(fitSlide); setTimeout(fitSlide,120); setTimeout(fitSlide,500);
+  try{ stage.querySelectorAll('img').forEach(im=>{ if(!im.complete) im.addEventListener('load',fitSlide,{once:true}); }); }catch(e){} }
+window.addEventListener('resize',fitBald);
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#stage')) setTimeout(fitSlide,60); },true);
+function waehleNiv(k){ if(!EINHEITEN[curThema]||!EINHEITEN[curThema][k]) return;
+  curNiv=k; T=EINHEITEN[curThema][k]; T.niveau=NIV[k].label;
+  buildSL(); buildDots(); show(Math.min(NW_IDX+1,SL.length-1)); }
+/* „Die Präsi darf nicht verschwinden“: Thema, Niveau und Folie merken → nach Neuladen genau dort weiter */
+function merkStand(){ try{ if(document.body.classList.contains('direkt')&&curThema) sessionStorage.setItem('ew-stand-'+curThema, JSON.stringify({niv:curNiv, cur:cur})); }catch(e){} }
 function buildDots(){dots.innerHTML='';SL.forEach((_,i)=>{const d=document.createElement('div');d.className='dot';d.onclick=()=>show(i);dots.appendChild(d);});}
 // Punkte
 function gPruef(bi,ii,oi,btn){const it=T.bloecke[bi].uebung.items[ii];const box=document.getElementById('g'+bi+'_'+ii);if(!box||box.dataset.f)return;box.dataset.f=1;
@@ -6260,7 +7419,7 @@ function qAns(i){const q=T.quiz[qi];const opts=document.querySelectorAll('#quiz 
   if(q.anschluss){const a=document.createElement('div');a.className='anschluss';a.innerHTML='🗣️ <b>Und du?</b> '+q.anschluss;document.getElementById('qnext').before(a);}
   document.getElementById('qnext').style.display='inline-flex';}
 function qNext(){if(qi<T.quiz.length-1){qi++;renderQuiz();}else{go(1);}}
-function show(i){cur=Math.max(0,Math.min(SL.length-1,i));
+function show(i){cur=Math.max(0,Math.min(SL.length-1,i));try{setTimeout(merkStand,0);setTimeout(fitBald,0);}catch(e){}
   stage.innerHTML=SL[cur]();
   stage.firstElementChild.classList.add('on');
   [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
@@ -6282,7 +7441,10 @@ function ohneEmoji(root){ /* Papier-Look: keine Emojis in Überschriften/Etikett
 function go(d){show(cur+d);}
 addEventListener('keydown',e=>{if(document.body.classList.contains('home'))return;if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')closeGloss();});
 (function(){ try{ const q=new URLSearchParams(location.search); const t=q.get('thema');
-  if(t && EINHEITEN[t]){ document.body.classList.add('direkt'); const n=q.get('niv'); curNiv=(n&&EINHEITEN[t][n])?n:Object.keys(EINHEITEN[t])[0]; startUnit(t); return; } }catch(e){}
+  if(t && EINHEITEN[t]){ document.body.classList.add('direkt'); const n=q.get('niv'); curNiv=(n&&EINHEITEN[t][n])?n:Object.keys(EINHEITEN[t])[0];
+      let st=null; try{ st=JSON.parse(sessionStorage.getItem('ew-stand-'+t)||'null'); }catch(e){}
+      if(st&&st.niv&&EINHEITEN[t][st.niv]) curNiv=st.niv;
+      startUnit(t); if(st&&st.cur>0) show(st.cur); return; } }catch(e){}
   homeNiveau(); })();
 </script>
 </body>
