@@ -1,247 +1,1244 @@
-/* Oskar · Grammatikfokus „Relativsätze“ · A2·B1 · 30.11.2026 (Julia: für 01.12. im neuen Design, Hochformat) */
+/* Oskar · Grammatikfokus „Relativsätze“ · A2·B1 · v2 01.12.2026
+   Julia 08:08: „erstmal eine klare Regel, aber visuell … dann Schritt für Schritt Übungen zu den jeweiligen
+   Regeln und SOFORT Sprechansätze … aufbauend … sich gegenseitig Fragen stellen“ + 90-Sek-Challenge und
+   Dialog Frage-Antwort am Ende. */
 stufe('relativsaetze','ab',{
  "titel": "Relativsätze",
  "emoji": "🔎",
  "bereich": "Grammatikfokus",
  "grammatik": true,
- "dachTitel": "Die Regel in 3 Schritten",
- "simTitel": "Alltags-Simulator",
- "intro": "Personen und Dinge genauer beschreiben: der Mann, der … · die Frau, die … · das Buch, das … Klar erklärt – und dann ganz viel sprechen.",
+ "intro": "Personen, Dinge und Orte genauer beschreiben – Regel für Regel, mit Übung und sofort sprechen.",
  "titelBild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
  "titelZuruf": "Wer ist das?",
- "einstieg": {
+ "start": {
   "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
-  "frage": "Deine Freundin fragt: „Wer ist der Mann auf dem Foto?“ Welche Antwort hilft ihr am meisten?",
-  "o": ["„Ein Mann.“", "„Das ist der Nachbar, der mir immer die Pakete annimmt.“", "„Das ist er.“"],
-  "r": 1,
-  "aufloesung": "Mit einem Relativsatz sagst du genauer, WER gemeint ist: „der Nachbar, der mir immer die Pakete annimmt“. Genau das üben wir heute."
+  "frage": "Zwei Sätze – oder einer?",
+  "s1": "Das ist ein Mann.",
+  "s2": "<b>Er</b> wohnt nebenan.",
+  "neu": [
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ]
+  ],
+  "aufloesung": "Aus zwei Sätzen wird ein Satz. „Er“ wird zu „der“, und das Verb „wohnt“ rutscht ans Ende. So beschreibt man genauer, WER gemeint ist – das ist ein Relativsatz."
  },
- "glossar": {
-  "Relativsatz": {"t": "Ein Nebensatz, der ein Nomen genauer beschreibt. Er steht direkt nach dem Nomen, mit Komma.",
-   "bsp": "Das ist die Kollegin, die sehr gut Spanisch spricht.",
-   "zeiten": ["Das ist der Kurs, der mir hilft.", "Das ist der Kurs, der mir geholfen hat.", "Das war der Kurs, der mir half."],
-   "ugs": ["Der Typ, der immer zu spät kommt …"], "merk": "Relativsatz = ein Steckbrief für das Nomen davor."},
-  "Relativpronomen": {"t": "Das kleine Wort am Anfang vom Relativsatz: der, die, das, den, dem, denen … Es zeigt zurück auf das Nomen.",
-   "bsp": "der Film, den ich gesehen habe",
-   "zeiten": ["der Film, den ich sehe", "der Film, den ich gesehen habe", "der Film, den ich sah"],
-   "ugs": ["Im Alltag hört man oft nur: „der, wo …“ – das ist aber kein Standarddeutsch!"], "merk": "Es sieht fast aus wie der Artikel – nur im Dativ Plural heißt es „denen“."},
-  "Verb ans Ende": {"t": "Im Relativsatz steht das konjugierte Verb ganz am Ende.",
-   "bsp": "Das ist das Café, in dem ich jeden Morgen frühstücke.",
-   "zeiten": ["…, das ich jeden Tag besuche.", "…, das ich oft besucht habe.", "…, das ich oft besuchte."],
-   "ugs": [], "merk": "Komma auf – Verb ans Ende – Komma zu."},
-  "Akkusativ": {"t": "Der Fall für das direkte Objekt: Wen oder was? Im Relativsatz ändert sich nur maskulin: der → den.",
-   "bsp": "Der Kuchen, den du gebacken hast, ist super.",
-   "zeiten": ["…, den du backst.", "…, den du gebacken hast.", "…, den du gestern backtest."],
-   "ugs": [], "merk": "Nur der Mann macht Ärger: der → den. Die, das und Plural bleiben gleich."},
-  "Dativ": {"t": "Der Fall nach Verben wie helfen, danken, gehören, gefallen – und nach mit, bei, von, zu …",
-   "bsp": "Die Leute, denen ich geholfen habe, waren sehr dankbar.",
-   "zeiten": ["…, denen ich helfe.", "…, denen ich geholfen habe.", "…, denen ich half."],
-   "ugs": [], "merk": "Dativ: dem – der – dem – denen. Plural hat ein Extra-„en“: denen."}
- },
- "dach": [
-  "<b>Schritt 1:</b> Ein <g>Relativsatz</g> beschreibt ein Nomen genauer. Er steht direkt dahinter, mit Komma, und das Verb geht ans Ende: „Das ist der Mann, der nebenan <b>wohnt</b>.“ (<g>Verb ans Ende</g>)",
-  "<b>Schritt 2:</b> Das <g>Relativpronomen</g> nimmt Genus und Zahl vom Nomen: der Mann → <b>der</b> · die Frau → <b>die</b> · das Kind → <b>das</b> · die Leute → <b>die</b>.",
-  "<b>Schritt 3:</b> Den Fall bestimmt der Relativsatz selbst. Wer macht etwas? → Nominativ (der/die/das). Wen? → <g>Akkusativ</g> (<b>den</b>/die/das). Wem? oder mit, bei, von … → <g>Dativ</g> (<b>dem</b>/<b>der</b>/<b>dem</b>/<b>denen</b>).",
-  "<b>Nominativ:</b> der Mann, <b>der</b> nebenan wohnt · die Frau, <b>die</b> singt · das Kind, <b>das</b> spielt · die Leute, <b>die</b> lachen",
-  "<b>Akkusativ:</b> der Film, <b>den</b> ich gesehen habe · die Serie, <b>die</b> ich mag · das Buch, <b>das</b> ich lese",
-  "<b>Dativ:</b> der Freund, <b>dem</b> ich helfe · die Kollegin, <b>der</b> ich danke · die Leute, <b>denen</b> ich vertraue · das Café, <b>in dem</b> ich arbeite"
- ],
- "redemittel": [
-  {"funktion": "Personen beschreiben", "farbe": "gold", "items": [
-   {"s": "Das ist <m>der Mann, der</m> nebenan wohnt.", "bsp": "Das ist der Mann, der nebenan wohnt – er ist super nett.",
-    "erkl": "Nominativ: Der Mann macht etwas (er wohnt). Deshalb „der“.",
-    "var": ["Das ist die Frau, die nebenan wohnt.", "Das sind die Leute, die nebenan wohnen."],
-    "ugs": ["Kennst du den, der immer joggt?"],
-    "merk": "Wer macht etwas? → der / die / das – wie der Artikel."},
-   {"s": "Das ist <m>die Kollegin, die</m> ich am liebsten mag.", "bsp": "Das ist die Kollegin, die ich am liebsten mag – wir lachen viel.",
-    "erkl": "Akkusativ feminin: Die Form bleibt „die“.",
-    "var": ["Das ist der Kollege, den ich am liebsten mag.", "Das sind die Kollegen, die ich mag."],
-    "ugs": ["Die mag ich echt gern!"],
-    "merk": "Nur maskulin ändert sich im Akkusativ: den."},
-   {"s": "Das ist <m>der Freund, dem</m> ich alles erzähle.", "bsp": "Das ist der Freund, dem ich alles erzähle – seit der Schule.",
-    "erkl": "Dativ: Ich erzähle WEM etwas? → dem Freund → „dem“.",
-    "var": ["Das ist die Freundin, der ich alles erzähle.", "Das sind die Freunde, denen ich alles erzähle."],
-    "ugs": ["Dem erzähl ich echt alles."],
-    "merk": "Wem? → dem / der / dem / denen."}
-  ]},
-  {"funktion": "Dinge und Orte beschreiben", "farbe": "tuerkis", "items": [
-   {"s": "<m>Der Film, den</m> ich gestern gesehen habe, war super.", "bsp": "Der Film, den ich gestern gesehen habe, war super – den musst du sehen!",
-    "erkl": "Akkusativ maskulin: Ich habe den Film gesehen → „den“.",
-    "var": ["Die Serie, die ich gerade schaue, …", "Das Buch, das ich lese, …"],
-    "ugs": ["Den Film, den ich geguckt hab – Wahnsinn!"],
-    "merk": "Der Relativsatz kann auch in der Mitte stehen: Komma auf, Komma zu."},
-   {"s": "Das ist <m>das Café, in dem</m> ich jeden Morgen frühstücke.", "bsp": "Das ist das Café, in dem ich jeden Morgen frühstücke – der Kaffee ist super.",
-    "erkl": "Mit Präposition: Die Präposition steht vorne, dann das Relativpronomen im richtigen Fall.",
-    "var": ["Das ist die Stadt, in der ich wohne.", "Das ist der Park, in dem ich jogge."],
-    "ugs": ["Das Café, wo ich immer frühstücke – das ist Alltagssprache, besser: in dem."],
-    "merk": "Präposition zuerst – wie ein Türsteher vor dem Pronomen."},
-   {"s": "Ich suche <m>etwas, das</m> nicht so teuer ist.", "bsp": "Ich suche eine Wohnung, die nicht so teuer ist und die nah an der Arbeit liegt.",
-    "erkl": "So sagst du, was du suchst oder brauchst.",
-    "var": ["Ich brauche einen Job, der mir Spaß macht.", "Ich wünsche mir eine Wohnung, die hell ist."],
-    "ugs": ["Was Günstiges, das trotzdem gut ist."],
-    "merk": "Wünsche + Relativsatz = genau sagen, was du willst."}
-  ]},
-  {"funktion": "Nachfragen und erklären", "farbe": "lila", "items": [
-   {"s": "<m>Welchen meinst du?</m> – Den, der …", "bsp": "„Welchen Mann meinst du?“ – „Den, der dort an der Ecke steht.“",
-    "erkl": "Wenn nicht klar ist, wer gemeint ist: kurz nachfragen und mit Relativsatz antworten.",
-    "var": ["Welche meinst du? – Die, die …", "Welches meinst du? – Das, das …"],
-    "ugs": ["Wen jetzt? – Den da, der …"],
-    "merk": "Frage mit welch- → Antwort mit der/die/das + Relativsatz."},
-   {"s": "Wie heißt <m>das Ding, mit dem</m> man …?", "bsp": "Wie heißt das Ding, mit dem man Knoblauch zerdrückt? – Eine Knoblauchpresse!",
-    "erkl": "Du kennst ein Wort nicht? Beschreibe es mit einem Relativsatz.",
-    "var": ["Wie heißt die Person, die …?", "Wie heißt der Ort, an dem …?"],
-    "ugs": ["Das Teil, mit dem man …"],
-    "merk": "Wort vergessen? Kein Problem – beschreib es einfach!"},
-   {"s": "Das ist <m>genau das, was</m> ich brauche.", "bsp": "Ein ruhiges Wochenende – das ist genau das, was ich brauche.",
-    "erkl": "Nach das, alles, etwas, nichts steht „was“.",
-    "var": ["Alles, was du sagst, stimmt.", "Es gibt nichts, was ich lieber mache."],
-    "ugs": ["Genau das, was ich wollte!"],
-    "merk": "alles, etwas, nichts, das → was."}
-  ]}
- ],
- "dialog": {
-  "situation": "Lena zeigt ihrer Kollegin Sara Fotos von ihrer Geburtstagsfeier.",
-  "zeilen": [
-   {"wer": "A", "t": "Wer ist denn der Mann mit der Gitarre?"},
-   {"wer": "B", "t": "Das ist <m>der Nachbar, der</m> immer so schön singt."},
-   {"wer": "A", "t": "Und die Frau neben ihm?"},
-   {"wer": "B", "t": "Das ist <m>die Freundin, die</m> ich im Deutschkurs kennengelernt habe."},
-   {"wer": "A", "t": "Und der Kuchen? Der sieht toll aus!"},
-   {"wer": "B", "t": "<m>Der Kuchen, den</m> du da siehst, ist von meiner Oma."},
-   {"wer": "A", "t": "Und wo habt ihr gefeiert?"},
-   {"wer": "B", "t": "In <m>dem Café, in dem</m> wir uns zum ersten Mal getroffen haben!"}
+ "wozu": {
+  "titel": "Wo benutzt man Relativsätze?",
+  "karten": [
+   {
+    "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp",
+    "t": "Personen vorstellen",
+    "bsp": "Das ist meine Kollegin, <b>die</b> aus Spanien kommt."
+   },
+   {
+    "bild": "bilder/thema/wohnen.jpg",
+    "t": "Dinge und Orte genau beschreiben",
+    "bsp": "Ich suche eine Wohnung, <b>die</b> einen Balkon hat."
+   },
+   {
+    "bild": "bilder/thema/einkaufen.jpg",
+    "t": "Wort vergessen? Umschreiben!",
+    "bsp": "Ich suche das Ding, <b>mit dem</b> man Dosen öffnet."
+   }
   ]
  },
- "wassagen": [
-  {"bild": "bilder/landeskunde/puenktlich-sim-cafe.webp", "situation": "Im Café: Du willst den Kellner auf einen Tisch hinweisen. Was sagst du?", "o": ["„Der Tisch, der am Fenster steht, ist noch frei?“", "„Der Tisch, den am Fenster steht, ist noch frei?“", "„Der Tisch, dem am Fenster steht, ist noch frei?“"], "r": 0, "warum": "Der Tisch steht – er macht etwas selbst. Also Nominativ: „der“."},
-  {"bild": "bilder/thema/wohnen.jpg", "situation": "Du erzählst von deiner neuen Wohnung. Welcher Satz ist richtig?", "o": ["„Die Wohnung, die ich gefunden habe, ist hell.“", "„Die Wohnung, der ich gefunden habe, ist hell.“", "„Die Wohnung, den ich gefunden habe, ist hell.“"], "r": 0, "warum": "Ich habe die Wohnung gefunden → Akkusativ feminin → „die“ bleibt „die“."},
-  {"bild": "bilder/landeskunde/dialekte-rp-nachbar.webp", "situation": "Du bedankst dich bei einem Nachbarn. Wie geht es weiter? „Sie sind der Nachbar, … ich so viel verdanke.“", "o": ["„der“", "„den“", "„dem“"], "r": 2, "warum": "verdanken + Dativ: Ich verdanke WEM etwas? → dem Nachbarn → „dem“."},
-  {"bild": "bilder/landeskunde/puenktlich-rp-freunde.webp", "situation": "Du stellst Freunde vor: „Das sind die Leute, … ich beim Umzug geholfen habe.“", "o": ["„die“", "„denen“", "„deren“"], "r": 1, "warum": "helfen + Dativ, Plural → „denen“. Das Extra-„en“ nicht vergessen!"},
-  {"bild": "bilder/thema/einkaufen.jpg", "situation": "Im Laden: Du weißt das Wort nicht. Was sagst du?", "o": ["„Ich suche das Ding, mit dem man Dosen aufmacht.“", "„Ich suche das Ding, mit das man Dosen aufmacht.“", "„Ich suche das Ding, man Dosen aufmacht.“"], "r": 0, "warum": "„mit“ braucht Dativ: mit dem. (Das Wort heißt übrigens: Dosenöffner!)"}
+ "bloecke": [
+  {
+   "titel": "Der Bauplan",
+   "kurz": "Ein Relativsatz beschreibt ein Nomen genauer. Er steht <b>direkt hinter dem Nomen</b>, beginnt mit <b>Komma + der/die/das</b> – und das <b>Verb steht am Ende</b>.",
+   "bau": {
+    "s1": "Ich habe eine Freundin.",
+    "s2": "<b>Sie</b> kocht sehr gut.",
+    "neu": [
+     "Ich habe",
+     [
+      "eine Freundin",
+      "nomen"
+     ],
+     [
+      ",",
+      "komma"
+     ],
+     [
+      "die",
+      "pron"
+     ],
+     "sehr gut",
+     [
+      "kocht",
+      "verb"
+     ]
+    ]
+   },
+   "merk": "Komma auf – der/die/das – Verb ans Ende!",
+   "uebung": {
+    "titel": "Macht aus zwei Sätzen einen",
+    "hinweis": "Welcher Satz ist richtig gebaut? Lest laut, dann tippt.",
+    "items": [
+     {
+      "s": "Das ist der Bus. Er fährt zum Bahnhof. → Das ist der Bus, ___",
+      "o": [
+       "der zum Bahnhof fährt.",
+       "der fährt zum Bahnhof.",
+       "fährt der zum Bahnhof."
+      ],
+      "r": 0,
+      "w": "Das Verb „fährt“ steht ganz am Ende.",
+      "bild": "bilder/landeskunde/puenktlich-sim-bus.webp"
+     },
+     {
+      "s": "Ich kenne eine Frau. Sie spricht fünf Sprachen. → Ich kenne eine Frau, ___",
+      "o": [
+       "die spricht fünf Sprachen.",
+       "die fünf Sprachen spricht.",
+       "sie fünf Sprachen spricht."
+      ],
+      "r": 1,
+      "w": "„sie“ wird zu „die“ – und „spricht“ geht ans Ende.",
+      "bild": "bilder/landeskunde/puenktlich-rp-uni.webp"
+     },
+     {
+      "s": "Das ist ein Café. Es hat bis Mitternacht offen. → Das ist ein Café, ___",
+      "o": [
+       "das bis Mitternacht offen hat.",
+       "es bis Mitternacht offen hat.",
+       "das hat bis Mitternacht offen."
+      ],
+      "r": 0,
+      "w": "„es“ → „das“, Verb „hat“ ans Ende.",
+      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
+     },
+     {
+      "s": "Ich habe einen Nachbarn. Er hat drei Hunde. → Ich habe einen Nachbarn, ___",
+      "o": [
+       "der drei Hunde hat.",
+       "der hat drei Hunde.",
+       "er drei Hunde hat."
+      ],
+      "r": 0,
+      "w": "„er“ → „der“, und „hat“ geht ans Ende.",
+      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
+     },
+     {
+      "s": "Das ist die Bäckerei. Sie öffnet um 6 Uhr. → Das ist die Bäckerei, ___",
+      "o": [
+       "sie um 6 Uhr öffnet.",
+       "die öffnet um 6 Uhr.",
+       "die um 6 Uhr öffnet."
+      ],
+      "r": 2,
+      "w": "„sie“ → „die“, Verb „öffnet“ ans Ende.",
+      "bild": "bilder/landeskunde/dialekte-rp-baecker.webp"
+     },
+     {
+      "s": "Wo ist das Buch? Es lag auf dem Tisch. → Wo ist das Buch, ___",
+      "o": [
+       "das lag auf dem Tisch?",
+       "das auf dem Tisch lag?",
+       "es auf dem Tisch lag?"
+      ],
+      "r": 1,
+      "w": "Auch in der Vergangenheit: Verb ans Ende – „lag“.",
+      "bild": "bilder/thema/wohnen.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Wer ist das?",
+    "fragen": [
+     {
+      "f": "Wer ist eine Person in deinem Leben, die immer gute Laune hat?",
+      "a": "Das ist meine Schwester, <m>die</m> immer <m>lacht</m>.",
+      "folge": [
+       "Was macht sie, wenn sie gute Laune hat?",
+       "Seit wann kennst du sie?"
+      ],
+      "achtung": "Komma + die – und das Verb ganz ans Ende: „…, die immer <m>lacht</m>.“",
+      "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
+     },
+     {
+      "f": "Wer ist ein Mensch, der dir in Deutschland geholfen hat?",
+      "a": "Das ist mein Nachbar, <m>der</m> mir bei den Formularen <m>geholfen hat</m>.",
+      "folge": [
+       "Wie habt ihr euch kennengelernt?",
+       "Wie hast du dich bedankt?"
+      ],
+      "achtung": "Perfekt: beide Verbteile ans Ende – „<m>geholfen hat</m>“.",
+      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
+     },
+     {
+      "f": "Hast du eine Freundin oder einen Freund, die/der sehr gut kocht?",
+      "a": "Ja, ich habe eine Freundin, <m>die</m> super Pasta <m>kocht</m>.",
+      "folge": [
+       "Was ist ihr bestes Gericht?",
+       "Kochst du auch gern?"
+      ],
+      "achtung": "eine Freundin → <m>die</m> · ein Freund → <m>der</m>",
+      "bild": "bilder/thema/essen.jpg"
+     },
+     {
+      "f": "Wer ist eine Person, die du jeden Tag siehst?",
+      "a": "Das ist die Verkäuferin, <m>die</m> mir jeden Morgen den Kaffee <m>macht</m>.",
+      "folge": [
+       "Was sagt ihr euch?",
+       "Kennst du ihren Namen?"
+      ],
+      "achtung": "Person + <m>der/die</m> – Verb ans Ende.",
+      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
+     }
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+     "satz": [
+      "Das ist",
+      [
+       "der Nachbar",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "der",
+       "pron"
+      ],
+      "immer meine Pakete",
+      [
+       "annimmt",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-bus.webp",
+     "satz": [
+      "Das ist",
+      [
+       "der Bus",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "der",
+       "pron"
+      ],
+      "zum Bahnhof",
+      [
+       "fährt",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp",
+     "satz": [
+      "Wir gehen in",
+      [
+       "ein Café",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "das",
+       "pron"
+      ],
+      "bis Mitternacht offen",
+      [
+       "hat",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Nominativ: der · die · das · die",
+   "kurz": "Wer macht etwas? Dann ist das Relativpronomen <b>genau wie der Artikel</b>. Es nimmt Genus und Zahl vom Nomen.",
+   "tabelle": {
+    "kopf": [
+     "Nomen",
+     "Relativpronomen",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "der Mann (m)",
+      "der",
+      "der Mann, <b>der</b> nebenan wohnt"
+     ],
+     [
+      "die Frau (f)",
+      "die",
+      "die Frau, <b>die</b> singt"
+     ],
+     [
+      "das Kind (n)",
+      "das",
+      "das Kind, <b>das</b> spielt"
+     ],
+     [
+      "die Leute (Pl.)",
+      "die",
+      "die Leute, <b>die</b> lachen"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "merk": "Nominativ = Artikel. Ganz einfach!",
+   "uebung": {
+    "titel": "der, die oder das?",
+    "items": [
+     {
+      "s": "Das ist das Restaurant, ___ die beste Pizza macht.",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 2,
+      "w": "das Restaurant → das.",
+      "bild": "bilder/thema/essen.jpg"
+     },
+     {
+      "s": "Ich habe einen Kollegen, ___ immer zu spät kommt.",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 0,
+      "w": "der Kollege → der.",
+      "bild": "bilder/landeskunde/puenktlich-sim-kollege.webp"
+     },
+     {
+      "s": "Wir haben Nachbarn, ___ sehr laut sind.",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 1,
+      "w": "Plural → die.",
+      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
+     },
+     {
+      "s": "Kennst du die Frau, ___ dort am Fenster sitzt?",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 1,
+      "w": "die Frau → die.",
+      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
+     },
+     {
+      "s": "Das ist der Zug, ___ nach Berlin fährt.",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 0,
+      "w": "der Zug → der.",
+      "bild": "bilder/landeskunde/puenktlich-sim-bahnsteig.webp"
+     },
+     {
+      "s": "Das ist das Kind, ___ immer lacht.",
+      "o": [
+       "der",
+       "die",
+       "das"
+      ],
+      "r": 2,
+      "w": "das Kind → das.",
+      "bild": "bilder/thema/familie.jpg"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Kennst du jemanden, der …?",
+    "fragen": [
+     {
+      "f": "Kennst du jemanden, der jeden Morgen um 5 Uhr aufsteht?",
+      "a": "Ja, mein Vater ist ein Mensch, <m>der</m> jeden Morgen um 5 Uhr <m>aufsteht</m>.",
+      "folge": [
+       "Warum steht er so früh auf?",
+       "Und wann stehst du auf?"
+      ],
+      "achtung": "Trennbare Verben stehen im Relativsatz zusammen am Ende: <m>aufsteht</m>.",
+      "bild": "bilder/landeskunde/dialekte-rp-baecker.webp"
+     },
+     {
+      "f": "Kennst du ein Restaurant, das richtig gutes Essen hat?",
+      "a": "Ja, es gibt ein Restaurant, <m>das</m> die beste Pizza der Stadt <m>macht</m>.",
+      "folge": [
+       "Wo ist das Restaurant?",
+       "Was bestellst du dort immer?"
+      ],
+      "achtung": "das Restaurant → <m>das</m> – genau wie der Artikel.",
+      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
+     },
+     {
+      "f": "Kennst du Leute, die mehr als drei Sprachen sprechen?",
+      "a": "Ja, ich kenne eine Kollegin, <m>die</m> fünf Sprachen <m>spricht</m>.",
+      "folge": [
+       "Welche Sprachen?",
+       "Welche Sprache möchtest du noch lernen?"
+      ],
+      "achtung": "Plural → <m>die</m>: „Leute, die … sprechen“.",
+      "bild": "bilder/landeskunde/puenktlich-rp-uni.webp"
+     },
+     {
+      "f": "Kennst du einen Kurs oder eine Schule, die dir sehr geholfen hat?",
+      "a": "Ja, das ist ein Kurs, <m>der</m> mir sehr <m>geholfen hat</m>.",
+      "folge": [
+       "Was hast du dort gelernt?",
+       "Würdest du ihn weiterempfehlen?"
+      ],
+      "achtung": "der Kurs → <m>der</m> · die Schule → <m>die</m>",
+      "bild": "bilder/landeskunde/dialekte-rp-schule.webp"
+     }
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/landeskunde/dialekte-rp-baecker.webp",
+     "satz": [
+      "Das ist",
+      [
+       "die Bäckerin",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "die",
+       "pron"
+      ],
+      "um 5 Uhr",
+      [
+       "anfängt",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/landeskunde/puenktlich-rp-arzt.webp",
+     "satz": [
+      "Ich suche",
+      [
+       "einen Arzt",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "der",
+       "pron"
+      ],
+      "Englisch",
+      [
+       "spricht",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp",
+     "satz": [
+      "Das sind",
+      [
+       "Freunde",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "die",
+       "pron"
+      ],
+      "immer",
+      [
+       "helfen",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Akkusativ: Nur der Mann ändert sich",
+   "kurz": "Ist das Nomen im Relativsatz das <b>Objekt</b> (Wen? Was?), dann Akkusativ. <b>Nur maskulin ändert sich: der → den.</b> Die, das und Plural bleiben gleich.",
+   "tabelle": {
+    "kopf": [
+     "Nomen",
+     "Relativpronomen",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "der Film (m)",
+      "den",
+      "der Film, <b>den</b> ich gesehen habe"
+     ],
+     [
+      "die Serie (f)",
+      "die",
+      "die Serie, <b>die</b> ich mag"
+     ],
+     [
+      "das Buch (n)",
+      "das",
+      "das Buch, <b>das</b> ich lese"
+     ],
+     [
+      "die Fotos (Pl.)",
+      "die",
+      "die Fotos, <b>die</b> ich gemacht habe"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/thema/essen.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "der Kuchen",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "den",
+       "pron"
+      ],
+      "meine Oma",
+      [
+       "backt",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/medien.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "die Serie",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "die",
+       "pron"
+      ],
+      "ich gerade",
+      [
+       "schaue",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/reisen.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "das Foto",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "das",
+       "pron"
+      ],
+      "ich im Urlaub",
+      [
+       "gemacht habe",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ],
+   "merk": "Ich sehe DEN Film → der Film, DEN ich sehe.",
+   "uebung": {
+    "titel": "der oder den?",
+    "hinweis": "Fragt: Macht das Nomen etwas selbst (der)? Oder macht jemand etwas mit ihm (den)?",
+    "items": [
+     {
+      "s": "Der Mann, ___ ich gestern getroffen habe, ist Lehrer.",
+      "o": [
+       "der",
+       "den"
+      ],
+      "r": 1,
+      "w": "Ich habe den Mann getroffen → den.",
+      "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
+     },
+     {
+      "s": "Der Mann, ___ dort steht, ist Lehrer.",
+      "o": [
+       "der",
+       "den"
+      ],
+      "r": 0,
+      "w": "Der Mann steht → er macht es selbst → der.",
+      "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp"
+     },
+     {
+      "s": "Der Film, ___ du mir empfohlen hast, war toll.",
+      "o": [
+       "der",
+       "den"
+      ],
+      "r": 1,
+      "w": "Du hast den Film empfohlen → den.",
+      "bild": "bilder/thema/medien.jpg"
+     },
+     {
+      "s": "Die Tasche, ___ ich gekauft habe, war teuer.",
+      "o": [
+       "die",
+       "den",
+       "der"
+      ],
+      "r": 0,
+      "w": "die Tasche: Akkusativ feminin bleibt „die“.",
+      "bild": "bilder/thema/einkaufen.jpg"
+     },
+     {
+      "s": "Das ist die Stadt, ___ ich am meisten liebe.",
+      "o": [
+       "die",
+       "den",
+       "der"
+      ],
+      "r": 0,
+      "w": "die Stadt: Akkusativ feminin bleibt „die“.",
+      "bild": "bilder/thema/stadt.jpg"
+     },
+     {
+      "s": "Der Arzt, ___ ich morgen besuche, ist sehr nett.",
+      "o": [
+       "der",
+       "den",
+       "dem"
+      ],
+      "r": 1,
+      "w": "Ich besuche den Arzt → den.",
+      "bild": "bilder/landeskunde/puenktlich-rp-arzt.webp"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Was ist ein …, den du …?",
+    "fragen": [
+     {
+      "f": "Was ist ein Film, den du nie vergisst?",
+      "a": "Das ist ein Film, <m>den</m> ich als Kind zehnmal <m>gesehen habe</m>.",
+      "folge": [
+       "Worum geht es in dem Film?",
+       "Mit wem hast du ihn gesehen?"
+      ],
+      "achtung": "der Film → <m>den</m>, weil ich den Film sehe (Akkusativ).",
+      "bild": "bilder/thema/medien.jpg"
+     },
+     {
+      "f": "Was ist ein Essen, das du jede Woche kochst?",
+      "a": "Das ist eine Suppe, <m>die</m> ich jeden Sonntag <m>koche</m>.",
+      "folge": [
+       "Von wem hast du das Rezept?",
+       "Was gehört hinein?"
+      ],
+      "achtung": "die Suppe, das Essen: Im Akkusativ ändert sich nur der → <m>den</m>.",
+      "bild": "bilder/thema/essen.jpg"
+     },
+     {
+      "f": "Wer ist ein Mensch, den du sehr bewunderst?",
+      "a": "Das ist mein Opa, <m>den</m> ich sehr <m>bewundere</m>.",
+      "folge": [
+       "Warum bewunderst du ihn/sie?",
+       "Was hast du von ihm/ihr gelernt?"
+      ],
+      "achtung": "Mann → <m>den</m>, Frau → <m>die</m>: „meine Oma, die ich bewundere“.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "f": "Was ist eine Stadt, die du unbedingt sehen möchtest?",
+      "a": "Das ist Wien – eine Stadt, <m>die</m> ich unbedingt <m>sehen möchte</m>.",
+      "folge": [
+       "Warum gerade diese Stadt?",
+       "Mit wem möchtest du hinfahren?"
+      ],
+      "achtung": "Modalverb ganz am Ende: „sehen <m>möchte</m>“.",
+      "bild": "bilder/thema/reisen.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "titel": "Dativ & mit Präposition",
+   "kurz": "Nach Verben wie <b>helfen, danken, gehören, gefallen</b> und nach <b>mit, bei, von, zu, in …</b> kommt der Dativ: <b>dem · der · dem · denen</b>. Die Präposition steht <b>vorne</b>.",
+   "tabelle": {
+    "kopf": [
+     "Nomen",
+     "Dativ",
+     "Beispiel"
+    ],
+    "zeilen": [
+     [
+      "der Freund (m)",
+      "dem",
+      "der Freund, <b>dem</b> ich helfe"
+     ],
+     [
+      "die Kollegin (f)",
+      "der",
+      "die Kollegin, <b>mit der</b> ich arbeite"
+     ],
+     [
+      "das Café (n)",
+      "dem",
+      "das Café, <b>in dem</b> ich frühstücke"
+     ],
+     [
+      "die Leute (Pl.)",
+      "denen",
+      "die Leute, <b>denen</b> ich danke"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "merk": "Plural hat ein Extra-„en“: denen!",
+   "uebung": {
+    "titel": "dem, der oder denen?",
+    "items": [
+     {
+      "s": "Das ist die Freundin, mit ___ ich jeden Tag Deutsch spreche.",
+      "o": [
+       "dem",
+       "der",
+       "denen"
+      ],
+      "r": 1,
+      "w": "mit + Dativ, feminin → mit der.",
+      "bild": "bilder/landeskunde/puenktlich-rp-uni.webp"
+     },
+     {
+      "s": "Das sind die Kinder, ___ der Ball gehört.",
+      "o": [
+       "dem",
+       "der",
+       "denen"
+      ],
+      "r": 2,
+      "w": "gehören + Dativ, Plural → denen.",
+      "bild": "bilder/thema/familie.jpg"
+     },
+     {
+      "s": "Das ist der Park, in ___ ich jogge.",
+      "o": [
+       "dem",
+       "der",
+       "denen"
+      ],
+      "r": 0,
+      "w": "in + Dativ, maskulin → in dem.",
+      "bild": "bilder/thema/natur.jpg"
+     },
+     {
+      "s": "Das ist der Kollege, ___ ich jeden Tag helfe.",
+      "o": [
+       "dem",
+       "den",
+       "denen"
+      ],
+      "r": 0,
+      "w": "helfen + Dativ, maskulin → dem.",
+      "bild": "bilder/landeskunde/puenktlich-sim-kollege.webp"
+     },
+     {
+      "s": "Das ist die Lehrerin, ___ ich viel verdanke.",
+      "o": [
+       "dem",
+       "der",
+       "denen"
+      ],
+      "r": 1,
+      "w": "verdanken + Dativ, feminin → der.",
+      "bild": "bilder/landeskunde/dialekte-rp-schule.webp"
+     },
+     {
+      "s": "Das ist das Café, in ___ wir uns getroffen haben.",
+      "o": [
+       "dem",
+       "der",
+       "denen"
+      ],
+      "r": 0,
+      "w": "in + Dativ, neutral → in dem.",
+      "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp"
+     }
+    ]
+   },
+   "sprechen": {
+    "titel": "Ein Ort, an dem … · Eine Person, der …",
+    "fragen": [
+     {
+      "f": "Was ist ein Ort, an dem du dich richtig wohlfühlst?",
+      "a": "Das ist ein kleiner Park, <m>in dem</m> ich jeden Sonntag <m>spazieren gehe</m>.",
+      "folge": [
+       "Was machst du dort?",
+       "Mit wem gehst du dorthin?"
+      ],
+      "achtung": "Präposition zuerst: <m>in dem</m> / <m>an dem</m>.",
+      "bild": "bilder/thema/natur.jpg"
+     },
+     {
+      "f": "Wer ist eine Person, der du viel verdankst?",
+      "a": "Das ist meine Lehrerin, <m>der</m> ich mein gutes Deutsch <m>verdanke</m>.",
+      "folge": [
+       "Was hat sie für dich getan?",
+       "Hast du ihr schon einmal Danke gesagt?"
+      ],
+      "achtung": "verdanken + Dativ: Frau → <m>der</m>, Mann → <m>dem</m>.",
+      "bild": "bilder/landeskunde/dialekte-rp-schule.webp"
+     },
+     {
+      "f": "Wer sind die Leute, mit denen du am meisten lachst?",
+      "a": "Das sind meine Freunde, <m>mit denen</m> ich jedes Wochenende <m>grille</m>.",
+      "folge": [
+       "Worüber lacht ihr?",
+       "Was macht ihr zusammen?"
+      ],
+      "achtung": "Plural Dativ: <m>denen</m> – mit Extra-„en“.",
+      "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp"
+     },
+     {
+      "f": "Was ist ein Ort, an dem du gern arbeiten würdest?",
+      "a": "Das ist ein Krankenhaus, <m>in dem</m> ich als Pflegerin <m>arbeiten möchte</m>.",
+      "folge": [
+       "Warum dort?",
+       "Was brauchst du dafür?"
+      ],
+      "achtung": "Präposition zuerst: <m>bei dem</m> / <m>in dem</m>.",
+      "bild": "bilder/thema/buero.jpg"
+     }
+    ]
+   },
+   "beispiele": [
+    {
+     "bild": "bilder/landeskunde/puenktlich-sim-kollege.webp",
+     "satz": [
+      "Das ist",
+      [
+       "der Kollege",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "dem",
+       "pron"
+      ],
+      "ich oft",
+      [
+       "helfe",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/stadt.jpg",
+     "satz": [
+      "Das ist",
+      [
+       "die Stadt",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "in der",
+       "pron"
+      ],
+      "ich",
+      [
+       "wohne",
+       "verb"
+      ],
+      "."
+     ]
+    },
+    {
+     "bild": "bilder/thema/familie.jpg",
+     "satz": [
+      "Das sind",
+      [
+       "die Leute",
+       "nomen"
+      ],
+      [
+       ",",
+       "komma"
+      ],
+      [
+       "mit denen",
+       "pron"
+      ],
+      "ich Weihnachten",
+      [
+       "feiere",
+       "verb"
+      ],
+      "."
+     ]
+    }
+   ]
+  }
  ],
- "puzzle": [
-  ["Das ist der Mann,", "der nebenan wohnt."],
-  ["Der Film, den ich gesehen habe,", "war richtig spannend."],
-  ["Das ist die Kollegin,", "der ich gestern geholfen habe."],
-  ["Das sind die Leute,", "denen das Auto gehört."],
-  ["Das ist das Café,", "in dem wir uns kennengelernt haben."],
-  ["Ein freier Tag ist genau das,", "was ich jetzt brauche."]
- ],
- "luecken": {
-  "zeilen": [
-   {"wer": "A", "t": "Wer ist die Frau, ___ dort so laut lacht?", "loes": "die"},
-   {"wer": "B", "t": "Das ist meine Chefin. Und der Mann, ___ du da siehst, ist ihr Mann.", "loes": "den"},
-   {"wer": "A", "t": "Und die Kinder, ___ der Hund gehört?", "loes": "denen"},
-   {"wer": "B", "t": "Das sind ihre Enkel. Der Hund, ___ so süß ist, heißt Bruno.", "loes": "der"},
-   {"wer": "A", "t": "Und das Restaurant, in ___ ihr heute esst?", "loes": "dem"}
+ "spiel": {
+  "titel": "Wer oder was ist das?",
+  "regel": "Eine Person denkt sich etwas aus und beschreibt es mit <b>3 Relativsätzen</b>. Die anderen raten. Dann ist die nächste Person dran.",
+  "kategorien": [
+   "ein Beruf",
+   "ein Tier",
+   "ein Ding in der Küche",
+   "ein Ort in der Stadt",
+   "eine berühmte Person"
   ],
-  "woerter": ["die", "den", "denen", "der", "dem"]
+  "starter": [
+   "Ich denke an eine Person, die …",
+   "Es ist ein Ding, mit dem man …",
+   "Es ist ein Ort, an dem …"
+  ],
+  "beispiel": "„Es ist ein Ort, an dem man Bücher leiht. Es ist ein Ort, der sehr ruhig ist. Es ist ein Ort, den Studenten oft besuchen.“ – Die Bibliothek!"
  },
- "rollen": [
-  {"titel": "Wer ist wer auf der Party?", "bild": "bilder/landeskunde/puenktlich-rp-freunde.webp",
-   "a": "Du bist neu und kennst niemanden auf der Party. Frag nach den Leuten: Wer ist das? Woher kennt sie/er die anderen?",
-   "b": "Du kennst alle. Beschreibe jede Person mit mindestens einem Relativsatz.",
-   "ziel": "Jede Person bekommt einen Relativsatz – mindestens einmal mit „den“ und einmal mit „dem“.",
-   "hilfe": ["Wer ist der Mann, der …?", "Das ist die Frau, die …", "Das ist der Kollege, den ich …", "Das ist die Freundin, der ich …"],
-   "beispiel": [
-    {"wer": "A", "t": "Wer ist der Mann, der gerade die Musik macht?"},
-    {"wer": "B", "t": "Das ist Tom, den ich aus dem Fußballverein kenne."},
-    {"wer": "A", "t": "Und die Frau mit dem roten Kleid?"},
-    {"wer": "B", "t": "Das ist Mira, der die Wohnung hier gehört!"}
-   ]},
-  {"titel": "Die Wohnungssuche", "bild": "bilder/thema/wohnen.jpg",
-   "a": "Du suchst eine Wohnung. Erkläre dem Makler genau, was du willst – mit Relativsätzen.",
-   "b": "Du bist Makler. Stelle zwei Wohnungen vor und beschreibe sie mit Relativsätzen.",
-   "ziel": "Ihr findet eine Wohnung, die zu A passt.",
-   "hilfe": ["Ich suche eine Wohnung, die …", "Ich brauche ein Zimmer, das …", "Ich habe eine Wohnung, die …", "Das ist ein Haus, in dem …"],
-   "beispiel": [
-    {"wer": "A", "t": "Ich suche eine Wohnung, die hell ist und die einen Balkon hat."},
-    {"wer": "B", "t": "Ich habe eine Wohnung, die im vierten Stock liegt – sehr hell!"},
-    {"wer": "A", "t": "Gibt es einen Aufzug, den ich benutzen kann?"},
-    {"wer": "B", "t": "Leider nicht. Aber ich habe noch ein Haus, in dem es einen Garten gibt."}
-   ]},
-  {"titel": "Wort vergessen!", "bild": "bilder/thema/einkaufen.jpg",
-   "a": "Du bist im Baumarkt und hast drei Wörter vergessen (Schraubenzieher, Leiter, Kleber). Beschreibe die Dinge mit Relativsätzen.",
-   "b": "Du arbeitest im Baumarkt. Rate, was A meint, und frag nach.",
-   "ziel": "B errät alle drei Dinge.",
-   "hilfe": ["Ich suche das Ding, mit dem man …", "Es ist etwas, das …", "Meinen Sie das, was …?", "Ach, Sie meinen …!"],
-   "beispiel": [
-    {"wer": "A", "t": "Ich suche das Ding, mit dem man Schrauben in die Wand dreht."},
-    {"wer": "B", "t": "Ach, Sie meinen einen Schraubenzieher!"},
-    {"wer": "A", "t": "Genau! Und ich brauche etwas, auf das man steigt, um an die Decke zu kommen."},
-    {"wer": "B", "t": "Eine Leiter! Die steht in Gang drei."}
-   ]},
-  {"titel": "Meine Lieblings-Dinge", "bild": "bilder/landeskunde/puenktlich-sim-cafe.webp",
-   "a": "Erzähl von deinem Lieblingsort, deinem Lieblingsessen und einer Person, die dir wichtig ist – immer mit Relativsatz.",
-   "b": "Hör gut zu und frag nach: „Und wie heißt das Café, in dem …?“",
-   "ziel": "Jeder erzählt drei Dinge. Dann tauschen.",
-   "hilfe": ["Mein Lieblingsort ist das Café, in dem …", "Mein Lieblingsessen ist ein Gericht, das …", "Eine Person, der ich viel verdanke, ist …"],
-   "beispiel": [
-    {"wer": "A", "t": "Mein Lieblingsort ist ein kleines Café, in dem es den besten Kuchen gibt."},
-    {"wer": "B", "t": "Und wer ist eine Person, der du viel verdankst?"},
-    {"wer": "A", "t": "Meine Lehrerin, die mir Deutsch beigebracht hat!"}
-   ]}
- ],
- "fragen": [
-  {"q": "Beschreibe eine Person, die dir in Deutschland sehr geholfen hat.", "folge": ["Wie habt ihr euch kennengelernt?", "Was hat sie/er für dich gemacht?"], "antw": ["Das ist meine Nachbarin, die mir am Anfang alles gezeigt hat.", "Das ist ein Kollege, dem ich viel verdanke.", "Das ist eine Freundin, mit der ich jeden Tag Deutsch spreche."]},
-  {"q": "Was ist ein Ort, an dem du dich richtig wohlfühlst?", "folge": ["Was machst du dort?", "Mit wem gehst du dorthin?"], "antw": ["Das ist ein Park, in dem ich jeden Sonntag spazieren gehe.", "Das ist ein Café, das ganz ruhig ist.", "Das ist die Küche, in der meine Mutter kocht."]},
-  {"q": "Was ist etwas, das du unbedingt noch lernen oder machen möchtest?", "folge": ["Warum?", "Was brauchst du dafür?"], "antw": ["Ich möchte einen Job finden, der mir Spaß macht.", "Ich will ein Buch lesen, das komplett auf Deutsch ist.", "Ich möchte etwas machen, was ich noch nie gemacht habe."]}
- ],
- "debatte": {
-  "these": "Ein Freund, dem man alles erzählen kann, ist wichtiger als zehn Freunde, mit denen man feiern geht.",
-  "pro": ["Ein Freund, dem man vertraut, hilft in schweren Zeiten.", "Tiefe Gespräche sind mehr wert als Partys.", "Ein Mensch, der dich wirklich kennt, ist selten."],
-  "contra": ["Viele Freunde, mit denen man Spaß hat, machen das Leben bunt.", "Man braucht Leute, mit denen man verschiedene Dinge erlebt.", "Ein großes Netzwerk hilft auch beim Job."]
+ "dialog": {
+  "situation": "Frage und Antwort zum Thema „Meine Lieblingsmenschen und Lieblingsorte“. Lest zu zweit – danach stellt ihr euch dieselben Fragen.",
+  "zeilen": [
+   {
+    "wer": "A",
+    "t": "Wer ist der Mensch, <m>der</m> dich am besten kennt?"
+   },
+   {
+    "wer": "B",
+    "t": "Das ist meine Schwester, <m>die</m> in Polen wohnt. Wir telefonieren jeden Tag."
+   },
+   {
+    "wer": "A",
+    "t": "Und was ist ein Ort, <m>an dem</m> du gern bist?"
+   },
+   {
+    "wer": "B",
+    "t": "Ein kleines Café, <m>in dem</m> es den besten Kuchen gibt."
+   },
+   {
+    "wer": "A",
+    "t": "Gibt es ein Geschenk, <m>das</m> du nie vergisst?"
+   },
+   {
+    "wer": "B",
+    "t": "Ja! Eine Uhr, <m>die</m> mir mein Opa geschenkt hat."
+   }
+  ]
  },
  "challenge": [
-  {"frage": "Beschreibe deine Familie in 90 Sekunden – jede Person mit einem Relativsatz.", "hilfe": ["der", "die", "den", "dem"]},
-  {"frage": "Beschreibe deine Stadt: Orte, die du magst, und Orte, die du nicht magst.", "hilfe": ["in dem", "in der", "das", "die"]},
-  {"frage": "Beschreibe 3 Dinge, die du jeden Tag benutzt – ohne den Namen zu sagen. Die anderen raten!", "hilfe": ["mit dem man", "das", "was"]}
+  {
+   "frage": "Stell deine Familie vor – jede Person mit einem Relativsatz.",
+   "hilfe": [
+    "der",
+    "die",
+    "den",
+    "mit dem"
+   ]
+  },
+  {
+   "frage": "Beschreibe deine Stadt: Orte, die du liebst, und Orte, die du nicht magst.",
+   "hilfe": [
+    "in dem",
+    "in der",
+    "das",
+    "die"
+   ]
+  },
+  {
+   "frage": "Beschreibe deinen perfekten Job – einen Job, der …",
+   "hilfe": [
+    "der",
+    "bei dem",
+    "in dem",
+    "mit denen"
+   ]
+  }
  ],
  "quiz": [
-  {"q": "Das ist der Kollege, ___ ich jeden Tag helfe.", "o": ["dem", "den", "der"], "r": 0, "anschluss": "Wem hilfst du in deinem Alltag?"},
-  {"q": "Die Serie, ___ ich gerade schaue, ist spannend.", "o": ["die", "der", "denen"], "r": 0, "anschluss": "Welche Serie schaust du gerade – und wie ist sie?"},
-  {"q": "Das sind die Kinder, ___ der Ball gehört.", "o": ["die", "denen", "dem"], "r": 1, "anschluss": "Was gehört dir, das du nie verleihen würdest?"},
-  {"q": "Der Mann, ___ ich gestern getroffen habe, war sehr nett.", "o": ["der", "den", "dem"], "r": 1, "anschluss": "Wen hast du diese Woche Neues getroffen?"},
-  {"q": "Das ist alles, ___ ich weiß.", "o": ["das", "was", "der"], "r": 1, "anschluss": "Was ist etwas, was du über Deutschland erst spät gelernt hast?"}
+  {
+   "q": "Das ist der Kollege, ___ ich jeden Tag helfe.",
+   "o": [
+    "dem",
+    "den",
+    "der"
+   ],
+   "r": 0,
+   "anschluss": "Wem hilfst du im Alltag?"
+  },
+  {
+   "q": "Die Serie, ___ ich gerade schaue, ist spannend.",
+   "o": [
+    "die",
+    "der",
+    "denen"
+   ],
+   "r": 0,
+   "anschluss": "Welche Serie schaust du gerade?"
+  },
+  {
+   "q": "Das sind die Kinder, ___ der Ball gehört.",
+   "o": [
+    "die",
+    "denen",
+    "dem"
+   ],
+   "r": 1,
+   "anschluss": "Was gehört dir, das du nie verleihen würdest?"
+  },
+  {
+   "q": "Der Mann, ___ ich gestern getroffen habe, war sehr nett.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "r": 1,
+   "anschluss": "Wen hast du diese Woche Neues getroffen?"
+  },
+  {
+   "q": "Das ist die Stadt, in ___ ich geboren bin.",
+   "o": [
+    "der",
+    "die",
+    "dem"
+   ],
+   "r": 0,
+   "anschluss": "Erzähl kurz von der Stadt, in der du geboren bist."
+  }
  ],
  "anwenden": {
-  "einstieg": ["Zeigt euch ein Foto auf dem Handy (oder beschreibt eins) und sagt: „Das ist …, der/die/das …“", "Wer ist eine Person in eurem Leben, die immer gute Laune hat?"],
-  "dach": ["Jeder sagt einen Satz mit „der/die/das“ (Nominativ) über jemanden hier in der Gruppe.", "Jetzt Akkusativ: „Das ist ein Film, den ich …“ – jeder einmal!"],
-  "redemittel": ["Jeder wählt einen Satz und erzählt damit etwas Echtes aus seinem Leben.", "Beschreibt ein Ding im Raum, ohne den Namen zu sagen. Die anderen raten!"],
-  "dialog": ["Erzählt von eurem letzten Fest: Wer war da? Beschreibt zwei Personen mit Relativsätzen.", "Spielt den Dialog mit euren eigenen Fotos nach."],
-  "wassagen": ["Welche Lösung war schwer? Erklärt euch gegenseitig, warum.", "Macht selbst eine Frage für die anderen: „Das ist der …, ___ ich …“"],
-  "puzzle": ["Nehmt einen Satzanfang und erfindet ein neues, eigenes Ende."],
-  "luecken": ["Beschreibt Personen aus eurer Familie wie im Dialog."],
-  "quiz": ["Beantwortet die Fragen unter dem Quiz – jeder einmal!", "Welche Form ist für euch am schwierigsten: dem, den oder denen?"],
-  "simulator": ["Welche Szene war am schwierigsten?", "Erzählt: Was ist ein Ort, an dem ihr euch in Deutschland zum ersten Mal wohlgefühlt habt?"]
+  "wozu": [
+   {
+    "f": "Stellt euch gegenseitig eine Person aus eurem Leben vor.",
+    "bsp": "Das ist mein Bruder, <m>der</m> in Kanada <m>wohnt</m>.",
+    "folge": [
+     "Was macht er dort?",
+     "Wie oft seht ihr euch?"
+    ],
+    "achtung": "Komma – der/die – Verb ans Ende."
+   },
+   {
+    "f": "Beschreibt ein Ding auf eurem Tisch, ohne das Wort zu sagen. Die anderen raten.",
+    "bsp": "Es ist ein Ding, <m>mit dem</m> man <m>schreibt</m>. – Ein Kuli!",
+    "folge": [
+     "Welche Farbe hat es?",
+     "Wofür benutzt du es noch?"
+    ],
+    "achtung": "„ein Ding, <m>mit dem</m> man …“ hilft immer, wenn dir ein Wort fehlt."
+   },
+   {
+    "f": "Beschreibt einen Ort in eurer Stadt, den ihr mögt.",
+    "bsp": "Das ist ein Markt, <m>der</m> jeden Samstag <m>stattfindet</m>.",
+    "folge": [
+     "Was kaufst du dort?",
+     "Wann warst du zuletzt da?"
+    ],
+    "achtung": "der Markt → der · die Bibliothek → die · das Café → das"
+   }
+  ],
+  "dialog": [
+   {
+    "f": "Stellt euch gegenseitig die Frage aus dem Dialog: Wer kennt dich am besten?",
+    "bsp": "Das ist meine Mutter, <m>die</m> immer <m>weiß</m>, wie es mir geht.",
+    "folge": [
+     "Wie oft sprecht ihr?",
+     "Was weiß sie über dich, was andere nicht wissen?"
+    ],
+    "achtung": "Verb ans Ende: „…, die immer <m>weiß</m>, …“"
+   },
+   {
+    "f": "Welcher Ort ist dein Lieblingsort?",
+    "bsp": "Ein Strand, <m>an dem</m> ich als Kind jeden Sommer <m>war</m>.",
+    "folge": [
+     "Was hast du dort gemacht?",
+     "Möchtest du wieder hin?"
+    ],
+    "achtung": "Ort + Präposition: <m>an dem</m> / <m>in dem</m>."
+   },
+   {
+    "f": "Welches Geschenk vergisst du nie?",
+    "bsp": "Ein Fahrrad, <m>das</m> mir mein Vater zum Geburtstag <m>geschenkt hat</m>.",
+    "folge": [
+     "Wie alt warst du?",
+     "Hast du es noch?"
+    ],
+    "achtung": "Perfekt: „<m>geschenkt hat</m>“ steht ganz am Ende."
+   }
+  ],
+  "quiz": [
+   {
+    "f": "Macht für jede Form einen eigenen Satz über euer Leben: den – dem – denen.",
+    "bsp": "Der Kurs, <m>den</m> ich besuche … · Der Freund, <m>dem</m> ich helfe … · Die Leute, <m>denen</m> ich danke …",
+    "folge": [
+     "Welche Form ist für dich am schwierigsten?",
+     "Warum?"
+    ],
+    "achtung": "<m>den</m> = Akkusativ m · <m>dem</m> = Dativ m/n · <m>denen</m> = Dativ Plural"
+   },
+   {
+    "f": "Jeder sagt einen Satz: „Heute habe ich gelernt, …“ – mit einem Relativsatz darin.",
+    "bsp": "Heute habe ich eine Regel gelernt, <m>die</m> ich jetzt endlich <m>verstehe</m>.",
+    "folge": [
+     "Was willst du nächste Woche üben?"
+    ],
+    "achtung": "Nicht vergessen: Komma vor dem Relativpronomen."
+   }
+  ]
  },
- "merk": "Relativsatz: Komma – Relativpronomen – Verb ans Ende. Genus vom Nomen, Fall vom Relativsatz. Merke: den (Akk. m), dem (Dat. m/n), der (Dat. f), denen (Dat. Pl.).",
- "tipp": "Du kennst ein Wort nicht? Beschreib es mit einem Relativsatz: „das Ding, mit dem man …“ – so sprichst du einfach weiter!",
- "simulator": {
-  "intro": "Ein ganz normaler Samstag in deiner Stadt. Überall musst du genau beschreiben, was du meinst. Entscheidet zusammen!",
-  "start": "s1",
-  "szenen": {
-   "s1": {"bild": "bilder/landeskunde/dialekte-rp-baecker.webp", "text": "Beim Bäcker. Du willst ein bestimmtes Brot. Was sagst du?", "optionen": [
-    {"t": "„Ich hätte gern das Brot, das ganz oben liegt.“", "folge": "Perfekt! Die Verkäuferin lächelt und packt es ein.", "punkte": 3, "next": "s2"},
-    {"t": "„Ich hätte gern das Brot, dem ganz oben liegt.“", "folge": "Sie versteht dich trotzdem – aber das Brot liegt selbst: das, nicht dem.", "punkte": 1, "next": "s2"},
-    {"t": "„Das da. Nein, das. Nein, DAS!“", "folge": "Nach fünf Minuten Zeigen hast du dein Brot. Ein Relativsatz wäre schneller gewesen!", "punkte": 0, "next": "s2"}]},
-   "s2": {"bild": "bilder/landeskunde/dialekte-rp-nachbar.webp", "text": "Ein Paket ist beim Nachbarn. Du klingelst bei der falschen Tür. Was sagst du?", "optionen": [
-    {"t": "„Entschuldigung, ich suche den Nachbarn, der mein Paket hat.“", "folge": "„Ah, das ist Herr Kaya, der im zweiten Stock wohnt.“ Super!", "punkte": 3, "next": "s3"},
-    {"t": "„Ich suche den Nachbarn, den mein Paket hat.“", "folge": "Fast! Der Nachbar hat das Paket – er macht es selbst: der.", "punkte": 1, "next": "s3"},
-    {"t": "„Paket! Wo?“", "folge": "Die Nachbarin schaut verwirrt und macht die Tür zu.", "punkte": 0, "next": "s3"}]},
-   "s3": {"bild": "bilder/landeskunde/puenktlich-sim-cafe.webp", "text": "Im Café erzählst du deiner Freundin von einem neuen Kollegen. Welcher Satz passt?", "optionen": [
-    {"t": "„Das ist der Kollege, dem ich immer bei Excel helfe.“", "folge": "Richtig: helfen + Dativ → dem. Deine Freundin will mehr hören!", "punkte": 3, "next": "s4"},
-    {"t": "„Das ist der Kollege, den ich immer bei Excel helfe.“", "folge": "helfen braucht Dativ: dem. Aber sie versteht dich.", "punkte": 1, "next": "s4"},
-    {"t": "„Der Kollege. Excel. Ich helfe.“", "folge": "Hm … sie fragt dreimal nach.", "punkte": 0, "next": "s4"}]},
-   "s4": {"bild": "bilder/landeskunde/puenktlich-rp-freunde.webp", "text": "Abends auf einer Party fragt jemand: „Woher kennst du Anna?“", "optionen": [
-    {"t": "„Anna ist die Freundin, mit der ich jeden Tag Deutsch übe.“", "folge": "Toll – und schon habt ihr ein Gesprächsthema!", "punkte": 3, "next": "ende"},
-    {"t": "„Anna ist die Freundin, mit die ich Deutsch übe.“", "folge": "Nach „mit“ kommt Dativ: mit der. Aber das Gespräch läuft!", "punkte": 1, "next": "ende"},
-    {"t": "„Von irgendwo.“", "folge": "Das Gespräch ist schnell vorbei …", "punkte": 0, "next": "ende"}]}
-  },
-  "ende": [
-   {"ab": 10, "text": "Relativsatz-Profis! Ihr beschreibt alles genau – im Alltag ist das Gold wert."},
-   {"ab": 5, "text": "Guter Tag! Schaut euch noch einmal den Dativ an: dem, der, denen."},
-   {"ab": 0, "text": "Ein chaotischer Samstag … Lest die Regel noch einmal – nächstes Mal klappt es!"}
+ "merk": "Relativsatz: Komma – der/die/das – Verb ans Ende. Genus vom Nomen, Fall vom Relativsatz. Akkusativ: nur der → den. Dativ: dem · der · dem · denen, Präposition vorne.",
+ "tipp": "Wort vergessen? Beschreib es: „das Ding, mit dem man …“ – so sprichst du einfach weiter!",
+ "merkVisual": {
+  "titel": "Relativsätze – euer Spickzettel",
+  "bild": "bilder/landeskunde/dialekte-rp-nachbar.webp",
+  "bau": [
+   "Das ist",
+   [
+    "der Mann",
+    "nomen"
+   ],
+   [
+    ",",
+    "komma"
+   ],
+   [
+    "der",
+    "pron"
+   ],
+   "nebenan",
+   [
+    "wohnt",
+    "verb"
+   ],
+   "."
+  ],
+  "spruch": "Komma auf – der/die/das – Verb ans Ende!",
+  "karten": [
+   {
+    "t": "Nominativ · wer?",
+    "formen": "der · die · das · die",
+    "bsp": "der Mann, <b>der</b> nebenan wohnt"
+   },
+   {
+    "t": "Akkusativ · wen?",
+    "formen": "<b>den</b> · die · das · die",
+    "bsp": "der Film, <b>den</b> ich sehe"
+   },
+   {
+    "t": "Dativ · wem? / mit …",
+    "formen": "dem · der · dem · <b>denen</b>",
+    "bsp": "die Stadt, <b>in der</b> ich wohne"
+   }
   ]
  }
 });
