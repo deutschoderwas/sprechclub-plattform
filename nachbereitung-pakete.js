@@ -42,3 +42,72 @@ window.NB_PAKETE.relativsaetze = {
   hausaufgabe: 'Stell drei Menschen, Orte oder Dinge aus deinem Leben vor – jeweils mit einem Relativsatz. Zum Beispiel: „Das ist meine Freundin, mit der ich jeden Sonntag spazieren gehe.“ Nimm es als Audio oder Video auf – oder schreib es.',
   hinweis: 'Achte auf das Komma und darauf, dass das Verb ganz am Ende steht.'
 };
+
+/* ===== Konnektoren (Grammatik-Bibliothek, ab 08.12.2026) =====
+   Stufen = Thema der Woche je Niveau: Grundlagen = A2·B1 Teil 1, Aufbau = B1·B2, Profi = B2·C1 Teil 1.
+   vb = Übungen für die Vorbereitung, ue = Abschlussübungen für die Nachbereitung. */
+window.NB_PAKETE.konnektoren = {
+  titel: 'Konnektoren',
+  regel: 'Konnektoren verbinden Sätze. Prüf immer: Wo steht das Verb? Position 0 (und, aber, denn) → normal · Nebensatz (weil, dass, obwohl, sodass) → am Ende · Adverb vorne (deshalb, trotzdem, folglich) → direkt danach.',
+  regelAlle: [
+    ['Position 0','und · aber · oder · denn','Ich bleibe zu Hause, <b>denn</b> ich <b>bin</b> krank.','Verb normal auf Platz 2'],
+    ['Nebensatz','weil · dass · wenn · obwohl · damit · sodass','Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.','Verb ganz am Ende'],
+    ['Adverb vorne','deshalb · trotzdem · folglich','Ich bin krank, <b>deshalb</b> <b>bleibe</b> ich zu Hause.','Verb direkt danach']
+  ],
+  vocab: [
+    { de:'weil', info:'nennt einen Grund – Verb am Ende', example:'Ich lerne Deutsch, weil ich hier arbeite.' },
+    { de:'denn', info:'nennt einen Grund – normaler Satz danach', example:'Ich gehe früh schlafen, denn ich bin müde.' },
+    { de:'deshalb', info:'zeigt eine Folge – Verb direkt danach', example:'Es regnet, deshalb nehme ich den Bus.' },
+    { de:'trotzdem', info:'unerwarteter Gegensatz – Verb direkt danach', example:'Ich bin müde, trotzdem gehe ich zum Sport.' },
+    { de:'obwohl', info:'unerwarteter Gegensatz – Verb am Ende', example:'Obwohl es kalt ist, gehe ich schwimmen.' },
+    { de:'damit', info:'nennt ein Ziel, anderes Subjekt – Verb am Ende', example:'Ich spreche langsam, damit du mich verstehst.' },
+    { de:'nachdem', info:'zuerst das eine, danach das andere – Verb am Ende', example:'Nachdem wir gegessen haben, gehen wir spazieren.' },
+    { de:'sodass', info:'zeigt eine Folge – Verb am Ende', example:'Der Zug fiel aus, sodass ich zu spät kam.' },
+    { de:'indem', info:'sagt, wie man etwas erreicht – Verb am Ende', example:'Man lernt Wörter, indem man sie oft benutzt.' },
+    { de:'folglich', info:'logische Folge, formell – Verb direkt danach', example:'Er hat nicht bezahlt. Folglich kam eine Mahnung.' }
+  ],
+  stufen: [
+    { id:'g', name:'Grundlagen', klein:'weil · denn · aber',
+      regel:'<b>und, aber, oder, denn</b> stehen auf Position 0 – der Satz geht normal weiter. Nach <b>weil</b> steht das Verb am Ende.',
+      tab:[['','Beispiel'],['denn','Ich bleibe zu Hause, <b>denn</b> ich bin krank.'],['weil','Ich bleibe zu Hause, <b>weil</b> ich krank <b>bin</b>.'],['aber','Ich mag Kaffee, <b>aber</b> ich trinke ihn ohne Zucker.']],
+      vb:[['Ich lerne Deutsch, weil ___',['ich in Wien arbeite.','ich arbeite in Wien.'],0,'weil → Verb ans Ende.'],
+          ['Ich bin müde, denn ___',['ich schlecht geschlafen habe.','ich habe schlecht geschlafen.'],1,'denn → normaler Satz.'],
+          ['Möchtest du Tee ___ Kaffee?',['oder','aber','weil'],0,'Wahl → oder.'],
+          ['Das Hotel ist schön, ___ es ist teuer.',['denn','aber','und'],1,'Gegensatz → aber.']],
+      fr:[['Warum lernst du Deutsch?','Ich lerne Deutsch, weil ich hier arbeite.'],['Was magst du an deiner Stadt – und was nicht?','Ich mag die Parks, aber der Verkehr nervt mich.']],
+      ue:[['Wir bleiben zu Hause, ___ es regnet.',['weil','denn','aber'],0,'Verb „regnet“ am Ende → weil.'],
+          ['Er kommt nicht, ___ er hat keine Zeit.',['weil','denn'],1,'Verb auf Platz 2 → denn.'],
+          ['Ich esse gern Pizza, ___ ich mag keinen Fisch.',['und','aber','denn'],1,'Gegensatz → aber.'],
+          ['Warum lachst du? – ___',['Weil der Film lustig ist.','Denn der Film ist lustig.'],0,'Antwort auf „Warum?“ → Weil …'],
+          ['Sie geht zum Arzt, weil ___',['sie Fieber hat.','sie hat Fieber.'],0,'weil → Verb ans Ende.']] },
+    { id:'a', name:'Aufbau', klein:'obwohl · damit · nachdem',
+      regel:'<b>obwohl</b> (Gegensatz), <b>damit</b> (Ziel), <b>bevor / nachdem / während</b> (Zeit) leiten Nebensätze ein – Verb am Ende. <b>trotzdem</b> steht im Hauptsatz – Verb direkt danach. Gleiches Subjekt → <b>um … zu</b>.',
+      tab:[['','Beispiel'],['obwohl','<b>Obwohl</b> es regnet, gehen wir raus.'],['trotzdem','Es regnet. <b>Trotzdem</b> gehen wir raus.'],['um … zu','Ich lerne, <b>um</b> die Prüfung <b>zu</b> bestehen.'],['damit','Ich spreche langsam, <b>damit</b> du mich verstehst.']],
+      vb:[['___ ich müde bin, gehe ich zum Sport.',['Obwohl','Trotzdem'],0,'Verb „bin“ am Ende → Obwohl.'],
+          ['Er spart Geld, ___ ein Auto zu kaufen.',['um','damit'],0,'gleiches Subjekt + zu → um … zu.'],
+          ['Ich erkläre es dir, ___ du es verstehst.',['um','damit'],1,'anderes Subjekt → damit.'],
+          ['___ ich frühstücke, dusche ich.',['Bevor','Während'],0,'erst duschen, dann frühstücken → Bevor.']],
+      fr:[['Was ist dein Ziel mit Deutsch?','Ich lerne Deutsch, um als Pflegerin zu arbeiten.'],['Was machst du, obwohl du eigentlich keine Lust hast?','Ich gehe joggen, obwohl ich oft müde bin.']],
+      ue:[['Sie kam zur Party, ___ sie krank war.',['obwohl','trotzdem'],0,'Verb am Ende → obwohl.'],
+          ['Es war kalt. ___ sind wir baden gegangen.',['Obwohl','Trotzdem'],1,'Verb direkt danach → Trotzdem.'],
+          ['Wir sprechen leise, ___ die Kinder schlafen können.',['um','damit'],1,'anderes Subjekt → damit.'],
+          ['___ ich koche, höre ich Musik.',['Während','Nachdem'],0,'gleichzeitig → Während.'],
+          ['Nachdem er gegessen ___, ging er spazieren.',['hat','hatte','habe'],1,'Vergangenheit davor → Plusquamperfekt: gegessen hatte.']] },
+    { id:'p', name:'Profi', klein:'sodass · indem · folglich',
+      regel:'Folge: <b>sodass / so … dass</b> (Verb am Ende) oder <b>folglich / daher</b> (Verb direkt danach). Mittel: <b>indem</b> – wie erreicht man etwas?',
+      tab:[['','Beispiel'],['sodass','Der Zug fiel aus, <b>sodass</b> ich zu spät kam.'],['so … dass','Ich war <b>so</b> müde, <b>dass</b> ich einschlief.'],['indem','Man lernt, <b>indem</b> man viel spricht.'],['folglich','Er zahlte nicht. <b>Folglich</b> kam eine Mahnung.']],
+      vb:[['Es war ___ laut, dass ich nichts hörte.',['so','sodass'],0,'so + Adjektiv … dass.'],
+          ['Man spart Geld, ___ man selbst kocht.',['indem','sodass'],0,'Mittel → indem.'],
+          ['Der Laden war zu, ___ wir woanders einkaufen mussten.',['sodass','folglich'],0,'Verb am Ende → sodass.'],
+          ['Die Preise steigen. Folglich ___',['die Leute sparen.','sparen die Leute.'],1,'Folglich + Verb sofort.']],
+      fr:[['Wie lernst du am besten Deutsch?','Ich lerne am besten, indem ich jeden Tag Podcasts höre.'],['Erzähl von einem Tag, an dem etwas schiefging – mit welcher Folge?','Mein Wecker klingelte nicht, sodass ich den Zug verpasste.']],
+      ue:[['Er übte jeden Tag, ___ er die Prüfung bestand.',['sodass','indem'],0,'Folge → sodass.'],
+          ['Sie verbesserte ihr Deutsch, ___ sie Bücher las.',['sodass','indem'],1,'Wie? → indem.'],
+          ['Das ist der Park, ___ wir uns kennengelernt haben.',['indem','in dem'],1,'Ort → in dem.'],
+          ['Der Film war ___ spannend, dass niemand sprach.',['so','sodass'],0,'so + Adjektiv … dass.'],
+          ['Die Firma wächst. ___ stellt sie neue Leute ein.',['Daher','Sodass'],0,'Verb direkt danach → Daher.']] }
+  ],
+  hausaufgabe: 'Erzähl von deiner Woche in 5–6 Sätzen und verbinde sie mit Konnektoren aus deiner Stufe (zum Beispiel weil, deshalb, obwohl, sodass). Nimm es als Audio oder Video auf – oder schreib es.',
+  hinweis: 'Prüf bei jedem Konnektor: Wo steht das Verb?',
+  tipp: 'Bei jedem Konnektor kurz fragen: Wo steht jetzt das Verb? Damit machst du 90 Prozent richtig.'
+};
