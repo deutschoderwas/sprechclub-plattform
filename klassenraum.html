@@ -3003,6 +3003,10 @@
 <script>
 /* 01.12.2026 Julia: Chat + „Amanda fragen" am Desktop in die Kopfzeile (stören die Präsi nicht) */
 (function(){ try{
+  /* 02.12.2026: Chat-Fenster lag in der Kamera-Spalte → bei "Präsi groß" unsichtbar. Jetzt direkt am body. */
+  var cp=document.getElementById('chatPanel'); if(cp && cp.parentElement!==document.body) document.body.appendChild(cp);
+}catch(e){} })();
+(function(){ try{
   if(!window.matchMedia('(min-width:1025px)').matches) return;
   var h=document.querySelector('header'), sp=h&&h.querySelector('.spacer');
   var a=document.getElementById('sh-btn'), c=document.getElementById('chatBtn');
