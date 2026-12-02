@@ -234,6 +234,7 @@ async function enter(u){
      taucht deshalb gar nicht erst auf - es muss hier nichts mehr versteckt
      werden. */
   if (!isAdminUser){ const _r=document.getElementById('admRolle'); if(_r) _r.textContent='Lehrkraft'; }
+  if (!isAdminUser){ document.body.classList.add('nurLehrer'); const _st=document.createElement('style'); _st.textContent='body.nurLehrer #schueler .card:has([onclick*="createStudent"]),body.nurLehrer #schueler .card:has([onclick*="setzeTarif"]),body.nurLehrer [onclick*="gruppenMail"]{display:none!important}'; document.head.appendChild(_st); }
   show(isAdminUser ? 'start' : 'plan');
 }
 
@@ -839,7 +840,7 @@ const BEREICHE = [
       { id:'plan',    name:'Lehrerplan',            laden:function(){ loadPlan(); } },
       { id:'neu',     name:'Stunde anlegen',        nurAdmin:true } ] },
   { id:'menschen', name:'Menschen', reiter:[
-      { id:'schueler', name:'Sch\u00fcler', nurAdmin:true, laden:function(){ loadSchueler(); } },
+      { id:'schueler', name:'Sch\u00fcler', laden:function(){ loadSchueler(); } },   /* Julia 02.12.: Lehrer sehen die Schüler und ändern das Niveau */
       { id:'lehrer',   name:'Lehrkr\u00e4fte',         nurAdmin:true, laden:function(){ loadLehrer(); } },
       { id:'leads',    name:'Leads', nurAdmin:true, abzeichen:'leadsBdg', laden:function(){ loadLeads(); } },
       { id:'kontakt',  name:'Angeschrieben?', nurAdmin:true, abzeichen:'kontaktBdg', laden:function(){ ladeKontakt(); } } ] },
@@ -1934,7 +1935,7 @@ function nivBadge(v){
 }
 async function setNivLehrer(classId,userId,sel){
   const v=sel.value||null; const ok=document.getElementById('nivok-'+userId);
-  const { error }=await sb.rpc('teacher_set_student_level',{ p_user_id:userId, p_level:v });
+  const { error }=await sb.rpc('niveau_setzen',{ p_user_id:userId, p_level:v });
   if(error){ alert('Niveau konnte nicht gespeichert werden: '+error.message); return; }
   if(ok){ ok.textContent='✓'; ok.style.color='#13A89A'; }
   const box=document.getElementById('patt-'+classId); setTimeout(()=>{ box.style.display='none'; planAtt(classId); },700);
@@ -2410,15 +2411,22 @@ async function toggleAtt(id){
   if (error){ box.innerHTML='<span class="muted" style="color:#c00">Fehler: '+error.message+'</span>'; return; }
   const rows = data||[];
   if (!rows.length){ box.innerHTML='<div class="muted" style="background:var(--bg);border-radius:10px;padding:10px 12px">Niemand für diese Stunde gebucht.</div>'; return; }
+  const lvK={}; try{ const uids=[...new Set(rows.map(r=>r.user_id).filter(Boolean))]; if(uids.length){ const { data:pf }=await sb.from('profiles').select('id,level').in('id',uids); (pf||[]).forEach(p=>{ lvK[p.id]=p.level||''; }); } }catch(e){}
   box.innerHTML = `<div style="background:var(--bg);border-radius:10px;padding:10px 12px">
-    <b style="font-size:13px">✅ Anwesenheit eintragen</b>
+    <b style="font-size:13px">✅ Anwesenheit eintragen · Niveau ändern</b>
     <p class="muted" style="margin:3px 0 8px">Nur Protokoll.</p>
     ${rows.map(r=>`<div class="tn" style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:5px 0">
       <span style="flex:1">👤 ${esc(r.name||'')} <span class="muted">${esc(r.email||'')}</span></span>
+      ${r.user_id?`<select title="Niveau ändern" onchange="setNivKlasse('${id}','${r.user_id}',this)" style="padding:3px 6px;font-size:12px;border-radius:8px;border:1px solid var(--border)"><option value="" ${lvK[r.user_id]?'':'selected'}>Niveau …</option>${['A1','A2','B1','B2','C1','C2'].map(l=>`<option ${String(lvK[r.user_id]||'').toUpperCase()===l?'selected':''}>${l}</option>`).join('')}</select>`:''}
       <button class="btn ${r.attendance==='present'?'btn-primary':'btn-ghost'}" style="padding:4px 12px;font-size:12px;${r.attendance==='present'?'background:#13A89A':''}" onclick="markAtt('${id}','${r.user_id}',true)">Da</button>
       <button class="btn ${r.attendance==='absent'?'btn-primary':'btn-ghost'}" style="padding:4px 12px;font-size:12px" onclick="markAtt('${id}','${r.user_id}',false)">Fehlt</button>
     </div>`).join('')}
   </div>`;
+}
+async function setNivKlasse(classId,userId,sel){
+  const { error }=await sb.rpc('niveau_setzen',{ p_user_id:userId, p_level:sel.value||null });
+  if(error){ alert('Niveau konnte nicht gespeichert werden: '+error.message); return; }
+  sel.style.outline='2px solid #13A89A';
 }
 async function markAtt(classId, userId, present){
   const { error } = await sb.rpc('mark_attendance', { p_class_id: classId, p_user_id: userId, p_present: present });
@@ -3298,6 +3306,13 @@ function renderSchuelerTable(){
 
 // ---------- Schülerkarte (Tutorbird-Stil) ----------
 function closeStudentCard(){ const o=document.getElementById('cardOverlay'); if(o) o.remove(); }
+/* Lehrkräfte: Karte nur ansehen, einzig das Niveau ist änderbar */
+function lehrerKarteSperren(ov){
+  const ok=/closeStudentCard|saveStudentCard|openFortschritt/;
+  ov.querySelectorAll('input,select,textarea').forEach(e=>{ if(e.id!=='cLevel') e.disabled=true; });
+  ov.querySelectorAll('button,a.btn').forEach(e=>{ if(!ok.test(e.getAttribute('onclick')||'')) e.style.display='none'; });
+  const lv=ov.querySelector('#cLevel'); if(lv){ lv.style.outline='2px solid #13A89A'; const l=lv.parentNode.querySelector('label'); if(l) l.textContent='Niveau (aktuell) – hier ändern'; }
+}
 async function openStudentCard(id){
   const p = SCHUELER.find(x=>x.id===id); if(!p) return;
   const st = p.status||'aktiv';
@@ -3348,6 +3363,7 @@ async function openStudentCard(id){
     </div>
   </div>`;
   document.body.appendChild(ov);
+  if(!isAdminUser) lehrerKarteSperren(ov);
 
   /* Amandas Minutenstand nachladen - die Karte zeigt sonst nur das
      Eingabefeld, und Julia muesste raten, wo die Schuelerin steht. */
@@ -3728,6 +3744,13 @@ async function openFortschritt(id, ev){
 
 async function saveStudentCard(id){
   const msg=document.getElementById('cSaveMsg'); if(msg) msg.textContent='⏳ …';
+  if(!isAdminUser){ /* Lehrkraft: nur das Niveau speichern */
+    const lv=(document.getElementById('cLevel').value||'').trim().toUpperCase()||null;
+    const { error }=await sb.rpc('niveau_setzen',{ p_user_id:id, p_level:lv });
+    if(error){ if(msg) msg.textContent='❌ '+(error.message==='niveau_unbekannt'?'Bitte A1–C2 eintragen':error.message); return; }
+    const p=SCHUELER.find(x=>x.id===id); if(p) p.level=lv;
+    if(msg) msg.textContent='✓ Niveau gespeichert'; renderSchuelerTable(); return;
+  }
   const level=document.getElementById('cLevel').value.trim()||null;
   const started=document.getElementById('cStarted').value||null;
   const notes=document.getElementById('cNotes').value.trim()||null;
