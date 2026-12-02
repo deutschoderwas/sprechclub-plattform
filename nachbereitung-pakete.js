@@ -116,3 +116,69 @@ window.NB_PAKETE.konnektoren = {
   hinweis: 'Prüf bei jedem Konnektor: Wo steht das Verb?',
   tipp: 'Bei jedem Konnektor kurz fragen: Wo steht jetzt das Verb? Damit machst du 90 Prozent richtig.'
 };
+
+/* ===== Passiv (15.12.2026) – Grundlagen = Präsens · Aufbau = Vergangenheit + Modalverb · Profi = Passiv-Ersatz ===== */
+window.NB_PAKETE.passiv = {
+  titel: 'Passiv',
+  regel: 'Im Passiv ist wichtig, was passiert – nicht wer es macht. werden steht auf Platz 2, das Partizip II am Ende.',
+  regelAlle: [
+    ['Präsens','wird + Partizip II','Das Auto <b>wird</b> repariert.','werden auf Platz 2'],
+    ['Vergangenheit','wurde · ist … worden','Das Haus <b>wurde</b> 1900 gebaut.','Partizip am Ende'],
+    ['Eleganter','lässt sich · ist zu · -bar','Das Problem <b>lässt sich</b> lösen.','= kann (oder muss) … werden']
+  ],
+  vocab: [
+    { de:'werden + Partizip II', info:'Passiv im Präsens – werden auf Platz 2', example:'Das Brot wird jeden Morgen gebacken.' },
+    { de:'von + Dativ', info:'sagt, wer es macht', example:'Das Auto wird vom Mechaniker repariert.' },
+    { de:'man', info:'Aktiv ohne bestimmte Person – oft statt Passiv', example:'Hier spricht man Deutsch.' },
+    { de:'wurde + Partizip II', info:'Passiv im Präteritum – für Berichte und Geschichte', example:'Das Schloss wurde 1750 gebaut.' },
+    { de:'ist … worden', info:'Passiv im Perfekt – worden, nicht geworden', example:'Das Paket ist heute geliefert worden.' },
+    { de:'muss … werden', info:'Passiv mit Modalverb – werden ganz am Ende', example:'Die Miete muss bis zum 3. bezahlt werden.' },
+    { de:'sich lassen + Infinitiv', info:'= kann … werden', example:'Der Fehler lässt sich leicht beheben.' },
+    { de:'sein + zu + Infinitiv', info:'= kann oder muss … werden', example:'Der Antrag ist bis Montag einzureichen.' },
+    { de:'-bar', info:'Adjektiv: kann … werden', example:'Das Wasser ist trinkbar.' }
+  ],
+  stufen: [
+    { id:'g', name:'Grundlagen', klein:'wird gemacht · von · man',
+      regel:'<b>werden</b> (Platz 2) + <b>Partizip II</b> (am Ende). Wer es macht: <b>von + Dativ</b>. Oder einfach: <b>man</b> + Aktiv.',
+      tab:[['','Beispiel'],['Aktiv','Der Mechaniker repariert das Auto.'],['Passiv','Das Auto <b>wird</b> repariert.'],['mit von','Das Auto wird <b>vom</b> Mechaniker repariert.'],['man','<b>Man</b> repariert das Auto.']],
+      vb:[['Die Briefe ___ heute verschickt.',['wird','werden'],1,'Plural → werden.'],
+          ['Du ___ um 8 Uhr abgeholt.',['wirst','wird'],0,'du → wirst.'],
+          ['Das Essen wird ___ Koch gemacht.',['vom','von der'],0,'der Koch → vom.'],
+          ['„Mein Bruder wird Lehrer.“ Ist das Passiv?',['ja','nein'],1,'werden + Nomen, kein Partizip → kein Passiv.']],
+      fr:[['Was wird bei dir zu Hause jede Woche gemacht?','Die Wäsche wird jeden Samstag gewaschen.'],['Was macht man in deinem Land an Silvester?','An Silvester isst man bei uns Linsen.']],
+      ue:[['Das Fenster ___ geputzt.',['wird','hat'],0,'Passiv: wird + Partizip II.'],
+          ['Ich ___ oft nach dem Weg gefragt.',['werde','wird'],0,'ich → werde.'],
+          ['Die Kinder werden ___ Eltern abgeholt.',['von der','von den'],1,'die Eltern (Plural) → von den.'],
+          ['Man repariert die Heizung. → Die Heizung ___',['wird repariert.','repariert wird.'],0,'wird auf Platz 2, Partizip am Ende.'],
+          ['Hier ___ man Deutsch.',['spricht','wird'],0,'man + Verb im Aktiv.']] },
+    { id:'a', name:'Aufbau', klein:'wurde · ist … worden · muss … werden',
+      regel:'Vergangenheit: <b>wurde</b> + Partizip II oder <b>ist</b> + Partizip II + <b>worden</b>. Mit Modalverb: <b>muss</b> … Partizip II + <b>werden</b> am Ende.',
+      tab:[['','Beispiel'],['Präteritum','Das Haus <b>wurde</b> 1900 gebaut.'],['Perfekt','Das Paket <b>ist</b> geliefert <b>worden</b>.'],['Modalverb','Die Miete <b>muss</b> bezahlt <b>werden</b>.']],
+      vb:[['Die Gäste ___ mit Musik begrüßt.',['wurde','wurden'],1,'Plural → wurden.'],
+          ['Das Auto ist gestern repariert ___',['worden.','geworden.'],0,'Passiv → worden.'],
+          ['Sie ist Ärztin ___',['worden.','geworden.'],1,'Ärztin werden → geworden.'],
+          ['Hier darf nicht ___ werden.',['geparkt','parken'],0,'Partizip II: geparkt.']],
+      fr:[['Wann wurde ein bekanntes Gebäude in deiner Stadt gebaut?','Unser Rathaus wurde vor 200 Jahren gebaut.'],['Was muss bei dir zu Hause dringend gemacht werden?','Das Bad muss dringend geputzt werden.']],
+      ue:[['Ich ___ zum Vorstellungsgespräch eingeladen.',['wurde','wurden'],0,'ich → wurde.'],
+          ['Die Fenster ___ schon geputzt worden.',['sind','haben'],0,'Perfekt Passiv immer mit sein.'],
+          ['Die Tickets ___ online gekauft werden.',['kann','können'],1,'die Tickets = Plural → können.'],
+          ['Das Problem muss schnell ___',['gelöst werden.','gelöst worden.'],0,'Modalverb → Partizip II + werden.'],
+          ['Das Konzert ist leider abgesagt ___',['worden.','geworden.'],0,'Passiv → worden.']] },
+    { id:'p', name:'Profi', klein:'lässt sich · ist zu · -bar',
+      regel:'<b>kann … werden</b> eleganter sagen: <b>sich lassen</b> + Infinitiv · <b>sein + zu</b> + Infinitiv (kann oder muss) · Adjektive auf <b>-bar</b>.',
+      tab:[['','Beispiel'],['sich lassen','Das Problem <b>lässt sich</b> lösen.'],['sein + zu','Der Antrag <b>ist</b> bis Montag <b>einzureichen</b>.'],['-bar','Die Schrift ist kaum <b>lesbar</b>.'],['un-…-bar','Das Problem scheint <b>unlösbar</b>.']],
+      vb:[['Die Tür ___ nicht schließen.',['lässt sich','lassen sich'],0,'die Tür = Singular → lässt sich.'],
+          ['Das Formular ist bis Freitag ___',['auszufüllen.','zu ausfüllen.'],0,'trennbar: zu in der Mitte.'],
+          ['„Die Hausordnung ist zu beachten.“ bedeutet:',['Sie kann beachtet werden.','Sie muss beachtet werden.'],1,'Pflicht → muss.'],
+          ['Das Wasser kann getrunken werden. → Es ist ___',['trinkbar.','trinkend.'],0,'-bar = kann … werden.']],
+      fr:[['Welches Problem in deiner Stadt lässt sich kaum lösen?','Die Wohnungsnot lässt sich in meiner Stadt kaum beheben.'],['Was ist für dich im Alltag unverzichtbar?','Mein Fahrrad ist für mich unverzichtbar.']],
+      ue:[['Das Problem kann gelöst werden. → Das Problem ___',['lässt sich lösen.','lässt sich gelöst.'],0,'sich lassen + Infinitiv.'],
+          ['Diese Texte ___ schnell übersetzen.',['lässt sich','lassen sich'],1,'Plural → lassen sich.'],
+          ['Die Unterlagen ___ bis Ende Mai einzureichen.',['sind','haben'],0,'sein + zu + Infinitiv.'],
+          ['„Der Fehler ist vermeidbar.“ bedeutet:',['Er kann vermieden werden.','Er muss vermieden werden.'],0,'-bar = kann … werden.'],
+          ['In Deutschland wird viel Brot gegessen. → In Deutschland ___ viel Brot.',['isst man','man isst'],0,'man + Verb auf Platz 2.']] }
+  ],
+  hausaufgabe: 'Beschreib in 5–6 Sätzen, wie etwas gemacht wird: ein Rezept, ein Fest oder deine Arbeit. Benutze das Passiv aus deiner Stufe (wird gemacht · wurde gemacht · muss gemacht werden · lässt sich machen). Nimm es als Audio oder Video auf – oder schreib es.',
+  hinweis: 'Prüf bei jedem Satz: Was steht auf Platz 2 (wird/wurde · ist · muss · lässt sich) – und was steht ganz am Ende?',
+  tipp: 'Frag dich im Passiv nicht „Wer?“, sondern „Was passiert?“.'
+};
