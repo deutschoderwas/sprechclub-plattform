@@ -182,3 +182,70 @@ window.NB_PAKETE.passiv = {
   hinweis: 'Prüf bei jedem Satz: Was steht auf Platz 2 (wird/wurde · ist · muss · lässt sich) – und was steht ganz am Ende?',
   tipp: 'Frag dich im Passiv nicht „Wer?“, sondern „Was passiert?“.'
 };
+
+/* ===== Vergleichen (22.12.2026) – Grundlagen = Komparativ/Superlativ · Aufbau = je … desto, als/wie, Superlativ vor dem Nomen · Profi = weitaus, umso, im Vergleich zu ===== */
+window.NB_PAKETE.vergleichen = {
+  titel: 'Vergleichen',
+  regel: 'Verschieden → Komparativ + als. Gleich → so … wie. Nummer 1 → am …sten oder der/die/das …ste.',
+  regelAlle: [
+    ['Komparativ','-er + als','Der Zug ist <b>schneller als</b> das Auto.','nie „wie“ nach dem Komparativ'],
+    ['Gleich','so … wie','Ich bin <b>so</b> groß <b>wie</b> du.','auch: genauso … wie'],
+    ['Superlativ','am …sten · der …ste','Das ist <b>der schnellste</b> Zug.','vor dem Nomen mit Endung']
+  ],
+  vocab: [
+    { de:'-er + als', info:'Komparativ: zwei Dinge sind verschieden', example:'Berlin ist größer als Hamburg.' },
+    { de:'am …sten', info:'Superlativ: die Nummer 1', example:'Das Flugzeug ist am schnellsten.' },
+    { de:'gut – besser – am besten', info:'unregelmäßig', example:'Anna spricht am besten Deutsch.' },
+    { de:'gern – lieber – am liebsten', info:'unregelmäßig', example:'Ich trinke lieber Tee als Kaffee.' },
+    { de:'so … wie', info:'zwei Dinge sind gleich', example:'Köln ist genauso schön wie Hamburg.' },
+    { de:'je … desto', info:'je: Verb am Ende · desto: Verb sofort', example:'Je mehr ich übe, desto besser spreche ich.' },
+    { de:'der / die / das …ste', info:'Superlativ vor dem Nomen – mit Endung', example:'Wir nehmen den schnellsten Zug.' },
+    { de:'immer + Komparativ', info:'eine Entwicklung', example:'Die Sommer werden immer heißer.' },
+    { de:'weitaus / viel + Komparativ', info:'verstärkt – nie „sehr“', example:'Das ist weitaus besser.' },
+    { de:'im Vergleich zu', info:'+ Dativ', example:'Im Vergleich zum Vorjahr sind die Preise gestiegen.' }
+  ],
+  stufen: [
+    { id:'g', name:'Grundlagen', klein:'schneller als · am schnellsten',
+      regel:'Komparativ: Adjektiv + <b>-er</b> + <b>als</b> (alt → älter). Superlativ: <b>am</b> …<b>sten</b>. Unregelmäßig: gut – besser – am besten, gern – lieber – am liebsten. Gleich: <b>so … wie</b>.',
+      tab:[['','Beispiel'],['Komparativ','Der Zug ist <b>schneller als</b> das Auto.'],['Superlativ','Das Flugzeug ist <b>am schnellsten</b>.'],['unregelmäßig','Ich trinke <b>lieber</b> Tee.'],['gleich','Ich bin <b>so</b> groß <b>wie</b> du.']],
+      vb:[['Mein Opa ist ___ als meine Oma.',['älter','alter'],0,'alt → älter.'],
+          ['Berlin ist größer ___ Hamburg.',['als','wie'],0,'Komparativ + als.'],
+          ['Im Januar ist es ___.',['am kältesten','am kaltesten'],0,'kalt → am kältesten.'],
+          ['Ich esse ___ Pizza als Pasta.',['lieber','gerner'],0,'gern → lieber.']],
+      fr:[['Vergleiche deine Heimatstadt mit einer anderen Stadt.','Meine Heimatstadt ist kleiner als Berlin, aber ruhiger.'],['Was isst du am liebsten?','Am liebsten esse ich Pizza.']],
+      ue:[['Ein Fahrrad ist ___ als ein Auto.',['billiger','billig'],0,'+ als → billiger.'],
+          ['Im Juni sind die Nächte ___.',['am kürzesten','am kürzsten'],0,'z am Ende → am kürzesten.'],
+          ['Wer kocht bei euch am ___?',['besten','gutesten'],0,'gut → am besten.'],
+          ['Mein Bruder ist so alt ___ mein Cousin.',['wie','als'],0,'gleich → so … wie.'],
+          ['Die Zugspitze ist ___ als der Brocken.',['höher','hocher'],0,'hoch → höher.']] },
+    { id:'a', name:'Aufbau', klein:'je … desto · als / wie · der …ste',
+      regel:'<b>je</b> + Komparativ … Verb am Ende, <b>desto</b> + Komparativ + Verb. Ungleich → <b>als</b>, gleich → <b>so/genauso … wie</b>, anders → <b>als</b>. Vor dem Nomen: <b>der schnellste</b> Zug.',
+      tab:[['','Beispiel'],['je … desto','<b>Je</b> mehr ich übe, <b>desto</b> besser spreche ich.'],['als mit Nebensatz','Es war teurer, <b>als</b> wir dachten.'],['gleich','Köln ist <b>genauso</b> schön <b>wie</b> Hamburg.'],['vor dem Nomen','Wir nehmen <b>den schnellsten</b> Zug.']],
+      vb:[['Je mehr ich schlafe, ___',['desto fitter bin ich.','desto ich bin fitter.'],0,'desto + Komparativ + Verb.'],
+          ['Der Kurs war leichter, ___ ich gedacht hatte.',['als','wie'],0,'Komparativ → als.'],
+          ['In Deutschland ist vieles anders ___ in meiner Heimat.',['als','wie'],0,'anders als.'],
+          ['Wir nehmen den ___ Weg.',['kürzesten','kürzeste'],0,'Akkusativ maskulin → den kürzesten.']],
+      fr:[['Ergänze: Je mehr ich Deutsch spreche, …','Je mehr ich Deutsch spreche, desto sicherer werde ich.'],['Was war die beste Entscheidung deines Lebens?','Die beste Entscheidung war, nach Deutschland zu kommen.']],
+      ue:[['Je ___, desto teurer ist die Wohnung.',['größer sie ist','größer ist sie'],0,'je-Teil: Verb am Ende.'],
+          ['Mein Deutsch ist nicht so gut ___ dein Deutsch.',['wie','als'],0,'nicht so … wie.'],
+          ['Das Essen war besser, ___ ich erwartet hatte.',['als','als wie'],0,'nie „als wie“.'],
+          ['Die Zugspitze ist der ___ Berg in Deutschland.',['höchste','höchsten'],0,'Nominativ → der höchste.'],
+          ['Mit dem ___ Zug sind wir in zwei Stunden da.',['schnellsten','schnellste'],0,'Dativ → dem schnellsten.']] },
+    { id:'p', name:'Profi', klein:'weitaus · immer · umso · im Vergleich zu',
+      regel:'Verstärken: <b>viel / weitaus / deutlich</b> + Komparativ (nie „sehr“). Entwicklung: <b>immer</b> + Komparativ. <b>umso</b> + Komparativ, <b>als</b> … (= weil). <b>im Vergleich zu</b>, <b>verglichen mit</b>, <b>gegenüber</b> + Dativ.',
+      tab:[['','Beispiel'],['verstärken','Das ist <b>weitaus</b> wichtiger als der Preis.'],['Entwicklung','Die Mieten werden <b>immer</b> teurer.'],['umso …, als','Das ist <b>umso</b> wichtiger, <b>als</b> die Zeit knapp ist.'],['Präposition','<b>Im Vergleich zum</b> Vorjahr sind die Preise gestiegen.']],
+      vb:[['Das neue Handy ist ___ besser als das alte.',['weitaus','sehr'],0,'nie „sehr“ vor dem Komparativ.'],
+          ['Die Preise steigen jedes Jahr. Alles wird ___',['immer teurer.','am teuersten.'],0,'immer + Komparativ.'],
+          ['Das Projekt ist umso dringender, ___ der Termin näher rückt.',['als','wie'],0,'umso …, als.'],
+          ['Im Gegensatz zu ___ Bruder mag ich keinen Sport.',['meinem','meinen'],0,'+ Dativ.']],
+      fr:[['Was wird in deiner Stadt immer schlimmer – und was immer besser?','Der Verkehr wird immer schlimmer, aber die Radwege werden immer besser.'],['Wie ist dein Leben heute im Vergleich zu früher?','Im Vergleich zu früher arbeite ich weniger und reise mehr.']],
+      ue:[['Die Prüfung war ___ so schwer wie gedacht.',['nicht annähernd','weitaus'],0,'nicht annähernd so … wie.'],
+          ['Seit dem Umzug fühle ich mich ___ wohler.',['viel','sehr'],0,'viel + Komparativ.'],
+          ['Ich freue mich umso mehr, als ich dich ___',['lange nicht gesehen habe.','habe lange nicht gesehen.'],0,'als → Verb am Ende.'],
+          ['Gegenüber ___ Vorjahr stiegen die Kosten.',['dem','das'],0,'gegenüber + Dativ.'],
+          ['Im Vergleich zu früher ___ wir heute viel online.',['arbeiten','wir arbeiten'],0,'Präposition auf Platz 1 → Verb danach.']] }
+  ],
+  hausaufgabe: 'Vergleiche in 5–6 Sätzen zwei Orte, an denen du gelebt hast oder die du gut kennst. Benutze die Vergleiche aus deiner Stufe (größer als · am schönsten · je …, desto … · weitaus · im Vergleich zu). Nimm es als Audio oder Video auf – oder schreib es.',
+  hinweis: 'Prüf bei jedem Vergleich: Verschieden → als · gleich → so … wie · Nummer 1 → am …sten.',
+  tipp: 'Nach dem Komparativ immer „als“ – nie „wie“ und nie „als wie“.'
+};
