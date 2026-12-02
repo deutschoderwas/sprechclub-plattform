@@ -249,3 +249,73 @@ window.NB_PAKETE.vergleichen = {
   hinweis: 'Prüf bei jedem Vergleich: Verschieden → als · gleich → so … wie · Nummer 1 → am …sten.',
   tipp: 'Nach dem Komparativ immer „als“ – nie „wie“ und nie „als wie“.'
 };
+
+/* ===== Wortschatzfokus: Verben mit auf- (03.12.2026) – Grundlagen / Aufbau / Profi = verschiedene Verben ===== */
+window.NB_PAKETE['verben-auf'] = {
+  titel: 'Verben mit auf-',
+  art: 'Wortschatz',
+  regel: 'auf- ist trennbar: Das Verb steht auf Platz 2, „auf“ wandert ans Ende. Perfekt: ge in der Mitte (aufgestanden). Im Nebensatz steht alles zusammen am Ende.',
+  regelAlle: [
+    ['Hauptsatz','Verb … auf','Ich <b>stehe</b> um sieben <b>auf</b>.','„auf“ ans Ende'],
+    ['Perfekt','auf + ge + Partizip','Ich bin <b>aufgestanden</b>.','ge in der Mitte'],
+    ['Nebensatz','alles am Ende','…, weil ich früh <b>aufstehe</b>.','zusammen']
+  ],
+  vocab: [
+    { de:'aufstehen', info:'aus dem Bett kommen', example:'Ich stehe jeden Morgen um sieben auf.' },
+    { de:'aufräumen', info:'Ordnung machen', example:'Am Samstag räume ich mein Zimmer auf.' },
+    { de:'aufpassen (auf)', info:'vorsichtig sein, sich kümmern', example:'Ich passe auf die Kinder auf.' },
+    { de:'aufhören (mit)', info:'stoppen', example:'Ich höre mit dem Rauchen auf.' },
+    { de:'sich aufregen (über)', info:'sich ärgern', example:'Ich rege mich über den Stau auf.' },
+    { de:'aufgeben', info:'nicht weitermachen', example:'Gib nicht auf!' },
+    { de:'auffallen', info:'bemerkt werden – mir fällt etwas auf', example:'Mir ist sofort aufgefallen, dass alle Fahrrad fahren.' },
+    { de:'aufbauen', info:'zusammensetzen, gründen', example:'Wir bauen das Regal auf.' },
+    { de:'aufschieben', info:'auf später verschieben', example:'Ich schiebe die Steuererklärung immer auf.' },
+    { de:'aufheben', info:'hochnehmen, aufbewahren, abschaffen', example:'Ich hebe alte Briefe auf.' },
+    { de:'auffordern', info:'jemanden deutlich bitten, etwas zu tun', example:'Der Chef forderte uns auf, pünktlich zu sein.' },
+    { de:'auftreten', info:'auf die Bühne gehen / passieren', example:'Es sind Probleme aufgetreten.' }
+  ],
+  stufen: [
+    { id:'g', name:'Grundlagen', klein:'aufstehen · aufräumen · aufpassen',
+      regel:'Alltagsverben: <b>aufwachen, aufstehen, aufmachen, aufräumen, aufhängen, aufschreiben, aufpassen, aufhören</b>. Im Satz steht „auf“ am Ende: Ich <b>räume</b> mein Zimmer <b>auf</b>.',
+      tab:[['Verb','Beispiel'],['aufstehen','Ich <b>stehe</b> um 7 Uhr <b>auf</b>.'],['aufräumen','Ich <b>räume</b> mein Zimmer <b>auf</b>.'],['aufpassen auf','Ich <b>passe</b> auf die Kinder <b>auf</b>.'],['aufhören mit','Ich <b>höre</b> mit dem Rauchen <b>auf</b>.']],
+      vb:[['Ich ___ jeden Morgen um sieben auf.',['stehe','aufstehe'],0,'trennbar: stehe … auf.'],
+          ['Mein Zimmer ist chaotisch. Ich muss ___.',['aufräumen','aufhängen'],0,'aufräumen = Ordnung machen.'],
+          ['Gestern bin ich um 6 Uhr ___.',['aufgestanden','aufgesteht'],0,'Perfekt: aufgestanden.'],
+          ['Die Straße ist glatt. Pass bitte ___!',['auf','an'],0,'aufpassen.']],
+      fr:[['Wann stehst du normalerweise auf?','Ich stehe um sechs Uhr auf.'],['Räumst du gern auf?','Ich räume nicht gern auf, aber ich mache es jeden Sonntag.']],
+      ue:[['Es regnet seit drei Tagen. Es hört nicht ___.',['auf','aus'],0,'aufhören = stoppen.'],
+          ['Ich vergesse Termine schnell. Deshalb schreibe ich sie mir ___.',['auf','an'],0,'aufschreiben = notieren.'],
+          ['Hast du dein Zimmer schon ___?',['aufgeräumt','aufräumt'],0,'Perfekt: aufgeräumt.'],
+          ['Ich passe heute auf ___ Kinder meiner Schwester auf.',['die','der'],0,'aufpassen auf + Akkusativ.'],
+          ['Wo soll ich das Bild ___?',['aufhängen','aufschreiben'],0,'Ein Bild hängt man auf.']] },
+    { id:'a', name:'Aufbau', klein:'aufgeben · auffallen · sich aufregen',
+      regel:'<b>sich aufregen über</b> + Akkusativ · <b>mir fällt etwas auf</b> (Dativ, Perfekt mit sein) · <b>aufbauen, aufteilen, aufwärmen, aufladen, aufnehmen, aufgeben</b>. Im Nebensatz: …, weil wir das Regal <b>aufbauen</b>.',
+      tab:[['Verb','Beispiel'],['sich aufregen über','Ich <b>rege mich</b> über den Stau <b>auf</b>.'],['auffallen','<b>Mir</b> ist etwas <b>aufgefallen</b>.'],['aufbauen','Wir <b>bauen</b> das Regal <b>auf</b>.'],['aufgeben','<b>Gib</b> nicht <b>auf</b>!']],
+      vb:[['Warum regst du ___ so auf?',['dich','dir'],0,'du → dich.'],
+          ['___ ist sofort aufgefallen, dass er nervös war.',['Mir','Ich'],0,'auffallen + Dativ.'],
+          ['Der Fehler ___ niemandem aufgefallen.',['ist','hat'],0,'Perfekt mit sein.'],
+          ['Ich bin müde, weil ich gestern das Zelt ___.',['aufgebaut habe','habe aufgebaut'],0,'Nebensatz: Verb am Ende.']],
+      fr:[['Worüber regst du dich im Alltag auf?','Ich rege mich über unpünktliche Züge auf.'],['Was ist dir in Deutschland als Erstes aufgefallen?','Mir ist aufgefallen, dass so viele Leute Fahrrad fahren.']],
+      ue:[['Mein Akku ist leer. Ich muss das Handy ___.',['aufladen','aufgeben'],0,'aufladen = den Akku füllen.'],
+          ['Er regt sich über ___ Lärm auf.',['den','dem'],0,'über + Akkusativ.'],
+          ['Vor dem Training wärmen wir ___ auf.',['uns','sich'],0,'wir → uns.'],
+          ['Vier Personen, eine Pizza – wir teilen sie ___.',['auf','an'],0,'aufteilen = verteilen.'],
+          ['Ich ___ meine Aussprache mit dem Handy auf.',['nehme','nimm'],0,'ich → nehme … auf.']] },
+    { id:'p', name:'Profi', klein:'auffordern · aufschieben · aufheben',
+      regel:'Formell und mehrdeutig: <b>jdn. auffordern, etw. zu tun</b> · <b>jdn. über etw. aufklären</b> · <b>aufgreifen, aufschieben, aufholen</b> · <b>auftreten</b> (ist aufgetreten) · <b>aufheben</b> = hochnehmen, aufbewahren oder abschaffen · <b>sich auflösen</b>.',
+      tab:[['Verb','Beispiel'],['auffordern','Der Chef <b>forderte</b> uns <b>auf</b>, pünktlich zu sein.'],['aufschieben','Ich <b>schiebe</b> die Steuererklärung <b>auf</b>.'],['auftreten','Es <b>sind</b> Probleme <b>aufgetreten</b>.'],['aufheben','Das Verbot wurde <b>aufgehoben</b>.']],
+      vb:[['Sie forderte ihn auf, endlich ___.',['anzurufen','anrufen'],0,'zu-Infinitiv: anzurufen.'],
+          ['Bei dem Update ___ mehrere Fehler aufgetreten.',['sind','haben'],0,'Perfekt mit sein.'],
+          ['„Das Rauchverbot wurde aufgehoben.“ bedeutet:',['Es gilt nicht mehr.','Es gilt strenger.'],0,'aufheben = abschaffen.'],
+          ['Der Zucker löst ___ im Tee auf.',['sich','ihn'],0,'sich auflösen.']],
+      fr:[['Was schiebst du gern auf?','Ich schiebe Arzttermine immer auf.'],['Was hebst du auf, obwohl du es nicht brauchst?','Ich hebe alle Konzerttickets auf – als Erinnerung.']],
+      ue:[['Ich war zwei Wochen krank. Jetzt muss ich den Rückstand ___.',['aufholen','aufschieben'],0,'aufholen = Rückstand verringern oder ausgleichen.'],
+          ['Der Arzt hat mich über ___ Nebenwirkungen aufgeklärt.',['die','der'],0,'über + Akkusativ Plural.'],
+          ['Ich möchte einen Punkt aus der letzten Sitzung ___.',['aufgreifen','auffordern'],0,'aufgreifen = Thema wieder aufnehmen.'],
+          ['Die Band hat ___ nach zwanzig Jahren aufgelöst.',['sich','sie'],0,'reflexiv.'],
+          ['„Die Entscheidung wurde aufgeschoben.“ bedeutet:',['Sie wird später getroffen.','Sie wurde abgelehnt.'],0,'aufschieben = verschieben.']] }
+  ],
+  hausaufgabe: 'Erzähl in 5–6 Sätzen von deinem Tag oder deiner Woche und benutze mindestens 5 Verben mit auf- aus deiner Stufe. Achte darauf, dass „auf“ ans Ende des Hauptsatzes (vor dem Komma) kommt. Nimm es als Audio oder Video auf – oder schreib es auf.',
+  hinweis: 'Prüf bei jedem Verb: Steht „auf“ am Ende des Hauptsatzes – oder im Perfekt „aufge…“?',
+  tipp: 'Lern jedes Verb mit einem eigenen Beispielsatz aus deinem Leben – dann bleibt es hängen.'
+};
