@@ -2603,7 +2603,10 @@
         .on('broadcast', { event:'niv' }, ({payload})=>{ try{ var ifr=document.getElementById('lektion'); if(ifr && ifr.contentWindow && payload && payload.niv && Number(payload.grp||0) === Number(window._currentGroup||0)){ ifr.contentWindow.postMessage({ type:'dow-niv-set', thema:payload.thema, niv:payload.niv, bib:!!payload.bib }, '*'); } }catch(e){} })
         .on('broadcast', { event:'niv-frage' }, ({payload})=>{ try{ var ifr=document.getElementById('lektion'); if(ifr && ifr.contentWindow && payload && Number(payload.grp||0) === Number(window._currentGroup||0)){ ifr.contentWindow.postMessage({ type:'dow-niv-frage', thema:payload.thema }, '*'); } }catch(e){} })
         .on('broadcast', { event:'karte' }, ({payload})=>{ try{ var ifr=document.getElementById('lektion'); if(ifr && ifr.contentWindow && payload && typeof payload.pos==='number' && Number(payload.grp||0) === Number(window._currentGroup||0)){ ifr.contentWindow.postMessage({ type:'dow-karte-show', pos:payload.pos, bereich:payload.bereich, niveau:payload.niveau }, '*'); } }catch(e){} })
+        /* 03.12.2026: Spiele-App (spiele.html) – Spielstand (Folie, Karten, Punkte, Timer) an alle in derselben Gruppe */
+        .on('broadcast', { event:'spiel' }, ({payload})=>{ try{ var ifr=document.getElementById('lektion'); if(ifr && ifr.contentWindow && payload && payload.d && Number(payload.grp||0) === Number(window._currentGroup||0)){ ifr.contentWindow.postMessage({ type:'dow-spiel-set', d:payload.d }, '*'); } }catch(e){} })
         .subscribe();
+      if(!window._spielRelay){ window._spielRelay=true; window.addEventListener('message', function(ev){ var d=ev.data; if(!d || d.type!=='dow-spiel' || !d.d || !window._lessonCh) return; try{ window._lessonCh.send({ type:'broadcast', event:'spiel', payload:{ d:d.d, grp:(window._currentGroup||0) } }); }catch(e){} }); }
       // Sprechkarten-Impuls aus der Lektion (iframe): wenn jemand eine Karte oeffnet,
       // an ALLE weiterreichen, damit dieselbe Karte bei allen aufpoppt. (Schliessen bleibt lokal.)
       /* 01.12.: Niveau-Wahl in der Präsi → alle in derselben (Klein-)Gruppe bekommen dasselbe Niveau */

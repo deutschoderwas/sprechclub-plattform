@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de" data-hochformat="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deutschoderwas · Spielerisch lernen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<!-- Oskar · 03.12.2026 · Sonntags-Format „Spielerisch lernen“ (Julia: anderes Format mit Tabu und lustigen Spielen).
+     Aufruf: spiele.html?thema=kaufhaus · Inhalte pro Thema unten in SPIELE.<thema>. -->
+<style>
+:root{--bg:#FAF6EC;--card:#fff;--ink:#14181B;--mut:#5B6166;--tur:#1B9BC0;--tur-d:#0E6D85;--tur-s:#E6F8FC;--gold:#E0A800;--mark:#FFCE00;--rot:#D42A21;--blau:#E3EEF1;--ok:#1F8A4C;
+  --fh:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.45}
+.flagge{height:6px;display:flex}.flagge i{flex:1}.flagge i:nth-child(1){background:#14181B}.flagge i:nth-child(2){background:var(--rot)}.flagge i:nth-child(3){background:var(--mark)}.flagge i:nth-child(4){background:var(--tur)}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1.5px solid #E7DFCB}
+.logo{font-family:var(--fh);font-weight:700;font-size:15px;white-space:nowrap}.logo b{color:var(--tur-d)}
+.logo small{display:block;font-family:var(--fb);font-weight:600;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.sp{flex:1}
+.zaehler{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+.btn{font-family:var(--fh);font-weight:700;font-size:16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.gold{background:var(--mark)}.btn.tur{background:var(--tur);color:#fff}.btn.klein{font-size:14px;padding:7px 12px;border-radius:12px}
+.btn.ok{background:#DFF3E6}.btn.nein{background:#FBE3E1}
+.btn[disabled]{opacity:.45;pointer-events:none}
+main{max-width:980px;margin:0 auto;padding:18px 16px 110px}
+.folie{display:none;animation:rein .35s ease}.folie.an{display:block}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{display:inline-block;font-family:var(--fh);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--tur-s);color:var(--tur-d);border:1.5px solid var(--tur-d);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.05;margin-bottom:8px}
+h1 .gross{display:inline-block;background:var(--mark);padding:0 .18em;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg);margin:4px 0}
+h2{font-family:var(--fh);font-weight:700;font-size:clamp(24px,4.4vw,36px);line-height:1.1;margin-bottom:6px}
+.schwung{display:block;width:120px;height:10px;margin:2px 0 14px}
+.unter{color:var(--mut);font-size:17px;margin-bottom:16px;max-width:720px}
+.karte{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:16px 18px;margin-bottom:14px}
+.karte.blau{background:var(--blau)}.karte.dunkel{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--gold)}
+.regel{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.regel b.n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--mark);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}.grid2>.zuerst{order:-1}}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.polaroid{background:#fff;padding:10px 10px 30px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg);position:relative;max-width:520px}
+.polaroid:before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,206,0,.75);transform:rotate(2deg)}
+.polaroid img{width:100%;display:block}
+.polaroid span{position:absolute;bottom:6px;left:12px;font-family:'Caveat','Comic Sans MS',cursive;font-size:18px;color:var(--mut)}
+.zuruf{font-family:'Caveat','Comic Sans MS',cursive;font-size:24px;color:var(--rot);transform:rotate(-2deg);display:inline-block}
+.hl{background:linear-gradient(transparent 55%,rgba(255,206,0,.75) 55%);padding:0 2px}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px;background:#fff;margin:3px}
+.chip.der{background:#E3EEF9}.chip.die{background:#FBE3E1}.chip.das{background:#E3F4E8}
+/* Zoom-Detektiv */
+.zoom{width:100%;aspect-ratio:3/2;border:1.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);background-repeat:no-repeat;transition:background-size .9s ease,background-position .9s ease;position:relative;overflow:hidden;max-width:760px}
+.zoom .marker{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--rot);border-radius:50%;box-shadow:0 0 0 3px #fff;display:none}
+.zoom.offen .marker{display:block;animation:puls 1.2s ease infinite}
+@keyframes puls{50%{transform:scale(1.15)}}
+.loesung{display:none;margin-top:12px}.loesung.an{display:block;animation:rein .3s}
+/* geheime Karte */
+.geheim{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.geheim .verdeckt{font-family:var(--fh);font-size:20px;color:var(--mut)}
+.geheim img{width:150px;height:150px;object-fit:cover;border:1.5px solid var(--ink);border-radius:14px}
+.geheim .wort{font-family:var(--fh);font-weight:700;font-size:clamp(30px,6vw,44px)}
+.geheim .art{font-size:15px;color:var(--mut);font-weight:600}
+.tabu-liste{list-style:none;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tabu-liste li{background:#FBE3E1;border:1.5px solid var(--rot);color:#8E1712;border-radius:10px;padding:4px 10px;font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
+/* Timer */
+.timer{font-family:var(--fh);font-weight:700;font-size:40px;min-width:110px;text-align:center;border:1.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:4px 14px}
+.timer.knapp{background:#FBE3E1;color:var(--rot)}.timer.aus{background:var(--rot);color:#fff}
+/* Etagenplan */
+.etagen{display:flex;flex-direction:column;gap:6px}
+.etage{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 12px}
+.etage b{font-family:var(--fh);min-width:70px}
+.etage:nth-child(odd){background:var(--blau)}
+/* Punkte */
+#punkte{position:fixed;right:12px;bottom:84px;z-index:40;display:none;width:min(340px,92vw)}
+#punkte.an{display:block;animation:rein .25s}
+.spieler{display:flex;align-items:center;gap:8px;margin:6px 0}
+.spieler input{flex:1;min-width:0;font:600 16px var(--fb);border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px;background:#fff}
+.spieler .pkt{font-family:var(--fh);font-weight:700;font-size:22px;min-width:36px;text-align:center}
+nav.unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1.5px solid #E7DFCB;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:30}
+.fort{flex:1;height:8px;background:#EDE5D1;border-radius:99px;overflow:hidden;border:1px solid #D9CFB6}.fort i{display:block;height:100%;background:var(--tur);width:0;transition:width .3s}
+.frage-gross{font-family:var(--fh);font-weight:700;font-size:clamp(22px,4vw,30px);line-height:1.2;margin:6px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:600 17px var(--fb);border:1.5px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.opt.richtig{background:#DFF3E6;border-color:var(--ok)}.opt.falsch{background:#FBE3E1;opacity:.75}
+.mini{font-size:14px;color:var(--mut)}
+.bunt span{display:inline-block;margin:2px 4px 2px 0}
+.buchstabe{font-family:var(--fh);font-weight:700;font-size:80px;width:120px;height:120px;border:2px solid var(--ink);border-radius:22px;background:var(--mark);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+table.rm{width:100%;border-collapse:collapse}table.rm td{border-bottom:1px dashed #CFC6B0;padding:7px 4px;vertical-align:top}table.rm td:first-child{font-weight:700;width:38%}
+</style>
+</head>
+<body>
+<div class="flagge"><i></i><i></i><i></i><i></i></div>
+<header>
+  <div class="logo">deutsch<b>oderwas</b><small>Spielerisch lernen</small></div>
+  <div class="sp"></div>
+  <span class="zaehler" id="zaehler"></span>
+  <button class="btn klein gold" id="pBtn" onclick="punkteZeigen()">Punkte</button>
+</header>
+<main id="main"></main>
+<div class="karte" id="punkte">
+  <div class="reihe" style="justify-content:space-between"><b style="font-family:var(--fh);font-size:18px">Punktestand</b><button class="btn klein" onclick="punkteZeigen()">Schließen</button></div>
+  <div id="spielerListe"></div>
+  <div class="reihe" style="margin-top:8px"><button class="btn klein" onclick="spielerNeu()">+ Person</button><button class="btn klein" onclick="punkteNull()">Auf 0</button></div>
+  <p class="mini" style="margin-top:6px">Jede Gruppe zählt selbst. Namen antippen und ändern.</p>
+</div>
+<nav class="unten">
+  <button class="btn klein" id="zur" onclick="geh(-1)">‹ Zurück</button>
+  <div class="fort"><i id="fortI"></i></div>
+  <button class="btn klein gold" id="vor" onclick="geh(1)">Weiter ›</button>
+</nav>
+<script>
+/* ======================= INHALTE PRO THEMA ======================= */
+const W='bilder/wimmel/kaufhaus/';
+const SPIELE={
+kaufhaus:{
+  titel:'Im Kaufhaus', zuruf:'Wer gewinnt heute?',
+  szene:W+'szene.jpg',
+  intro:'Heute wird gespielt: raten, beschreiben, erklären, verhandeln. Jedes Spiel bringt Punkte – wer am Ende die meisten hat, gewinnt.',
+  zoom:[ /* x,y in % des Bildes */
+    {x:15,y:77,w:'die Kappen',l:'Die Kappen liegen vorne auf dem Tisch.'},
+    {x:22,y:41,w:'die Tassen',l:'Die rot-weißen Tassen stehen im Regal am Fenster.'},
+    {x:43,y:50,w:'die Schaufensterpuppe',l:'Die Schaufensterpuppe steht vor dem Regal – in einem weißen Kleid.'},
+    {x:66,y:15,w:'die Drahtkörbe',l:'Die Drahtkörbe stehen oben auf dem Wandregal.'},
+    {x:88,y:30,w:'die Schallplatten',l:'Die Schallplatten stehen rechts im Wandregal.'},
+    {x:91,y:9,w:'die Sporttasche',l:'Die Sporttasche hängt ganz oben rechts an der Wand.'},
+    {x:44,y:88,w:'der Karton',l:'Der Karton steht unter dem Tisch.'},
+    {x:46,y:18,w:'die Pflanzen',l:'Die Pflanzen stehen oben auf dem Regal am Fenster.'}
+  ],
+  sehen:[ /* Ich sehe was, das du nicht siehst */
+    {a:'die',w:'Kappe',b:W+'kappe.jpg'},{a:'das',w:'Kleid',b:W+'kleid.jpg'},{a:'die',w:'Pflanze',b:W+'pflanze.jpg'},{a:'das',w:'Fenster',b:W+'fenster.jpg'},
+    {a:'die',w:'Tasse',b:W+'tasse.jpg'},{a:'die',w:'Schüssel',b:W+'schuessel.jpg'},{a:'der',w:'Karton',b:W+'karton.jpg'},{a:'das',w:'Bild',b:W+'bild.jpg'},
+    {a:'der',w:'Korb',b:W+'korb.jpg'},{a:'das',w:'Regal',b:W+'regal.jpg'},{a:'die',w:'Schaufensterpuppe',b:W+'schaufensterpuppe.jpg'},{a:'die',w:'Kleiderstange',b:W+'kleiderstange.jpg'},
+    {a:'der',w:'Kleiderbügel',b:W+'kleiderbuegel.jpg'},{a:'der',w:'Blumentopf',b:W+'blumentopf.jpg'},{a:'das',w:'Wandregal',b:W+'wandregal.jpg'},{a:'der',w:'Blazer',b:W+'blazer.jpg'},
+    {a:'die',w:'Schallplatte',b:W+'schallplatte.jpg'},{a:'das',w:'Geschirr',b:W+'geschirr.jpg'},{a:'die',w:'Hängelampe',b:W+'haengelampe.jpg'},{a:'die',w:'Holzkiste',b:W+'holzkiste.jpg'}
+  ],
+  tabu:[
+    {a:'die',w:'Umkleidekabine',t:['anprobieren','Vorhang','Spiegel','Kleidung','ausziehen']},
+    {a:'die',w:'Kasse',t:['bezahlen','Geld','Karte','Schlange','Bon']},
+    {a:'die',w:'Rolltreppe',t:['Treppe','fahren','Stock','hoch','Aufzug']},
+    {a:'der',w:'Kassenbon',t:['Kasse','Papier','Quittung','umtauschen','bezahlen']},
+    {a:'das',w:'Sonderangebot',t:['billig','Preis','Rabatt','günstig','Prozent']},
+    {a:'das',w:'Schaufenster',t:['Glas','draußen','Puppe','zeigen','Fenster']},
+    {a:'die',w:'Größe',t:['S','M','passen','klein','groß']},
+    {a:'',w:'umtauschen',t:['zurückbringen','Geld','Bon','kaputt','neu']},
+    {a:'',w:'anprobieren',t:['Kabine','Kleidung','passen','anziehen','Spiegel']},
+    {a:'die',w:'Einkaufstüte',t:['tragen','Plastik','Papier','Tasche','Kasse']},
+    {a:'die',w:'Verkäuferin',t:['arbeiten','helfen','Laden','Kunde','verkaufen']},
+    {a:'die',w:'Kundenkarte',t:['Punkte','sammeln','Rabatt','Plastik','Geschäft']},
+    {a:'der',w:'Schlussverkauf',t:['Sommer','Winter','billig','Ende','Rabatt']},
+    {a:'das',w:'Etikett',t:['Preis','Größe','Zettel','Kleidung','waschen']},
+    {a:'der',w:'Aufzug',t:['Knopf','Etage','hoch','runter','Fahrstuhl']},
+    {a:'die',w:'Schaufensterpuppe',t:['Figur','Kleidung','Plastik','stehen','Schaufenster']},
+    {a:'der',w:'Kleiderbügel',t:['hängen','Haken','Schrank','Hemd','Holz']},
+    {a:'die',w:'Schallplatte',t:['Musik','rund','Vinyl','hören','alt']},
+    {a:'das',w:'Geschenk',t:['Geburtstag','einpacken','Papier','schenken','Weihnachten']},
+    {a:'der',w:'Rabatt',t:['Prozent','billiger','Preis','weniger','Angebot']},
+    {a:'das',w:'Portemonnaie',t:['Geld','Tasche','Karte','Münzen','Geldbeutel']},
+    {a:'die',w:'Abteilung',t:['Etage','Kleidung','Bereich','Damen','Herren']}
+  ],
+  etagen:[['4. OG','Spielwaren · Sport · Koffer'],['3. OG','Haushalt · Küche · Elektro'],['2. OG','Herrenmode · Schuhe'],['1. OG','Damenmode · Kinderkleidung'],['EG','Kosmetik · Parfüm · Schmuck · Taschen'],['UG','Lebensmittel · Getränke · Feinkost']],
+  lotse:[ /* Wo finde ich …? */
+    ['einen Wintermantel für meinen Mann','2. OG','im zweiten Stock'],['ein Parfüm für meine Mutter','EG','im Erdgeschoss'],
+    ['eine Pfanne','3. OG','im dritten Stock'],['einen Fußball für meinen Sohn','4. OG','im vierten Stock'],
+    ['ein Kleid für eine Hochzeit','1. OG','im ersten Stock'],['eine Flasche Wein','UG','im Untergeschoss'],
+    ['einen Koffer für den Urlaub','4. OG','im vierten Stock'],['eine Kaffeemaschine','3. OG','im dritten Stock'],
+    ['einen Tennisschläger für meine Tochter','4. OG','im vierten Stock'],['einen Lippenstift','EG','im Erdgeschoss'],
+    ['eine Jacke für meine Tochter','1. OG','im ersten Stock'],['eine Krawatte','2. OG','im zweiten Stock']
+  ],
+  rate:[ /* Was bin ich? – 20 Fragen */
+    {a:'der',w:'Regenschirm'},{a:'die',w:'Handtasche'},{a:'der',w:'Kochtopf'},{a:'die',w:'Sonnenbrille'},{a:'das',w:'Parfüm'},{a:'der',w:'Wecker'},
+    {a:'die',w:'Krawatte'},{a:'das',w:'Kissen'},{a:'der',w:'Rucksack'},{a:'die',w:'Kaffeemaschine'},{a:'der',w:'Schal'},{a:'das',w:'Brettspiel'},
+    {a:'der',w:'Föhn'},{a:'die',w:'Armbanduhr'},{a:'der',w:'Badeanzug'},{a:'die',w:'Bettdecke'},{a:'der',w:'Handschuh'},{a:'die',w:'Teekanne'}
+  ],
+  rateHilfe:['Kann man es anziehen?','Ist es größer als ein Buch?','Braucht man es in der Küche?','Ist es aus Stoff / Metall / Glas?','Braucht es Strom?','Kostet es mehr als 50 Euro?','Benutzt man es jeden Tag?','Findet man es im Erdgeschoss?','Ist es ein gutes Geschenk?'],
+  abc:{buchst:'ABDGHKLMPRSTW',kat:['Kleidung oder Schuhe','Etwas für die Wohnung','Ein Adjektiv (Farbe, Form, Material …)','Ein Verb beim Einkaufen']},
+  koffer:{satz:'Ich gehe ins Kaufhaus und kaufe …',hilfe:[['der','einen roten Schal'],['die','eine schwarze Tasche'],['das','ein neues Kissen'],['Plural','teure Schuhe']]},
+  rolle:{
+    sit:[
+      {k:'Du willst einen Pullover umtauschen – er ist zu klein.',v:'Du bist Verkäufer und musst nach dem Kassenbon fragen.'},
+      {k:'Du suchst ein Geschenk für deine Oma – höchstens 30 Euro.',v:'Du bist Verkäuferin und machst drei Vorschläge.'},
+      {k:'Deine neue Jeans hat nach einem Tag ein Loch.',v:'Du bist Verkäufer und bietest eine Reparatur oder einen Gutschein an.'},
+      {k:'Die Jacke hat einen kleinen Fleck. Du möchtest Rabatt.',v:'Du bist Verkäuferin und darfst höchstens 10 % geben.'},
+      {k:'Du brauchst die Hose in Größe 40, im Regal liegt nur noch Größe 36.',v:'Du bist Verkäufer und schaust im Lager nach.'},
+      {k:'Du suchst seit 20 Minuten die Kasse und bist genervt.',v:'Du bist Verkäuferin und bleibst sehr freundlich.'}
+    ],
+    twist:['Du hast den Kassenbon nicht mehr.','Der Laden schließt in fünf Minuten.','Es ist das letzte Stück.','Plötzlich willst du doch etwas ganz anderes.','Du sprichst nur sehr höflich: „Könnten Sie …?“, „Hätten Sie …?“','Der Verkäufer ist neu und kennt sich noch nicht aus.','Der Kunde wird immer dramatischer.','Der Verkäufer will dir unbedingt noch etwas anderes verkaufen.','Dein Handy klingelt die ganze Zeit.','Du bekommst noch einen Gutschein dazu.'],
+    redemittel:[['Kunde','Ich hätte gern … · Haben Sie das auch in Größe …? · Kann ich das umtauschen? · Das ist mir leider zu teuer.'],['Verkäufer','Kann ich Ihnen helfen? · Haben Sie den Kassenbon noch? · Ich schaue mal im Lager nach. · Ich kann Ihnen 10 % Rabatt geben.']]
+  },
+  quiz:[
+    {f:'Wo probiert man Kleidung an?',o:['in der Umkleidekabine','an der Kasse','auf der Rolltreppe'],r:0},
+    {f:'Was braucht man meistens zum Umtauschen?',o:['die Kundenkarte','den Kassenbon','die Einkaufstüte'],r:1},
+    {f:'„Ich suche ___ Schal.“',o:['ein roter','einen roten','einem roten'],r:1},
+    {f:'Die Kosmetik ist im Erdgeschoss. Das heißt:',o:['ganz unten im Keller','auf Straßenhöhe','im ersten Stock'],r:1},
+    {f:'Wie fragt man höflich?',o:['Gib mir Größe 40!','Hätten Sie das auch in Größe 40?','Größe 40, bitte, schnell.'],r:1},
+    {f:'Die Tassen stehen ___ Regal.',o:['im','ins','in das'],r:0},
+    {f:'Was ist ein Sonderangebot?',o:['eine Ware, die für kurze Zeit billiger ist','eine besondere Abteilung','ein Geschenk für Kunden'],r:0},
+    {f:'„Die Hose passt mir nicht.“ Was ist das Problem?',o:['Sie gefällt mir nicht.','Sie hat die falsche Größe.','Sie ist zu teuer.'],r:1},
+    {f:'Leg die Kappe ___ Tisch!',o:['auf dem','auf den','auf der'],r:1},
+    {f:'Welcher Satz ist richtig?',o:['Kann ich mit Karte zahlen?','Kann ich mit Karte bezahlen machen?','Ich zahle Karte.'],r:0}
+  ],
+  spick:[['Etwas suchen','Entschuldigung, wo finde ich …? · Ich suche einen / eine / ein …'],['Anprobieren','Kann ich das anprobieren? · Wo ist die Umkleidekabine? · Haben Sie das eine Nummer größer?'],['Bezahlen','Kann ich mit Karte zahlen? · Brauchen Sie den Bon? · Ist das im Angebot?'],['Reklamieren','Ich möchte das umtauschen. · Das ist kaputt. · Kann ich mein Geld zurückbekommen?'],['Lage','auf dem Tisch · im Regal · an der Wand · unter dem Tisch · neben der Puppe']]
+}};
+/* ======================= ENGINE ======================= */
+const Q=new URLSearchParams(location.search), TID=Q.get('thema')||'kaufhaus', D=SPIELE[TID]||SPIELE.kaufhaus;
+const KEY='spiele-'+TID;
+let ST={i:0,spieler:[{n:'Person 1',p:0},{n:'Person 2',p:0},{n:'Person 3',p:0}],decks:{}};
+try{ const s=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(s&&s.spieler) ST=Object.assign(ST,s); }catch(e){}
+function merk(){ try{ sessionStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SCHWUNG='<svg class="schwung" viewBox="0 0 120 10"><path d="M2 7 C 30 1, 70 1, 118 6" stroke="#E0A800" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const art=(a,w)=>a?`<span class="chip ${a}">${a}</span> `:'';
+function mischen(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Gruppen-Sync über den Klassenraum (Julia: alle in einer Kleingruppe sehen dasselbe) */
+const IFR=window.parent!==window; let STILL=false;
+function sende(d){ if(STILL||!IFR) return; try{ d.thema=TID; window.parent.postMessage({type:'dow-spiel',d:d},'*'); }catch(e){} }
+function still(fn){ STILL=true; try{ fn(); }finally{ STILL=false; } }
+function zieheIdx(name,n){ let d=ST.decks[name]; if(!d||!d.length){ d=mischen([...Array(n).keys()]); } const k=d.shift(); ST.decks[name]=d; merk(); return k; }
+function ausDeck(name,k){ const d=ST.decks[name]; if(d){ const j=d.indexOf(k); if(j>=0){ d.splice(j,1); merk(); } } }
+/* Timer */
+const TIMER={};
+function timerHtml(id,s){ return `<div class="reihe"><div class="timer" id="t_${id}">${s}</div><button class="btn klein tur" onclick="timerStart('${id}',${s})">Start</button><button class="btn klein" onclick="timerStop('${id}',${s})">Neu</button></div>`; }
+function piep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain(); o.connect(g);g.connect(c.destination); o.frequency.value=880; g.gain.value=.12; o.start(); setTimeout(()=>{o.stop();c.close();},400);}catch(e){} }
+function timerStart(id,s){ sende({t:'timer',id:id,s:s}); clearInterval(TIMER[id]); let r=s; const el=document.getElementById('t_'+id); el.className='timer'; el.textContent=r;
+  TIMER[id]=setInterval(()=>{ r--; el.textContent=Math.max(r,0); if(r<=10) el.className='timer knapp'; if(r<=0){ clearInterval(TIMER[id]); el.className='timer aus'; el.textContent='Zeit!'; piep(); } },1000); }
+function timerStop(id,s){ sende({t:'timerNeu',id:id,s:s}); clearInterval(TIMER[id]); const el=document.getElementById('t_'+id); el.className='timer'; el.textContent=s; }
+/* Punkte */
+function punkteZeigen(){ document.getElementById('punkte').classList.toggle('an'); punkteRender(); }
+function punkteRender(){ document.getElementById('spielerListe').innerHTML=ST.spieler.map((s,i)=>`<div class="spieler"><input value="${esc(s.n)}" onchange="ST.spieler[${i}].n=this.value;merk();punkteSenden()" aria-label="Name"><button class="btn klein nein" onclick="pkt(${i},-1)">−</button><span class="pkt">${s.p}</span><button class="btn klein ok" onclick="pkt(${i},1)">+</button></div>`).join(''); }
+function punkteSenden(){ sende({t:'pkt',sp:ST.spieler}); }
+function pkt(i,d){ ST.spieler[i].p=Math.max(0,ST.spieler[i].p+d); merk(); punkteRender(); punkteSenden(); }
+function spielerNeu(){ if(ST.spieler.length<6){ ST.spieler.push({n:'Person '+(ST.spieler.length+1),p:0}); merk(); punkteRender(); punkteSenden(); } }
+function punkteNull(){ ST.spieler.forEach(s=>s.p=0); merk(); punkteRender(); punkteSenden(); }
+function punkteHinweis(t){ return `<p class="mini" style="margin-top:8px">${t} <a href="#" onclick="punkteZeigen();return false">Punkte eintragen</a></p>`; }
+/* Folien */
+const F=[];
+function folie(kick,titel,html){ F.push({kick,titel,html}); }
+function regeln(arr){ return '<div class="karte blau">'+arr.map((r,i)=>`<div class="regel"><b class="n">${i+1}</b><div>${r}</div></div>`).join('')+'</div>'; }
+// 1 Start
+folie('Spielerisch lernen',D.titel,()=>`<span class="kicker">Spielerisch lernen</span><h1><span class="gross">${esc(D.titel)}</span></h1>${SCHWUNG}
+ <div class="grid2"><div><p class="unter">${D.intro}</p><span class="zuruf">${D.zuruf}</span>
+ <div class="karte" style="margin-top:14px"><b style="font-family:var(--fh)">So geht's</b><p class="mini" style="margin-top:4px">Eine Person trägt bei „Punkte“ oben rechts alle Namen ein – alle in der Gruppe sehen dieselbe Punkteliste. Folien, Buchstaben und Rollenspiel-Karten sehen auch alle gleich; geheime Karten sieht nur, wer sie zieht.</p>
+ <button class="btn gold" style="margin-top:10px" onclick="punkteZeigen()">Namen eintragen</button></div></div>
+ <div class="polaroid"><img src="${D.szene}" alt="${esc(D.titel)}"><span>Heute im Laden …</span></div></div>`);
+// 2 Zoom-Detektiv
+folie('Spiel 1 · Detektiv','Was ist das – und wo?',()=>{ ST.z=ST.z||0; return `<span class="kicker">Spiel 1 · Zoom-Detektiv · ca. 5 Min.</span><h2>Was ist das – und wo ist es?</h2>${SCHWUNG}
+ ${regeln(['Ihr seht nur einen kleinen Ausschnitt vom Bild.','Wer zuerst sagt, <b>was</b> es ist <b>und wo</b> es ist (es steht / liegt / hängt …), bekommt 1 Punkt. Beispiel: „Die Tassen stehen im Regal.“','Eine Person tippt auf „Auflösen“ und „Nächster Ausschnitt“ – alle in der Gruppe sehen dasselbe.'])}
+ <div class="zoom" id="zoom"><i class="marker" id="zmark"></i></div>
+ <div class="reihe" style="margin-top:12px"><button class="btn gold" onclick="zoomAuf()">Auflösen</button><button class="btn" onclick="zoomNext()">Nächster Ausschnitt ›</button><span class="mini" id="zNr"></span></div>
+ <div class="loesung karte" id="zLoes"></div>${punkteHinweis('Richtig geraten?')}`; }, ()=>zoomZeig());
+// 3 Ich sehe was
+folie('Spiel 2 · Ich sehe was','Ich sehe was, was du nicht siehst',()=>`<span class="kicker">Spiel 2 · Lage beschreiben · ca. 8 Min.</span><h2>Ich sehe was, was du nicht siehst …</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Eine Person tippt auf <b>Karte ziehen</b> – nur sie sieht das Wort. Die anderen sehen: „Karte gezogen“.','Sie beschreibt nur die <b>Lage</b> im großen Bild: „Es liegt auf …“, „Es hängt an …“, „Es steht neben …“','Die anderen raten. Wer richtig rät, bekommt 1 Punkt und ist als Nächstes dran.'])}
+ <div class="karte"><b>Lage = Dativ</b><p class="mini">auf <b>dem</b> Tisch · in <b>dem</b> (im) Regal · an <b>der</b> Wand · neben <b>der</b> Puppe · unter <b>den</b> Körben</p></div></div>
+ <div class="zuerst"><div class="polaroid" style="max-width:100%"><img src="${D.szene}" alt="Bild"><span>Wo ist es?</span></div>
+ <div class="karte geheim" id="sehenK" style="margin-top:16px"><span class="verdeckt">Karte verdeckt</span></div>
+ <div class="reihe"><button class="btn gold" onclick="sehenZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('sehenK')">Verdecken</button></div></div></div>`);
+// 4 Tabu
+folie('Spiel 3 · Tabu','Tabu',()=>`<span class="kicker">Spiel 3 · Tabu · ca. 10 Min.</span><h2>Tabu: Erklär das Wort – ohne die verbotenen Wörter!</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Eine Person zieht eine Karte und erklärt das Wort – <b>ohne</b> das Wort selbst, ohne Teile davon (z. B. „Kabine“ bei „Umkleidekabine“) und ohne die roten Wörter.','Die anderen raten. 60 Sekunden pro Person – die Uhr läuft bei allen.','Jedes erratene Wort = 1 Punkt für die erklärende Person und 1 Punkt für die Person, die es geraten hat. Ehrlich bleiben: Wer ein rotes Wort sagt, legt die Karte weg (0 Punkte).'])}
+ <div class="karte"><b>Hilfe beim Erklären</b><p class="mini">Das ist ein Ding, das … · Man braucht es, wenn … · Das ist das Gegenteil von … · Das findet man in der Abteilung …</p></div></div>
+ <div class="zuerst">${timerHtml('tabu',60)}
+ <div class="karte geheim" id="tabuK" style="margin-top:14px"><span class="verdeckt">Karte verdeckt – nur die erklärende Person schaut!</span></div>
+ <div class="reihe"><button class="btn gold" onclick="tabuZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('tabuK')">Verdecken</button></div></div></div>`);
+// 5 Kaufhaus-Lotse
+folie('Spiel 4 · Kaufhaus-Lotse','Wo finde ich …?',()=>`<span class="kicker">Spiel 4 · Kaufhaus-Lotse · ca. 6 Min.</span><h2>Entschuldigung, wo finde ich …?</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Person A zieht eine Karte und fragt höflich: „Entschuldigung, wo finde ich …?“','Person B schaut auf den Etagenplan und antwortet im ganzen Satz: „Das finden Sie im zweiten Stock, in der Herrenabteilung, gleich neben der Rolltreppe.“','Richtige Etage und schöner Satz = 1 Punkt für Person B. Dann tauschen.'])}
+ <div class="karte"><b>Stockwerke</b><p class="mini">im Untergeschoss · im Erdgeschoss · im ersten / zweiten / dritten / vierten Stock</p></div>
+ <div class="karte geheim" id="lotseK"><span class="verdeckt">Karte verdeckt</span></div>
+ <div class="reihe"><button class="btn gold" onclick="lotseZieh()">Karte ziehen</button><button class="btn" onclick="lotseLoes()">Lösung</button></div></div>
+ <div><div class="karte"><b style="font-family:var(--fh);font-size:20px">Etagenplan</b><div class="etagen" style="margin-top:8px">${D.etagen.map(e=>`<div class="etage"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('')}</div></div></div></div>`);
+// 6 Was bin ich?
+folie('Spiel 5 · 20 Fragen','Was bin ich?',()=>`<span class="kicker">Spiel 5 · 20 Fragen · ca. 8 Min.</span><h2>Was bin ich? Stellt nur Ja/Nein-Fragen!</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Eine Person zieht geheim einen Gegenstand aus dem Kaufhaus.','Die anderen stellen Ja/Nein-Fragen – höchstens 20.','Wer den Gegenstand mit Artikel errät („der Regenschirm“), bekommt 2 Punkte. Ohne Artikel: 1 Punkt.'])}
+ <div class="karte geheim" id="rateK"><span class="verdeckt">Karte verdeckt</span></div>
+ <div class="reihe"><button class="btn gold" onclick="rateZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('rateK')">Verdecken</button></div></div>
+ <div class="karte blau"><b>Gute Fragen</b><div style="margin-top:6px">${D.rateHilfe.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}</div>
+ <p class="mini" style="margin-top:10px">Ja/Nein-Fragen: Verb auf Position 1 – „<span class="hl">Ist</span> es aus Holz?“, „<span class="hl">Kann</span> man es essen?“</p></div></div>`);
+// 7 Kofferpacken
+folie('Spiel 6 · Merk-Kette','Ich gehe ins Kaufhaus und kaufe …',()=>`<span class="kicker">Spiel 6 · Merk-Kette · Bonus, ca. 5 Min.</span><h2>${esc(D.koffer.satz)}</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Person 1: „Ich gehe ins Kaufhaus und kaufe einen roten Schal.“','Person 2 wiederholt alles und hängt etwas an: „… einen roten Schal und eine schwarze Tasche.“','Wer etwas vergisst oder die Endung falsch macht, ist raus. Wer zuletzt übrig ist: 3 Punkte.'])}</div>
+ <div class="karte"><b>Akkusativ mit Adjektiv</b><table class="rm" style="margin-top:6px">${D.koffer.hilfe.map(h=>`<tr><td>${h[0]}</td><td>${h[1].replace(/(\w+)( \w+)$/,'<span class="hl">$1</span>$2')}</td></tr>`).join('')}</table>
+ <p class="mini" style="margin-top:8px">Profi-Regel: Jeder Gegenstand braucht ein Adjektiv – und kein Adjektiv darf zweimal vorkommen!</p></div></div>`);
+// 8 Kaufhaus-ABC
+folie('Spiel 7 · Kaufhaus-ABC','Schnellrunde',()=>`<span class="kicker">Spiel 7 · Kaufhaus-ABC · Bonus, ca. 5 Min.</span><h2>Ein Buchstabe – vier Wörter – 60 Sekunden!</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Eine Person tippt auf <b>Buchstabe</b> und startet die Uhr – alle sehen denselben Buchstaben. Alle schreiben für jede Kategorie ein Wort mit diesem Anfangsbuchstaben (Papier oder Chat).','Nach 60 Sekunden liest jede Person vor.','Richtiges Wort: 1 Punkt. Wort, das sonst niemand hat: 2 Punkte. Nomen ohne Artikel: 0 Punkte.'])}
+ <div class="karte">${D.abc.kat.map((k,i)=>`<div class="regel"><b class="n">${i+1}</b><div>${k}</div></div>`).join('')}</div></div>
+ <div class="zuerst" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start"><div class="buchstabe" id="abcB">?</div>
+ <button class="btn gold" onclick="abcZieh()">Buchstabe</button>${timerHtml('abc',60)}</div></div>`);
+// 9 Rollenspiel-Roulette
+folie('Spiel 8 · Rollenspiel-Roulette','Kunde trifft Verkäufer',()=>`<span class="kicker">Spiel 8 · Rollenspiel-Roulette · ca. 10 Min.</span><h2>Rollenspiel mit Überraschung</h2>${SCHWUNG}
+ <div class="grid2"><div>${regeln(['Zwei Personen spielen: Kunde und Verkäufer. Die dritte Person ist Jury (zu viert: zwei sind Jury, zu zweit: ohne Jury).','Die Jury tippt auf <b>Situation</b> – alle sehen sie. Nach einer Minute tippt die Jury auf <b>Überraschung</b>, die muss sofort ins Gespräch! Passt sie nicht? Noch mal tippen.','Die Jury gibt jeder spielenden Person 1–3 Punkte (zu zweit: beide 2 Punkte). Dann Rollen tauschen, bis jede Person einmal Jury war.'])}
+ <div class="karte"><b>Redemittel</b><table class="rm" style="margin-top:6px">${D.rolle.redemittel.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
+ <div class="zuerst"><div class="karte" id="rolleK"><span class="mini">Noch keine Situation.</span></div>
+ <div class="reihe"><button class="btn gold" onclick="rolleZieh()">Situation</button><button class="btn tur" onclick="twistZieh()">Überraschung!</button></div>
+ <div class="karte dunkel" id="twistK" style="display:none;margin-top:14px"></div></div></div>`);
+// 10 Quiz
+folie('Finale · Quiz','Das große Kaufhaus-Quiz',()=>{ ST.q=ST.q||0; return `<span class="kicker">Finale · Quiz · ca. 5 Min.</span><h2>Das große Kaufhaus-Quiz</h2>${SCHWUNG}
+ <p class="unter">Alle sehen dieselbe Frage und tippen ihre Antwort auf dem eigenen Bildschirm. Wer richtig liegt, bekommt 1 Punkt. Eine Person tippt auf „Nächste Frage“.</p>
+ <div class="karte"><div class="mini" id="qNr"></div><div class="frage-gross" id="qF"></div><div class="opts" id="qO"></div>
+ <div class="reihe" style="margin-top:12px"><button class="btn" onclick="quizGeh(-1)">‹</button><button class="btn gold" onclick="quizGeh(1)">Nächste Frage ›</button></div></div>`; }, ()=>quizZeig());
+// 11 Sieger + Spickzettel
+folie('Spickzettel','Wer hat gewonnen?',()=>{ const s=ST.spieler.slice().sort((a,b)=>b.p-a.p); return `<span class="kicker">Siegerehrung</span><h2>Wer hat gewonnen?</h2>${SCHWUNG}
+ <div class="grid2"><div class="karte dunkel"><div style="font-family:var(--fh);font-size:26px;font-weight:700">Platz 1: ${esc(s[0]?s[0].n:'')}</div><p style="margin-top:6px">${s.map((x,i)=>`${i+1}. ${esc(x.n)} – ${x.p} Punkte`).join('<br>')}</p>
+ <p class="mini" style="color:#ddd;margin-top:8px">Fragt euch zum Schluss: Welches Spiel war am lustigsten – und welches Wort nehmt ihr mit?</p></div>
+ <div class="karte"><b style="font-family:var(--fh);font-size:20px">Euer Spickzettel</b><table class="rm" style="margin-top:6px">${D.spick.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>`; });
+/* Spiel-Logik */
+function zoomZeig(){ const z=D.zoom[ST.z%D.zoom.length], el=document.getElementById('zoom'); if(!el) return; const N=5;
+  el.classList.remove('offen'); document.getElementById('zLoes').classList.remove('an');
+  el.style.backgroundImage=`url('${D.szene}')`; el.style.backgroundSize=(N*100)+'%';
+  const px=Math.min(100,Math.max(0,(z.x/100*N-.5)/(N-1)*100)), py=Math.min(100,Math.max(0,(z.y/100*N-.5)/(N-1)*100));
+  el.style.backgroundPosition=px+'% '+py+'%';
+  const m=document.getElementById('zmark'); m.style.left=z.x+'%'; m.style.top=z.y+'%';
+  document.getElementById('zNr').textContent='Ausschnitt '+((ST.z%D.zoom.length)+1)+' von '+D.zoom.length; }
+function zoomAuf(){ sende({t:'zoomAuf',z:ST.z}); const z=D.zoom[ST.z%D.zoom.length], el=document.getElementById('zoom'); if(!el) return; el.style.backgroundSize='100%'; el.style.backgroundPosition='0% 0%'; el.classList.add('offen');
+  const l=document.getElementById('zLoes'); l.innerHTML=`<b style="font-family:var(--fh);font-size:20px">${esc(z.w)}</b><p>${esc(z.l)}</p>`; l.classList.add('an'); }
+function zoomNext(){ ST.z=(ST.z||0)+1; merk(); sende({t:'zoom',z:ST.z}); zoomZeig(); }
+function verdeck(id){ const el=document.getElementById(id); if(el) el.innerHTML='<span class="verdeckt">Karte verdeckt</span>'; }
+const GEHEIM={sehen:'sehenK',tabu:'tabuK',rate:'rateK',lotse:'lotseK'};
+function geheimFremd(deck,k){ ausDeck(deck,k); const el=document.getElementById(GEHEIM[deck]); if(el) el.innerHTML='<span class="verdeckt">Eine Person hat eine Karte gezogen.<br>Hört gut zu und ratet!</span>'; }
+function sehenZieh(){ const k=zieheIdx('sehen',D.sehen.length), w=D.sehen[k]; sende({t:'geheim',deck:'sehen',k:k}); document.getElementById('sehenK').innerHTML=`<img src="${w.b}" alt=""><div class="wort">${esc(w.w)}</div><div class="art">${art(w.a)}Sag das Wort nicht – beschreib nur, wo es ist!</div>`; }
+function tabuZieh(){ const k=zieheIdx('tabu',D.tabu.length), w=D.tabu[k]; sende({t:'geheim',deck:'tabu',k:k}); document.getElementById('tabuK').innerHTML=`<div class="art">${w.a?art(w.a):'Verb'}</div><div class="wort">${esc(w.w)}</div><ul class="tabu-liste">${w.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`; }
+let LOTSE=null;
+function lotseZieh(){ const k=zieheIdx('lotse',D.lotse.length); LOTSE=D.lotse[k]; sende({t:'geheim',deck:'lotse',k:k}); document.getElementById('lotseK').innerHTML=`<div class="art">Frag höflich:</div><div class="frage-gross">„Entschuldigung, wo finde ich ${esc(LOTSE[0])}?“</div>`; }
+function lotseLoes(){ if(!LOTSE) return; document.getElementById('lotseK').insertAdjacentHTML('beforeend',`<div class="chip das" style="margin-top:6px">${esc(LOTSE[1])} – ${esc(LOTSE[2])}</div>`); }
+function rateZieh(){ const k=zieheIdx('rate',D.rate.length), w=D.rate[k]; sende({t:'geheim',deck:'rate',k:k}); document.getElementById('rateK').innerHTML=`<div class="art">Dein geheimer Gegenstand</div><div class="wort">${art(w.a)}${esc(w.w)}</div><div class="mini">Antworte nur mit „Ja“, „Nein“ oder „Das weiß ich nicht“.</div>`; }
+function abcZeig(b){ ST.abc=b; merk(); const el=document.getElementById('abcB'); if(el) el.textContent=b; }
+function abcZieh(){ const L=D.abc.buchst.split(''); const k=zieheIdx('abc',L.length), b=L[k]; ST.abc=b; merk(); sende({t:'abc',b:b}); const el=document.getElementById('abcB'); let n=0;
+  const t=setInterval(()=>{ el.textContent=L[Math.floor(Math.random()*L.length)]; if(++n>12){ clearInterval(t); abcZeig(b); } },70); }
+function rolleZeig(k){ ST.rolle=k; ST.twist=null; merk(); const s=D.rolle.sit[k], el=document.getElementById('rolleK'); if(!el) return;
+  el.innerHTML=`<div class="regel"><b class="n">K</b><div><b>Kunde:</b> ${esc(s.k)}</div></div><div class="regel"><b class="n">V</b><div><b>Verkäufer:</b> ${esc(s.v)}</div></div>`; document.getElementById('twistK').style.display='none'; }
+function twistZeig(k){ ST.twist=k; merk(); const el=document.getElementById('twistK'); if(!el) return; el.style.display='block';
+  el.innerHTML=`<span class="zuruf" style="color:var(--mark)">Überraschung!</span><div style="font-family:var(--fh);font-size:22px;font-weight:700;margin-top:4px">${esc(D.rolle.twist[k])}</div>`; }
+function rolleZieh(){ const k=zieheIdx('rolle',D.rolle.sit.length); sende({t:'rolle',k:k}); rolleZeig(k); }
+function twistZieh(){ const k=zieheIdx('twist',D.rolle.twist.length); sende({t:'twist',k:k}); twistZeig(k); }
+function quizZeig(){ const n=D.quiz.length, i=((ST.q%n)+n)%n, q=D.quiz[i]; const nr=document.getElementById('qNr'); if(!nr) return;
+  nr.textContent='Frage '+(i+1)+' von '+n; document.getElementById('qF').textContent=q.f;
+  document.getElementById('qO').innerHTML=q.o.map((o,j)=>`<button class="opt" onclick="quizWahl(this,${j})">${esc(o)}</button>`).join(''); }
+function quizWahl(b,j){ const n=D.quiz.length, q=D.quiz[((ST.q%n)+n)%n]; const os=[...document.querySelectorAll('#qO .opt')]; if(os.some(o=>o.classList.contains('richtig'))) return;
+  os.forEach((o,k)=>{ if(k===q.r) o.classList.add('richtig'); else if(k===j) o.classList.add('falsch'); }); }
+function quizGeh(d){ ST.q=(ST.q||0)+d; merk(); sende({t:'quiz',q:ST.q}); quizZeig(); }
+/* Empfang vom Klassenraum: was eine Person in der Gruppe tut, sehen alle */
+window.addEventListener('message',function(ev){ const m=ev.data; if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
+  still(()=>{ try{
+    if(d.t==='folie') zeige(d.i);
+    else if(d.t==='zoom'){ ST.z=d.z; merk(); zoomZeig(); }
+    else if(d.t==='zoomAuf'){ ST.z=d.z; merk(); zoomZeig(); zoomAuf(); }
+    else if(d.t==='geheim') geheimFremd(d.deck,d.k);
+    else if(d.t==='abc'){ ausDeck('abc',D.abc.buchst.indexOf(d.b)); abcZeig(d.b); }
+    else if(d.t==='rolle'){ ausDeck('rolle',d.k); rolleZeig(d.k); }
+    else if(d.t==='twist'){ ausDeck('twist',d.k); twistZeig(d.k); }
+    else if(d.t==='timer'){ if(document.getElementById('t_'+d.id)) timerStart(d.id,d.s); }
+    else if(d.t==='timerNeu'){ if(document.getElementById('t_'+d.id)) timerStop(d.id,d.s); }
+    else if(d.t==='quiz'){ ST.q=d.q; merk(); quizZeig(); }
+    else if(d.t==='pkt'&&Array.isArray(d.sp)){ ST.spieler=d.sp; merk(); punkteRender(); }
+    else if(d.t==='frage'){ STILL=false; sende({t:'stand',i:ST.i,z:ST.z||0,q:ST.q||0,sp:ST.spieler,abc:ST.abc||null,rolle:(ST.rolle!=null?ST.rolle:null),twist:(ST.twist!=null?ST.twist:null)}); }
+    else if(d.t==='stand'){ if(!FRAGT) return; FRAGT=false; ST.spieler=d.sp||ST.spieler; ST.z=d.z; ST.q=d.q; ST.abc=d.abc; ST.rolle=d.rolle; ST.twist=d.twist; merk(); punkteRender(); zeige(d.i); }
+  }catch(e){} }); });
+/* Navigation */
+const main=document.getElementById('main');
+F.forEach((f,i)=>{ const s=document.createElement('section'); s.className='folie'; s.dataset.i=i; main.appendChild(s); });
+function zeige(i){ ST.i=Math.max(0,Math.min(F.length-1,i)); merk();
+  document.querySelectorAll('.folie').forEach(s=>{ s.classList.remove('an'); });
+  const s=main.children[ST.i]; s.innerHTML=F[ST.i].html(); s.classList.add('an');
+  if(F[ST.i].nach) F[ST.i].nach();
+  if(ST.abc && document.getElementById('abcB')) document.getElementById('abcB').textContent=ST.abc;
+  if(ST.rolle!=null && document.getElementById('rolleK')){ const tw=ST.twist; rolleZeig(ST.rolle); if(tw!=null) twistZeig(tw); }
+  document.getElementById('zaehler').textContent=(ST.i+1)+' / '+F.length;
+  document.getElementById('fortI').style.width=((ST.i+1)/F.length*100)+'%';
+  document.getElementById('zur').disabled=ST.i===0; document.getElementById('vor').disabled=ST.i===F.length-1;
+  window.scrollTo({top:0,behavior:'instant'}); }
+function geh(d){ Object.keys(TIMER).forEach(k=>clearInterval(TIMER[k])); zeige(ST.i+d); sende({t:'folie',i:ST.i}); }
+/* Nach-Render-Hooks: folie() bekommt optional 4. Argument */
+(function(){ const nach={1:zoomZeig,9:quizZeig}; Object.keys(nach).forEach(k=>{ if(F[k]) F[k].nach=nach[k]; }); })();
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') geh(1); if(e.key==='ArrowLeft') geh(-1); });
+zeige(ST.i||0);
+/* Wer später kommt, fragt die Gruppe nach dem aktuellen Stand */
+let FRAGT=false;
+setTimeout(()=>{ FRAGT=true; sende({t:'frage'}); setTimeout(()=>{ FRAGT=false; },4000); },2500);
+</script>
+</body>
+</html>
