@@ -7,111 +7,196 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<!-- Oskar · 03.12.2026 · Sonntags-Format „Spielerisch lernen“ (Julia: anderes Format mit Tabu und lustigen Spielen).
-     Aufruf: spiele.html?thema=kaufhaus · Inhalte pro Thema unten in SPIELE.<thema>. -->
+<!-- Oskar · 04.12.2026 · „Spielerisch lernen“ als Spieleshow (Julia: weniger Text, soll nach Spiel aussehen).
+     Aufruf: spiele.html?thema=kaufhaus · Inhalte pro Thema in SPIELE.<thema>. Gruppen-Sync über klassenraum.html (Event 'spiel'). -->
 <style>
 :root{--bg:#FAF6EC;--card:#fff;--ink:#14181B;--mut:#5B6166;--tur:#1B9BC0;--tur-d:#0E6D85;--tur-s:#E6F8FC;--gold:#E0A800;--mark:#FFCE00;--rot:#D42A21;--blau:#E3EEF1;--ok:#1F8A4C;
-  --fh:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;}
+  --fh:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--hand:'Caveat','Comic Sans MS',cursive;}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.45}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.45;overflow-x:hidden}
+button{font-family:inherit}
 .flagge{height:6px;display:flex}.flagge i{flex:1}.flagge i:nth-child(1){background:#14181B}.flagge i:nth-child(2){background:var(--rot)}.flagge i:nth-child(3){background:var(--mark)}.flagge i:nth-child(4){background:var(--tur)}
-header{display:flex;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1.5px solid #E7DFCB}
-.logo{font-family:var(--fh);font-weight:700;font-size:15px;white-space:nowrap}.logo b{color:var(--tur-d)}
-.logo small{display:block;font-family:var(--fb);font-weight:600;font-size:11px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-.sp{flex:1}
-.zaehler{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
-.btn{font-family:var(--fh);font-weight:700;font-size:16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.gold{background:var(--mark)}.btn.tur{background:var(--tur);color:#fff}.btn.klein{font-size:14px;padding:7px 12px;border-radius:12px}
-.btn.ok{background:#DFF3E6}.btn.nein{background:#FBE3E1}
-.btn[disabled]{opacity:.45;pointer-events:none}
-main{max-width:980px;margin:0 auto;padding:18px 16px 110px}
-.folie{display:none;animation:rein .35s ease}.folie.an{display:block}
-@keyframes rein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.kicker{display:inline-block;font-family:var(--fh);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--tur-s);color:var(--tur-d);border:1.5px solid var(--tur-d);border-radius:999px;padding:3px 12px;margin-bottom:10px}
-h1{font-family:var(--fh);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.05;margin-bottom:8px}
-h1 .gross{display:inline-block;background:var(--mark);padding:0 .18em;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg);margin:4px 0}
-h2{font-family:var(--fh);font-weight:700;font-size:clamp(24px,4.4vw,36px);line-height:1.1;margin-bottom:6px}
-.schwung{display:block;width:120px;height:10px;margin:2px 0 14px}
-.unter{color:var(--mut);font-size:17px;margin-bottom:16px;max-width:720px}
-.karte{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:16px 18px;margin-bottom:14px}
-.karte.blau{background:var(--blau)}.karte.dunkel{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--gold)}
-.regel{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.regel b.n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--mark);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}.grid2>.zuerst{order:-1}}
-.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.polaroid{background:#fff;padding:10px 10px 30px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.2deg);position:relative;max-width:520px}
-.polaroid:before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,206,0,.75);transform:rotate(2deg)}
-.polaroid img{width:100%;display:block}
-.polaroid span{position:absolute;bottom:6px;left:12px;font-family:'Caveat','Comic Sans MS',cursive;font-size:18px;color:var(--mut)}
-.zuruf{font-family:'Caveat','Comic Sans MS',cursive;font-size:24px;color:var(--rot);transform:rotate(-2deg);display:inline-block}
-.hl{background:linear-gradient(transparent 55%,rgba(255,206,0,.75) 55%);padding:0 2px}
-.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px;background:#fff;margin:3px}
-.chip.der{background:#E3EEF9}.chip.die{background:#FBE3E1}.chip.das{background:#E3F4E8}
-/* Zoom-Detektiv */
-.zoom{width:100%;aspect-ratio:3/2;border:1.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);background-repeat:no-repeat;transition:background-size .9s ease,background-position .9s ease;position:relative;overflow:hidden;max-width:760px}
-.zoom .marker{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--rot);border-radius:50%;box-shadow:0 0 0 3px #fff;display:none}
-.zoom.offen .marker{display:block;animation:puls 1.2s ease infinite}
+/* Kopf mit Punkte-Tafel */
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1.5px solid #E7DFCB}
+.kopf{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.logo{font-family:var(--fh);font-weight:700;font-size:14px;white-space:nowrap;line-height:1.1}.logo b{color:var(--tur-d)}
+.logo small{display:block;font-family:var(--fb);font-weight:700;font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.tafel{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.tafel::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;padding:4px 6px 4px 12px;font-weight:700;font-size:15px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;transition:transform .15s}
+.pchip .z{font-family:var(--fh);font-size:17px;min-width:30px;height:30px;border-radius:50%;background:var(--blau);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.pchip.fuehrt{background:var(--mark)}.pchip.fuehrt .z{background:#fff}
+.pchip.hops{animation:hops .5s}
+@keyframes hops{30%{transform:translateY(-6px) scale(1.06)}}
+.ibtn{border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+/* Bühne */
+main{max-width:1000px;margin:0 auto;padding:14px 16px 100px}
+.folie{display:none}.folie.an{display:block;animation:rein .4s ease}
+@keyframes rein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.runde{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tur-d)}
+.runde i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--tur);color:#fff;font-style:normal;display:inline-flex;align-items:center;justify-content:center;font-size:14px;border:1.5px solid var(--ink)}
+.titel{font-family:var(--fh);font-weight:700;font-size:clamp(34px,7vw,60px);line-height:1;margin:8px 0 6px}
+.titel span{display:inline-block;background:var(--mark);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:2px .2em 4px;transform:rotate(-1.5deg)}
+.einzeiler{font-size:clamp(18px,2.6vw,22px);font-weight:600;margin:14px 0 4px;max-width:760px}
+.zuruf{font-family:var(--hand);font-size:clamp(22px,3vw,28px);color:var(--rot);transform:rotate(-2deg);display:inline-block}
+.regelzeile{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.regeln{display:none;background:var(--blau);border:1.5px solid var(--ink);border-radius:16px;padding:12px 16px;margin:-6px 0 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.regeln.an{display:block;animation:rein .25s}
+.regeln li{margin:4px 0 4px 18px}
+.hilfe{display:none;background:#fff;border:1.5px dashed var(--ink);border-radius:14px;padding:10px 14px;margin:-6px 0 16px;font-size:15px}
+.hilfe.an{display:block;animation:rein .25s}
+.btn{font-family:var(--fh);font-weight:700;font-size:18px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:16px;padding:12px 20px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.gold{background:var(--mark)}.btn.tur{background:var(--tur);color:#fff}.btn.gruen{background:#2FA35E;color:#fff}.btn.rot{background:#F6D4D1}
+.btn.gross{font-size:22px;padding:16px 26px;border-radius:18px}
+.btn.klein{font-size:14px;padding:7px 12px;border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mitte{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.zwei{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.zwei.tabu{grid-template-columns:.85fr 1.15fr}
+@media (max-width:760px){.zwei,.zwei.tabu{grid-template-columns:1fr}.zwei>.zuerst{order:-1}}
+@media (max-width:560px){.logo{display:none}.uhr{transform:scale(.8)}.karte3d{aspect-ratio:5/5.4}}
+/* Spielkarte mit Umdrehen */
+.karte3d{width:min(380px,92vw);aspect-ratio:5/6;perspective:1200px}
+.karte3d .innen{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.karte3d.offen .innen{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.seite.vorn{background:var(--tur) repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);color:#fff;align-items:center;justify-content:center;text-align:center;padding:20px}
+.seite.vorn .marke{font-family:var(--fh);font-weight:700;font-size:28px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.seite.vorn .marke b{color:var(--tur-d)}
+.seite.vorn p{margin-top:16px;font-weight:700;font-size:17px}
+.seite.hinten{background:#fff;transform:rotateY(180deg)}
+.band{padding:10px 16px;font-family:var(--fh);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+.band.tur{background:var(--tur);color:#fff}.band.gold{background:var(--mark)}.band.rot{background:var(--rot);color:#fff}.band.blau{background:var(--blau)}
+.kinhalt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:10px}
+.kinhalt img{width:62%;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink);border-radius:16px}
+.wort{font-family:var(--fh);font-weight:700;font-size:clamp(30px,5.5vw,42px);line-height:1.05}
+.art{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.art.der{background:#DCE8F7}.art.die{background:#F9DAD7}.art.das{background:#DAF0E1}
+.verboten{list-style:none;display:flex;flex-direction:column;gap:6px;width:100%;padding:0 8px}
+.verboten li{background:#FBE3E1;border:1.5px solid var(--rot);color:#8E1712;border-radius:10px;padding:5px;font-weight:700;font-size:17px;text-decoration:line-through;text-decoration-thickness:2px}
+.klein{font-size:14px;color:var(--mut)}
+/* Countdown-Ring */
+.uhr{position:relative;width:120px;height:120px;cursor:pointer}
+.uhr svg{transform:rotate(-90deg)}
+.uhr .zahl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:36px}
+.uhr.knapp .zahl{color:var(--rot)}.uhr.aus .zahl{font-size:22px;color:var(--rot)}
+.uhr .lauf{transition:stroke-dashoffset 1s linear}
+/* Zoom */
+.zoom{width:100%;max-width:min(820px,calc((100vh - 360px) * 1.5));min-width:260px;aspect-ratio:3/2;border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);background-repeat:no-repeat;transition:background-size 1s ease,background-position 1s ease;position:relative;overflow:hidden;margin:0 auto}
+.zoom .lupe{position:absolute;left:14px;top:14px;background:var(--mark);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-family:var(--fh);font-weight:700}
+.zoom .marker{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border:5px solid var(--rot);border-radius:50%;box-shadow:0 0 0 3px #fff;display:none}
+.zoom.offen .marker{display:block;animation:puls 1.2s ease infinite}.zoom.offen .lupe{display:none}
 @keyframes puls{50%{transform:scale(1.15)}}
-.loesung{display:none;margin-top:12px}.loesung.an{display:block;animation:rein .3s}
-/* geheime Karte */
-.geheim{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
-.geheim .verdeckt{font-family:var(--fh);font-size:20px;color:var(--mut)}
-.geheim img{width:150px;height:150px;object-fit:cover;border:1.5px solid var(--ink);border-radius:14px}
-.geheim .wort{font-family:var(--fh);font-weight:700;font-size:clamp(30px,6vw,44px)}
-.geheim .art{font-size:15px;color:var(--mut);font-weight:600}
-.tabu-liste{list-style:none;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.tabu-liste li{background:#FBE3E1;border:1.5px solid var(--rot);color:#8E1712;border-radius:10px;padding:4px 10px;font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
-/* Timer */
-.timer{font-family:var(--fh);font-weight:700;font-size:40px;min-width:110px;text-align:center;border:1.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:4px 14px}
-.timer.knapp{background:#FBE3E1;color:var(--rot)}.timer.aus{background:var(--rot);color:#fff}
-/* Etagenplan */
-.etagen{display:flex;flex-direction:column;gap:6px}
-.etage{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 12px}
-.etage b{font-family:var(--fh);min-width:70px}
-.etage:nth-child(odd){background:var(--blau)}
-/* Punkte */
-#punkte{position:fixed;right:12px;bottom:84px;z-index:40;display:none;width:min(340px,92vw)}
-#punkte.an{display:block;animation:rein .25s}
+.aufloes{display:none;font-family:var(--fh);font-weight:700;font-size:22px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink);max-width:820px;margin:14px auto 0;text-align:center}
+.aufloes.an{display:block;animation:pop .4s}
+.aufloes small{display:block;font-family:var(--fb);font-weight:500;font-size:16px;color:var(--mut)}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+/* Punkt geben */
+.punktleiste{margin-top:22px;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.punktleiste b{font-family:var(--fh);display:block;margin-bottom:8px}
+.pgeben{display:flex;flex-wrap:wrap;gap:8px}
+.pgeben button{border:2px solid var(--ink);background:var(--blau);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.pgeben button:active{transform:translate(2px,2px);box-shadow:none}
+.pgeben button.gewaehlt{background:var(--mark)}
+/* Etagen */
+.themen{margin-top:16px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink)}.themen .tw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.themen summary{cursor:pointer;font-weight:700;margin-top:8px}
+.etagen{display:flex;flex-direction:column;gap:0;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#fff}
+.etage{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1.5px solid var(--ink);font-weight:600;transition:background .3s}
+.etage:last-child{border-bottom:0}
+.etage b{font-family:var(--fh);min-width:56px;height:36px;border-radius:10px;border:1.5px solid var(--ink);background:var(--blau);display:flex;align-items:center;justify-content:center}
+.etage.leucht{background:var(--mark)}.etage.leucht b{background:#fff}
+/* Buchstabe */
+.buchstabe{font-family:var(--fh);font-weight:700;font-size:110px;width:170px;height:170px;border:3px solid var(--ink);border-radius:30px;background:var(--mark);box-shadow:7px 7px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.kat{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
+.kat div{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.kat div:nth-child(1){background:var(--blau)}.kat div:nth-child(2){background:#FFF3C4}.kat div:nth-child(3){background:#F9DAD7}.kat div:nth-child(4){background:var(--tur-s)}
+/* Rollenspiel */
+.rollen{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media (max-width:620px){.rollen{grid-template-columns:1fr}}
+.rolle{border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--ink);overflow:hidden;min-height:150px}
+.rolle p{padding:14px;font-size:18px;font-weight:600}
+.twist{display:none;border:2.5px solid var(--ink);border-radius:20px;background:var(--ink);color:#fff;padding:16px 18px;box-shadow:5px 5px 0 var(--gold);width:100%;animation:wackel .6s}
+.twist.an{display:block}
+.twist .h{font-family:var(--hand);font-size:28px;color:var(--mark)}
+.twist .t{font-family:var(--fh);font-weight:700;font-size:24px}
+@keyframes wackel{0%{transform:scale(.7) rotate(-4deg);opacity:0}50%{transform:scale(1.05) rotate(2deg)}100%{transform:none;opacity:1}}
+/* Quiz */
+.qkarte{width:100%;max-width:760px}
+.frage{font-family:var(--fh);font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.15;margin:8px 0 18px;text-align:center}
+.antw{display:grid;gap:12px}
+.antw button{display:flex;align-items:center;gap:14px;text-align:left;font-weight:700;font-size:19px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+.antw button i{flex:0 0 40px;height:40px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--fh);font-size:20px}
+.antw button:nth-child(1) i{background:var(--tur);color:#fff}.antw button:nth-child(2) i{background:var(--mark)}.antw button:nth-child(3) i{background:var(--rot);color:#fff}
+.antw button.richtig{background:#DFF3E6;animation:pop .4s}.antw button.falsch{opacity:.45}
+/* Podest */
+.podest{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:20px 0}
+.podest>div{width:min(150px,28vw);border:2.5px solid var(--ink);border-radius:16px 16px 0 0;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;font-family:var(--fh);font-weight:700;text-align:center;animation:wachs .8s ease both}
+.podest .p1{height:190px;background:var(--mark);animation-delay:.6s}.podest .p2{height:140px;background:var(--blau);animation-delay:.3s}.podest .p3{height:125px;background:#F9DAD7}
+.podest>div>div{width:auto;border:0;box-shadow:none;animation:none;padding:0}.podest .pl{font-size:40px}.podest .nm{font-size:18px;padding:0 6px;word-break:break-word}.podest .pk{font-size:15px;font-family:var(--fb)}
+@keyframes wachs{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+table.rm{width:100%;border-collapse:collapse;font-size:15px}table.rm td{border-bottom:1px dashed #CFC6B0;padding:7px 4px;vertical-align:top}table.rm td:first-child{font-weight:700;width:34%}
+/* Splash + Konfetti + Toast */
+#splash{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(250,246,236,.96);flex-direction:column;gap:10px;pointer-events:none}
+#splash.an{display:flex;animation:splash 1.6s ease forwards}
+#splash .r{font-family:var(--fh);font-weight:700;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--tur-d)}
+#splash .n{font-family:var(--fh);font-weight:700;font-size:clamp(44px,10vw,90px);background:var(--mark);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:4px 22px;transform:rotate(-2deg)}
+@keyframes splash{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#splash.an .n{animation:pop .5s .1s both}
+.konfetti{position:fixed;top:-20px;width:10px;height:16px;z-index:90;pointer-events:none;border:1px solid rgba(0,0,0,.25);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:85;font-family:var(--fh);font-weight:700;font-size:24px;background:var(--mark);border:2.5px solid var(--ink);border-radius:16px;padding:8px 20px;box-shadow:5px 5px 0 var(--ink);display:none}
+#toast.an{display:block;animation:pop .35s}
+/* Niveau + Rundenbild */
+.nivwahl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:560px){.nivwahl{grid-template-columns:1fr}}
+.nivwahl button{border:2.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--ink);padding:14px 12px;cursor:pointer;text-align:left}
+.nivwahl button b{display:block;font-family:var(--fh);font-size:22px}.nivwahl button span{font-size:14px;color:var(--mut)}
+.nivwahl button.ab{border-top:10px solid #1B9BC0}.nivwahl button.bb{border-top:10px solid #C9A200}.nivwahl button.bc{border-top:10px solid #D42A21}
+.nivwahl button.an{background:var(--mark);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.nivpill{border:1.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;background:var(--tur-s);cursor:pointer;white-space:nowrap}
+.kopfbild{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.kopfbild .foto{width:200px;background:#fff;padding:8px 8px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(2deg);position:relative;margin-top:6px}
+.kopfbild .foto:before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,206,0,.8);transform:rotate(-3deg)}
+.kopfbild .foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media (max-width:640px){.kopfbild .foto{width:110px}}
+#splash img{width:min(260px,60vw);aspect-ratio:4/3;object-fit:cover;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg);background:#fff;padding:6px}
+.kinhalt img.kbild{width:46%;aspect-ratio:1}
+.qbild{width:min(320px,80vw);aspect-ratio:16/10;object-fit:cover;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);display:block;margin:0 auto 6px}
+.rolle img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+/* Punkte-Bearbeiten */
+#ptafel{position:fixed;right:12px;top:70px;z-index:60;width:min(340px,92vw);display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:14px}
+#ptafel.an{display:block;animation:rein .2s}
 .spieler{display:flex;align-items:center;gap:8px;margin:6px 0}
-.spieler input{flex:1;min-width:0;font:600 16px var(--fb);border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px;background:#fff}
-.spieler .pkt{font-family:var(--fh);font-weight:700;font-size:22px;min-width:36px;text-align:center}
+.spieler input{flex:1;min-width:0;font:600 16px var(--fb);border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px}
+.spieler .z{font-family:var(--fh);font-weight:700;font-size:20px;min-width:30px;text-align:center}
 nav.unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1.5px solid #E7DFCB;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:30}
-.fort{flex:1;height:8px;background:#EDE5D1;border-radius:99px;overflow:hidden;border:1px solid #D9CFB6}.fort i{display:block;height:100%;background:var(--tur);width:0;transition:width .3s}
-.frage-gross{font-family:var(--fh);font-weight:700;font-size:clamp(22px,4vw,30px);line-height:1.2;margin:6px 0 12px}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;font:600 17px var(--fb);border:1.5px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
-.opt.richtig{background:#DFF3E6;border-color:var(--ok)}.opt.falsch{background:#FBE3E1;opacity:.75}
-.mini{font-size:14px;color:var(--mut)}
-.bunt span{display:inline-block;margin:2px 4px 2px 0}
-.buchstabe{font-family:var(--fh);font-weight:700;font-size:80px;width:120px;height:120px;border:2px solid var(--ink);border-radius:22px;background:var(--mark);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center}
-table.rm{width:100%;border-collapse:collapse}table.rm td{border-bottom:1px dashed #CFC6B0;padding:7px 4px;vertical-align:top}table.rm td:first-child{font-weight:700;width:38%}
+.fort{flex:1;display:flex;gap:4px}.fort i{flex:1;height:8px;border-radius:99px;background:#E7DFCB;border:1px solid #D2C7AC}.fort i.da{background:var(--tur);border-color:var(--tur-d)}.fort i.jetzt{background:var(--mark);border-color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="flagge"><i></i><i></i><i></i><i></i></div>
-<header>
+<header><div class="kopf">
   <div class="logo">deutsch<b>oderwas</b><small>Spielerisch lernen</small></div>
-  <div class="sp"></div>
-  <span class="zaehler" id="zaehler"></span>
-  <button class="btn klein gold" id="pBtn" onclick="punkteZeigen()">Punkte</button>
-</header>
-<main id="main"></main>
-<div class="karte" id="punkte">
-  <div class="reihe" style="justify-content:space-between"><b style="font-family:var(--fh);font-size:18px">Punktestand</b><button class="btn klein" onclick="punkteZeigen()">Schließen</button></div>
+  <div class="tafel" id="tafel"></div>
+  <button class="nivpill" id="nivPill" onclick="zeige(0);sende({t:'folie',i:0})" title="Niveau ändern"></button>
+  <button class="ibtn" onclick="tafelZeigen()">Namen</button>
+</div></header>
+<div id="ptafel">
+  <div class="reihe" style="justify-content:space-between"><b style="font-family:var(--fh);font-size:18px">Namen &amp; Punkte</b><button class="btn klein" onclick="tafelZeigen()">Fertig</button></div>
   <div id="spielerListe"></div>
-  <div class="reihe" style="margin-top:8px"><button class="btn klein" onclick="spielerNeu()">+ Person</button><button class="btn klein" onclick="punkteNull()">Auf 0</button></div>
-  <p class="mini" style="margin-top:6px">Jede Gruppe zählt selbst. Namen antippen und ändern.</p>
+  <div class="reihe" style="margin-top:8px"><button class="btn klein" onclick="spielerNeu()">+ Person</button><button class="btn klein" onclick="punkteNull()">Alle auf 0</button></div>
 </div>
+<main id="main"></main>
+<div id="splash"><img id="splB" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div class="r" id="splR"></div><div class="n" id="splN"></div></div>
+<div id="toast"></div>
 <nav class="unten">
   <button class="btn klein" id="zur" onclick="geh(-1)">‹ Zurück</button>
-  <div class="fort"><i id="fortI"></i></div>
+  <div class="fort" id="fort"></div>
   <button class="btn klein gold" id="vor" onclick="geh(1)">Weiter ›</button>
 </nav>
 <script>
-/* ======================= INHALTE PRO THEMA ======================= */
-const W='bilder/wimmel/kaufhaus/';
+const W='bilder/wimmel/kaufhaus/', WK='bilder/wort-ki/', VB='vok-bild/', TB='bilder/thema/';
 const SPIELE={
 kaufhaus:{
   titel:'Im Kaufhaus', zuruf:'Wer gewinnt heute?',
@@ -127,39 +212,39 @@ kaufhaus:{
     {x:44,y:88,w:'der Karton',l:'Der Karton steht unter dem Tisch.'},
     {x:46,y:18,w:'die Pflanzen',l:'Die Pflanzen stehen oben auf dem Regal am Fenster.'}
   ],
-  sehen:[ /* Ich sehe was, das du nicht siehst */
+  sehenAlle:[ /* Ich sehe was, was du nicht siehst */
     {a:'die',w:'Kappe',b:W+'kappe.jpg'},{a:'das',w:'Kleid',b:W+'kleid.jpg'},{a:'die',w:'Pflanze',b:W+'pflanze.jpg'},{a:'das',w:'Fenster',b:W+'fenster.jpg'},
     {a:'die',w:'Tasse',b:W+'tasse.jpg'},{a:'die',w:'Schüssel',b:W+'schuessel.jpg'},{a:'der',w:'Karton',b:W+'karton.jpg'},{a:'das',w:'Bild',b:W+'bild.jpg'},
     {a:'der',w:'Korb',b:W+'korb.jpg'},{a:'das',w:'Regal',b:W+'regal.jpg'},{a:'die',w:'Schaufensterpuppe',b:W+'schaufensterpuppe.jpg'},{a:'die',w:'Kleiderstange',b:W+'kleiderstange.jpg'},
     {a:'der',w:'Kleiderbügel',b:W+'kleiderbuegel.jpg'},{a:'der',w:'Blumentopf',b:W+'blumentopf.jpg'},{a:'das',w:'Wandregal',b:W+'wandregal.jpg'},{a:'der',w:'Blazer',b:W+'blazer.jpg'},
     {a:'die',w:'Schallplatte',b:W+'schallplatte.jpg'},{a:'das',w:'Geschirr',b:W+'geschirr.jpg'},{a:'die',w:'Hängelampe',b:W+'haengelampe.jpg'},{a:'die',w:'Holzkiste',b:W+'holzkiste.jpg'}
   ],
-  tabu:[
-    {a:'die',w:'Umkleidekabine',t:['anprobieren','Vorhang','Spiegel','Kleidung','ausziehen']},
+  tabuBB:[
+    {a:'die',w:'Umkleidekabine',b:WK+'umkleidekabine.webp',t:['anprobieren','Vorhang','Spiegel','Kleidung','ausziehen']},
     {a:'die',w:'Kasse',t:['bezahlen','Geld','Karte','Schlange','Bon']},
     {a:'die',w:'Rolltreppe',t:['Treppe','fahren','Stock','hoch','Aufzug']},
-    {a:'der',w:'Kassenbon',t:['Kasse','Papier','Quittung','umtauschen','bezahlen']},
-    {a:'das',w:'Sonderangebot',t:['billig','Preis','Rabatt','günstig','Prozent']},
+    {a:'der',w:'Kassenbon',b:WK+'kassenbon.webp',t:['Kasse','Papier','Quittung','umtauschen','bezahlen']},
+    {a:'das',w:'Sonderangebot',b:WK+'sonderangebot.webp',t:['billig','Preis','Rabatt','günstig','Prozent']},
     {a:'das',w:'Schaufenster',t:['Glas','draußen','Puppe','zeigen','Fenster']},
-    {a:'die',w:'Größe',t:['S','M','passen','klein','groß']},
-    {a:'',w:'umtauschen',t:['zurückbringen','Geld','Bon','kaputt','neu']},
-    {a:'',w:'anprobieren',t:['Kabine','Kleidung','passen','anziehen','Spiegel']},
+    {a:'die',w:'Größe',b:WK+'groesse.webp',t:['S','M','passen','klein','groß']},
+    {a:'',w:'umtauschen',b:WK+'umtauschen.webp',t:['zurückbringen','Geld','Bon','kaputt','neu']},
+    {a:'',w:'anprobieren',b:WK+'anprobieren.webp',t:['Kabine','Kleidung','passen','anziehen','Spiegel']},
     {a:'die',w:'Einkaufstüte',t:['tragen','Plastik','Papier','Tasche','Kasse']},
-    {a:'die',w:'Verkäuferin',t:['arbeiten','helfen','Laden','Kunde','verkaufen']},
+    {a:'die',w:'Verkäuferin',b:WK+'verkaeuferin.webp',t:['arbeiten','helfen','Laden','Kunde','verkaufen']},
     {a:'die',w:'Kundenkarte',t:['Punkte','sammeln','Rabatt','Plastik','Geschäft']},
     {a:'der',w:'Schlussverkauf',t:['Sommer','Winter','billig','Ende','Rabatt']},
     {a:'das',w:'Etikett',t:['Preis','Größe','Zettel','Kleidung','waschen']},
     {a:'der',w:'Aufzug',t:['Knopf','Etage','hoch','runter','Fahrstuhl']},
-    {a:'die',w:'Schaufensterpuppe',t:['Figur','Kleidung','Plastik','stehen','Schaufenster']},
-    {a:'der',w:'Kleiderbügel',t:['hängen','Haken','Schrank','Hemd','Holz']},
-    {a:'die',w:'Schallplatte',t:['Musik','rund','Vinyl','hören','alt']},
-    {a:'das',w:'Geschenk',t:['Geburtstag','einpacken','Papier','schenken','Weihnachten']},
+    {a:'die',w:'Schaufensterpuppe',b:W+'schaufensterpuppe.jpg',t:['Figur','Kleidung','Plastik','stehen','Schaufenster']},
+    {a:'der',w:'Kleiderbügel',b:W+'kleiderbuegel.jpg',t:['hängen','Haken','Schrank','Hemd','Holz']},
+    {a:'die',w:'Schallplatte',b:W+'schallplatte.jpg',t:['Musik','rund','Vinyl','hören','alt']},
+    {a:'das',w:'Geschenk',b:WK+'geschenk.webp',t:['Geburtstag','einpacken','Papier','schenken','Weihnachten']},
     {a:'der',w:'Rabatt',t:['Prozent','billiger','Preis','weniger','Angebot']},
     {a:'das',w:'Portemonnaie',t:['Geld','Tasche','Karte','Münzen','Geldbeutel']},
     {a:'die',w:'Abteilung',t:['Etage','Kleidung','Bereich','Damen','Herren']}
   ],
   etagen:[['4. OG','Spielwaren · Sport · Koffer'],['3. OG','Haushalt · Küche · Elektro'],['2. OG','Herrenmode · Schuhe'],['1. OG','Damenmode · Kinderkleidung'],['EG','Kosmetik · Parfüm · Schmuck · Taschen'],['UG','Lebensmittel · Getränke · Feinkost']],
-  lotse:[ /* Wo finde ich …? */
+  lotseBB:[ /* Wo finde ich …? */
     ['einen Wintermantel für meinen Mann','2. OG','im zweiten Stock'],['ein Parfüm für meine Mutter','EG','im Erdgeschoss'],
     ['eine Pfanne','3. OG','im dritten Stock'],['einen Fußball für meinen Sohn','4. OG','im vierten Stock'],
     ['ein Kleid für eine Hochzeit','1. OG','im ersten Stock'],['eine Flasche Wein','UG','im Untergeschoss'],
@@ -167,9 +252,9 @@ kaufhaus:{
     ['einen Tennisschläger für meine Tochter','4. OG','im vierten Stock'],['einen Lippenstift','EG','im Erdgeschoss'],
     ['eine Jacke für meine Tochter','1. OG','im ersten Stock'],['eine Krawatte','2. OG','im zweiten Stock']
   ],
-  rate:[ /* Was bin ich? – 20 Fragen */
-    {a:'der',w:'Regenschirm'},{a:'die',w:'Handtasche'},{a:'der',w:'Kochtopf'},{a:'die',w:'Sonnenbrille'},{a:'das',w:'Parfüm'},{a:'der',w:'Wecker'},
-    {a:'die',w:'Krawatte'},{a:'das',w:'Kissen'},{a:'der',w:'Rucksack'},{a:'die',w:'Kaffeemaschine'},{a:'der',w:'Schal'},{a:'das',w:'Brettspiel'},
+  rateBB:[ /* Was bin ich? – 20 Fragen */
+    {a:'der',w:'Regenschirm',b:WK+'regenschirm.webp'},{a:'die',w:'Handtasche'},{a:'der',w:'Kochtopf'},{a:'die',w:'Sonnenbrille'},{a:'das',w:'Parfüm'},{a:'der',w:'Wecker'},
+    {a:'die',w:'Krawatte'},{a:'das',w:'Kissen'},{a:'der',w:'Rucksack'},{a:'die',w:'Kaffeemaschine'},{a:'der',w:'Schal',b:WK+'schal.webp'},{a:'das',w:'Brettspiel'},
     {a:'der',w:'Föhn'},{a:'die',w:'Armbanduhr'},{a:'der',w:'Badeanzug'},{a:'die',w:'Bettdecke'},{a:'der',w:'Handschuh'},{a:'die',w:'Teekanne'}
   ],
   rateHilfe:['Kann man es anziehen?','Ist es größer als ein Buch?','Braucht man es in der Küche?','Ist es aus Stoff / Metall / Glas?','Braucht es Strom?','Kostet es mehr als 50 Euro?','Benutzt man es jeden Tag?','Findet man es im Erdgeschoss?','Ist es ein gutes Geschenk?'],
@@ -201,180 +286,450 @@ kaufhaus:{
   ],
   spick:[['Etwas suchen','Entschuldigung, wo finde ich …? · Ich suche einen / eine / ein …'],['Anprobieren','Kann ich das anprobieren? · Wo ist die Umkleidekabine? · Haben Sie das eine Nummer größer?'],['Bezahlen','Kann ich mit Karte zahlen? · Brauchen Sie den Bon? · Ist das im Angebot?'],['Reklamieren','Ich möchte das umtauschen. · Das ist kaputt. · Kann ich mein Geld zurückbekommen?'],['Lage','auf dem Tisch · im Regal · an der Wand · unter dem Tisch · neben der Puppe']]
 }};
+/* Niveaus (Julia 04.12.2026: Niveau wählen, vor allem bei den Wörtern) */
+(function(K){
+  const BILD={'Wintermantel':VB+'der-mantel.webp','Kleid':WK+'kleid.webp','Wein':WK+'wein.webp','Jacke':WK+'jacke.webp'};
+  const mitBild=l=>l.map(e=>{ const k=Object.keys(BILD).find(w=>e[0].includes(w)); return k?e.concat([BILD[k]]):e; });
+  K.niveaus={ab:'Grundlagen',bb:'Aufbau',bc:'Profi'};
+  K.tabu={
+    ab:[
+      {a:'die',w:'Kasse',t:['bezahlen','Geld','Karte']},
+      {a:'das',w:'Geschenk',b:WK+'geschenk.webp',t:['Geburtstag','Papier','schenken']},
+      {a:'die',w:'Größe',b:WK+'groesse.webp',t:['groß','klein','passen']},
+      {a:'das',w:'Kleid',b:WK+'kleid.webp',t:['Frau','anziehen','Rock']},
+      {a:'die',w:'Schuhe',t:['Füße','laufen','Paar']},
+      {a:'die',w:'Tasche',t:['tragen','Schulter','Sachen']},
+      {a:'der',w:'Preis',t:['Euro','kosten','teuer']},
+      {a:'die',w:'Verkäuferin',b:WK+'verkaeuferin.webp',t:['verkaufen','helfen','Laden']},
+      {a:'',w:'anprobieren',b:WK+'anprobieren.webp',t:['Kabine','anziehen','passen']},
+      {a:'die',w:'Rolltreppe',t:['Treppe','fahren','hoch']},
+      {a:'',w:'billig',t:['teuer','günstig','wenig']},
+      {a:'der',w:'Spiegel',t:['sehen','Glas','Bad']},
+      {a:'der',w:'Mantel',b:VB+'der-mantel.webp',t:['Winter','warm','Jacke']},
+      {a:'der',w:'Regenschirm',b:WK+'regenschirm.webp',t:['Regen','nass','Wetter']},
+      {a:'der',w:'Schal',b:WK+'schal.webp',t:['Hals','warm','Winter']},
+      {a:'der',w:'Aufzug',t:['Knopf','hoch','Fahrstuhl']}
+    ],
+    bb:K.tabuBB,
+    bc:[
+      {a:'die',w:'Reklamation',t:['beschweren','kaputt','zurück','Problem','Kunde']},
+      {a:'der',w:'Gutschein',t:['Geschenk','Geld','einlösen','Wert','Karte']},
+      {a:'das',w:'Rückgaberecht',t:['zurückgeben','Tage','Geld','Kassenbon','Frist']},
+      {a:'das',w:'Wechselgeld',t:['zurück','Münzen','bezahlen','Kasse','Schein']},
+      {a:'die',w:'Garantie',t:['kaputt','Jahre','reparieren','Hersteller','Gerät']},
+      {a:'der',w:'Fehlkauf',t:['falsch','kaufen','bereuen','Geld','unnötig']},
+      {a:'der',w:'Ladendieb',t:['stehlen','klauen','Polizei','Alarm','verstecken']},
+      {a:'der',w:'Kundenservice',t:['helfen','Telefon','Frage','Problem','Firma']},
+      {a:'die',w:'Lieferung',t:['bringen','Paket','Post','bestellen','warten']},
+      {a:'die',w:'Ratenzahlung',t:['bezahlen','Monat','Kredit','teuer','Geld']},
+      {a:'das',w:'Schnäppchen',t:['billig','günstig','Glück','Angebot','sparen']},
+      {a:'die',w:'Warteschlange',t:['warten','Kasse','Leute','lang','anstellen']},
+      {a:'die',w:'Kulanz',t:['freiwillig','Geschäft','zurücknehmen','Kunde','Ausnahme']},
+      {a:'der',w:'Ladenhüter',t:['verkaufen','niemand','Regal','liegen','alt']}
+    ]};
+  const nur=l=>K.sehenAlle.filter(x=>l.includes(x.w));
+  K.sehen={ab:nur(['Kappe','Kleid','Pflanze','Fenster','Tasse','Karton','Bild','Korb','Regal','Blumentopf']),bb:K.sehenAlle,
+           bc:nur(['Kleiderbügel','Hängelampe','Holzkiste','Wandregal','Schallplatte','Schaufensterpuppe','Kleiderstange','Geschirr','Schüssel','Blazer'])};
+  K.sehenTipp={ab:'Es liegt auf dem … · Es steht im … · Es hängt an der …',bb:'Es liegt / steht / hängt … + auf dem · im · an der · neben der · unter dem · zwischen …',bc:'Profi: immer zwei Angaben – „Es hängt rechts neben …, direkt über …“'};
+  K.rate={
+    ab:[{a:'die',w:'Mütze'},{a:'der',w:'Teller'},{a:'die',w:'Socke'},{a:'der',w:'Löffel'},{a:'die',w:'Kerze'},{a:'das',w:'Handy'},
+        {a:'die',w:'Uhr'},{a:'die',w:'Tasse'},{a:'das',w:'Buch'},{a:'der',w:'Ball'},{a:'die',w:'Jacke',b:WK+'jacke.webp'},{a:'das',w:'Kleid',b:WK+'kleid.webp'}],
+    bb:K.rateBB,
+    bc:[{a:'das',w:'Bügeleisen'},{a:'der',w:'Staubsauger'},{a:'der',w:'Korkenzieher'},{a:'das',w:'Fotoalbum'},{a:'die',w:'Nähmaschine'},{a:'die',w:'Thermoskanne'},
+        {a:'die',w:'Duftkerze'},{a:'das',w:'Schneidebrett'},{a:'die',w:'Spardose'},{a:'der',w:'Taschenrechner'},{a:'der',w:'Luftbefeuchter'},{a:'die',w:'Kuscheldecke'}]};
+  K.lotse={ab:mitBild(K.lotseBB),bb:mitBild(K.lotseBB),
+    bc:[['etwas, womit man morgens Kaffee kocht','3. OG','im dritten Stock'],['ein Geschenk für meinen Neffen, der gern Fußball spielt','4. OG','im vierten Stock'],
+        ['etwas Elegantes für eine Hochzeit – ich bin der Bräutigam','2. OG','im zweiten Stock'],['etwas gegen trockene Haut im Winter','EG','im Erdgeschoss'],
+        ['Zutaten für ein italienisches Abendessen','UG','im Untergeschoss'],['eine warme Jacke für meine sechsjährige Tochter','1. OG','im ersten Stock'],
+        ['etwas mit Rollen, in das ich für zwei Wochen Urlaub alles einpacke','4. OG','im vierten Stock'],['einen Duft für meine Freundin – bitte nichts zu Süßes','EG','im Erdgeschoss'],
+        ['einen Topf, in dem man Suppe für zehn Leute kochen kann','3. OG','im dritten Stock'],['etwas, das ich zu meinem blauen Anzug um den Hals binde','2. OG','im zweiten Stock']]};
+  K.lotseFrage={ab:w=>`„Entschuldigung, wo finde ich ${w}?“`,bb:w=>`„Könnten Sie mir sagen, wo ich ${w} finde?“`,bc:w=>`„Entschuldigung, ich suche ${w}. Wo muss ich da hin?“`};
+  /* Bilder für Runden, Rollenspiel und Quiz */
+  K.rundeBild={zoom:K.szene,sehen:K.szene,tabu:WK+'umkleidekabine.webp',lotse:TB+'einkaufen.jpg',rate:WK+'geschenk.webp',kette:WK+'anprobieren.webp',abc:WK+'sonderangebot.webp',rolle:WK+'umtauschen.webp',quiz:WK+'kassenbon.webp'};
+  [WK+'umtauschen.webp',WK+'geschenk.webp',null,WK+'sonderangebot.webp',WK+'groesse.webp',WK+'verkaeuferin.webp'].forEach((b,i)=>{ if(b&&K.rolle.sit[i]) K.rolle.sit[i].b=b; });
+  [null,null,WK+'schal.webp',null,null,null,null,null,null,WK+'verkaeuferin.webp'] /* nur Bilder, die die Antwort nicht verraten */.forEach((b,i)=>{ if(b&&K.quiz[i]) K.quiz[i].b=b; });
+})(SPIELE.kaufhaus);
+/* ===== Im Fitnessstudio (So 13.12.2026) – Oskar 04.12.2026 ===== */
+(function(){
+const WF='bilder/wimmel/fitnessstudio/';
+const K=SPIELE.fitnessstudio={
+  titel:'Im Fitnessstudio', zuruf:'Wer holt Gold?',
+  szene:WF+'szene.jpg', szeneText:'Heute im Studio …',
+  intro:'Heute wird trainiert – mit Worten: raten, beschreiben, erklären, beraten. Jedes Spiel bringt Punkte – wer am Ende die meisten hat, gewinnt.',
+  zoomHilfe:'<b>im</b> Hantelständer · auf <b>dem</b> Boden · vor <b>dem</b> Spiegel · an <b>der</b> Wand · neben <b>dem</b> Crosstrainer',
+  tabuHilfe:'Das ist ein Ding, das … · Das macht man, wenn … · Das Gegenteil von … · Das findet man in der Umkleide / im Kursraum …',
+  zoom:[
+    {x:20,y:70,w:'die Hanteln',l:'Die Hanteln liegen links im Hantelständer.'},
+    {x:32,y:62,w:'die Medizinbälle',l:'Die rot-schwarzen Medizinbälle liegen im Regal neben dem Hantelständer.'},
+    {x:45,y:73,w:'die Hantelbank',l:'Die Hantelbank steht in der Mitte vor dem Spiegel.'},
+    {x:78,y:72,w:'der Crosstrainer',l:'Der Crosstrainer steht rechts am Fenster.'},
+    {x:88,y:94,w:'das Laufband',l:'Das Laufband steht ganz vorne rechts.'},
+    {x:72,y:34,w:'das Lüftungsgitter',l:'Das Lüftungsgitter ist oben an der Wand.'},
+    {x:44,y:50,w:'die Kraftstation',l:'Die Kraftstation sieht man hinten im Spiegel.'},
+    {x:23,y:19,w:'die Lampe',l:'Die Lampe ist oben an der Decke.'}
+  ],
+  sehenAlle:[
+    {a:'die',w:'Hantel',b:WF+'hantel.jpg'},{a:'der',w:'Hantelständer',b:WF+'hantelstaender.jpg'},{a:'die',w:'Hantelbank',b:WF+'bank.jpg'},
+    {a:'der',w:'Medizinball',b:WF+'ball.jpg'},{a:'das',w:'Regal',b:WF+'regal.jpg'},{a:'der',w:'Crosstrainer',b:WF+'crosstrainer.jpg'},
+    {a:'die',w:'Kraftstation',b:WF+'kraftstation.jpg'},{a:'die',w:'Lampe',b:WF+'lampe.jpg'},{a:'das',w:'Lüftungsgitter',b:WF+'lueftung.jpg'},
+    {a:'das',w:'Pedal',b:WF+'pedal.jpg'},{a:'der',w:'Haltegriff',b:WF+'haltegriff.jpg'}
+  ],
+  etagen:[['Theke','Anmeldung · Getränke · Handtücher'],['Umkleide','Spinde · Duschen · Föhn'],['Cardio','Laufband · Crosstrainer · Fahrrad'],['Hanteln','Hanteln · Hantelbank · Kraftstation'],['Kursraum','Yoga · Zumba · Rückenkurs'],['Sauna','Sauna · Ruheraum']],
+  lotseName:'Studio-Lotse', lotseEin:'Wohin muss ich? Die anderen schicken dich in den richtigen Bereich.', lotseKarte:'Wohin muss ich?',
+  lotseRegeln:['A zieht eine Karte und fragt höflich nach dem richtigen Bereich.','B antwortet im ganzen Satz: „Dafür gehen Sie in den Cardio-Bereich, gleich hinter der Theke.“','Richtiger Bereich + schöner Satz = 1 Punkt für B. Dann tauschen.'],
+  lotseHilfe:'Wo? <b>an der</b> Theke · <b>in der</b> Umkleide · <b>im</b> Kursraum<br>Wohin? <b>an die</b> Theke · <b>in die</b> Umkleide · <b>in den</b> Kursraum · gleich links / rechts · ganz hinten',
+  rateHilfe:['Kann man es anziehen?','Ist es größer als eine Flasche?','Braucht man es beim Training?','Ist es aus Stoff / Metall / Plastik?','Braucht es Strom?','Passt es in die Sporttasche?','Benutzt man es jeden Tag?','Findet man es in der Umkleide?','Ist es schwer?'],
+  abcName:'Fitness-ABC',
+  abc:{buchst:'ABDFGHKLMRSTW',kat:['Ein Körperteil','Eine Sportart','Ein Verb für Bewegung','Etwas für die Sporttasche']},
+  koffer:{satz:'Ich packe meine Sporttasche und nehme … mit',regel1:'Person 1: „Ich packe meine Sporttasche und nehme ein großes Handtuch mit.“',
+    hilfe:[['der','einen warmen Pullover'],['die','eine volle Flasche'],['das','ein großes Handtuch'],['Plural','neue Turnschuhe']]},
+  rolle:{
+    rollen:['Mitglied','Trainer'], ein:'Mitglied trifft Trainer – und mittendrin kommt eine Überraschung!',
+    sit:[
+      {k:'Du bist zum ersten Mal hier und willst ein Probetraining machen.',v:'Du bist Trainerin und fragst nach Zielen und Erfahrung.'},
+      {k:'Du hast seit gestern starken Muskelkater – das Training war zu hart.',v:'Du bist Trainer und gibst gute Tipps.'},
+      {k:'Du willst deinen Vertrag kündigen – das Studio ist dir zu voll.',v:'Du bist Trainerin und möchtest das Mitglied behalten.'},
+      {k:'Du weißt nicht, wie die Kraftstation funktioniert.',v:'Du bist Trainer und erklärst es Schritt für Schritt.',b:WF+'kraftstation.jpg'},
+      {k:'Jemand benutzt seit 30 Minuten dein Lieblingsgerät.',v:'Du bist Trainerin und sollst eine Lösung finden.',b:WF+'crosstrainer.jpg'},
+      {k:'Du willst in acht Wochen fünf Kilometer am Stück laufen.',v:'Du bist Trainer und machst einen Plan.',b:WK+'sport.webp'}
+    ],
+    twist:['Du hast dein Handtuch vergessen.','Das Studio schließt in zehn Minuten.','Plötzlich fällt der Strom aus.','Ab jetzt sprichst du nur noch sehr höflich: „Könnten Sie …?“, „Würden Sie …?“','Der Trainer ist neu und kennt die Geräte noch nicht.','Das Mitglied übertreibt immer mehr.','Der Trainer will unbedingt noch einen Kurs verkaufen.','Dein Handy klingelt die ganze Zeit.','Ihr merkt: Ihr kennt euch aus der Schule!','Die Musik im Studio wird plötzlich sehr laut.'],
+    redemittel:[['Mitglied','Ich möchte gern … · Können Sie mir zeigen, wie …? · Ich habe Probleme mit … · Wie oft soll ich …?'],['Trainer','Was ist Ihr Ziel? · Ich zeige Ihnen das mal. · Achten Sie auf Ihren Rücken. · Fangen Sie lieber langsam an.']]
+  },
+  quiz:[
+    {f:'Wo zieht man sich um?',o:['im Kursraum','an der Theke','in der Umkleide'],r:2},
+    {f:'Was hat man am Tag nach einem harten Training oft?',o:['Muskelkater','Schnupfen','Sonnenbrand'],r:0},
+    {f:'„Ich trainiere ___ Hantel.“',o:['mit die','mit der','mit den'],r:1},
+    {f:'Was macht man direkt vor dem Training, damit man sich nicht verletzt?',o:['in die Sauna gehen','lange duschen','sich aufwärmen'],r:2,b:WK+'sport.webp'},
+    {f:'Wie fragt man höflich?',o:['Zeig mir das Gerät!','Könnten Sie mir das Gerät erklären?','Gerät erklären, bitte, schnell.'],r:1},
+    {f:'Die Hanteln liegen ___ Hantelständer.',o:['im','ins','in den'],r:0,b:WF+'hantelstaender.jpg'},
+    {f:'Was ist ein Probetraining?',o:['ein Training nur für Profis','ein erstes Training zum Testen','eine Prüfung beim Trainer'],r:1},
+    {f:'„Nach dem Training gehe ich ___ Sauna.“',o:['in der','in die','im'],r:1},
+    {f:'Leg dein Handtuch bitte ___ Bank!',o:['auf der','auf die','auf dem'],r:1,b:WF+'bank.jpg'},
+    {f:'Welcher Satz ist richtig?',o:['Ich spiele jeden Tag Sport.','Ich tue jeden Tag Sport.','Ich mache jeden Tag Sport.'],r:2}
+  ],
+  spick:[['Ankommen','Ich möchte ein Probetraining machen. · Wo ist die Umkleide? · Kann ich ein Handtuch leihen?'],['Fragen','Können Sie mir zeigen, wie das geht? · Ist das Gerät frei? · Wie viele Wiederholungen?'],['Training','Ich trainiere Arme / Beine / Rücken. · Ich mache drei Sätze. · Ich wärme mich auf.'],['Probleme','Ich habe Muskelkater. · Das tut weh. · Ich möchte kündigen.'],['Lage','im Hantelständer · auf der Bank · vor dem Spiegel · neben dem Crosstrainer · an der Wand']]
+};
+K.niveaus={ab:'Grundlagen',bb:'Aufbau',bc:'Profi'};
+K.tabu={
+  ab:[
+    {a:'der',w:'Ball',t:['rund','spielen','Fußball']},
+    {a:'die',w:'Hantel',b:WF+'hantel.jpg',t:['schwer','Arm','heben']},
+    {a:'das',w:'Handtuch',t:['Dusche','nass','trocken']},
+    {a:'die',w:'Dusche',t:['Wasser','waschen','Bad']},
+    {a:'die',w:'Flasche',b:WK+'flasche.webp',t:['Wasser','trinken','voll']},
+    {a:'',w:'laufen',b:WK+'sport.webp',t:['schnell','Beine','joggen']},
+    {a:'der',w:'Spiegel',t:['sehen','Glas','Bad']},
+    {a:'',w:'müde',t:['schlafen','Bett','wach']},
+    {a:'der',w:'Sport',t:['Fußball','Training','fit']},
+    {a:'das',w:'Wasser',t:['trinken','nass','Flasche']},
+    {a:'die',w:'Musik',t:['hören','Lied','laut']},
+    {a:'die',w:'Turnschuhe',t:['Füße','laufen','Paar']},
+    {a:'',w:'stark',t:['Muskeln','schwer','schwach']},
+    {a:'das',w:'Fenster',t:['Glas','Luft','öffnen']},
+    {a:'das',w:'Fahrrad',t:['fahren','Räder','treten']},
+    {a:'der',w:'Rücken',t:['hinten','Schmerzen','Körper']}
+  ],
+  bb:[
+    {a:'das',w:'Laufband',t:['laufen','Band','Maschine','schnell','rennen']},
+    {a:'der',w:'Spind',b:VB+'der-spind.webp',t:['Schlüssel','Umkleide','Schrank','Sachen','abschließen']},
+    {a:'die',w:'Umkleide',t:['umziehen','Kleidung','Spind','Dusche','Kabine']},
+    {a:'der',w:'Muskelkater',t:['Schmerzen','Muskeln','Training','nächster Tag','weh']},
+    {a:'das',w:'Probetraining',t:['kostenlos','testen','erstes Mal','Studio','ausprobieren']},
+    {a:'der',w:'Trainer',t:['helfen','zeigen','Plan','Coach','erklären']},
+    {a:'der',w:'Trainingsplan',t:['Übungen','Woche','Trainer','Papier','aufschreiben']},
+    {a:'die',w:'Mitgliedschaft',t:['Vertrag','Monat','bezahlen','Mitglied','Karte']},
+    {a:'',w:'schwitzen',t:['warm','nass','Schweiß','heiß','Sport']},
+    {a:'die',w:'Trinkflasche',t:['Wasser','trinken','Plastik','voll','mitnehmen']},
+    {a:'der',w:'Kursraum',t:['Yoga','Gruppe','Kurs','Musik','Zimmer']},
+    {a:'die',w:'Sauna',t:['heiß','schwitzen','Holz','Finnland','Handtuch']},
+    {a:'der',w:'Crosstrainer',b:WF+'crosstrainer.jpg',t:['Maschine','Beine','Arme','Cardio','laufen']},
+    {a:'die',w:'Kniebeuge',t:['Beine','runter','hoch','Po','Übung']},
+    {a:'der',w:'Liegestütz',t:['Arme','Boden','hoch','runter','Übung']},
+    {a:'',w:'sich aufwärmen',t:['vorher','warm','Training','langsam','Muskeln']},
+    {a:'',w:'sich dehnen',t:['Muskeln','lang','nachher','Yoga','ziehen']},
+    {a:'die',w:'Ausdauer',t:['lange','laufen','Kondition','müde','Cardio']},
+    {a:'die',w:'Hantelbank',b:WF+'bank.jpg',t:['liegen','drücken','Brust','Gewicht','sitzen']},
+    {a:'der',w:'Medizinball',b:WF+'ball.jpg',t:['rund','schwer','werfen','rot','fangen']}
+  ],
+  bc:[
+    {a:'der',w:'Muskelaufbau',t:['wachsen','Muskeln','Gewichte','Training','stärker']},
+    {a:'die',w:'Kündigungsfrist',t:['Vertrag','Monate','kündigen','Ende','rechtzeitig']},
+    {a:'die',w:'Verletzung',t:['weh','Arzt','Unfall','Pause','Knie']},
+    {a:'die',w:'Körperhaltung',t:['gerade','Rücken','stehen','sitzen','schief']},
+    {a:'der',w:'Ehrgeiz',t:['Ziel','wollen','gewinnen','unbedingt','motiviert']},
+    {a:'der',w:'innere Schweinehund',t:['faul','Sofa','Motivation','keine Lust','überwinden']},
+    {a:'die',w:'Regeneration',t:['Pause','Schlaf','erholen','Muskeln','Erholung']},
+    {a:'das',w:'Intervalltraining',t:['schnell','langsam','wechseln','Pause','Minuten']},
+    {a:'die',w:'Beweglichkeit',t:['dehnen','beweglich','flexibel','steif','Gelenke']},
+    {a:'die',w:'Motivation',t:['Lust','wollen','Ziel','antreiben','motiviert']},
+    {a:'der',w:'Puls',t:['Herz','schlagen','Minute','messen','schnell']},
+    {a:'der',w:'Personal Trainer',t:['allein','Coach','teuer','Stunde','persönlich']},
+    {a:'die',w:'Trainingspause',t:['krank','Urlaub','aufhören','Woche','wieder anfangen']},
+    {a:'',w:'übertreiben',t:['zu viel','Grenze','Schmerzen','Training','schaden']}
+  ]};
+const nur=l=>K.sehenAlle.filter(x=>l.includes(x.w));
+K.sehen={ab:nur(['Hantel','Hantelbank','Medizinball','Regal','Lampe','Crosstrainer','Hantelständer','Kraftstation']),bb:K.sehenAlle,
+         bc:nur(['Lüftungsgitter','Pedal','Haltegriff','Kraftstation','Hantelständer','Crosstrainer','Medizinball','Hantelbank'])};
+K.sehenTipp={ab:'Es liegt im … · Es steht vor dem … · Es ist an der …',bb:'Es liegt / steht / hängt … + auf dem · im · an der · neben dem · vor dem · hinter den …',bc:'Profi: immer zwei Angaben – „Es ist rechts neben …, direkt unter …“'};
+K.rate={
+  ab:[{a:'der',w:'Kamm'},{a:'die',w:'Zahnbürste'},{a:'die',w:'Brille'},{a:'der',w:'Schuh'},{a:'die',w:'Uhr'},{a:'das',w:'Handy'},
+      {a:'die',w:'Banane'},{a:'der',w:'Apfel',b:WK+'apfel.webp'},{a:'die',w:'Jacke',b:WK+'jacke.webp'},{a:'die',w:'Mütze'},{a:'der',w:'Schlüssel'},{a:'die',w:'Seife'}],
+  bb:[{a:'das',w:'Springseil'},{a:'die',w:'Yogamatte'},{a:'das',w:'Haargummi'},{a:'die',w:'Pulsuhr'},{a:'die',w:'Stoppuhr'},{a:'der',w:'Kopfhörer'},
+      {a:'die',w:'Sporttasche'},{a:'der',w:'Fußball'},{a:'der',w:'Tennisschläger'},{a:'der',w:'Badeanzug'},{a:'die',w:'Schwimmbrille'},{a:'die',w:'Gymnastikmatte'},
+      {a:'das',w:'Vorhängeschloss'},{a:'das',w:'Stirnband'},{a:'die',w:'Badelatschen (Pl.)'},{a:'der',w:'Föhn'},{a:'der',w:'Boxhandschuh'},{a:'das',w:'Duschgel'}],
+  bc:[{a:'der',w:'Pulsmesser'},{a:'die',w:'Langhantel'},{a:'die',w:'Faszienrolle'},{a:'das',w:'Theraband'},{a:'die',w:'Klimmzugstange'},{a:'der',w:'Schrittzähler'},
+      {a:'die',w:'Sprossenwand'},{a:'das',w:'Saunatuch'},{a:'der',w:'Getränkeautomat'},{a:'die',w:'Hantelscheibe'},{a:'der',w:'Gymnastikball'},{a:'das',w:'Rudergerät'}]};
+K.lotse={
+  ab:[['duschen','Umkleide','in der Umkleide'],['ein Handtuch leihen','Theke','an der Theke'],['auf dem Laufband laufen','Cardio','im Cardio-Bereich'],['Yoga machen','Kursraum','im Kursraum'],
+      ['in die Sauna gehen','Sauna','in der Sauna'],['mich umziehen','Umkleide','in der Umkleide'],['etwas trinken','Theke','an der Theke'],['Hanteln heben','Hanteln','im Hantelbereich']],
+  bb:[['ein Probetraining machen','Theke','an der Theke'],['meine Ausdauer trainieren','Cardio','im Cardio-Bereich'],['mich nach dem Training umziehen','Umkleide','in der Umkleide'],
+      ['einen Yogakurs machen','Kursraum','im Kursraum'],['meine Arme trainieren','Hanteln','im Hantelbereich'],['mich nach dem Training entspannen','Sauna','in der Sauna'],
+      ['ein Handtuch ausleihen','Theke','an der Theke'],['meine Sachen einschließen','Umkleide','in der Umkleide – im Spind'],['etwas für meinen Rücken tun','Kursraum','im Kursraum – im Rückenkurs'],
+      ['meinen Spindschlüssel abholen','Theke','an der Theke'],['mit schweren Gewichten trainieren','Hanteln','im Hantelbereich'],['in Ruhe schwitzen','Sauna','in der Sauna']],
+  bc:[['etwas für mein Herz tun – aber ohne Gewichte','Cardio','in den Cardio-Bereich'],['nach der Arbeit richtig abschalten, am liebsten in der Wärme','Sauna','in die Sauna'],
+      ['in einer Gruppe mit lauter Musik trainieren','Kursraum','in den Kursraum'],['herausfinden, was eine Mitgliedschaft im Monat kostet','Theke','an die Theke'],
+      ['meine Beine mit schweren Gewichten trainieren','Hanteln','in den Hantelbereich'],['meine Wertsachen sicher einschließen','Umkleide','in die Umkleide – zum Spind'],
+      ['meinen Rücken unter Anleitung stärken','Kursraum','in den Kursraum – in den Rückenkurs'],['klären, ob ich meine Mitgliedschaft im Urlaub pausieren kann','Theke','an die Theke'],
+      ['nach dem Duschen meine Haare föhnen','Umkleide','in die Umkleide'],['einfach still liegen und an nichts denken','Sauna','in den Ruheraum bei der Sauna']]};
+K.lotseFrage={ab:w=>`„Ich möchte ${w}. Wo geht das?“`,bb:w=>`„Können Sie mir sagen, wo ich ${w} kann?“`,bc:w=>`„Entschuldigung, ich würde gern ${w}. Wohin muss ich da?“`};
+K.rundeBild={zoom:K.szene,sehen:K.szene,tabu:WF+'hantel.jpg',lotse:WF+'crosstrainer.jpg',rate:WF+'regal.jpg',kette:VB+'der-spind.webp',abc:WK+'sport.webp',rolle:WF+'kraftstation.jpg',quiz:WF+'bank.jpg'};
+})();
+
 /* ======================= ENGINE ======================= */
-const Q=new URLSearchParams(location.search), TID=Q.get('thema')||'kaufhaus', D=SPIELE[TID]||SPIELE.kaufhaus;
-const KEY='spiele-'+TID;
+/* Themen-Plan Sonntag (Thema der Woche) – Reihenfolge wie im Stundenplan */
+const PLAN=[['2026-12-06','kaufhaus'],['2026-12-13','fitnessstudio'],['2026-12-20','schule'],['2026-12-27','weihnachtsmarkt'],['2027-01-03','badezimmer'],['2027-01-10','wohnzimmer'],['2027-01-17','buero'],['2027-01-24','kaufhaus'],['2027-01-31','fitnessstudio']];
+const THEMA_NAME={kaufhaus:'Im Kaufhaus',fitnessstudio:'Im Fitnessstudio',schule:'In der Schule',weihnachtsmarkt:'Auf dem Weihnachtsmarkt',badezimmer:'Im Badezimmer',wohnzimmer:'Im Wohnzimmer',buero:'Im Büro'};
+const WOCHE=(()=>{ const h=new Date(); h.setHours(0,0,0,0); const n=PLAN.find(p=>new Date(p[0]+'T12:00:00')>=h)||PLAN[PLAN.length-1]; return {t:n[1],d:n[0]}; })();
+const Q=new URLSearchParams(location.search), TID0=Q.get('thema')||(SPIELE[WOCHE.t]?WOCHE.t:'kaufhaus'), TID=SPIELE[TID0]?TID0:'kaufhaus', D=SPIELE[TID];
+function themaWahl(x,still2){ if(!SPIELE[x]||x===TID) return; if(!still2) sende({t:'thema',ziel:x}); const u=new URL(location.href); u.searchParams.set('thema',x); location.replace(u.toString()); }
+function themenHtml(){ const dt=d=>{ const x=new Date(d+'T12:00:00'); return x.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}); };
+  const da=Object.keys(SPIELE), woche=SPIELE[WOCHE.t];
+  return `<div class="themen"><div class="tw">${woche?`<span class="art" style="background:var(--gold)">Thema der Woche · So ${dt(WOCHE.d)}</span> <b>${esc(THEMA_NAME[WOCHE.t]||WOCHE.t)}</b>${WOCHE.t===TID?' <span class="klein">(läuft gerade)</span>':` <button class="btn klein gold" onclick="themaWahl('${WOCHE.t}')">Dieses Thema spielen</button>`}`:''}</div>
+   <details${WOCHE.t!==TID?' open':''}><summary>Anderes Thema wählen</summary><div class="reihe" style="margin-top:8px">${da.map(t=>`<button class="btn klein ${t===TID?'gold':''}" onclick="themaWahl('${t}')">${esc(SPIELE[t].titel)}</button>`).join('')}</div></details></div>`; }
+const KEY='spiele2-'+TID;
 let ST={i:0,spieler:[{n:'Person 1',p:0},{n:'Person 2',p:0},{n:'Person 3',p:0}],decks:{}};
 try{ const s=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(s&&s.spieler) ST=Object.assign(ST,s); }catch(e){}
 function merk(){ try{ sessionStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SCHWUNG='<svg class="schwung" viewBox="0 0 120 10"><path d="M2 7 C 30 1, 70 1, 118 6" stroke="#E0A800" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-const art=(a,w)=>a?`<span class="chip ${a}">${a}</span> `:'';
+const $=id=>document.getElementById(id);
+const NIV=()=>ST.niv||'bb';
+const L=name=>{ const x=D[name]; return Array.isArray(x)?x:(x[NIV()]||x.bb); };
+const DK=name=>name+'-'+NIV();
 function mischen(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-/* Gruppen-Sync über den Klassenraum (Julia: alle in einer Kleingruppe sehen dasselbe) */
+/* Gruppen-Sync über den Klassenraum: was eine Person tut, sehen alle in der Kleingruppe */
 const IFR=window.parent!==window; let STILL=false;
 function sende(d){ if(STILL||!IFR) return; try{ d.thema=TID; window.parent.postMessage({type:'dow-spiel',d:d},'*'); }catch(e){} }
 function still(fn){ STILL=true; try{ fn(); }finally{ STILL=false; } }
 function zieheIdx(name,n){ let d=ST.decks[name]; if(!d||!d.length){ d=mischen([...Array(n).keys()]); } const k=d.shift(); ST.decks[name]=d; merk(); return k; }
-function ausDeck(name,k){ const d=ST.decks[name]; if(d){ const j=d.indexOf(k); if(j>=0){ d.splice(j,1); merk(); } } }
-/* Timer */
-const TIMER={};
-function timerHtml(id,s){ return `<div class="reihe"><div class="timer" id="t_${id}">${s}</div><button class="btn klein tur" onclick="timerStart('${id}',${s})">Start</button><button class="btn klein" onclick="timerStop('${id}',${s})">Neu</button></div>`; }
-function piep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain(); o.connect(g);g.connect(c.destination); o.frequency.value=880; g.gain.value=.12; o.start(); setTimeout(()=>{o.stop();c.close();},400);}catch(e){} }
-function timerStart(id,s){ sende({t:'timer',id:id,s:s}); clearInterval(TIMER[id]); let r=s; const el=document.getElementById('t_'+id); el.className='timer'; el.textContent=r;
-  TIMER[id]=setInterval(()=>{ r--; el.textContent=Math.max(r,0); if(r<=10) el.className='timer knapp'; if(r<=0){ clearInterval(TIMER[id]); el.className='timer aus'; el.textContent='Zeit!'; piep(); } },1000); }
-function timerStop(id,s){ sende({t:'timerNeu',id:id,s:s}); clearInterval(TIMER[id]); const el=document.getElementById('t_'+id); el.className='timer'; el.textContent=s; }
+function ausDeck(name,k,n){ let d=ST.decks[name]; if(!d&&n){ d=ST.decks[name]=mischen([...Array(n).keys()]); } if(d){ const j=d.indexOf(k); if(j>=0){ d.splice(j,1); merk(); } } }
+/* Effekte */
+let AC=null; function ton(f,ms,typ){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=typ||'sine'; o.frequency.value=f; g.gain.value=.09; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+ms/1000); o.stop(AC.currentTime+ms/1000); }catch(e){} }
+function tusch(){ ton(660,140); setTimeout(()=>ton(880,180),120); setTimeout(()=>ton(1175,260),240); }
+function konfetti(n){ const f=['#FFCE00','#1B9BC0','#D42A21','#14181B','#E3EEF1']; for(let i=0;i<(n||60);i++){ const c=document.createElement('i'); c.className='konfetti'; c.style.left=Math.random()*100+'vw'; c.style.background=f[i%f.length]; c.style.animationDuration=(1.6+Math.random()*1.6)+'s'; c.style.animationDelay=(Math.random()*.4)+'s'; c.style.transform='rotate('+Math.random()*90+'deg)'; document.body.appendChild(c); setTimeout(()=>c.remove(),3800); } }
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('an'),1500); }
 /* Punkte */
-function punkteZeigen(){ document.getElementById('punkte').classList.toggle('an'); punkteRender(); }
-function punkteRender(){ document.getElementById('spielerListe').innerHTML=ST.spieler.map((s,i)=>`<div class="spieler"><input value="${esc(s.n)}" onchange="ST.spieler[${i}].n=this.value;merk();punkteSenden()" aria-label="Name"><button class="btn klein nein" onclick="pkt(${i},-1)">−</button><span class="pkt">${s.p}</span><button class="btn klein ok" onclick="pkt(${i},1)">+</button></div>`).join(''); }
+function tafelRender(){ const max=Math.max(...ST.spieler.map(s=>s.p)); $('tafel').innerHTML=ST.spieler.map((s,i)=>`<div class="pchip ${max>0&&s.p===max?'fuehrt':''}" id="pc${i}" onclick="punkt(${i})" title="1 Punkt für ${esc(s.n)}">${esc(s.n)}<span class="z">${s.p}</span></div>`).join('');
+  document.querySelectorAll('.pgeben').forEach(el=>{ el.innerHTML=ST.spieler.map((s,i)=>`<button onclick="punkt(${i})">+1 ${esc(s.n)}</button>`).join(''); });
+  if($('ptafel').classList.contains('an')) listeRender(); }
+function listeRender(){ $('spielerListe').innerHTML=ST.spieler.map((s,i)=>`<div class="spieler"><input value="${esc(s.n)}" onchange="ST.spieler[${i}].n=this.value||'Person ${i+1}';merk();punkteSenden();tafelRender()" aria-label="Name"><button class="btn klein rot" onclick="punkt(${i},-1)">−</button><span class="z">${s.p}</span><button class="btn klein" onclick="punkt(${i},1)">+</button></div>`).join(''); }
+function tafelZeigen(){ $('ptafel').classList.toggle('an'); listeRender(); }
 function punkteSenden(){ sende({t:'pkt',sp:ST.spieler}); }
-function pkt(i,d){ ST.spieler[i].p=Math.max(0,ST.spieler[i].p+d); merk(); punkteRender(); punkteSenden(); }
-function spielerNeu(){ if(ST.spieler.length<6){ ST.spieler.push({n:'Person '+(ST.spieler.length+1),p:0}); merk(); punkteRender(); punkteSenden(); } }
-function punkteNull(){ ST.spieler.forEach(s=>s.p=0); merk(); punkteRender(); punkteSenden(); }
-function punkteHinweis(t){ return `<p class="mini" style="margin-top:8px">${t} <a href="#" onclick="punkteZeigen();return false">Punkte eintragen</a></p>`; }
+function punkt(i,d,leise){ d=d||1; ST.spieler[i].p=Math.max(0,ST.spieler[i].p+d); merk(); punkteSenden(); tafelRender();
+  if(d>0&&!leise){ const c=$('pc'+i); if(c){ c.classList.add('hops'); setTimeout(()=>c.classList.remove('hops'),500); } toast('+'+d+' '+ST.spieler[i].n); ton(880,160); konfetti(24); } }
+function spielerNeu(){ if(ST.spieler.length<6){ ST.spieler.push({n:'Person '+(ST.spieler.length+1),p:0}); merk(); punkteSenden(); tafelRender(); listeRender(); } }
+function punkteNull(){ ST.spieler.forEach(s=>s.p=0); merk(); punkteSenden(); tafelRender(); listeRender(); }
+const PUNKTLEISTE=(t)=>`<div class="punktleiste"><b>${t||'Punkt für …'}</b><div class="pgeben"></div></div>`;
+/* Countdown-Ring */
+const TIMER={}; const UMF=2*Math.PI*52;
+function uhrHtml(id,s){ return `<div class="uhr" id="u_${id}" onclick="uhrStart('${id}',${s})" title="Start"><svg width="120" height="120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#14181B" stroke-width="3"/><circle class="lauf" id="ul_${id}" cx="60" cy="60" r="52" fill="none" stroke="#1B9BC0" stroke-width="10" stroke-dasharray="${UMF}" stroke-dashoffset="0"/></svg><div class="zahl" id="uz_${id}">${s}</div></div>`; }
+function uhrSetz(id,r,s){ const z=$('uz_'+id), l=$('ul_'+id), u=$('u_'+id); if(!z) return; z.textContent=r>0?r:'Zeit!'; l.style.strokeDashoffset=UMF*(1-r/s); l.style.stroke=r<=10?'#D42A21':'#1B9BC0'; u.classList.toggle('knapp',r<=10&&r>0); u.classList.toggle('aus',r<=0); }
+function uhrStart(id,s,fertig){ sende({t:'timer',id:id,s:s}); clearInterval(TIMER[id]); let r=s; uhrSetz(id,r,s); ton(520,120);
+  TIMER[id]=setInterval(()=>{ r--; uhrSetz(id,r,s); if(r<=3&&r>0) ton(700,90); if(r<=0){ clearInterval(TIMER[id]); ton(220,600,'square'); if(UHRENDE[id]) UHRENDE[id](); } },1000); }
+const UHRENDE={};
 /* Folien */
-const F=[];
-function folie(kick,titel,html){ F.push({kick,titel,html}); }
-function regeln(arr){ return '<div class="karte blau">'+arr.map((r,i)=>`<div class="regel"><b class="n">${i+1}</b><div>${r}</div></div>`).join('')+'</div>'; }
-// 1 Start
-folie('Spielerisch lernen',D.titel,()=>`<span class="kicker">Spielerisch lernen</span><h1><span class="gross">${esc(D.titel)}</span></h1>${SCHWUNG}
- <div class="grid2"><div><p class="unter">${D.intro}</p><span class="zuruf">${D.zuruf}</span>
- <div class="karte" style="margin-top:14px"><b style="font-family:var(--fh)">So geht's</b><p class="mini" style="margin-top:4px">Eine Person trägt bei „Punkte“ oben rechts alle Namen ein – alle in der Gruppe sehen dieselbe Punkteliste. Folien, Buchstaben und Rollenspiel-Karten sehen auch alle gleich; geheime Karten sieht nur, wer sie zieht.</p>
- <button class="btn gold" style="margin-top:10px" onclick="punkteZeigen()">Namen eintragen</button></div></div>
- <div class="polaroid"><img src="${D.szene}" alt="${esc(D.titel)}"><span>Heute im Laden …</span></div></div>`);
-// 2 Zoom-Detektiv
-folie('Spiel 1 · Detektiv','Was ist das – und wo?',()=>{ ST.z=ST.z||0; return `<span class="kicker">Spiel 1 · Zoom-Detektiv · ca. 5 Min.</span><h2>Was ist das – und wo ist es?</h2>${SCHWUNG}
- ${regeln(['Ihr seht nur einen kleinen Ausschnitt vom Bild.','Wer zuerst sagt, <b>was</b> es ist <b>und wo</b> es ist (es steht / liegt / hängt …), bekommt 1 Punkt. Beispiel: „Die Tassen stehen im Regal.“','Eine Person tippt auf „Auflösen“ und „Nächster Ausschnitt“ – alle in der Gruppe sehen dasselbe.'])}
- <div class="zoom" id="zoom"><i class="marker" id="zmark"></i></div>
- <div class="reihe" style="margin-top:12px"><button class="btn gold" onclick="zoomAuf()">Auflösen</button><button class="btn" onclick="zoomNext()">Nächster Ausschnitt ›</button><span class="mini" id="zNr"></span></div>
- <div class="loesung karte" id="zLoes"></div>${punkteHinweis('Richtig geraten?')}`; }, ()=>zoomZeig());
-// 3 Ich sehe was
-folie('Spiel 2 · Ich sehe was','Ich sehe was, was du nicht siehst',()=>`<span class="kicker">Spiel 2 · Lage beschreiben · ca. 8 Min.</span><h2>Ich sehe was, was du nicht siehst …</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Eine Person tippt auf <b>Karte ziehen</b> – nur sie sieht das Wort. Die anderen sehen: „Karte gezogen“.','Sie beschreibt nur die <b>Lage</b> im großen Bild: „Es liegt auf …“, „Es hängt an …“, „Es steht neben …“','Die anderen raten. Wer richtig rät, bekommt 1 Punkt und ist als Nächstes dran.'])}
- <div class="karte"><b>Lage = Dativ</b><p class="mini">auf <b>dem</b> Tisch · in <b>dem</b> (im) Regal · an <b>der</b> Wand · neben <b>der</b> Puppe · unter <b>den</b> Körben</p></div></div>
- <div class="zuerst"><div class="polaroid" style="max-width:100%"><img src="${D.szene}" alt="Bild"><span>Wo ist es?</span></div>
- <div class="karte geheim" id="sehenK" style="margin-top:16px"><span class="verdeckt">Karte verdeckt</span></div>
- <div class="reihe"><button class="btn gold" onclick="sehenZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('sehenK')">Verdecken</button></div></div></div>`);
-// 4 Tabu
-folie('Spiel 3 · Tabu','Tabu',()=>`<span class="kicker">Spiel 3 · Tabu · ca. 10 Min.</span><h2>Tabu: Erklär das Wort – ohne die verbotenen Wörter!</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Eine Person zieht eine Karte und erklärt das Wort – <b>ohne</b> das Wort selbst, ohne Teile davon (z. B. „Kabine“ bei „Umkleidekabine“) und ohne die roten Wörter.','Die anderen raten. 60 Sekunden pro Person – die Uhr läuft bei allen.','Jedes erratene Wort = 1 Punkt für die erklärende Person und 1 Punkt für die Person, die es geraten hat. Ehrlich bleiben: Wer ein rotes Wort sagt, legt die Karte weg (0 Punkte).'])}
- <div class="karte"><b>Hilfe beim Erklären</b><p class="mini">Das ist ein Ding, das … · Man braucht es, wenn … · Das ist das Gegenteil von … · Das findet man in der Abteilung …</p></div></div>
- <div class="zuerst">${timerHtml('tabu',60)}
- <div class="karte geheim" id="tabuK" style="margin-top:14px"><span class="verdeckt">Karte verdeckt – nur die erklärende Person schaut!</span></div>
- <div class="reihe"><button class="btn gold" onclick="tabuZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('tabuK')">Verdecken</button></div></div></div>`);
-// 5 Kaufhaus-Lotse
-folie('Spiel 4 · Kaufhaus-Lotse','Wo finde ich …?',()=>`<span class="kicker">Spiel 4 · Kaufhaus-Lotse · ca. 6 Min.</span><h2>Entschuldigung, wo finde ich …?</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Person A zieht eine Karte und fragt höflich: „Entschuldigung, wo finde ich …?“','Person B schaut auf den Etagenplan und antwortet im ganzen Satz: „Das finden Sie im zweiten Stock, in der Herrenabteilung, gleich neben der Rolltreppe.“','Richtige Etage und schöner Satz = 1 Punkt für Person B. Dann tauschen.'])}
- <div class="karte"><b>Stockwerke</b><p class="mini">im Untergeschoss · im Erdgeschoss · im ersten / zweiten / dritten / vierten Stock</p></div>
- <div class="karte geheim" id="lotseK"><span class="verdeckt">Karte verdeckt</span></div>
- <div class="reihe"><button class="btn gold" onclick="lotseZieh()">Karte ziehen</button><button class="btn" onclick="lotseLoes()">Lösung</button></div></div>
- <div><div class="karte"><b style="font-family:var(--fh);font-size:20px">Etagenplan</b><div class="etagen" style="margin-top:8px">${D.etagen.map(e=>`<div class="etage"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('')}</div></div></div></div>`);
-// 6 Was bin ich?
-folie('Spiel 5 · 20 Fragen','Was bin ich?',()=>`<span class="kicker">Spiel 5 · 20 Fragen · ca. 8 Min.</span><h2>Was bin ich? Stellt nur Ja/Nein-Fragen!</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Eine Person zieht geheim einen Gegenstand aus dem Kaufhaus.','Die anderen stellen Ja/Nein-Fragen – höchstens 20.','Wer den Gegenstand mit Artikel errät („der Regenschirm“), bekommt 2 Punkte. Ohne Artikel: 1 Punkt.'])}
- <div class="karte geheim" id="rateK"><span class="verdeckt">Karte verdeckt</span></div>
- <div class="reihe"><button class="btn gold" onclick="rateZieh()">Karte ziehen</button><button class="btn" onclick="verdeck('rateK')">Verdecken</button></div></div>
- <div class="karte blau"><b>Gute Fragen</b><div style="margin-top:6px">${D.rateHilfe.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}</div>
- <p class="mini" style="margin-top:10px">Ja/Nein-Fragen: Verb auf Position 1 – „<span class="hl">Ist</span> es aus Holz?“, „<span class="hl">Kann</span> man es essen?“</p></div></div>`);
-// 7 Kofferpacken
-folie('Spiel 6 · Merk-Kette','Ich gehe ins Kaufhaus und kaufe …',()=>`<span class="kicker">Spiel 6 · Merk-Kette · Bonus, ca. 5 Min.</span><h2>${esc(D.koffer.satz)}</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Person 1: „Ich gehe ins Kaufhaus und kaufe einen roten Schal.“','Person 2 wiederholt alles und hängt etwas an: „… einen roten Schal und eine schwarze Tasche.“','Wer etwas vergisst oder die Endung falsch macht, ist raus. Wer zuletzt übrig ist: 3 Punkte.'])}</div>
- <div class="karte"><b>Akkusativ mit Adjektiv</b><table class="rm" style="margin-top:6px">${D.koffer.hilfe.map(h=>`<tr><td>${h[0]}</td><td>${h[1].replace(/(\w+)( \w+)$/,'<span class="hl">$1</span>$2')}</td></tr>`).join('')}</table>
- <p class="mini" style="margin-top:8px">Profi-Regel: Jeder Gegenstand braucht ein Adjektiv – und kein Adjektiv darf zweimal vorkommen!</p></div></div>`);
-// 8 Kaufhaus-ABC
-folie('Spiel 7 · Kaufhaus-ABC','Schnellrunde',()=>`<span class="kicker">Spiel 7 · Kaufhaus-ABC · Bonus, ca. 5 Min.</span><h2>Ein Buchstabe – vier Wörter – 60 Sekunden!</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Eine Person tippt auf <b>Buchstabe</b> und startet die Uhr – alle sehen denselben Buchstaben. Alle schreiben für jede Kategorie ein Wort mit diesem Anfangsbuchstaben (Papier oder Chat).','Nach 60 Sekunden liest jede Person vor.','Richtiges Wort: 1 Punkt. Wort, das sonst niemand hat: 2 Punkte. Nomen ohne Artikel: 0 Punkte.'])}
- <div class="karte">${D.abc.kat.map((k,i)=>`<div class="regel"><b class="n">${i+1}</b><div>${k}</div></div>`).join('')}</div></div>
- <div class="zuerst" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start"><div class="buchstabe" id="abcB">?</div>
- <button class="btn gold" onclick="abcZieh()">Buchstabe</button>${timerHtml('abc',60)}</div></div>`);
-// 9 Rollenspiel-Roulette
-folie('Spiel 8 · Rollenspiel-Roulette','Kunde trifft Verkäufer',()=>`<span class="kicker">Spiel 8 · Rollenspiel-Roulette · ca. 10 Min.</span><h2>Rollenspiel mit Überraschung</h2>${SCHWUNG}
- <div class="grid2"><div>${regeln(['Zwei Personen spielen: Kunde und Verkäufer. Die dritte Person ist Jury (zu viert: zwei sind Jury, zu zweit: ohne Jury).','Die Jury tippt auf <b>Situation</b> – alle sehen sie. Nach einer Minute tippt die Jury auf <b>Überraschung</b>, die muss sofort ins Gespräch! Passt sie nicht? Noch mal tippen.','Die Jury gibt jeder spielenden Person 1–3 Punkte (zu zweit: beide 2 Punkte). Dann Rollen tauschen, bis jede Person einmal Jury war.'])}
- <div class="karte"><b>Redemittel</b><table class="rm" style="margin-top:6px">${D.rolle.redemittel.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>
- <div class="zuerst"><div class="karte" id="rolleK"><span class="mini">Noch keine Situation.</span></div>
- <div class="reihe"><button class="btn gold" onclick="rolleZieh()">Situation</button><button class="btn tur" onclick="twistZieh()">Überraschung!</button></div>
- <div class="karte dunkel" id="twistK" style="display:none;margin-top:14px"></div></div></div>`);
-// 10 Quiz
-folie('Finale · Quiz','Das große Kaufhaus-Quiz',()=>{ ST.q=ST.q||0; return `<span class="kicker">Finale · Quiz · ca. 5 Min.</span><h2>Das große Kaufhaus-Quiz</h2>${SCHWUNG}
- <p class="unter">Alle sehen dieselbe Frage und tippen ihre Antwort auf dem eigenen Bildschirm. Wer richtig liegt, bekommt 1 Punkt. Eine Person tippt auf „Nächste Frage“.</p>
- <div class="karte"><div class="mini" id="qNr"></div><div class="frage-gross" id="qF"></div><div class="opts" id="qO"></div>
- <div class="reihe" style="margin-top:12px"><button class="btn" onclick="quizGeh(-1)">‹</button><button class="btn gold" onclick="quizGeh(1)">Nächste Frage ›</button></div></div>`; }, ()=>quizZeig());
-// 11 Sieger + Spickzettel
-folie('Spickzettel','Wer hat gewonnen?',()=>{ const s=ST.spieler.slice().sort((a,b)=>b.p-a.p); return `<span class="kicker">Siegerehrung</span><h2>Wer hat gewonnen?</h2>${SCHWUNG}
- <div class="grid2"><div class="karte dunkel"><div style="font-family:var(--fh);font-size:26px;font-weight:700">Platz 1: ${esc(s[0]?s[0].n:'')}</div><p style="margin-top:6px">${s.map((x,i)=>`${i+1}. ${esc(x.n)} – ${x.p} Punkte`).join('<br>')}</p>
- <p class="mini" style="color:#ddd;margin-top:8px">Fragt euch zum Schluss: Welches Spiel war am lustigsten – und welches Wort nehmt ihr mit?</p></div>
- <div class="karte"><b style="font-family:var(--fh);font-size:20px">Euer Spickzettel</b><table class="rm" style="margin-top:6px">${D.spick.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></div>`; });
-/* Spiel-Logik */
-function zoomZeig(){ const z=D.zoom[ST.z%D.zoom.length], el=document.getElementById('zoom'); if(!el) return; const N=5;
-  el.classList.remove('offen'); document.getElementById('zLoes').classList.remove('an');
+const F=[]; let SPIELNR=0;
+function spiel(name,einzeiler,regeln,hilfe0,buehne,nach,bildKey){ const nr=++SPIELNR; const bild=()=>bildKey&&D.rundeBild?D.rundeBild[bildKey]:null; F.push({nr,name,bild,
+  html:()=>{ const hilfe=typeof hilfe0==='function'?hilfe0():hilfe0, b=bild(); return `<div class="kopfbild"><div><div class="runde"><i>${nr}</i>Runde ${nr} · ${esc(D.niveaus?D.niveaus[NIV()]:'')}</div><div class="titel"><span>${esc(name)}</span></div>
+   <div class="einzeiler">${einzeiler}</div></div>${b?`<div class="foto"><img src="${b}" alt=""></div>`:''}</div>
+   <div class="regelzeile"><button class="btn klein" onclick="this.parentNode.nextElementSibling.classList.toggle('an')">Regeln</button>${hilfe?`<button class="btn klein" onclick="this.parentNode.nextElementSibling.nextElementSibling.classList.toggle('an')">Hilfe zum Sprechen</button>`:''}</div>
+   <div class="regeln"><ol>${regeln.map(r=>`<li>${r}</li>`).join('')}</ol></div>${hilfe?`<div class="hilfe">${hilfe}</div>`:''}
+   ${buehne()}`; }, nach}); }
+function folie(html,nach){ F.push({html,nach}); }
+function karteHtml(id,farbe,label){ return `<div class="karte3d" id="${id}"><div class="innen"><div class="seite vorn"><div class="marke">deutsch<b>oderwas</b></div><p id="${id}_v">Tippt auf „Karte ziehen“</p></div><div class="seite hinten"><div class="band ${farbe}"><span>${label}</span><span id="${id}_n"></span></div><div class="kinhalt" id="${id}_i"></div></div></div></div>`; }
+function karteAuf(id,html,n){ $(id+'_i').innerHTML=html; if(n!=null) $(id+'_n').textContent=n; const k=$(id); k.classList.remove('offen'); void k.offsetWidth; setTimeout(()=>k.classList.add('offen'),30); ton(440,80); }
+function karteZu(id,text){ const k=$(id); if(!k) return; k.classList.remove('offen'); $(id+'_v').innerHTML=text||'Tippt auf „Karte ziehen“'; }
+const ROLLEN=()=>D.rolle.rollen||['Kunde','Verkäufer'];
+const ART=a=>a?`<span class="art ${a}">${a}</span>`:'';
+/* ---- Start ---- */
+folie(()=>`<div class="zwei"><div><div class="runde">Spielerisch lernen</div><div class="titel"><span>${esc(D.titel)}</span></div>
+  <div class="einzeiler">${D.intro}</div><span class="zuruf">${esc(D.zuruf)}</span>
+  ${themenHtml()}
+  <div style="margin-top:18px"><b style="font-family:var(--fh);font-size:20px">1. Euer Niveau</b> <span class="klein">– gilt für die ganze Gruppe</span>
+  <div class="nivwahl">${Object.entries(D.niveaus||{}).map(([k,n])=>`<button class="${k} ${ST.niv===k?'an':''}" onclick="nivWahl('${k}')"><b>${n}</b><span>${{ab:'leichtere Wörter, kurze Sätze',bb:'Alltagswörter, ganze Sätze',bc:'schwere Wörter, genaue Sprache'}[k]}</span></button>`).join('')}</div></div>
+  <div style="margin-top:18px" class="reihe"><b style="font-family:var(--fh);font-size:20px">2.</b><button class="btn gold" onclick="tafelZeigen()">Namen eintragen</button></div>
+  <p class="klein" style="margin-top:10px">Punkt geben = oben auf den Namen tippen. Alle in der Gruppe sehen dasselbe.</p></div>
+  <div class="zuerst"><div style="background:#fff;padding:10px 10px 34px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg);position:relative"><img src="${D.szene}" alt="" style="width:100%;display:block"><span style="position:absolute;bottom:6px;left:12px;font-family:var(--hand);font-size:22px;color:var(--mut)">${esc(D.szeneText||'Heute im Laden …')}</span></div>
+  <div class="reihe" style="margin-top:22px;justify-content:center">${F.filter(f=>f.nr).map(f=>`<span class="art" style="background:#fff">${f.nr} · ${esc(f.name)}</span>`).join('')}</div></div></div>`);
+/* ---- 1 Zoom-Detektiv ---- */
+spiel('Zoom-Detektiv','Was ist das – und wo ist es? Wer es zuerst im ganzen Satz sagt, bekommt den Punkt.',
+ ['Ihr seht nur einen kleinen Ausschnitt.','Wer zuerst sagt, was es ist und wo (es steht / liegt / hängt …), bekommt 1 Punkt.','Eine Person tippt auf „Auflösen“ – alle sehen dasselbe.'],
+ D.zoomHilfe||'auf <b>dem</b> Tisch · <b>im</b> Regal · an <b>der</b> Wand · neben <b>der</b> Puppe · unter <b>dem</b> Tisch',
+ ()=>`<div class="zoom" id="zoom"><span class="lupe" id="zNr"></span><i class="marker" id="zmark"></i></div><div class="aufloes" id="zLoes"></div>
+  <div class="reihe" style="justify-content:center;margin-top:18px"><button class="btn gold gross" onclick="zoomAuf()">Auflösen</button><button class="btn gross" onclick="zoomNext()">Nächstes Bild ›</button></div>${PUNKTLEISTE('Wer hat es zuerst gesagt?')}`,
+ ()=>zoomZeig(),'zoom');
+/* ---- 2 Ich sehe was ---- */
+spiel('Ich sehe was …','… was du nicht siehst! Beschreib, wo dein Ding im Bild ist – die anderen raten.',
+ ['Eine Person zieht eine Karte – nur sie sieht das Wort.','Sie sagt nur, wo es ist: „Es liegt auf …“, „Es hängt an …“','Wer es errät, bekommt 1 Punkt und zieht als Nächstes.'],
+ ()=>D.sehenTipp?D.sehenTipp[NIV()]:'',
+ ()=>`<div class="zwei"><div><div style="border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)"><img src="${D.szene}" alt="" style="width:100%;display:block"></div>${PUNKTLEISTE('Wer hat es erraten?')}</div>
+  <div class="mitte zuerst">${karteHtml('sk','tur','Geheimes Ding')}<button class="btn gold gross" onclick="sehenZieh()">Karte ziehen</button></div></div>`,null,'sehen');
+/* ---- 3 Tabu ---- */
+spiel('Tabu','Erklär das Wort – aber sag nie die roten Wörter!',
+ ['Wer dran ist, tippt auf seinen Namen und dann auf „Los!“.','60 Sekunden erklären – ohne das Wort, ohne Teile davon, ohne die roten Wörter.','„Erraten!“ = 1 Punkt für dich und für die Person, die es geraten hat. Dann sofort die nächste Karte.'],
+ D.tabuHilfe||'Das ist ein Ding, das … · Man braucht es, wenn … · Das Gegenteil von … · Das findet man in der Abteilung …',
+ ()=>`<div class="zwei tabu"><div class="mitte"><div class="punktleiste" style="margin-top:0;width:100%"><b>Wer erklärt jetzt?</b><div id="tDran" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+   <div class="reihe" style="justify-content:center">${uhrHtml('tabu',60)}<button class="btn gold gross" id="tLos" onclick="tabuLos()">Los!</button></div><div class="frage" id="tStand" style="font-size:24px;margin:0"></div></div>
+  <div class="mitte">${karteHtml('tk','rot','Tabu')}
+   <div class="reihe" style="justify-content:center"><button class="btn gruen gross" id="tErr" onclick="tabuErraten()" disabled>Erraten!</button><button class="btn rot" id="tSkip" onclick="tabuWeiter()" disabled>Überspringen</button></div>
+   <div id="tWer" class="punktleiste" style="display:none;margin-top:0"><b>Wer hat es erraten?</b><div class="pwer" style="display:flex;flex-wrap:wrap;gap:8px"></div></div></div></div>`,
+ ()=>tabuRender(),'tabu');
+/* ---- 4 Kaufhaus-Lotse ---- */
+spiel(D.lotseName||'Kaufhaus-Lotse',D.lotseEin||'Frag nach dem Weg – die anderen schicken dich in die richtige Etage.',
+ D.lotseRegeln||['A zieht eine Karte und fragt höflich: „Entschuldigung, wo finde ich …?“','B antwortet im ganzen Satz: „Das finden Sie im zweiten Stock, gleich neben der Rolltreppe.“','Richtige Etage + schöner Satz = 1 Punkt für B. Dann tauschen.'],
+ D.lotseHilfe||'im Untergeschoss · im Erdgeschoss · im ersten / zweiten / dritten / vierten Stock · neben der Rolltreppe · gegenüber vom Aufzug',
+ ()=>`<div class="zwei"><div class="etagen" id="etagen">${D.etagen.map(e=>`<div class="etage" data-e="${esc(e[0])}"><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>`).join('')}</div>
+  <div class="mitte zuerst">${karteHtml('lk','gold',D.lotseKarte||'Wo finde ich …?')}<div class="reihe" style="justify-content:center"><button class="btn gold gross" onclick="lotseZieh()">Karte ziehen</button><button class="btn" onclick="lotseLoes()">Lösung</button></div></div></div>${PUNKTLEISTE()}`,null,'lotse');
+/* ---- 5 Was bin ich? ---- */
+spiel('Was bin ich?','Nur Ja/Nein-Fragen – wer errät den geheimen Gegenstand?',
+ ['Eine Person zieht geheim einen Gegenstand.','Die anderen stellen höchstens 20 Ja/Nein-Fragen.','Erraten mit Artikel („der Regenschirm“) = 2 Punkte, ohne Artikel = 1 Punkt.'],
+ D.rateHilfe.map(h=>esc(h)).join(' · ')+'<br><b>Verb auf Position 1:</b> Ist es aus Holz? Kann man es essen?',
+ ()=>`<div class="zwei"><div class="mitte zuerst">${karteHtml('rk','blau','Geheimer Gegenstand')}<button class="btn gold gross" onclick="rateZieh()">Karte ziehen</button></div>
+  <div><div class="mitte" style="background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px"><b style="font-family:var(--fh);font-size:20px">Fragen-Zähler</b>
+   <div class="buchstabe" id="frZ" style="width:120px;height:120px;font-size:64px;background:var(--blau)">0</div>
+   <div class="reihe" style="justify-content:center"><button class="btn gross" onclick="frage(1)">+1 Frage</button><button class="btn klein" onclick="frage(0)">Neu</button></div></div>${PUNKTLEISTE()}</div></div>`,
+ ()=>frageZeig(),'rate');
+/* ---- 6 Merk-Kette ---- */
+spiel('Merk-Kette','„'+D.koffer.satz+'“ – jede Person hängt etwas an. Wer etwas vergisst, ist raus!',
+ [D.koffer.regel1||'Person 1: „Ich gehe ins Kaufhaus und kaufe einen roten Schal.“','Person 2 wiederholt alles und hängt etwas an.','Wer etwas vergisst oder die Endung falsch sagt, ist raus. Wer übrig bleibt: 3 Punkte.'],
+ 'Profi: Jeder Gegenstand braucht ein Adjektiv – und kein Adjektiv darf zweimal vorkommen!',
+ ()=>`<div class="mitte"><div class="kat" style="max-width:640px">${D.koffer.hilfe.map(h=>`<div><span class="klein">${esc(h[0])}</span><br><span style="font-family:var(--fh);font-size:22px">${esc(h[1])}</span></div>`).join('')}</div>
+  <div class="zuruf" style="margin-top:6px">Wer schafft die längste Kette?</div></div>${PUNKTLEISTE('Wer ist übrig? (3 Punkte = dreimal tippen)')}`,null,'kette');
+/* ---- 7 Kaufhaus-ABC ---- */
+spiel(D.abcName||'Kaufhaus-ABC','Ein Buchstabe, vier Wörter, 60 Sekunden!',
+ ['Eine Person tippt auf „Buchstabe“ – alle sehen denselben, die Uhr startet.','Alle schreiben zu jeder Kategorie ein Wort mit diesem Buchstaben (Papier oder Chat).','Richtiges Wort = 1 Punkt, Wort, das sonst niemand hat = 2 Punkte. Nomen nur mit Artikel!'],
+ null,
+ ()=>`<div class="zwei"><div class="mitte zuerst"><div class="buchstabe" id="abcB">?</div><button class="btn gold gross" onclick="abcZieh()">Buchstabe</button>${uhrHtml('abc',60)}</div>
+  <div><div class="kat">${D.abc.kat.map(k=>`<div>${esc(k)}</div>`).join('')}</div>${PUNKTLEISTE()}</div></div>`,null,'abc');
+/* ---- 8 Rollenspiel-Roulette ---- */
+spiel('Rollenspiel-Roulette',D.rolle.ein||'Kunde trifft Verkäufer – und mittendrin kommt eine Überraschung!',
+ ['Zwei spielen '+ROLLEN()[0]+' und '+ROLLEN()[1]+', die anderen sind Jury (zu zweit: ohne Jury).','Die Jury tippt auf „Situation“. Nach einer Minute: „Überraschung!“ – sie muss sofort ins Gespräch.','Die Jury gibt jeder spielenden Person 1–3 Punkte. Dann Rollen tauschen.'],
+ '<table class="rm">'+D.rolle.redemittel.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')+'</table>',
+ ()=>`<div class="mitte"><div class="rollen"><div class="rolle"><div class="band tur">${esc(ROLLEN()[0])}</div><img id="rB" alt="" style="display:none"><p id="rK">Tippt auf „Situation“.</p></div><div class="rolle"><div class="band gold">${esc(ROLLEN()[1])}</div><p id="rV">…</p></div></div>
+  <div class="twist" id="twistK"><div class="h">Überraschung!</div><div class="t" id="twistT"></div></div>
+  <div class="reihe" style="justify-content:center"><button class="btn gold gross" onclick="rolleZieh()">Situation</button><button class="btn tur gross" onclick="twistZieh()">Überraschung!</button></div></div>${PUNKTLEISTE()}`,
+ ()=>rolleWieder(),'rolle');
+/* ---- Finale Quiz ---- */
+spiel('Finale: Quiz','Alle tippen ihre Antwort auf dem eigenen Bildschirm. Richtig = 1 Punkt!',
+ ['Alle sehen dieselbe Frage und antworten auf dem eigenen Bildschirm.','Wer richtig liegt, tippt oben auf seinen Namen.','Eine Person tippt auf „Nächste Frage“.'],
+ null,
+ ()=>`<div class="mitte"><div class="qkarte"><div class="runde" id="qNr" style="justify-content:center;width:100%"></div><img class="qbild" id="qB" alt="" style="display:none"><div class="frage" id="qF"></div><div class="antw" id="qO"></div></div>
+  <div class="reihe" style="justify-content:center"><button class="btn" onclick="quizGeh(-1)">‹</button><button class="btn gold gross" onclick="quizGeh(1)">Nächste Frage ›</button></div></div>${PUNKTLEISTE('Wer hatte recht?')}`,
+ ()=>quizZeig(),'quiz');
+/* ---- Siegerehrung ---- */
+folie(()=>{ const s=ST.spieler.map((x,i)=>({...x,i})).sort((a,b)=>b.p-a.p); const pl=(k,c)=>s[k]?`<div class="${c}"><div class="pl">${k+1}</div><div class="nm">${esc(s[k].n)}</div><div class="pk">${s[k].p} ${s[k].p===1?'Punkt':'Punkte'}</div></div>`:'';
+ return `<div class="mitte"><div class="runde">Siegerehrung</div><div class="titel"><span>${esc(s[0]?s[0].n:'')} gewinnt!</span></div>
+  <div class="podest">${pl(1,'p2')}${pl(0,'p1')}${pl(2,'p3')}</div>
+  <div class="zuruf">Welches Spiel war am lustigsten? Welches Wort nehmt ihr mit?</div></div>
+  <div style="background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px;margin-top:22px"><b style="font-family:var(--fh);font-size:20px">Euer Spickzettel</b><table class="rm" style="margin-top:8px">${D.spick.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`; },
+ ()=>{ setTimeout(()=>{ konfetti(140); tusch(); },900); });
+/* ======================= SPIEL-LOGIK ======================= */
+function zoomZeig(){ const n=D.zoom.length, z=D.zoom[(ST.z||0)%n], el=$('zoom'); if(!el) return; const N=5;
+  el.classList.remove('offen'); $('zLoes').classList.remove('an');
   el.style.backgroundImage=`url('${D.szene}')`; el.style.backgroundSize=(N*100)+'%';
   const px=Math.min(100,Math.max(0,(z.x/100*N-.5)/(N-1)*100)), py=Math.min(100,Math.max(0,(z.y/100*N-.5)/(N-1)*100));
-  el.style.backgroundPosition=px+'% '+py+'%';
-  const m=document.getElementById('zmark'); m.style.left=z.x+'%'; m.style.top=z.y+'%';
-  document.getElementById('zNr').textContent='Ausschnitt '+((ST.z%D.zoom.length)+1)+' von '+D.zoom.length; }
-function zoomAuf(){ sende({t:'zoomAuf',z:ST.z}); const z=D.zoom[ST.z%D.zoom.length], el=document.getElementById('zoom'); if(!el) return; el.style.backgroundSize='100%'; el.style.backgroundPosition='0% 0%'; el.classList.add('offen');
-  const l=document.getElementById('zLoes'); l.innerHTML=`<b style="font-family:var(--fh);font-size:20px">${esc(z.w)}</b><p>${esc(z.l)}</p>`; l.classList.add('an'); }
-function zoomNext(){ ST.z=(ST.z||0)+1; merk(); sende({t:'zoom',z:ST.z}); zoomZeig(); }
-function verdeck(id){ const el=document.getElementById(id); if(el) el.innerHTML='<span class="verdeckt">Karte verdeckt</span>'; }
-const GEHEIM={sehen:'sehenK',tabu:'tabuK',rate:'rateK',lotse:'lotseK'};
-function geheimFremd(deck,k){ ausDeck(deck,k); const el=document.getElementById(GEHEIM[deck]); if(el) el.innerHTML='<span class="verdeckt">Eine Person hat eine Karte gezogen.<br>Hört gut zu und ratet!</span>'; }
-function sehenZieh(){ const k=zieheIdx('sehen',D.sehen.length), w=D.sehen[k]; sende({t:'geheim',deck:'sehen',k:k}); document.getElementById('sehenK').innerHTML=`<img src="${w.b}" alt=""><div class="wort">${esc(w.w)}</div><div class="art">${art(w.a)}Sag das Wort nicht – beschreib nur, wo es ist!</div>`; }
-function tabuZieh(){ const k=zieheIdx('tabu',D.tabu.length), w=D.tabu[k]; sende({t:'geheim',deck:'tabu',k:k}); document.getElementById('tabuK').innerHTML=`<div class="art">${w.a?art(w.a):'Verb'}</div><div class="wort">${esc(w.w)}</div><ul class="tabu-liste">${w.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`; }
+  el.style.backgroundPosition=px+'% '+py+'%'; $('zmark').style.left=z.x+'%'; $('zmark').style.top=z.y+'%';
+  $('zNr').textContent='Bild '+(((ST.z||0)%n)+1)+' / '+n; if(ST.zOffen) zoomAuf(true); }
+function zoomAuf(still2){ if(!still2){ ST.zOffen=true; merk(); sende({t:'zoomAuf',z:ST.z||0}); } const z=D.zoom[(ST.z||0)%D.zoom.length], el=$('zoom'); if(!el) return; el.style.backgroundSize='100%'; el.style.backgroundPosition='0% 0%'; el.classList.add('offen');
+  $('zLoes').innerHTML=`${esc(z.w)}<small>${esc(z.l)}</small>`; $('zLoes').classList.add('an'); if(!still2) ton(660,150); }
+function zoomNext(){ ST.z=(ST.z||0)+1; ST.zOffen=false; merk(); sende({t:'zoom',z:ST.z}); zoomZeig(); }
+const GEHEIM={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk'};
+function geheimFremd(deck,k,niv){ const nv=niv||NIV(), x=D[deck]; ausDeck(deck+'-'+nv,k,(Array.isArray(x)?x:(x[nv]||[])).length); const id=GEHEIM[deck]; if($(id)) karteZu(id,'Eine Person hat eine Karte gezogen.<br>Hört gut zu und ratet!');
+  if(deck==='tabu'&&$('tLos')){ ['tLos','tErr','tSkip'].forEach(b=>$(b).disabled=true); $('tLos').textContent='Ihr ratet!'; } }
+function sehenZieh(){ const l=L('sehen'), k=zieheIdx(DK('sehen'),l.length), w=l[k]; sende({t:'geheim',deck:'sehen',niv:NIV(),k:k}); karteAuf('sk',`<img src="${w.b}" alt=""><div class="wort">${esc(w.w)}</div>${ART(w.a)}<div class="klein">Sag nur, wo es ist!</div>`); }
+/* Tabu mit Erraten/Überspringen */
+function tabuRender(){ const el=$('tDran'); if(!el) return; el.innerHTML=ST.spieler.map((s,i)=>`<button class="btn klein ${ST.tDran===i?'gold':''}" onclick="tabuDran(${i})">${esc(s.n)}</button>`).join('');
+  $('tStand').textContent=ST.tDran!=null?`${ST.spieler[ST.tDran].n}: ${ST.tZahl||0} ${(ST.tZahl||0)===1?'Wort':'Wörter'}`:''; }
+function tabuDran(i,still2){ ST.tDran=i; ST.tZahl=0; merk(); if(!still2) sende({t:'tDran',i:i}); tabuRender(); }
+let TAKTIV=false;
+function tabuLos(){ if(ST.tDran==null){ toast('Wer erklärt? Namen antippen!'); return; } ST.tZahl=0; merk(); TAKTIV=true; tabuRender(); tabuWeiter(); uhrStart('tabu',60); $('tErr').disabled=false; $('tSkip').disabled=false; }
+function tabuWeiter(){ const l=L('tabu'), k=zieheIdx(DK('tabu'),l.length), w=l[k]; sende({t:'geheim',deck:'tabu',niv:NIV(),k:k}); $('tWer').style.display='none';
+  karteAuf('tk',`${w.b?`<img class="kbild" src="${w.b}" alt="">`:''}${w.a?ART(w.a):'<span class="art">'+(/^[a-zäöü]/.test(w.w)&&!/(ig|lich)$/.test(w.w)?'Verb':'Adjektiv')+'</span>'}<div class="wort">${esc(w.w)}</div><ul class="verboten">${w.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`, (ST.tZahl||0)+' erraten'); }
+function tabuErraten(){ const w=$('tWer'); w.style.display='block'; w.querySelector('.pwer').innerHTML=ST.spieler.map((s,i)=>i===ST.tDran?'':`<button class="btn klein gold" onclick="tabuWer(${i})">${esc(s.n)}</button>`).join(''); }
+function tabuWer(i){ ST.tZahl=(ST.tZahl||0)+1; merk(); punkt(ST.tDran,1,true); punkt(i,1); sende({t:'tZahl',n:ST.tZahl}); tabuRender(); tabuWeiter(); }
+UHRENDE.tabu=()=>{ if(!$('tk')) return; if($('tLos')){ $('tLos').disabled=false; $('tLos').textContent='Los!'; } $('tErr')&&($('tErr').disabled=true); $('tSkip')&&($('tSkip').disabled=true); $('tWer')&&($('tWer').style.display='none');
+  if(TAKTIV){ TAKTIV=false; karteZu('tk',`Zeit! ${esc(ST.spieler[ST.tDran]?ST.spieler[ST.tDran].n:'')} hat ${ST.tZahl||0} ${(ST.tZahl||0)===1?'Wort':'Wörter'} erklärt.<br>Wer ist als Nächstes dran?`); } else karteZu('tk','Zeit um!'); konfetti(40); };
 let LOTSE=null;
-function lotseZieh(){ const k=zieheIdx('lotse',D.lotse.length); LOTSE=D.lotse[k]; sende({t:'geheim',deck:'lotse',k:k}); document.getElementById('lotseK').innerHTML=`<div class="art">Frag höflich:</div><div class="frage-gross">„Entschuldigung, wo finde ich ${esc(LOTSE[0])}?“</div>`; }
-function lotseLoes(){ if(!LOTSE) return; document.getElementById('lotseK').insertAdjacentHTML('beforeend',`<div class="chip das" style="margin-top:6px">${esc(LOTSE[1])} – ${esc(LOTSE[2])}</div>`); }
-function rateZieh(){ const k=zieheIdx('rate',D.rate.length), w=D.rate[k]; sende({t:'geheim',deck:'rate',k:k}); document.getElementById('rateK').innerHTML=`<div class="art">Dein geheimer Gegenstand</div><div class="wort">${art(w.a)}${esc(w.w)}</div><div class="mini">Antworte nur mit „Ja“, „Nein“ oder „Das weiß ich nicht“.</div>`; }
-function abcZeig(b){ ST.abc=b; merk(); const el=document.getElementById('abcB'); if(el) el.textContent=b; }
-function abcZieh(){ const L=D.abc.buchst.split(''); const k=zieheIdx('abc',L.length), b=L[k]; ST.abc=b; merk(); sende({t:'abc',b:b}); const el=document.getElementById('abcB'); let n=0;
-  const t=setInterval(()=>{ el.textContent=L[Math.floor(Math.random()*L.length)]; if(++n>12){ clearInterval(t); abcZeig(b); } },70); }
-function rolleZeig(k){ ST.rolle=k; ST.twist=null; merk(); const s=D.rolle.sit[k], el=document.getElementById('rolleK'); if(!el) return;
-  el.innerHTML=`<div class="regel"><b class="n">K</b><div><b>Kunde:</b> ${esc(s.k)}</div></div><div class="regel"><b class="n">V</b><div><b>Verkäufer:</b> ${esc(s.v)}</div></div>`; document.getElementById('twistK').style.display='none'; }
-function twistZeig(k){ ST.twist=k; merk(); const el=document.getElementById('twistK'); if(!el) return; el.style.display='block';
-  el.innerHTML=`<span class="zuruf" style="color:var(--mark)">Überraschung!</span><div style="font-family:var(--fh);font-size:22px;font-weight:700;margin-top:4px">${esc(D.rolle.twist[k])}</div>`; }
+function lotseZieh(){ const l=L('lotse'), k=zieheIdx(DK('lotse'),l.length); LOTSE=l[k]; sende({t:'geheim',deck:'lotse',niv:NIV(),k:k}); document.querySelectorAll('.etage').forEach(e=>e.classList.remove('leucht'));
+  karteAuf('lk',`${LOTSE[3]?`<img class="kbild" src="${LOTSE[3]}" alt="">`:''}<div class="klein">Frag höflich:</div><div class="wort" style="font-size:clamp(20px,3.2vw,26px)">${esc(D.lotseFrage?D.lotseFrage[NIV()](LOTSE[0]):'„Entschuldigung, wo finde ich '+LOTSE[0]+'?“')}</div>`); }
+function lotseLoes(){ if(!LOTSE) return; document.querySelectorAll('.etage').forEach(e=>e.classList.toggle('leucht',e.dataset.e===LOTSE[1])); toast(LOTSE[2]); }
+function rateZieh(){ const l=L('rate'), k=zieheIdx(DK('rate'),l.length), w=l[k]; sende({t:'geheim',deck:'rate',niv:NIV(),k:k}); frage(0); karteAuf('rk',`${w.b?`<img class="kbild" src="${w.b}" alt="">`:''}${ART(w.a)}<div class="wort">${esc(w.w)}</div><div class="klein">Antworte nur mit „Ja“, „Nein“ oder „Das weiß ich nicht“.</div>`); }
+function frageZeig(){ const el=$('frZ'); if(!el) return; el.textContent=ST.fr||0; el.style.background=(ST.fr||0)>=20?'#F9DAD7':((ST.fr||0)>=15?'#FFF3C4':'var(--blau)'); }
+function frage(d,still2){ ST.fr=d?Math.min(20,(ST.fr||0)+1):0; merk(); if(!still2) sende({t:'fr',n:ST.fr}); frageZeig(); if(ST.fr===20&&!still2) ton(220,500,'square'); }
+function abcZeig(b){ ST.abc=b; merk(); const el=$('abcB'); if(el){ el.textContent=b; el.style.animation='pop .4s'; setTimeout(()=>el.style.animation='',400); } }
+function abcZieh(){ const L=D.abc.buchst.split(''); const k=zieheIdx('abc',L.length), b=L[k]; ST.abc=b; merk(); sende({t:'abc',b:b}); const el=$('abcB'); let n=0;
+  const t=setInterval(()=>{ el.textContent=L[Math.floor(Math.random()*L.length)]; ton(300+n*40,40); if(++n>14){ clearInterval(t); abcZeig(b); uhrStart('abc',60); } },70); }
+function rolleZeig(k){ ST.rolle=k; ST.twist=null; merk(); const s=D.rolle.sit[k]; if(!$('rK')) return; $('rK').textContent=s.k; $('rV').textContent=s.v; const rb=$('rB'); if(s.b){ rb.src=s.b; rb.style.display='block'; } else rb.style.display='none'; $('twistK').classList.remove('an'); }
+function twistZeig(k){ ST.twist=k; merk(); const el=$('twistK'); if(!el) return; $('twistT').textContent=D.rolle.twist[k]; el.classList.remove('an'); void el.offsetWidth; el.classList.add('an'); ton(330,250,'triangle'); }
 function rolleZieh(){ const k=zieheIdx('rolle',D.rolle.sit.length); sende({t:'rolle',k:k}); rolleZeig(k); }
-function twistZieh(){ const k=zieheIdx('twist',D.rolle.twist.length); sende({t:'twist',k:k}); twistZeig(k); }
-function quizZeig(){ const n=D.quiz.length, i=((ST.q%n)+n)%n, q=D.quiz[i]; const nr=document.getElementById('qNr'); if(!nr) return;
-  nr.textContent='Frage '+(i+1)+' von '+n; document.getElementById('qF').textContent=q.f;
-  document.getElementById('qO').innerHTML=q.o.map((o,j)=>`<button class="opt" onclick="quizWahl(this,${j})">${esc(o)}</button>`).join(''); }
-function quizWahl(b,j){ const n=D.quiz.length, q=D.quiz[((ST.q%n)+n)%n]; const os=[...document.querySelectorAll('#qO .opt')]; if(os.some(o=>o.classList.contains('richtig'))) return;
-  os.forEach((o,k)=>{ if(k===q.r) o.classList.add('richtig'); else if(k===j) o.classList.add('falsch'); }); }
+function twistZieh(){ if(ST.rolle==null){ toast('Erst eine Situation!'); return; } const k=zieheIdx('twist',D.rolle.twist.length); sende({t:'twist',k:k}); twistZeig(k); }
+function rolleWieder(){ if(ST.rolle!=null){ const tw=ST.twist; rolleZeig(ST.rolle); if(tw!=null){ ST.twist=tw; $('twistT').textContent=D.rolle.twist[tw]; $('twistK').classList.add('an'); } } }
+function quizZeig(){ const n=D.quiz.length, i=(((ST.q||0)%n)+n)%n, q=D.quiz[i]; if(!$('qNr')) return;
+  $('qNr').textContent='Frage '+(i+1)+' von '+n; $('qF').textContent=q.f; const qb=$('qB'); if(q.b){ qb.src=q.b; qb.style.display='block'; } else qb.style.display='none';
+  $('qO').innerHTML=q.o.map((o,j)=>`<button onclick="quizWahl(${j})"><i>${'ABC'[j]}</i>${esc(o)}</button>`).join(''); }
+function quizWahl(j){ const n=D.quiz.length, q=D.quiz[(((ST.q||0)%n)+n)%n]; const os=[...document.querySelectorAll('#qO button')]; if(os.some(o=>o.classList.contains('richtig'))) return;
+  os.forEach((o,k)=>{ if(k===q.r) o.classList.add('richtig'); else o.classList.add('falsch'); }); if(j===q.r){ tusch(); konfetti(30); } else ton(200,300,'square'); }
 function quizGeh(d){ ST.q=(ST.q||0)+d; merk(); sende({t:'quiz',q:ST.q}); quizZeig(); }
-/* Empfang vom Klassenraum: was eine Person in der Gruppe tut, sehen alle */
-window.addEventListener('message',function(ev){ const m=ev.data; if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
+function nivWahl(k,still2){ ST.niv=k; merk(); if(!still2){ sende({t:'niv',n:k}); toast((D.niveaus||{})[k]||k); ton(660,120); } zeige(ST.i,true); }
+/* ======================= EMPFANG (Gruppe) ======================= */
+window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
   still(()=>{ try{
     if(d.t==='folie') zeige(d.i);
-    else if(d.t==='zoom'){ ST.z=d.z; merk(); zoomZeig(); }
-    else if(d.t==='zoomAuf'){ ST.z=d.z; merk(); zoomZeig(); zoomAuf(); }
-    else if(d.t==='geheim') geheimFremd(d.deck,d.k);
+    else if(d.t==='zoom'){ ST.z=d.z; ST.zOffen=false; merk(); zoomZeig(); }
+    else if(d.t==='zoomAuf'){ ST.z=d.z; ST.zOffen=true; merk(); zoomZeig(); }
+    else if(d.t==='geheim') geheimFremd(d.deck,d.k,d.niv);
+    else if(d.t==='niv') nivWahl(d.n,true);
+    else if(d.t==='tDran') tabuDran(d.i,true);
+    else if(d.t==='tZahl'){ ST.tZahl=d.n; merk(); tabuRender(); }
+    else if(d.t==='fr'){ ST.fr=d.n; merk(); frageZeig(); }
     else if(d.t==='abc'){ ausDeck('abc',D.abc.buchst.indexOf(d.b)); abcZeig(d.b); }
     else if(d.t==='rolle'){ ausDeck('rolle',d.k); rolleZeig(d.k); }
     else if(d.t==='twist'){ ausDeck('twist',d.k); twistZeig(d.k); }
-    else if(d.t==='timer'){ if(document.getElementById('t_'+d.id)) timerStart(d.id,d.s); }
-    else if(d.t==='timerNeu'){ if(document.getElementById('t_'+d.id)) timerStop(d.id,d.s); }
+    else if(d.t==='timer'){ if($('u_'+d.id)) uhrStart(d.id,d.s); }
     else if(d.t==='quiz'){ ST.q=d.q; merk(); quizZeig(); }
-    else if(d.t==='pkt'&&Array.isArray(d.sp)){ ST.spieler=d.sp; merk(); punkteRender(); }
-    else if(d.t==='frage'){ STILL=false; sende({t:'stand',i:ST.i,z:ST.z||0,q:ST.q||0,sp:ST.spieler,abc:ST.abc||null,rolle:(ST.rolle!=null?ST.rolle:null),twist:(ST.twist!=null?ST.twist:null)}); }
-    else if(d.t==='stand'){ if(!FRAGT) return; FRAGT=false; ST.spieler=d.sp||ST.spieler; ST.z=d.z; ST.q=d.q; ST.abc=d.abc; ST.rolle=d.rolle; ST.twist=d.twist; merk(); punkteRender(); zeige(d.i); }
+    else if(d.t==='pkt'&&Array.isArray(d.sp)){ ST.spieler=d.sp; merk(); tafelRender(); }
+    else if(d.t==='frage'){ STILL=false; sende({t:'stand',i:ST.i,z:ST.z||0,zOffen:!!ST.zOffen,q:ST.q||0,sp:ST.spieler,abc:ST.abc||null,rolle:(ST.rolle!=null?ST.rolle:null),twist:(ST.twist!=null?ST.twist:null),tDran:(ST.tDran!=null?ST.tDran:null),fr:ST.fr||0,niv:ST.niv||null}); }
+    else if(d.t==='stand'){ if(!FRAGT) return; FRAGT=false; Object.assign(ST,{niv:d.niv||ST.niv,spieler:d.sp||ST.spieler,z:d.z,zOffen:d.zOffen,q:d.q,abc:d.abc,rolle:d.rolle,twist:d.twist,tDran:d.tDran,fr:d.fr}); merk(); tafelRender(); zeige(d.i,true); }
   }catch(e){} }); });
-/* Navigation */
-const main=document.getElementById('main');
-F.forEach((f,i)=>{ const s=document.createElement('section'); s.className='folie'; s.dataset.i=i; main.appendChild(s); });
-function zeige(i){ ST.i=Math.max(0,Math.min(F.length-1,i)); merk();
-  document.querySelectorAll('.folie').forEach(s=>{ s.classList.remove('an'); });
+/* ======================= NAVIGATION ======================= */
+const main=$('main');
+F.forEach(()=>{ const s=document.createElement('section'); s.className='folie'; main.appendChild(s); });
+$('fort').innerHTML=F.map(()=>'<i></i>').join('');
+function splash(f){ if(!f.nr) return; const b=f.bild&&f.bild(); $('splB').style.display=b?'block':'none'; if(b) $('splB').src=b; $('splR').textContent='Runde '+f.nr; $('splN').textContent=f.name; const s=$('splash'); s.classList.remove('an'); void s.offsetWidth; s.classList.add('an'); tusch(); }
+function zeige(i,ohneSplash){ const alt=ST.i; ST.i=Math.max(0,Math.min(F.length-1,i)); merk();
+  Object.keys(TIMER).forEach(k=>clearInterval(TIMER[k])); TAKTIV=false;
+  document.querySelectorAll('.folie').forEach(s=>{ s.classList.remove('an'); s.innerHTML=''; });
   const s=main.children[ST.i]; s.innerHTML=F[ST.i].html(); s.classList.add('an');
-  if(F[ST.i].nach) F[ST.i].nach();
-  if(ST.abc && document.getElementById('abcB')) document.getElementById('abcB').textContent=ST.abc;
-  if(ST.rolle!=null && document.getElementById('rolleK')){ const tw=ST.twist; rolleZeig(ST.rolle); if(tw!=null) twistZeig(tw); }
-  document.getElementById('zaehler').textContent=(ST.i+1)+' / '+F.length;
-  document.getElementById('fortI').style.width=((ST.i+1)/F.length*100)+'%';
-  document.getElementById('zur').disabled=ST.i===0; document.getElementById('vor').disabled=ST.i===F.length-1;
-  window.scrollTo({top:0,behavior:'instant'}); }
-function geh(d){ Object.keys(TIMER).forEach(k=>clearInterval(TIMER[k])); zeige(ST.i+d); sende({t:'folie',i:ST.i}); }
-/* Nach-Render-Hooks: folie() bekommt optional 4. Argument */
-(function(){ const nach={1:zoomZeig,9:quizZeig}; Object.keys(nach).forEach(k=>{ if(F[k]) F[k].nach=nach[k]; }); })();
+  tafelRender(); if(F[ST.i].nach) F[ST.i].nach();
+  if(ST.abc && $('abcB')) $('abcB').textContent=ST.abc;
+  [...$('fort').children].forEach((el,k)=>el.className=k<ST.i?'da':(k===ST.i?'jetzt':''));
+  $('zur').disabled=ST.i===0; $('vor').disabled=ST.i===F.length-1||(ST.i===0&&!ST.niv);
+  $('nivPill').textContent=ST.niv?(D.niveaus||{})[ST.niv]:'Niveau wählen';
+  window.scrollTo({top:0,behavior:'instant'});
+  if(!ohneSplash && alt!==ST.i) splash(F[ST.i]); }
+function geh(d){ if(d>0&&!ST.niv){ toast('Erst das Niveau wählen!'); zeige(0,true); return; } zeige(ST.i+d); sende({t:'folie',i:ST.i}); }
 document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='ArrowRight') geh(1); if(e.key==='ArrowLeft') geh(-1); });
-zeige(ST.i||0);
-/* Wer später kommt, fragt die Gruppe nach dem aktuellen Stand */
+tafelRender(); zeige(ST.i||0,true);
 let FRAGT=false;
 setTimeout(()=>{ FRAGT=true; sende({t:'frage'}); setTimeout(()=>{ FRAGT=false; },4000); },2500);
 </script>

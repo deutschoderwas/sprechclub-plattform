@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorbereitung · Spielerisch lernen – deutschoderwas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- Oskar · 04.12.2026 · Kleine Vorbereitung für „Spielerisch lernen“: nur Wortliste mit Beispielsätzen. Aufruf: vorbereitung-spiele.html?thema=kaufhaus -->
+<style>
+:root{--bg:#FAF6EC;--ink:#14181B;--mut:#5B6166;--tur:#1B9BC0;--tur-d:#0E6D85;--tur-s:#E6F8FC;--mark:#FFCE00;--rot:#D42A21;--blau:#E3EEF1;--fh:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+.flagge{height:6px;display:flex}.flagge i{flex:1}.flagge i:nth-child(1){background:#14181B}.flagge i:nth-child(2){background:var(--rot)}.flagge i:nth-child(3){background:var(--mark)}.flagge i:nth-child(4){background:var(--tur)}
+main{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+.logo{font-family:var(--fh);font-weight:700;font-size:15px}.logo b{color:var(--tur-d)}
+.kicker{display:inline-block;margin-top:18px;font-family:var(--fh);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tur-d)}
+h1{font-family:var(--fh);font-weight:700;font-size:clamp(32px,7vw,52px);line-height:1.05;margin:8px 0 10px}
+h1 span{display:inline-block;background:var(--mark);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:2px .2em 4px;transform:rotate(-1.5deg)}
+.intro{font-size:18px;max-width:680px}
+.zuruf{font-family:'Caveat',cursive;font-size:26px;color:var(--rot);transform:rotate(-2deg);display:inline-block;margin-top:6px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}
+.tabs button{font-family:var(--fh);font-weight:700;font-size:17px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.tabs button.ab{border-top:7px solid #1B9BC0}.tabs button.bb{border-top:7px solid #C9A200}.tabs button.bc{border-top:7px solid #D42A21}
+.tabs button.an{background:var(--mark);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.w{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.w img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid var(--ink);display:block}
+.w .in{padding:12px 14px 14px}
+.w .wort{font-family:var(--fh);font-weight:700;font-size:24px;line-height:1.1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.art{font-family:var(--fb);font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px}
+.art.der{background:#DCE8F7}.art.die{background:#F9DAD7}.art.das{background:#DAF0E1}
+.w .bed{color:var(--mut);font-size:15px;margin:4px 0 8px}
+.w .bsp{background:var(--blau);border-radius:12px;padding:8px 10px;font-size:16px}
+.alle{margin-top:26px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.alle h2{font-family:var(--fh);font-size:22px;margin-bottom:6px}
+.alle table{width:100%;border-collapse:collapse}.alle td{border-bottom:1px dashed #CFC6B0;padding:7px 4px;vertical-align:top}.alle td:first-child{font-weight:700;width:30%}
+.hinweis{margin-top:18px;color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<div class="flagge"><i></i><i></i><i></i><i></i></div>
+<main>
+  <div class="logo">deutsch<b>oderwas</b></div>
+  <div class="kicker">Vorbereitung · Spielerisch lernen</div>
+  <h1><span id="titel">…</span></h1>
+  <p class="intro" id="intro"></p>
+  <span class="zuruf">Am Sonntag wird gespielt!</span>
+  <div class="tabs" id="tabs"></div>
+  <div class="liste" id="liste"></div>
+  <div class="alle"><h2>Das brauchst du in allen Spielen</h2><table id="alle"></table></div>
+  <p class="hinweis">Tipp: Wähl am Sonntag in der Gruppe dasselbe Niveau wie hier. Lies die Beispielsätze einmal laut – Tabu wird dann viel leichter.</p>
+</main>
+<script src="spiele-woerter.js"></script>
+<script>
+const Q=new URLSearchParams(location.search), TID=Q.get('thema')||'kaufhaus', D=(window.SPIEL_WOERTER||{})[TID];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAMEN={ab:'Grundlagen',bb:'Aufbau',bc:'Profi'};
+let niv='bb'; try{ niv=localStorage.getItem('spiele-niv')||'bb'; }catch(e){}
+function zeig(n){ niv=n; try{ localStorage.setItem('spiele-niv',n); }catch(e){}
+  document.getElementById('tabs').innerHTML=Object.keys(NAMEN).map(k=>`<button class="${k} ${k===niv?'an':''}" onclick="zeig('${k}')">${NAMEN[k]}</button>`).join('');
+  document.getElementById('liste').innerHTML=(D.niveaus[n]||[]).map(w=>`<div class="w">${w[4]?`<img src="${w[4]}" alt="" loading="eager">`:''}<div class="in"><div class="wort">${w[0]?`<span class="art ${w[0]}">${w[0]}</span>`:''}${esc(w[1])}</div><div class="bed">${esc(w[2])}</div><div class="bsp">${esc(w[3])}</div></div></div>`).join(''); }
+if(D){ document.getElementById('titel').textContent=D.titel; document.getElementById('intro').textContent=D.intro;
+  document.getElementById('alle').innerHTML=D.fuerAlle.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''); zeig(niv); }
+else document.getElementById('titel').textContent='Thema nicht gefunden';
+</script>
+</body>
+</html>
