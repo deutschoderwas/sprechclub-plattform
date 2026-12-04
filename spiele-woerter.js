@@ -137,3 +137,145 @@ window.SPIEL_WOERTER.fitnessstudio = {
     ['Nach dem Training','Ich habe Muskelkater. · Ich gehe noch in die Sauna. · Ich dehne mich noch kurz.']
   ]
 };
+/* Vorbereitung „Spielerisch lernen · In der Schule“ (So 20.12.2026) – Oskar 04.12.2026 */
+window.SPIEL_WOERTER.schule = {
+  titel: 'In der Schule',
+  intro: 'Diese Wörter brauchst du am Sonntag in den Spielen. Lies sie einmal laut – dann bist du schneller beim Raten!',
+  niveaus: {
+    ab: [
+      ['die','Tafel','darauf schreibt der Lehrer mit Kreide','Der Lehrer schreibt das neue Wort an die Tafel.','bilder/wimmel/schule/tafel.jpg'],
+      ['der','Lehrer','unterrichtet in der Schule','Unser Lehrer erklärt sehr gut.',''],
+      ['das','Buch','darin liest man','Öffnet bitte das Buch auf Seite 20.',''],
+      ['der','Stift','damit schreibt man','Kann ich mir deinen Stift leihen?',''],
+      ['die','Pause','die freie Zeit zwischen den Stunden','In der Pause esse ich einen Apfel.',''],
+      ['die','Schere','damit schneidet man Papier','Die Schere liegt auf dem Tisch.','bilder/wimmel/schule/schere.jpg'],
+      ['der','Rucksack','eine Tasche, die man auf dem Rücken trägt','Mein Rucksack ist heute sehr schwer.','bilder/wimmel/schule/rucksack.jpg'],
+      ['die','Uhr','zeigt die Zeit','Die Uhr hängt über der Tafel.','bilder/wimmel/schule/uhr.jpg'],
+      ['die','Hausaufgaben (Pl.)','Aufgaben, die man zu Hause macht','Ich mache meine Hausaufgaben nach dem Essen.',''],
+      ['','lernen','etwas Neues verstehen und üben','Heute lernen wir die Uhrzeit.',''],
+      ['der','Test','eine kleine Prüfung','Morgen schreiben wir einen Test.',''],
+      ['die','Klasse','eine Gruppe von Schülern, die zusammen lernen; auch: das Schuljahr','Meine Tochter geht in die dritte Klasse.',''],
+      ['das','Heft','darin schreibt man im Unterricht','Schreibt die Wörter bitte ins Heft.',''],
+      ['der','Globus','eine runde Karte von der Welt','Auf dem Globus zeige ich dir mein Land.','bilder/wimmel/schule/globus.jpg'],
+      ['die','Note','eine Zahl für die Leistung: 1 ist sehr gut, 6 ist sehr schlecht','Ich habe im Test die Note 2 bekommen.',''],
+      ['die','Schule','dort lernen Kinder','Die Schule beginnt um acht Uhr.','']
+    ],
+    bb: [
+      ['das','Zeugnis','Papier mit allen Noten am Ende des Schuljahres','Im Zeugnis habe ich in Mathe eine Zwei.',''],
+      ['die','Federmappe','kleine Tasche für Stifte','In meiner Federmappe ist kein Radiergummi.','bilder/wimmel/schule/federmappe.jpg'],
+      ['der','Radiergummi','damit macht man Striche vom Bleistift weg','Kannst du mir deinen Radiergummi geben?',''],
+      ['der','Klassenlehrer','der Lehrer, der für eine Klasse verantwortlich ist','Unser Klassenlehrer organisiert die Klassenfahrt.',''],
+      ['der','Stundenplan','zeigt, wann man welches Fach hat','Laut Stundenplan haben wir montags zwei Stunden Deutsch.',''],
+      ['das','Klassenzimmer','der Raum, in dem man Unterricht hat','Das Klassenzimmer ist im ersten Stock.',''],
+      ['der','Elternabend','Treffen von Eltern und Lehrern am Abend','Beim Elternabend sprechen wir über die Klassenfahrt.',''],
+      ['der','Spickzettel','heimlicher Zettel mit Hilfen für einen Test','Der Lehrer hat den Spickzettel gefunden.',''],
+      ['die','Klassenfahrt','Reise einer Klasse für ein paar Tage','Die Klassenfahrt geht dieses Jahr an die Ostsee.',''],
+      ['das','Lineal','damit zieht man gerade Linien','Zieh die Linie bitte mit dem Lineal.',''],
+      ['','sitzen bleiben','die Klasse noch einmal machen müssen','Mit drei Fünfen bleibt man vielleicht sitzen.',''],
+      ['der','Schwamm','damit wischt man die Tafel sauber','Wer wischt heute mit dem Schwamm die Tafel?','bilder/wimmel/schule/schwamm.jpg'],
+      ['die','Kreide','damit schreibt man an die Tafel','Wir haben leider keine Kreide mehr.','bilder/wimmel/schule/kreide.jpg'],
+      ['','schwänzen','nicht zur Schule gehen, obwohl man nicht krank ist','Er hat heute Mathe geschwänzt.',''],
+      ['die','Turnhalle','großer Raum für den Sportunterricht','Der Sportunterricht ist heute in der Turnhalle.',''],
+      ['das','Lieblingsfach','das Fach, das man am liebsten mag','Mein Lieblingsfach war immer Kunst.',''],
+      ['der','Papierkorb','Korb für Müll aus Papier','Wirf das Papier bitte in den Papierkorb.','bilder/wimmel/schule/papierkorb.jpg'],
+      ['der','Beamer','zeigt ein Bild vom Computer an der Wand','Der Beamer funktioniert heute nicht.','bilder/wimmel/schule/beamer.jpg'],
+      ['der','Kleber','damit klebt man Papier','Hast du einen Kleber für mich?','bilder/wimmel/schule/kleber.jpg'],
+      ['die','Weltkarte','Karte mit allen Ländern der Erde','Auf der Weltkarte suchen wir Deutschland.','bilder/wimmel/schule/weltkarte.jpg']
+    ],
+    bc: [
+      ['die','Schulpflicht','Kinder müssen per Gesetz zur Schule gehen','In Deutschland gilt die Schulpflicht ab sechs Jahren.',''],
+      ['der','Notendurchschnitt','der Mittelwert aller Noten','Für das Studium braucht sie einen guten Notendurchschnitt.',''],
+      ['das','Abitur','Abschlussprüfung am Gymnasium','Nach dem Abitur möchte er studieren.',''],
+      ['die','Ganztagsschule','Schule mit Unterricht und Betreuung bis zum Nachmittag','In der Ganztagsschule essen die Kinder auch zu Mittag.',''],
+      ['die','Nachhilfe','zusätzlicher Unterricht, wenn man Probleme hat','In Mathe bekommt sie zweimal pro Woche Nachhilfe.',''],
+      ['die','Versetzung','der Wechsel in die nächste Klasse am Ende des Schuljahres','Seine Versetzung ist gefährdet.',''],
+      ['der','Elternsprechtag','Tag, an dem Eltern mit allen Lehrern sprechen können','Am Elternsprechtag war es sehr voll.',''],
+      ['das','Pausenbrot','ein Brot, das man für die Pause mitnimmt','Ich habe mein Pausenbrot zu Hause vergessen.',''],
+      ['die','Hausordnung','die Regeln, die im ganzen Haus gelten','Laut Hausordnung sind Handys im Unterricht verboten.',''],
+      ['der','Lehrplan','legt fest, was in welchem Fach gelernt wird','Das steht so im Lehrplan.',''],
+      ['die','Pünktlichkeit','immer zur richtigen Zeit kommen','Pünktlichkeit ist in deutschen Schulen sehr wichtig.',''],
+      ['die','Schultüte','große, bunte Tüte zum ersten Schultag','In der Schultüte waren Süßigkeiten und Stifte.',''],
+      ['das','Referat','ein kurzer Vortrag vor der Klasse','Nächste Woche halte ich ein Referat über Spanien.',''],
+      ['die','Klassenarbeit','ein großer Test im Unterricht','Für die Klassenarbeit habe ich eine Woche gelernt.',''],
+      ['','abschreiben','die Antworten von einer anderen Person kopieren','Wer abschreibt, bekommt eine Sechs.',''],
+      ['','sich melden','die Hand heben, wenn man etwas sagen will','Wer die Antwort weiß, meldet sich bitte.','']
+    ]
+  },
+  fuerAlle: [
+    ['Räume','im Sekretariat · im Lehrerzimmer · in der Bibliothek · in der Turnhalle · in der Mensa · auf dem Schulhof'],
+    ['Wo ist es?','an der Wand · auf dem Tisch · über der Tafel · neben dem Fenster · im Regal'],
+    ['Im Unterricht','Können Sie das bitte wiederholen? · Was bedeutet …? · Darf ich etwas fragen?'],
+    ['Probleme','Ich habe meine Hausaufgaben vergessen. · Ich war krank. · Das finde ich nicht fair.']
+  ]
+};
+/* Vorbereitung „Spielerisch lernen · Auf dem Weihnachtsmarkt“ (So 27.12.2026) – Oskar 04.12.2026 */
+window.SPIEL_WOERTER.weihnachtsmarkt = {
+  titel: 'Auf dem Weihnachtsmarkt',
+  intro: 'Diese Wörter brauchst du am Sonntag in den Spielen. Lies sie einmal laut – dann bist du schneller beim Raten!',
+  niveaus: {
+    ab: [
+      ['der','Stern','leuchtet am Himmel – und oben auf dem Baum','Der Stern oben auf dem Baum leuchtet hell.','bilder/wimmel/weihnachtsmarkt/stern.jpg'],
+      ['die','Kerze','macht Licht mit einer kleinen Flamme','Am Sonntag zünden wir die erste Kerze an.',''],
+      ['der','Schnee','weiße, kalte Flocken, die im Winter fallen','Heute liegt überall Schnee.',''],
+      ['das','Geschenk','etwas, das man jemandem gibt','Ich suche noch ein Geschenk für meinen Bruder.','bilder/wort-ki/geschenk.webp'],
+      ['die','Mütze','trägt man im Winter auf dem Kopf','Zieh deine Mütze an, es ist kalt!',''],
+      ['der','Schneemann','eine Figur aus Schnee','Die Kinder bauen einen Schneemann.','bilder/wimmel/weihnachtsmarkt/schneemann.jpg'],
+      ['die','Kälte','wenn es sehr kalt ist','Bei dieser Kälte trinke ich lieber einen Tee.',''],
+      ['der','Tee','ein heißes Getränk','Möchtest du einen Tee mit Zitrone?',''],
+      ['die','Kirche','großes Haus mit einem Turm und Glocken','Die Kirche steht direkt am Markt.','bilder/wimmel/weihnachtsmarkt/kirche.jpg'],
+      ['die','Laterne','eine Lampe mit Kerze, oft aus Metall und Glas','Die Laterne steht auf dem Tisch.','bilder/wimmel/weihnachtsmarkt/laterne.jpg'],
+      ['der','Kuchen','süßes Gebäck','Auf dem Markt gibt es leckeren Kuchen.',''],
+      ['der','Handschuh','hält die Hand warm','Ich habe einen Handschuh verloren.',''],
+      ['das','Karussell','dreht sich im Kreis, Kinder fahren damit','Die Kinder wollen noch einmal Karussell fahren.','bilder/wimmel/weihnachtsmarkt/karussell.jpg'],
+      ['die','Wurst','ein Essen aus Fleisch','Eine Wurst mit Brötchen, bitte!',''],
+      ['das','Licht','macht es hell','Die vielen Lichter sind wunderschön.',''],
+      ['die','Musik','Lieder zum Hören','Auf dem Markt hört man überall Musik.','']
+    ],
+    bb: [
+      ['der','Glühwein','heißer Wein mit Gewürzen','Am Stand gibt es Glühwein und Kinderpunsch.','bilder/wimmel/weihnachtsmarkt/gluehwein.jpg'],
+      ['der','Lebkuchen','süßes, braunes Gebäck mit Gewürzen','Zum Kaffee essen wir Lebkuchen.','bilder/wimmel/weihnachtsmarkt/lebkuchenherz.jpg'],
+      ['die','gebrannten Mandeln (Pl.)','Mandeln mit Zucker, warm und süß','Die gebrannten Mandeln riechen herrlich.','bilder/wimmel/weihnachtsmarkt/mandeln.jpg'],
+      ['der','Adventskranz','Kranz mit vier Kerzen für die Adventssonntage','Auf dem Adventskranz brennen schon zwei Kerzen.','bilder/wimmel/weihnachtsmarkt/adventskranz.jpg'],
+      ['der','Weihnachtsbaum','geschmückte Tanne zu Weihnachten','Wir schmücken den Weihnachtsbaum am 24. Dezember.','bilder/wimmel/weihnachtsmarkt/weihnachtsbaum.jpg'],
+      ['der','Nussknacker','Holzfigur, mit der man Nüsse öffnet','Der Nussknacker sieht aus wie ein Soldat.','bilder/wimmel/weihnachtsmarkt/nussknacker.jpg'],
+      ['die','Bude','kleiner Verkaufsstand aus Holz','An dieser Bude gibt es Crêpes.','bilder/wimmel/weihnachtsmarkt/marktstand.jpg'],
+      ['der','Kinderpunsch','warmes, süßes Getränk ohne Alkohol','Für die Kinder bestellen wir Kinderpunsch.',''],
+      ['der','Weihnachtsmann','Mann mit weißem Bart und rotem Mantel, bringt Geschenke','Der Weihnachtsmann verteilt Schokolade.',''],
+      ['die','Lichterkette','viele kleine Lampen an einem Kabel','Die Lichterkette hängt um den ganzen Stand.',''],
+      ['die','Christbaumkugel','runde Dekoration für den Weihnachtsbaum','Mir ist eine Christbaumkugel heruntergefallen.','bilder/wimmel/weihnachtsmarkt/kugel.jpg'],
+      ['der','Tannenzapfen','braune Frucht der Tanne','Aus Tannenzapfen basteln wir Deko.','bilder/wimmel/weihnachtsmarkt/tannenzapfen.jpg'],
+      ['das','Pfand','Geld, das man für die Tasse zurückbekommt','Für die Tasse zahlt man drei Euro Pfand.',''],
+      ['','schmücken','schön dekorieren','Wir schmücken den Baum mit roten Kugeln.',''],
+      ['der','Wunschzettel','Liste mit Wünschen für Weihnachten','Die Kinder schreiben ihren Wunschzettel.',''],
+      ['das','Riesenrad','sehr großes Rad, mit dem man hoch oben fährt','Vom Riesenrad sieht man den ganzen Markt.',''],
+      ['das','Plätzchen','kleiner, süßer Keks zu Weihnachten','Am Wochenende backen wir Plätzchen.',''],
+      ['die','Bratwurst','gegrillte Wurst','Eine Bratwurst mit Senf, bitte!',''],
+      ['der','Crêpe','dünner Pfannkuchen','Ich nehme einen Crêpe mit Zucker und Zimt.','bilder/wimmel/weihnachtsmarkt/crepes.jpg'],
+      ['die','Zimtstange','ein Stück Zimt, z. B. im Glühwein','In jedem Becher schwimmt eine Zimtstange.','']
+    ],
+    bc: [
+      ['der','Räuchermann','Holzfigur, aus deren Mund Rauch kommt','Der Räuchermann kommt aus dem Erzgebirge.','bilder/wimmel/weihnachtsmarkt/raeuchermann.jpg'],
+      ['das','Kunsthandwerk','schöne Dinge, die von Hand gemacht werden','Am Stand gibt es echtes Kunsthandwerk.',''],
+      ['die','Vorfreude','die Freude auf etwas, das bald kommt','Die Vorfreude ist oft die schönste Freude.',''],
+      ['der','Adventskalender','Kalender mit 24 Türchen','Jeden Morgen öffnen die Kinder ein Türchen am Adventskalender.',''],
+      ['das','Gedränge','viele Menschen auf engem Raum','Am Samstagabend herrscht auf dem Markt großes Gedränge.',''],
+      ['die','Besinnlichkeit','ruhige, nachdenkliche Stimmung','Im Trubel fehlt mir manchmal die Besinnlichkeit.',''],
+      ['der','Konsum','das Kaufen und Verbrauchen von Dingen','Viele kritisieren den Konsum zu Weihnachten.',''],
+      ['die','Bescherung','das Verteilen der Geschenke an Heiligabend','Die Bescherung ist bei uns um 18 Uhr.',''],
+      ['das','Christkind','bringt in manchen Regionen die Geschenke','In Süddeutschland bringt das Christkind die Geschenke.',''],
+      ['der','Mistelzweig','Pflanze, unter der man sich küsst','Wer unter dem Mistelzweig steht, bekommt einen Kuss.',''],
+      ['das','Wichteln','jeder zieht einen Namen und macht ein kleines Geschenk','Im Büro wichteln wir dieses Jahr.',''],
+      ['die','Weihnachtsgans','gebratene Gans als Festessen','Am ersten Feiertag gibt es Weihnachtsgans.',''],
+      ['die','Feiertage (Pl.)','Tage, an denen man nicht arbeitet','Über die Feiertage fahren wir zu meinen Eltern.',''],
+      ['das','Fachwerkhaus','altes Haus mit sichtbaren Holzbalken','Rund um den Markt stehen schöne Fachwerkhäuser.','bilder/wimmel/weihnachtsmarkt/fachwerkhaus.jpg'],
+      ['','handeln','über den Preis verhandeln','Auf dem Weihnachtsmarkt kann man selten handeln.',''],
+      ['','sich gönnen','sich selbst etwas Schönes erlauben','Heute gönne ich mir einen Crêpe.','']
+    ]
+  },
+  fuerAlle: [
+    ['Stände','am Glühweinstand · am Imbiss · am Süßigkeitenstand · am Kunsthandwerkstand · am Infostand'],
+    ['Wo ist es?','an der Bude · auf dem Tisch · neben der Laterne · hinter dem Schneemann · ganz oben auf dem Baum'],
+    ['Am Stand','Was kostet …? · Ich hätte gern … · Kann ich mit Karte zahlen? · Wie viel Pfand ist das?'],
+    ['Wünsche','Frohe Weihnachten! · Schöne Feiertage! · Guten Rutsch!']
+  ]
+};

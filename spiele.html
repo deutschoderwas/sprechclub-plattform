@@ -495,6 +495,305 @@ K.lotse={
 K.lotseFrage={ab:w=>`„Ich möchte ${w}. Wo geht das?“`,bb:w=>`„Können Sie mir sagen, wo ich ${w} kann?“`,bc:w=>`„Entschuldigung, ich würde gern ${w}. Wohin muss ich da?“`};
 K.rundeBild={zoom:K.szene,sehen:K.szene,tabu:WF+'hantel.jpg',lotse:WF+'crosstrainer.jpg',rate:WF+'regal.jpg',kette:VB+'der-spind.webp',abc:WK+'sport.webp',rolle:WF+'kraftstation.jpg',quiz:WF+'bank.jpg'};
 })();
+/* ===== In der Schule (So 20.12.2026) – Oskar 04.12.2026 ===== */
+(function(){
+const WS='bilder/wimmel/schule/';
+const K=SPIELE.schule={
+  titel:'In der Schule', zuruf:'Wer bekommt die Eins?',
+  szene:WS+'szene.jpg', szeneText:'Heute im Klassenzimmer …',
+  intro:'Heute ist Unterricht – aber anders: raten, beschreiben, erklären, diskutieren. Jedes Spiel bringt Punkte – wer am Ende die meisten hat, gewinnt.',
+  zoomHilfe:'an <b>der</b> Wand · auf <b>dem</b> Tisch · <b>im</b> Regal · über <b>der</b> Tafel · neben <b>dem</b> Fenster',
+  tabuHilfe:'Das ist ein Ding, das … · Das macht man, wenn … · Das Gegenteil von … · Das braucht man im Unterricht, wenn …',
+  zoom:[
+    {x:51,y:14,w:'die Uhr',l:'Die Uhr hängt über der Tafel.'},
+    {x:47.5,y:46.5,w:'der Schwamm',l:'Der Schwamm liegt unten auf der Ablage an der Tafel.'},
+    {x:78,y:31,w:'die Weltkarte',l:'Die Weltkarte hängt rechts neben der Tafel.'},
+    {x:20.5,y:49,w:'der Globus',l:'Der Globus steht links auf dem Lehrertisch.'},
+    {x:65,y:63,w:'der Papierkorb',l:'Der Papierkorb steht rechts unter der Tafel.'},
+    {x:53.5,y:76,w:'der Kleber',l:'Der Kleber steht vorne auf dem Tisch.'},
+    {x:85,y:80,w:'der Rucksack',l:'Der Rucksack hängt rechts an einem Stuhl.'},
+    {x:80.5,y:5,w:'der Beamer',l:'Der Beamer hängt oben an der Decke.'},
+    {x:47,y:79,w:'die Schere',l:'Die Schere liegt vorne auf dem Tisch, neben dem Kleber.'},
+    {x:91.5,y:44,w:'der Schal',l:'Der Schal hängt rechts an der Garderobe.'}
+  ],
+  sehenAlle:[
+    {a:'die',w:'Uhr',b:WS+'uhr.jpg'},{a:'die',w:'Tafel',b:WS+'tafel.jpg'},{a:'der',w:'Schwamm',b:WS+'schwamm.jpg'},{a:'die',w:'Kreide',b:WS+'kreide.jpg'},
+    {a:'die',w:'Weltkarte',b:WS+'weltkarte.jpg'},{a:'der',w:'Globus',b:WS+'globus.jpg'},{a:'der',w:'Ordner',b:WS+'ordner.jpg'},{a:'die',w:'Pflanze',b:WS+'pflanze.jpg'},
+    {a:'die',w:'Hängepflanze',b:WS+'haengepflanze.jpg'},{a:'die',w:'Buntstifte',b:WS+'buntstifte.jpg'},{a:'die',w:'Bücher',b:WS+'buecher.jpg'},{a:'der',w:'Papierkorb',b:WS+'papierkorb.jpg'},
+    {a:'die',w:'Garderobe',b:WS+'garderobe.jpg'},{a:'der',w:'Schal',b:WS+'schal.jpg'},{a:'die',w:'Federmappe',b:WS+'federmappe.jpg'},{a:'das',w:'Lineal',b:WS+'lineal.jpg'},
+    {a:'die',w:'Schere',b:WS+'schere.jpg'},{a:'der',w:'Kleber',b:WS+'kleber.jpg'},{a:'der',w:'Rucksack',b:WS+'rucksack.jpg'},{a:'der',w:'Beamer',b:WS+'beamer.jpg'},
+    {a:'das',w:'Fenster',b:WS+'fenster.jpg'},{a:'der',w:'Stuhl',b:WS+'stuhl.jpg'}
+  ],
+  etagen:[['Sekretariat','Anmeldung · Formulare · Schülerausweis'],['Lehrerzimmer','Lehrer · Sprechstunde · Postfächer'],['Bibliothek','Bücher · Lesen · Lernen'],['Turnhalle','Sport · Umkleide · Bälle'],['Mensa','Mittagessen · Getränke'],['Schulhof','Pause · Fußball · frische Luft']],
+  lotseName:'Schul-Lotse', lotseEin:'Wohin muss ich? Die anderen schicken dich in den richtigen Raum.', lotseKarte:'Wohin muss ich?',
+  lotseRegeln:['A zieht eine Karte und fragt höflich nach dem richtigen Ort.','B antwortet im ganzen Satz: „Dafür gehst du ins Sekretariat, im Erdgeschoss links.“','Richtiger Ort + schöner Satz = 1 Punkt für B. Dann tauschen.'],
+  lotseHilfe:'Wo? <b>im</b> Sekretariat · <b>in der</b> Mensa · <b>auf dem</b> Schulhof<br>Wohin? <b>ins</b> Sekretariat · <b>in die</b> Mensa · <b>auf den</b> Schulhof · <b>zur</b> Turnhalle',
+  rateHilfe:['Kann man damit schreiben?','Ist es größer als ein Buch?','Braucht man es im Unterricht?','Ist es aus Papier / Holz / Plastik?','Braucht es Strom?','Passt es in die Federmappe?','Benutzt man es jeden Tag?','Findet man es im Klassenzimmer?','Hat es jedes Kind?'],
+  abcName:'Schul-ABC',
+  abc:{buchst:'ABDFGHKLMPRSTW',kat:['Ein Schulfach','Etwas im Klassenzimmer','Ein Verb in der Schule','Etwas für die Schultasche']},
+  koffer:{satz:'Ich packe meine Schultasche und nehme … mit',regel1:'Person 1: „Ich packe meine Schultasche und nehme einen spitzen Bleistift mit.“',
+    hilfe:[['der','einen spitzen Bleistift'],['die','eine neue Schere'],['das','ein dickes Heft'],['Plural','bunte Stifte']]},
+  rolle:{
+    rollen:['Schüler','Lehrer'], ein:'Schüler trifft Lehrer – und mittendrin kommt eine Überraschung!',
+    sit:[
+      {k:'Du hast deine Hausaufgaben vergessen – schon zum dritten Mal.',v:'Du bist Lehrerin und willst wissen, warum.',b:WS+'buecher.jpg'},
+      {k:'Du findest deine Note im Test ungerecht.',v:'Du bist Lehrer und erklärst die Note.'},
+      {k:'Du warst eine Woche krank und hast viel verpasst.',v:'Du bist Lehrerin und hilfst beim Nachholen.'},
+      {k:'Du möchtest bei der Klassenfahrt nicht mitfahren.',v:'Du bist Lehrer und möchtest, dass alle mitkommen.'},
+      {k:'Du willst heute früher gehen – du hast einen Arzttermin.',v:'Du bist Lehrerin und brauchst eine Entschuldigung von den Eltern.',b:WS+'uhr.jpg'},
+      {k:'Dein Handy wurde im Unterricht eingesammelt. Du willst es zurück.',v:'Du bist Lehrer und erklärst die Regeln.'}
+    ],
+    twist:['Die Direktorin kommt plötzlich herein.','Gleich klingelt es zur Pause.','Du hast einen Spickzettel in der Hand.','Ab jetzt sprichst du nur noch sehr höflich: „Könnten Sie …?“, „Würden Sie …?“','Der Lehrer ist neu und kennt die Regeln selbst nicht.','Der Schüler übertreibt immer mehr.','Die Eltern rufen mitten im Gespräch an.','Der Lehrer bietet einen Deal an.','Ihr merkt: Ihr habt am selben Tag Geburtstag!','Draußen fängt es an zu schneien – alle wollen raus.'],
+    redemittel:[['Schüler','Entschuldigung, ich habe … · Könnten Sie mir erklären, warum …? · Ich finde das nicht fair, weil … · Darf ich …?'],['Lehrer','Wie kann ich dir helfen? · Das ist schon das dritte Mal. · Ich verstehe dich, aber … · Bis morgen brauche ich …']]
+  },
+  quiz:[
+    {f:'Womit schreibt man an die Tafel?',o:['mit dem Lineal','mit Kreide','mit Kleber'],r:1},
+    {f:'Was bekommt man am Ende des Schuljahres?',o:['ein Zeugnis','einen Stundenplan','eine Schultüte'],r:0},
+    {f:'„Ich lege das Heft ___ Tisch.“',o:['auf dem','auf den','auf der'],r:1},
+    {f:'Wer nicht in die nächste Klasse kommt, …',o:['bleibt stehen.','bleibt liegen.','bleibt sitzen.'],r:2},
+    {f:'Wie fragt man höflich?',o:['Erklär das nochmal!','Könnten Sie das bitte noch einmal erklären?','Nochmal, schnell!'],r:1},
+    {f:'Die Uhr hängt ___ Tafel.',o:['über der','über die','über den'],r:0,b:WS+'uhr.jpg'},
+    {f:'Was ist ein Spickzettel?',o:['ein Brief an die Eltern','ein Zettel mit heimlichen Hilfen für den Test','der Stundenplan'],r:1},
+    {f:'„Nach der Schule gehe ich ___ Bibliothek.“',o:['in der','in die','im'],r:1},
+    {f:'Was macht man mit einem Radiergummi?',o:['etwas kleben','etwas messen','Bleistift wegmachen'],r:2},
+    {f:'Welcher Satz ist richtig?',o:['Ich mache meine Hausaufgaben.','Ich tue meine Hausaufgaben.','Ich arbeite meine Hausaufgaben.'],r:0}
+  ],
+  spick:[['Im Unterricht','Können Sie das bitte wiederholen? · Was bedeutet …? · Darf ich etwas fragen?'],['Material','Kann ich mir deinen Stift / Kleber leihen? · Ich habe mein Heft vergessen.'],['Noten & Tests','Ich habe eine Eins / eine Fünf. · Wann schreiben wir den Test?'],['Probleme','Ich war krank. · Das finde ich nicht fair. · Ich habe das nicht verstanden.'],['Lage','an der Wand · auf dem Tisch · über der Tafel · neben dem Fenster · im Regal']]
+};
+K.niveaus={ab:'Grundlagen',bb:'Aufbau',bc:'Profi'};
+K.tabu={
+  ab:[
+    {a:'die',w:'Schule',t:['lernen','Lehrer','Kinder']},
+    {a:'die',w:'Tafel',b:WS+'tafel.jpg',t:['schreiben','grün','Kreide']},
+    {a:'der',w:'Lehrer',t:['Schule','unterrichten','Schüler']},
+    {a:'das',w:'Buch',t:['lesen','Seiten','Papier']},
+    {a:'der',w:'Stift',t:['schreiben','Papier','Hand']},
+    {a:'die',w:'Pause',t:['Schulhof','essen','Unterricht']},
+    {a:'die',w:'Schere',b:WS+'schere.jpg',t:['schneiden','Papier','scharf']},
+    {a:'der',w:'Rucksack',b:WS+'rucksack.jpg',t:['tragen','Rücken','Tasche']},
+    {a:'die',w:'Uhr',b:WS+'uhr.jpg',t:['Zeit','spät','Minuten']},
+    {a:'die',w:'Hausaufgaben',t:['zu Hause','machen','Lehrer']},
+    {a:'',w:'lernen',t:['Schule','wissen','üben']},
+    {a:'der',w:'Test',t:['Note','Fragen','Prüfung']},
+    {a:'die',w:'Klasse',t:['Schüler','Raum','zusammen']},
+    {a:'das',w:'Heft',t:['schreiben','Papier','Seiten']},
+    {a:'der',w:'Globus',b:WS+'globus.jpg',t:['Welt','rund','Länder']},
+    {a:'die',w:'Note',t:['Eins','Sechs','Test']}
+  ],
+  bb:[
+    {a:'das',w:'Zeugnis',t:['Noten','Schuljahr','Papier','Eltern','Ende']},
+    {a:'die',w:'Federmappe',b:WS+'federmappe.jpg',t:['Stifte','Reißverschluss','Tasche','Schule','Radiergummi']},
+    {a:'der',w:'Radiergummi',t:['Fehler','weg','Bleistift','weiß','reiben']},
+    {a:'der',w:'Klassenlehrer',t:['Klasse','Lehrer','verantwortlich','Elternabend','Schüler']},
+    {a:'der',w:'Stundenplan',t:['Fächer','Woche','Montag','Uhrzeit','Tabelle']},
+    {a:'das',w:'Klassenzimmer',t:['Raum','Tafel','Schüler','Tische','Unterricht']},
+    {a:'der',w:'Elternabend',t:['Eltern','Abend','Lehrer','Schule','Treffen']},
+    {a:'der',w:'Spickzettel',t:['Test','verstecken','Papier','schummeln','heimlich']},
+    {a:'die',w:'Klassenfahrt',t:['Reise','Klasse','zusammen','Jugendherberge','Tage']},
+    {a:'das',w:'Lineal',t:['gerade','Linie','messen','Zentimeter','Strich']},
+    {a:'der',w:'Papierkorb',b:WS+'papierkorb.jpg',t:['Müll','werfen','Mülleimer','unter dem Tisch','leer']},
+    {a:'',w:'sitzen bleiben',t:['Klasse','wiederholen','Noten','schlecht','Jahr']},
+    {a:'der',w:'Schwamm',b:WS+'schwamm.jpg',t:['Tafel','nass','wischen','sauber','gelb']},
+    {a:'die',w:'Kreide',b:WS+'kreide.jpg',t:['Tafel','weiß','schreiben','Staub','Stück']},
+    {a:'der',w:'Beamer',b:WS+'beamer.jpg',t:['Bild','Wand','Licht','Präsentation','Computer']},
+    {a:'',w:'schwänzen',t:['Schule','nicht hingehen','krank','heimlich','blaumachen']},
+    {a:'die',w:'Turnhalle',t:['Sport','Bälle','Halle','Umkleide','Unterricht']},
+    {a:'der',w:'Kleber',b:WS+'kleber.jpg',t:['kleben','Papier','Stift','festmachen','Klebstoff']},
+    {a:'die',w:'Weltkarte',b:WS+'weltkarte.jpg',t:['Länder','Erde','Wand','Karte','Kontinente']},
+    {a:'das',w:'Lieblingsfach',t:['Fach','mögen','Mathe','am liebsten','Schule']}
+  ],
+  bc:[
+    {a:'die',w:'Schulpflicht',t:['Gesetz','müssen','Kinder','Jahre','Schule']},
+    {a:'der',w:'Notendurchschnitt',t:['Noten','rechnen','Zeugnis','Mittel','Zahl']},
+    {a:'das',w:'Abitur',t:['Prüfung','Gymnasium','Uni','Ende','Abschluss']},
+    {a:'die',w:'Ganztagsschule',t:['Nachmittag','lang','Mittagessen','ganzen Tag','Betreuung']},
+    {a:'die',w:'Nachhilfe',t:['Hilfe','Geld','schlecht','üben','Lehrer']},
+    {a:'die',w:'Versetzung',t:['nächste Klasse','Zeugnis','gefährdet','Noten','sitzen bleiben']},
+    {a:'der',w:'Elternsprechtag',t:['Eltern','Lehrer','Gespräch','Termin','Noten']},
+    {a:'das',w:'Pausenbrot',t:['Pause','essen','Brot','Dose','Schule']},
+    {a:'die',w:'Hausordnung',t:['Regeln','Schule','erlaubt','verboten','Haus']},
+    {a:'der',w:'Lehrplan',t:['Lehrer','Fächer','Ministerium','lernen','Plan']},
+    {a:'die',w:'Pünktlichkeit',t:['spät','Zeit','pünktlich','Minute','kommen']},
+    {a:'die',w:'Schultüte',t:['erster Schultag','Süßigkeiten','groß','Kinder','Tüte']},
+    {a:'das',w:'Referat',t:['vortragen','Thema','Klasse','Präsentation','vorbereiten']},
+    {a:'die',w:'Klassenarbeit',t:['Test','schreiben','Note','lernen','Klasse']}
+  ]};
+const nur=l=>K.sehenAlle.filter(x=>l.includes(x.w));
+K.sehen={ab:nur(['Pflanze','Bücher','Fenster','Stuhl','Papierkorb','Buntstifte','Weltkarte','Federmappe','Garderobe','Ordner']),bb:K.sehenAlle,
+         bc:nur(['Schwamm','Kreide','Weltkarte','Ordner','Hängepflanze','Papierkorb','Garderobe','Beamer','Federmappe','Kleber'])};
+K.sehenTipp={ab:'Es hängt an der … · Es liegt auf dem … · Es steht im …',bb:'Es liegt / steht / hängt … + auf dem · im · an der · über der · neben dem · unter der …',bc:'Profi: immer zwei Angaben – „Es hängt rechts neben …, direkt über …“'};
+K.rate={
+  ab:[{a:'der',w:'Tisch'},{a:'der',w:'Computer'},{a:'die',w:'Tasche'},{a:'der',w:'Ball'},{a:'die',w:'Brille'},{a:'das',w:'Handy'},
+      {a:'der',w:'Apfel',b:WK+'apfel.webp'},{a:'die',w:'Banane'},{a:'die',w:'Tür'},{a:'das',w:'Fahrrad'},{a:'die',w:'Jacke',b:WK+'jacke.webp'},{a:'die',w:'Lampe'}],
+  bb:[{a:'der',w:'Spitzer'},{a:'der',w:'Taschenrechner'},{a:'das',w:'Wörterbuch'},{a:'der',w:'Zirkel'},{a:'der',w:'Textmarker'},{a:'das',w:'Geodreieck'},
+      {a:'die',w:'Brotdose'},{a:'die',w:'Schultasche'},{a:'die',w:'Trinkflasche'},{a:'der',w:'Füller'},{a:'die',w:'Büroklammer'},{a:'der',w:'Bleistift'},
+      {a:'das',w:'Klebeband'},{a:'der',w:'Malkasten'},{a:'der',w:'Pinsel'},{a:'der',w:'Wecker'},{a:'der',w:'Kalender'},{a:'der',w:'Kopfhörer'}],
+  bc:[{a:'das',w:'Whiteboard'},{a:'die',w:'Pinnwand'},{a:'das',w:'Klassenbuch'},{a:'der',w:'Locher'},{a:'der',w:'Tacker'},{a:'der',w:'Zeigestock'},
+      {a:'der',w:'Turnbeutel'},{a:'das',w:'Mikroskop'},{a:'das',w:'Reagenzglas'},{a:'die',w:'Blockflöte'},{a:'das',w:'Vokabelheft'},{a:'die',w:'Schulglocke'}]};
+K.lotse={
+  ab:[['ein Buch ausleihen','Bibliothek','in der Bibliothek'],['zu Mittag essen','Mensa','in der Mensa'],['Fußball spielen','Schulhof','auf dem Schulhof'],['Sport machen','Turnhalle','in der Turnhalle'],
+      ['mit einem Lehrer sprechen','Lehrerzimmer','im Lehrerzimmer'],['mein Kind anmelden','Sekretariat','im Sekretariat'],['in Ruhe lesen','Bibliothek','in der Bibliothek'],['in der Pause frische Luft schnappen','Schulhof','auf dem Schulhof']],
+  bb:[['meinen Schülerausweis abholen','Sekretariat','im Sekretariat'],['eine Krankmeldung abgeben','Sekretariat','im Sekretariat'],['mit meiner Klassenlehrerin sprechen','Lehrerzimmer','im Lehrerzimmer'],
+      ['für die Prüfung lernen','Bibliothek','in der Bibliothek'],['mich für den Sportunterricht umziehen','Turnhalle','in der Turnhalle – in der Umkleide'],['etwas Warmes essen','Mensa','in der Mensa'],
+      ['in der Pause Basketball spielen','Schulhof','auf dem Schulhof'],['ein Formular ausfüllen','Sekretariat','im Sekretariat'],['ein Wörterbuch ausleihen','Bibliothek','in der Bibliothek'],
+      ['meine Lehrerin in der Pause etwas fragen','Lehrerzimmer','im Lehrerzimmer'],['etwas zu trinken kaufen','Mensa','in der Mensa'],['meinen verlorenen Turnbeutel suchen','Turnhalle','in der Turnhalle']],
+  bc:[['einen Termin für die Sprechstunde vereinbaren','Lehrerzimmer','ins Lehrerzimmer'],['mein Kind für das nächste Schuljahr anmelden','Sekretariat','ins Sekretariat'],
+      ['in Ruhe für die Abschlussprüfung recherchieren','Bibliothek','in die Bibliothek'],['beim Volleyballturnier mitspielen','Turnhalle','in die Turnhalle'],
+      ['nach dem Unterricht etwas Warmes essen','Mensa','in die Mensa'],['in der großen Pause Tischtennis spielen','Schulhof','auf den Schulhof'],
+      ['eine Schulbescheinigung beantragen','Sekretariat','ins Sekretariat'],['meiner Lehrerin eine Nachricht ins Postfach legen','Lehrerzimmer','ins Lehrerzimmer'],
+      ['ein Buch zurückgeben, das schon zwei Wochen überfällig ist','Bibliothek','in die Bibliothek'],['meine vergessene Sporttasche abholen','Turnhalle','in die Turnhalle']]};
+K.lotseFrage={ab:w=>`„Ich möchte ${w}. Wo geht das?“`,bb:w=>`„Können Sie mir sagen, wo ich ${w} kann?“`,bc:w=>`„Entschuldigung, ich würde gern ${w}. Wohin muss ich da?“`};
+K.rundeBild={zoom:K.szene,sehen:K.szene,tabu:WS+'tafel.jpg',lotse:WS+'fenster.jpg',rate:WS+'rucksack.jpg',kette:WS+'buntstifte.jpg',abc:WS+'weltkarte.jpg',rolle:WS+'haengepflanze.jpg',quiz:WS+'buecher.jpg'};
+})();
+/* ===== Auf dem Weihnachtsmarkt (So 27.12.2026) – Oskar 04.12.2026 ===== */
+(function(){
+const WM='bilder/wimmel/weihnachtsmarkt/';
+const K=SPIELE.weihnachtsmarkt={
+  titel:'Auf dem Weihnachtsmarkt', zuruf:'Wer holt den Stern?',
+  szene:WM+'szene.jpg', szeneText:'Heute auf dem Markt …',
+  intro:'Heute wird es gemütlich: raten, beschreiben, erklären, handeln. Jedes Spiel bringt Punkte – wer am Ende die meisten hat, gewinnt.',
+  zoomHilfe:'an <b>der</b> Bude · auf <b>dem</b> Tisch · neben <b>der</b> Laterne · <b>im</b> Hintergrund · ganz oben auf <b>dem</b> Baum',
+  tabuHilfe:'Das ist ein Ding, das … · Das isst / trinkt man, wenn … · Das Gegenteil von … · Das findet man an der Bude mit …',
+  zoom:[
+    {x:6,y:28,w:'die Lebkuchenherzen',l:'Die Lebkuchenherzen hängen links an der Bude.'},
+    {x:10,y:78,w:'der Glühwein',l:'Der Glühwein steht vorne links auf dem Tisch.'},
+    {x:28,y:84,w:'die gebrannten Mandeln',l:'Die gebrannten Mandeln liegen vorne auf dem Tisch, in einer Tüte.'},
+    {x:51,y:75,w:'der Adventskranz',l:'Der Adventskranz liegt in der Mitte auf dem Tisch.'},
+    {x:69,y:72,w:'die Laterne',l:'Die Laterne steht rechts neben dem Adventskranz.'},
+    {x:81,y:62,w:'der Nussknacker',l:'Der Nussknacker steht rechts auf dem Tisch.'},
+    {x:91,y:45,w:'der Schneemann',l:'Der Schneemann steht rechts hinter dem Nussknacker.'},
+    {x:53.5,y:5,w:'der Stern',l:'Der Stern steckt ganz oben auf dem Weihnachtsbaum.'},
+    {x:73,y:37,w:'das Karussell',l:'Das Karussell steht hinten rechts.'},
+    {x:28,y:52,w:'die Crêpes',l:'Die Crêpes liegen in der zweiten Bude von links, neben der Pfanne.'}
+  ],
+  sehenAlle:[
+    {a:'das',w:'Lebkuchenherz',b:WM+'lebkuchenherz.jpg'},{a:'der',w:'Glühwein',b:WM+'gluehwein.jpg'},{a:'die',w:'gebrannten Mandeln',b:WM+'mandeln.jpg'},{a:'der',w:'Adventskranz',b:WM+'adventskranz.jpg'},
+    {a:'die',w:'Laterne',b:WM+'laterne.jpg'},{a:'der',w:'Nussknacker',b:WM+'nussknacker.jpg'},{a:'der',w:'Räuchermann',b:WM+'raeuchermann.jpg'},{a:'der',w:'Schneemann',b:WM+'schneemann.jpg'},
+    {a:'der',w:'Weihnachtsbaum',b:WM+'weihnachtsbaum.jpg'},{a:'der',w:'Stern',b:WM+'stern.jpg'},{a:'das',w:'Karussell',b:WM+'karussell.jpg'},{a:'die',w:'Kirche',b:WM+'kirche.jpg'},
+    {a:'die',w:'Crêpes',b:WM+'crepes.jpg'},{a:'die',w:'Christbaumkugel',b:WM+'kugel.jpg'},{a:'der',w:'Tannenzapfen',b:WM+'tannenzapfen.jpg'},{a:'die',w:'Tüte',b:WM+'tueten.jpg'},
+    {a:'die',w:'Bude',b:WM+'marktstand.jpg'},{a:'das',w:'Fachwerkhaus',b:WM+'fachwerkhaus.jpg'}
+  ],
+  etagen:[['Glühwein','Glühwein · Kinderpunsch · Tee'],['Süßes','Mandeln · Lebkuchen · Schokofrüchte'],['Imbiss','Bratwurst · Crêpes · Reibekuchen'],['Kunst','Kerzen · Holzfiguren · Schmuck'],['Karussell','Karussell · Riesenrad'],['Info','Fundsachen · Stadtplan · Öffnungszeiten']],
+  lotseName:'Markt-Lotse', lotseEin:'Wohin muss ich? Die anderen schicken dich zum richtigen Stand.', lotseKarte:'Wohin muss ich?',
+  lotseRegeln:['A zieht eine Karte und fragt höflich nach dem richtigen Stand.','B antwortet im ganzen Satz: „Das gibt es am Glühweinstand, gleich neben dem Karussell.“','Richtiger Stand + schöner Satz = 1 Punkt für B. Dann tauschen.'],
+  lotseHilfe:'Wo? <b>am</b> Glühweinstand · <b>am</b> Imbiss · <b>am</b> Infostand<br>Wohin? <b>zum</b> Glühweinstand · <b>zum</b> Karussell · <b>zur</b> Bude mit den Kerzen',
+  rateHilfe:['Kann man es essen?','Ist es größer als eine Tasse?','Hängt man es an den Baum?','Ist es aus Holz / Glas / Stoff?','Braucht es Strom oder Feuer?','Ist es ein gutes Geschenk?','Gibt es das nur zu Weihnachten?','Kann man es anziehen?','Riecht es gut?'],
+  abcName:'Weihnachts-ABC',
+  abc:{buchst:'ABEGHKLMPRSTW',kat:['Etwas zum Essen oder Trinken','Etwas zum Schenken','Ein Adjektiv für den Winter','Ein Verb für die Weihnachtszeit']},
+  koffer:{satz:'Ich gehe auf den Weihnachtsmarkt und kaufe …',regel1:'Person 1: „Ich gehe auf den Weihnachtsmarkt und kaufe einen heißen Glühwein.“',
+    hilfe:[['der','einen heißen Glühwein'],['die','eine rote Kerze'],['das','ein großes Lebkuchenherz'],['Plural','gebrannte Mandeln']]},
+  rolle:{
+    rollen:['Kunde','Verkäufer'], ein:'Kunde trifft Verkäufer am Stand – und mittendrin kommt eine Überraschung!',
+    sit:[
+      {k:'Du suchst ein Geschenk für deine Chefin – höchstens 20 Euro.',v:'Du verkaufst Holzfiguren und machst drei Vorschläge.',b:WM+'raeuchermann.jpg'},
+      {k:'Du willst deine Glühweintasse zurückgeben und dein Pfand bekommen.',v:'Du bist Verkäuferin – aber die Tasse ist von einem anderen Stand.',b:WM+'gluehwein.jpg'},
+      {k:'Die gebrannten Mandeln sind dir zu teuer. Du willst handeln.',v:'Du bist Verkäufer und gibst höchstens einen kleinen Rabatt.',b:WM+'mandeln.jpg'},
+      {k:'Du willst ein Lebkuchenherz mit dem Namen deines Kindes.',v:'Du bist Verkäuferin und hast nur noch Herzen ohne Namen.',b:WM+'lebkuchenherz.jpg'},
+      {k:'Der Nussknacker, den du gestern hier gekauft hast, ist kaputt.',v:'Du bist Verkäufer und hast gestern keinen Kassenbon gegeben.',b:WM+'nussknacker.jpg'},
+      {k:'Du bist Tourist und verstehst nicht, was Glühwein ist.',v:'Du bist Verkäuferin und erklärst es genau.'}
+    ],
+    twist:['Es fängt plötzlich an zu schneien.','Der Stand schließt in fünf Minuten.','Es ist das letzte Stück.','Ab jetzt sprichst du nur noch sehr höflich: „Könnten Sie …?“, „Hätten Sie …?“','Du hast nur noch fünf Euro Bargeld.','Hinter dir wartet eine lange Schlange.','Die Musik vom Karussell ist sehr laut.','Der Verkäufer will dir unbedingt noch etwas anderes verkaufen.','Ihr merkt: Ihr kennt euch aus dem Deutschkurs!','Plötzlich steht der Weihnachtsmann neben euch.'],
+    redemittel:[['Kunde','Was kostet …? · Haben Sie auch …? · Geht es vielleicht etwas billiger? · Kann ich mit Karte zahlen?'],['Verkäufer','Was darf es sein? · Das ist alles handgemacht. · Für Sie mache ich … Euro. · Möchten Sie eine Tüte?']]
+  },
+  quiz:[
+    {f:'Was trinkt man auf dem Weihnachtsmarkt oft?',o:['Eistee','Glühwein','Limonade'],r:1},
+    {f:'Wie viele Kerzen hat ein Adventskranz?',o:['vier','zwei','sieben'],r:0},
+    {f:'„Ich kaufe ___ Lebkuchenherz.“',o:['einen','eine','ein'],r:2},
+    {f:'Was ist Pfand?',o:['ein Weihnachtslied','Geld, das man für die Tasse zurückbekommt','eine Sorte Wurst'],r:1},
+    {f:'Wie fragt man höflich?',o:['Was kostet das?!','Könnten Sie mir sagen, was das kostet?','Preis, bitte!'],r:1},
+    {f:'Der Stern steckt ganz oben ___ Weihnachtsbaum.',o:['auf dem','auf den','auf die'],r:0,b:WM+'weihnachtsbaum.jpg'},
+    {f:'Was macht man mit einem Nussknacker?',o:['Kerzen anzünden','Geschenke einpacken','Nüsse öffnen'],r:2},
+    {f:'„Wir gehen heute Abend ___ Weihnachtsmarkt.“',o:['auf dem','auf die','auf den'],r:2},
+    {f:'Was ist Kinderpunsch?',o:['ein warmes Getränk ohne Alkohol','ein Spiel für Kinder','ein Kuchen'],r:0},
+    {f:'Welcher Satz ist richtig?',o:['Ich wünsche dich frohe Weihnachten!','Ich wünsche dir frohe Weihnachten!','Ich wünsche du frohe Weihnachten!'],r:1}
+  ],
+  spick:[['Am Stand','Was kostet …? · Ich hätte gern … · Haben Sie auch …?'],['Bezahlen','Kann ich mit Karte zahlen? · Wie viel Pfand ist das? · Stimmt so!'],['Wünsche','Frohe Weihnachten! · Schöne Feiertage! · Guten Rutsch!'],['Gefühle','Es ist so gemütlich hier. · Mir ist kalt. · Das riecht lecker!'],['Lage','an der Bude · auf dem Tisch · neben der Laterne · hinter dem Schneemann · ganz oben auf dem Baum']]
+};
+K.niveaus={ab:'Grundlagen',bb:'Aufbau',bc:'Profi'};
+K.tabu={
+  ab:[
+    {a:'der',w:'Stern',b:WM+'stern.jpg',t:['Himmel','Baum','leuchten']},
+    {a:'die',w:'Kerze',t:['Licht','Feuer','Wachs']},
+    {a:'der',w:'Schnee',t:['weiß','kalt','Winter']},
+    {a:'das',w:'Geschenk',b:WK+'geschenk.webp',t:['Weihnachten','Papier','schenken']},
+    {a:'die',w:'Mütze',t:['Kopf','warm','Winter']},
+    {a:'der',w:'Schneemann',b:WM+'schneemann.jpg',t:['Schnee','Karotte','bauen']},
+    {a:'die',w:'Kälte',t:['kalt','Winter','frieren']},
+    {a:'der',w:'Tee',t:['trinken','heiß','Tasse']},
+    {a:'die',w:'Kirche',b:WM+'kirche.jpg',t:['Turm','Glocken','Sonntag']},
+    {a:'die',w:'Musik',t:['hören','Lied','singen']},
+    {a:'die',w:'Laterne',b:WM+'laterne.jpg',t:['Licht','Kerze','Lampe']},
+    {a:'der',w:'Kuchen',t:['süß','backen','Geburtstag']},
+    {a:'der',w:'Handschuh',t:['Hand','Finger','warm']},
+    {a:'das',w:'Karussell',b:WM+'karussell.jpg',t:['drehen','fahren','Kinder']},
+    {a:'die',w:'Wurst',t:['Fleisch','grillen','Brot']},
+    {a:'das',w:'Licht',t:['hell','Lampe','dunkel']}
+  ],
+  bb:[
+    {a:'der',w:'Glühwein',b:WM+'gluehwein.jpg',t:['Wein','heiß','trinken','rot','Tasse']},
+    {a:'der',w:'Lebkuchen',b:WM+'lebkuchenherz.jpg',t:['süß','Herz','braun','backen','Gewürze']},
+    {a:'die',w:'gebrannten Mandeln',b:WM+'mandeln.jpg',t:['Nüsse','süß','Zucker','Tüte','riechen']},
+    {a:'der',w:'Adventskranz',b:WM+'adventskranz.jpg',t:['Kerzen','vier','Sonntag','grün','Dezember']},
+    {a:'der',w:'Weihnachtsbaum',b:WM+'weihnachtsbaum.jpg',t:['Tanne','schmücken','Kugeln','grün','Lichter']},
+    {a:'der',w:'Nussknacker',b:WM+'nussknacker.jpg',t:['Nüsse','Holz','Figur','Soldat','knacken']},
+    {a:'die',w:'Bude',b:WM+'marktstand.jpg',t:['Holz','Markt','verkaufen','klein','Stand']},
+    {a:'der',w:'Kinderpunsch',t:['Kinder','ohne Alkohol','warm','trinken','süß']},
+    {a:'der',w:'Weihnachtsmann',t:['Bart','rot','Geschenke','Rentiere','Schlitten']},
+    {a:'die',w:'Lichterkette',t:['Lichter','Baum','Strom','hell','Lampen']},
+    {a:'die',w:'Christbaumkugel',b:WM+'kugel.jpg',t:['rund','Baum','Glas','hängen','bunt']},
+    {a:'der',w:'Tannenzapfen',b:WM+'tannenzapfen.jpg',t:['Baum','braun','Wald','fallen','Tanne']},
+    {a:'das',w:'Pfand',t:['Tasse','zurück','Euro','Geld','Flasche']},
+    {a:'',w:'schmücken',t:['Baum','dekorieren','Kugeln','schön','Weihnachten']},
+    {a:'der',w:'Wunschzettel',t:['Wünsche','schreiben','Kinder','Geschenke','Papier']},
+    {a:'die',w:'Zimtstange',t:['Zimt','braun','Gewürz','Glühwein','riechen']},
+    {a:'der',w:'Crêpe',b:WM+'crepes.jpg',t:['dünn','Pfannkuchen','Schokolade','Frankreich','Teig']},
+    {a:'die',w:'Bratwurst',t:['Wurst','grillen','Senf','Brötchen','Fleisch']},
+    {a:'das',w:'Riesenrad',t:['groß','rund','drehen','hoch','fahren']},
+    {a:'das',w:'Plätzchen',t:['backen','Kekse','Weihnachten','Teig','süß']}
+  ],
+  bc:[
+    {a:'der',w:'Räuchermann',b:WM+'raeuchermann.jpg',t:['Rauch','Holz','Figur','Erzgebirge','Pfeife']},
+    {a:'das',w:'Kunsthandwerk',t:['handgemacht','Kunst','Holz','verkaufen','selbst']},
+    {a:'die',w:'Vorfreude',t:['freuen','warten','Kinder','bald','Weihnachten']},
+    {a:'der',w:'Adventskalender',t:['Türchen','Dezember','Schokolade','24','öffnen']},
+    {a:'das',w:'Gedränge',t:['viele Leute','eng','schieben','voll','Menschen']},
+    {a:'die',w:'Besinnlichkeit',t:['ruhig','nachdenken','Familie','Weihnachten','still']},
+    {a:'der',w:'Konsum',t:['kaufen','Geld','viel','Geschenke','Werbung']},
+    {a:'die',w:'Bescherung',t:['Geschenke','Heiligabend','auspacken','Familie','Baum']},
+    {a:'das',w:'Christkind',t:['Geschenke','bringen','Engel','Kinder','Weihnachten']},
+    {a:'der',w:'Mistelzweig',t:['küssen','Pflanze','hängen','Tür','grün']},
+    {a:'das',w:'Wichteln',t:['Geschenk','Los','geheim','Kollegen','ziehen']},
+    {a:'die',w:'Weihnachtsgans',t:['essen','Vogel','Braten','Festtag','Ofen']},
+    {a:'die',w:'Feiertage',t:['frei','Weihnachten','Arbeit','Ostern','Tage']},
+    {a:'das',w:'Fachwerkhaus',b:WM+'fachwerkhaus.jpg',t:['alt','Holz','Balken','Haus','Altstadt']}
+  ]};
+const nur=l=>K.sehenAlle.filter(x=>l.includes(x.w));
+K.sehen={ab:nur(['Weihnachtsbaum','Lebkuchenherz','Glühwein','Adventskranz','Nussknacker','Tüte','Bude','Christbaumkugel']),bb:K.sehenAlle,
+         bc:nur(['Räuchermann','Nussknacker','Tannenzapfen','Fachwerkhaus','Christbaumkugel','Adventskranz','Bude','gebrannten Mandeln','Crêpes','Tüte'])};
+K.sehenTipp={ab:'Es steht auf dem … · Es hängt an der … · Es ist hinten / vorne …',bb:'Es liegt / steht / hängt … + auf dem · an der · neben der · hinter dem · vor dem …',bc:'Profi: immer zwei Angaben – „Es steht rechts neben …, direkt vor …“'};
+K.rate={
+  ab:[{a:'die',w:'Schokolade'},{a:'der',w:'Pullover'},{a:'die',w:'Socke'},{a:'der',w:'Schal'},{a:'das',w:'Spielzeugauto'},{a:'der',w:'Löffel'},
+      {a:'die',w:'Tasse'},{a:'der',w:'Apfel',b:WK+'apfel.webp'},{a:'das',w:'Buch'},{a:'die',w:'Puppe'},{a:'der',w:'Ball'},{a:'die',w:'Uhr'}],
+  bb:[{a:'die',w:'Schneekugel'},{a:'der',w:'Engel'},{a:'die',w:'Spieldose'},{a:'der',w:'Teddybär'},{a:'die',w:'Duftkerze'},{a:'die',w:'Wollsocken (Pl.)'},
+      {a:'der',w:'Holzlöffel'},{a:'das',w:'Windlicht'},{a:'die',w:'Tischdecke'},{a:'der',w:'Schlitten'},{a:'das',w:'Rentier'},{a:'die',w:'Glocke'},
+      {a:'der',w:'Strohstern'},{a:'die',w:'Krippe'},{a:'die',w:'Puppe'},{a:'das',w:'Geschenkpapier'},{a:'die',w:'Schleife'},{a:'das',w:'Marzipan'}],
+  bc:[{a:'die',w:'Räucherkerze'},{a:'der',w:'Christstollen'},{a:'das',w:'Lebkuchenhaus'},{a:'die',w:'Christrose'},{a:'die',w:'Weihnachtspyramide'},{a:'die',w:'Krippenfigur'},
+      {a:'der',w:'Zimtstern'},{a:'die',w:'Bienenwachskerze'},{a:'die',w:'Ausstechform'},{a:'die',w:'Holzeisenbahn'},{a:'das',w:'Nudelholz'},{a:'die',w:'Thermoskanne'}]};
+K.lotse={
+  ab:[['etwas Warmes trinken','Glühwein','am Glühweinstand'],['eine Bratwurst essen','Imbiss','am Imbiss'],['gebrannte Mandeln kaufen','Süßes','am Süßigkeitenstand'],['eine Kerze kaufen','Kunst','am Kunsthandwerkstand'],
+      ['Karussell fahren','Karussell','am Karussell'],['einen Lebkuchen kaufen','Süßes','am Süßigkeitenstand'],['einen Stadtplan holen','Info','am Infostand'],['einen Tee trinken','Glühwein','am Glühweinstand']],
+  bb:[['einen Kinderpunsch trinken','Glühwein','am Glühweinstand'],['ein Geschenk aus Holz kaufen','Kunst','am Kunsthandwerkstand'],['einen Crêpe mit Schokolade essen','Imbiss','am Imbiss'],
+      ['meine verlorene Mütze suchen','Info','am Infostand – bei den Fundsachen'],['mit meinen Kindern Riesenrad fahren','Karussell','am Riesenrad'],['Schokofrüchte kaufen','Süßes','am Süßigkeitenstand'],
+      ['eine Tasse als Andenken kaufen','Glühwein','am Glühweinstand'],['Reibekuchen mit Apfelmus essen','Imbiss','am Imbiss'],['handgemachten Schmuck anschauen','Kunst','am Kunsthandwerkstand'],
+      ['ein Lebkuchenherz mit Namen kaufen','Süßes','am Süßigkeitenstand'],['nach dem Weg zum Bahnhof fragen','Info','am Infostand'],['eine Runde auf einem Holzpferd drehen','Karussell','am Karussell']],
+  bc:[['etwas Heißes ohne Alkohol trinken','Glühwein','zum Glühweinstand'],['ein Geschenk finden, das wirklich handgemacht ist','Kunst','zum Kunsthandwerkstand'],
+      ['etwas Herzhaftes essen, das schnell geht','Imbiss','zum Imbiss'],['meine Handschuhe abholen, die ich gestern verloren habe','Info','zum Infostand – zu den Fundsachen'],
+      ['den Markt einmal von oben sehen','Karussell','zum Riesenrad'],['meiner Oma etwas Süßes mitbringen, das sich lange hält','Süßes','zum Süßigkeitenstand'],
+      ['das Pfand für meine Tasse zurückbekommen','Glühwein','zum Glühweinstand'],['eine Holzfigur für meinen Weihnachtsbaum kaufen','Kunst','zum Kunsthandwerkstand'],
+      ['herausfinden, wann der Markt heute schließt','Info','zum Infostand'],['mit meinem Neffen eine Runde Karussell fahren','Karussell','zum Karussell']]};
+K.lotseFrage={ab:w=>`„Ich möchte ${w}. Wo geht das?“`,bb:w=>`„Können Sie mir sagen, wo ich ${w} kann?“`,bc:w=>`„Entschuldigung, ich würde gern ${w}. Wohin muss ich da?“`};
+K.rundeBild={zoom:K.szene,sehen:K.szene,tabu:WM+'adventskranz.jpg',lotse:WM+'marktstand.jpg',rate:WM+'kugel.jpg',kette:WM+'tueten.jpg',abc:WM+'lebkuchenherz.jpg',rolle:WM+'crepes.jpg',quiz:WM+'stern.jpg'};
+})();
 
 /* ======================= ENGINE ======================= */
 /* Themen-Plan Sonntag (Thema der Woche) – Reihenfolge wie im Stundenplan */
@@ -646,6 +945,7 @@ folie(()=>{ const s=ST.spieler.map((x,i)=>({...x,i})).sort((a,b)=>b.p-a.p); cons
 /* ======================= SPIEL-LOGIK ======================= */
 function zoomZeig(){ const n=D.zoom.length, z=D.zoom[(ST.z||0)%n], el=$('zoom'); if(!el) return; const N=5;
   el.classList.remove('offen'); $('zLoes').classList.remove('an');
+  if(!el.dataset.ar){ const im=new Image(); im.onload=()=>{ el.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight; el.dataset.ar=1; }; im.src=D.szene; }
   el.style.backgroundImage=`url('${D.szene}')`; el.style.backgroundSize=(N*100)+'%';
   const px=Math.min(100,Math.max(0,(z.x/100*N-.5)/(N-1)*100)), py=Math.min(100,Math.max(0,(z.y/100*N-.5)/(N-1)*100));
   el.style.backgroundPosition=px+'% '+py+'%'; $('zmark').style.left=z.x+'%'; $('zmark').style.top=z.y+'%';
