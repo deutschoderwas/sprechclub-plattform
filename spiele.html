@@ -30,7 +30,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1.5px
 @keyframes hops{30%{transform:translateY(-6px) scale(1.06)}}
 .ibtn{border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
 /* Bühne */
-main{max-width:1000px;margin:0 auto;padding:14px 16px 100px}
+main{max-width:1240px;margin:0 auto;padding:14px 16px 100px}
 .folie{display:none}.folie.an{display:block;animation:rein .4s ease}
 @keyframes rein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .runde{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--tur-d)}
@@ -53,6 +53,10 @@ main{max-width:1000px;margin:0 auto;padding:14px 16px 100px}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mitte{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.sehgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}.sehgrid .karte3d{width:100%}
+.szbild{position:relative;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);cursor:zoom-in}.szbild img{width:100%;display:block}.lupe-tipp{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+#bildGross{position:fixed;inset:0;background:rgba(15,18,24,.92);z-index:500;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:10px}#bildGross.an{display:flex}#bildGross img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}#bildGross span{position:absolute;top:12px;right:16px;color:#fff;font-size:30px;font-weight:700}
+@media (max-width:760px){.sehgrid{grid-template-columns:1fr}.sehgrid>.zuerst{order:-1}.sehgrid .karte3d{width:min(300px,86vw)}}
 .zwei{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.zwei.tabu{grid-template-columns:.85fr 1.15fr}
 @media (max-width:760px){.zwei,.zwei.tabu{grid-template-columns:1fr}.zwei>.zuerst{order:-1}}
 @media (max-width:560px){.logo{display:none}.uhr{transform:scale(.8)}.karte3d{aspect-ratio:5/5.4}}
@@ -858,6 +862,8 @@ function folie(html,nach){ F.push({html,nach}); }
 function karteHtml(id,farbe,label){ return `<div class="karte3d" id="${id}"><div class="innen"><div class="seite vorn"><div class="marke">deutsch<b>oderwas</b></div><p id="${id}_v">Tippt auf „Karte ziehen“</p></div><div class="seite hinten"><div class="band ${farbe}"><span>${label}</span><span id="${id}_n"></span></div><div class="kinhalt" id="${id}_i"></div></div></div></div>`; }
 function karteAuf(id,html,n){ $(id+'_i').innerHTML=html; if(n!=null) $(id+'_n').textContent=n; const k=$(id); k.classList.remove('offen'); void k.offsetWidth; setTimeout(()=>k.classList.add('offen'),30); ton(440,80); }
 function karteZu(id,text){ const k=$(id); if(!k) return; k.classList.remove('offen'); $(id+'_v').innerHTML=text||'Tippt auf „Karte ziehen“'; }
+window.bildGross=function(src){ let o=document.getElementById('bildGross'); if(!o){ o=document.createElement('div'); o.id='bildGross'; o.innerHTML='<span>×</span><img alt="">'; o.onclick=()=>o.classList.remove('an'); document.body.appendChild(o); } o.querySelector('img').src=src; o.classList.add('an'); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const o=document.getElementById('bildGross'); if(o) o.classList.remove('an'); } });
 const ROLLEN=()=>D.rolle.rollen||['Kunde','Verkäufer'];
 const ART=a=>a?`<span class="art ${a}">${a}</span>`:'';
 /* ---- Start ---- */
@@ -881,7 +887,7 @@ spiel('Zoom-Detektiv','Was ist das – und wo ist es? Wer es zuerst im ganzen Sa
 spiel('Ich sehe was …','… was du nicht siehst! Beschreib, wo dein Ding im Bild ist – die anderen raten.',
  ['Eine Person zieht eine Karte – nur sie sieht das Wort.','Sie sagt nur, wo es ist: „Es liegt auf …“, „Es hängt an …“','Wer es errät, bekommt 1 Punkt und zieht als Nächstes.'],
  ()=>D.sehenTipp?D.sehenTipp[NIV()]:'',
- ()=>`<div class="zwei"><div><div style="border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)"><img src="${D.szene}" alt="" style="width:100%;display:block"></div>${PUNKTLEISTE('Wer hat es erraten?')}</div>
+ ()=>`<div class="sehgrid"><div><div class="szbild" onclick="bildGross('${D.szene}')" title="Antippen = ganz groß"><img src="${D.szene}" alt=""><span class="lupe-tipp">🔍 Antippen = ganz groß</span></div>${PUNKTLEISTE('Wer hat es erraten?')}</div>
   <div class="mitte zuerst">${karteHtml('sk','tur','Geheimes Ding')}<button class="btn gold gross" onclick="sehenZieh()">Karte ziehen</button></div></div>`,null,'sehen');
 /* ---- 3 Tabu ---- */
 spiel('Tabu','Erklär das Wort – aber sag nie die roten Wörter!',
