@@ -239,6 +239,35 @@ footer{color:#5F6B76}
 .gk-marke span[aria-hidden]{display:none}
 .gk-hilfe span.sk-wort{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0;font-weight:inherit}
 .gk-tipp summary{color:#14181B}
+/* ---- Bibliothek / Thema der Woche / Leitfaden ---- */
+#tabs{display:none !important}
+.tdw{margin:2rem auto 0;max-width:820px;background:#fff;border:1.5px solid #14181B;box-shadow:5px 5px 0 #14181B;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr}
+.tdw.mitbild{grid-template-columns:1.1fr 1fr}
+.tdw-bild{background-size:cover;background-position:center;min-height:220px;border-right:1.5px solid #14181B}
+.tdw-txt{padding:1.6rem 1.7rem}
+.tdw-lab{display:inline-block;background:#FFCE00;border:1.5px solid #14181B;border-radius:999px;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .8rem}
+.tdw-wunsch{display:inline-block;margin-left:.4rem;background:#E6F8FC;border:1.5px solid #14181B;border-radius:999px;font-weight:700;font-size:.78rem;padding:.25rem .8rem}
+.tdw h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.1;margin:.8rem 0 .3rem}
+.tdw p{color:#39424B;margin:0 0 1.1rem}
+.tdw .knopf.voll{font-size:1.05rem;padding:.7rem 1.5rem}
+.leitfaden{max-width:820px;margin:1.6rem auto 0;background:#14181B;color:#fff;border-radius:22px;padding:1.4rem 1.7rem}
+.lf-k{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#FFCE00;margin-bottom:.6rem}
+.leitfaden ol{margin:0;padding:0;list-style:none;counter-reset:lf;display:grid;gap:.55rem}
+.leitfaden li{counter-increment:lf;position:relative;padding-left:2.5rem;line-height:1.5;color:#E5E7EB;min-height:1.7rem}
+.leitfaden li b{color:#fff}
+.leitfaden li::before{content:counter(lf);position:absolute;left:0;top:-.05rem;width:1.7rem;height:1.7rem;border-radius:999px;background:#FFCE00;color:#14181B;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.lf-hand{font-family:'Caveat Brush',cursive;font-size:1.45rem;color:#FFCE00;margin-top:.8rem}
+.bib{max-width:820px;margin:1.6rem auto 0;text-align:center}
+.bib-raster[hidden]{display:none !important}
+.bib-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.1rem;text-align:left}
+.bib-karte{background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;padding:1rem 1.1rem;cursor:pointer;border-top:8px solid var(--bf,#1B9BC0);font:inherit;color:#14181B;text-align:left}
+.bib-karte:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #14181B}
+.bib-karte b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.1rem;margin-bottom:.2rem}
+.bib-karte span{display:block;font-size:.88rem;color:#5F6B76;line-height:1.4}
+.bib-karte em{display:inline-block;margin-top:.5rem;font-style:normal;font-size:.75rem;font-weight:800;background:#F3EFE4;border-radius:999px;padding:.15rem .6rem}
+.deck-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;justify-content:space-between;margin-top:1.6rem}
+.lf-kurz{font-size:.9rem;font-weight:700;color:#14181B;background:#FFF3C4;border:1.5px solid #14181B;border-radius:999px;padding:.35rem .9rem}
+@media(max-width:700px){.tdw.mitbild{grid-template-columns:1fr}.tdw-bild{border-right:none;border-bottom:1.5px solid #14181B}.lf-kurz{display:none}}
 </style>
 </head>
 <body>
@@ -247,8 +276,29 @@ footer{color:#5F6B76}
   <h1 class="title">Sprech<span class="hl">karten</span></h1>
   <svg class="schwung" width="300" height="18" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 13 C80 3, 180 4, 296 9" stroke="#E0A800" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
   <p class="theme-line">…Zahl sagen, Karte umdrehen und <span class="mk">einfach losreden</span></p>
-  <p class="subtitle">Drei Themen, drei Niveaus: Fragen, Diskussionen, kleine Aufgaben und Rollenspiele f&uuml;r eure Gruppe.</p>
+  <p class="subtitle">Jede Woche ein neues Thema, drei Niveaus: Fragen, Diskussionen, kleine Aufgaben und Rollenspiele f&uuml;r eure Gruppe.</p>
 
+  <!-- Start: Thema der Woche + Leitfaden + Bibliothek (Julia 06.12.2026: „zu viel Auswahl verwirrt – sie brauchen einen Leitfaden“) -->
+  <div id="startAnsicht">
+    <div class="tdw" id="tdw"></div>
+    <div class="leitfaden">
+      <p class="lf-k">So läuft die Stunde</p>
+      <ol>
+        <li><b>Thema öffnen</b> und gemeinsam euer <b>Niveau</b> wählen.</li>
+        <li>Eine Person sagt eine <b>Zahl</b> – die Karte geht auf. Lest sie laut vor.</li>
+        <li><b>Alle antworten</b>, eine Person nach der anderen. Keine Idee? Klappt <b>„So kannst du antworten“</b> auf.</li>
+        <li>Stellt euch die <b>Folgefragen</b>. Dann zieht die nächste Person eine Karte.</li>
+      </ol>
+      <p class="lf-hand">Wichtig: reden ist wichtiger als perfekt sein!</p>
+    </div>
+    <div class="bib">
+      <button class="knopf" id="bibAuf" type="button">Andere Themen aus der Bibliothek</button>
+      <div class="bib-raster" id="bibRaster" hidden></div>
+    </div>
+  </div>
+
+  <div id="deckAnsicht" hidden>
+  <div class="deck-nav"><button class="knopf" id="zurStart" type="button">‹ Zurück zur Übersicht</button><span class="lf-kurz">Zahl sagen · vorlesen · alle antworten · Folgefragen · nächste Person</span></div>
   <div class="levelbar">
     <span class="lab">Niveau</span>
     <div class="levelsw" id="lvsw">
@@ -273,6 +323,7 @@ footer{color:#5F6B76}
   </div>
 
   <div class="raster" id="raster"></div>
+  </div><!-- /deckAnsicht -->
 
 
   <footer>deutschoderwas &middot; Freie Sprechstunde &middot; Sprechkarten A2&ndash;C1</footer>
@@ -299,6 +350,7 @@ footer{color:#5F6B76}
   </div></div>
 </div>
 
+<script src="sprechkarten-themen.js"></script>
 <script src="sprechkarten-beispiele-1.js"></script>
 <script src="sprechkarten-beispiele-2.js"></script>
 <script src="sprechkarten-beispiele-3.js"></script>
@@ -348,6 +400,8 @@ const BEREICHE = [
 
 /* Julia 26.11.2026: nur noch die neuen, aktuellen Themen anzeigen (alte Bereiche bleiben als Daten erhalten). */
 const AKTIVE_BEREICHE = ['advent','geschenke','erkaeltung'];
+/* Neue Themen aus sprechkarten-themen.js (Bibliothek) */
+if (window.SK_NEU) SK_NEU.themen.forEach(function(t){ BEREICHE.push(t); AKTIVE_BEREICHE.push(t.id); });
 /* DESIGN.md: nur Markenfarben – die aktiven Bereiche reihum Tuerkis, Rot, Gold */
 (function(){ var P=[['#1B9BC0','#0E6D85'],['#D42A21','#8C1D15'],['#C9A200','#7A6200']];
   AKTIVE_BEREICHE.forEach(function(id,i){ BEREICHE.forEach(function(b){ if(b.id===id){ b.f=P[i%3][0]; b.d=P[i%3][1]; } }); }); })();
@@ -355,6 +409,7 @@ for (var _i = BEREICHE.length - 1; _i >= 0; _i--) if (AKTIVE_BEREICHE.indexOf(BE
 
 /* Emilia 26.11.2026: schwierige Wörter antippbar – Erklärung (Deutsch), Englisch, Beispielsatz */
 var SK_GLOSSAR = {"Glühwein": {"w": "Glühwein", "e": "heißer Wein mit Gewürzen, typisch im Winter", "en": "mulled wine", "b": "Auf dem Weihnachtsmarkt trinken wir Glühwein."}, "Kinderpunsch": {"w": "Kinderpunsch", "e": "heißes Getränk wie Glühwein, aber ohne Alkohol", "en": "non-alcoholic hot punch", "b": "Für mich bitte einen Kinderpunsch."}, "Pfand": {"w": "Pfand", "e": "Geld, das man zurückbekommt, wenn man Flasche oder Tasse zurückgibt", "en": "deposit", "b": "Auf die Tasse gibt es zwei Euro Pfand."}, "Wichteln": {"w": "Wichteln", "e": "Spiel: Jeder zieht einen Namen und schenkt dieser Person heimlich etwas", "en": "Secret Santa", "b": "Im Büro machen wir jedes Jahr Wichteln."}, "wichteln": {"w": "Wichteln", "e": "Spiel: Jeder zieht einen Namen und schenkt dieser Person heimlich etwas", "en": "Secret Santa", "b": "Im Büro machen wir jedes Jahr Wichteln."}, "Verspätung": {"w": "Verspätung", "e": "wenn etwas später kommt als geplant", "en": "delay", "b": "Der Zug hat zehn Minuten Verspätung."}, "Adventskalender": {"w": "Adventskalender", "e": "Kalender mit 24 Türchen für die Tage bis Weihnachten", "en": "Advent calendar", "b": "Hinter jedem Türchen im Adventskalender ist Schokolade."}, "Heiligabend": {"w": "Heiligabend", "e": "der 24. Dezember, der Abend vor Weihnachten", "en": "Christmas Eve", "b": "An Heiligabend gibt es bei uns Geschenke."}, "Vorsatz": {"w": "Vorsatz", "e": "etwas, das man sich fest vornimmt", "en": "resolution", "b": "Mein Vorsatz: mehr Sport."}, "Vorsätze": {"w": "Vorsatz", "e": "etwas, das man sich fest vornimmt", "en": "resolution", "b": "Mein Vorsatz: mehr Sport."}, "kommerziell": {"w": "kommerziell", "e": "wenn es vor allem um Geld und Verkaufen geht", "en": "commercial", "b": "Weihnachten ist sehr kommerziell geworden."}, "Kompromiss": {"w": "Kompromiss", "e": "eine Lösung, bei der beide Seiten etwas nachgeben", "en": "compromise", "b": "Wir haben einen Kompromiss gefunden."}, "vermittelt": {"w": "vermittelt", "e": "hilft zwei Seiten, sich zu einigen", "en": "mediates", "b": "Die Schwester vermittelt zwischen den beiden."}, "vermitteln": {"w": "vermittelt", "e": "hilft zwei Seiten, sich zu einigen", "en": "mediates", "b": "Die Schwester vermittelt zwischen den beiden."}, "Kassenbon": {"w": "Kassenbon", "e": "der kleine Zettel, den man nach dem Bezahlen bekommt", "en": "receipt", "b": "Bitte heben Sie den Kassenbon auf."}, "umtauschen": {"w": "umtauschen", "e": "etwas zurückgeben und etwas anderes bekommen", "en": "to exchange", "b": "Kann ich den Pullover umtauschen?"}, "Umtausch": {"w": "umtauschen", "e": "etwas zurückgeben und etwas anderes bekommen", "en": "to exchange", "b": "Kann ich den Pullover umtauschen?"}, "Ausnahme": {"w": "Ausnahme", "e": "etwas, das normalerweise nicht erlaubt ist, aber diesmal schon", "en": "exception", "b": "Heute machen wir eine Ausnahme."}, "Rituale": {"w": "Rituale", "e": "feste Handlungen, die man immer wieder gleich macht", "en": "rituals", "b": "Kerzen anzünden ist eines unserer Rituale."}, "Ritual": {"w": "Rituale", "e": "feste Handlungen, die man immer wieder gleich macht", "en": "rituals", "b": "Kerzen anzünden ist eines unserer Rituale."}, "Einsamkeit": {"w": "Einsamkeit", "e": "das Gefühl, allein zu sein", "en": "loneliness", "b": "An Feiertagen spüren viele ihre Einsamkeit."}, "einsam": {"w": "Einsamkeit", "e": "das Gefühl, allein zu sein", "en": "loneliness", "b": "An Feiertagen spüren viele ihre Einsamkeit."}, "gesetzlicher Feiertag": {"w": "gesetzlicher Feiertag", "e": "ein freier Tag, den das Gesetz festlegt", "en": "public holiday", "b": "Der 3. Oktober ist ein gesetzlicher Feiertag."}, "Arbeitnehmer": {"w": "Arbeitnehmer", "e": "Person, die für eine Firma arbeitet", "en": "employee", "b": "Arbeitnehmer haben Recht auf Urlaub."}, "Spenden": {"w": "Spenden", "e": "Geld oder Sachen, die man freiwillig gibt, um zu helfen", "en": "donations", "b": "Viele geben im Dezember Spenden."}, "spenden": {"w": "Spenden", "e": "Geld oder Sachen, die man freiwillig gibt, um zu helfen", "en": "donations", "b": "Viele geben im Dezember Spenden."}, "Spende": {"w": "Spenden", "e": "Geld oder Sachen, die man freiwillig gibt, um zu helfen", "en": "donations", "b": "Viele geben im Dezember Spenden."}, "Gewissensberuhigung": {"w": "Gewissensberuhigung", "e": "etwas tun, damit man kein schlechtes Gefühl mehr hat", "en": "easing one’s conscience", "b": "Ist die Spende nur Gewissensberuhigung?"}, "Rückblick": {"w": "Rückblick", "e": "ein Blick zurück auf die Vergangenheit", "en": "review, look back", "b": "Zum Jahresende machen wir einen Rückblick."}, "Jahresrückblick": {"w": "Rückblick", "e": "ein Blick zurück auf die Vergangenheit", "en": "review, look back", "b": "Zum Jahresende machen wir einen Rückblick."}, "Ausblick": {"w": "Ausblick", "e": "ein Blick nach vorn in die Zukunft", "en": "outlook", "b": "Am Ende der Rede gibt es einen Ausblick."}, "Gemütlichkeit": {"w": "Gemütlichkeit", "e": "ein warmes, angenehmes, entspanntes Gefühl", "en": "coziness", "b": "Kerzen und Tee – das ist Gemütlichkeit."}, "gemütlich": {"w": "Gemütlichkeit", "e": "ein warmes, angenehmes, entspanntes Gefühl", "en": "coziness", "b": "Kerzen und Tee – das ist Gemütlichkeit."}, "Konsens": {"w": "Konsens", "e": "alle sind einverstanden", "en": "consensus", "b": "Am Ende fanden wir einen Konsens."}, "Betriebsrat": {"w": "Betriebsrat", "e": "Gruppe, die die Interessen der Mitarbeiter in einer Firma vertritt", "en": "works council", "b": "Der Betriebsrat spricht mit dem Chef."}, "zwischen den Jahren": {"w": "zwischen den Jahren", "e": "die Tage zwischen Weihnachten und Neujahr", "en": "the days between Christmas and New Year", "b": "Zwischen den Jahren ist das Büro fast leer."}, "Bilanz": {"w": "Bilanz", "e": "ein Fazit: Was war gut, was war schlecht?", "en": "balance, summary", "b": "Meine Bilanz des Jahres ist positiv."}, "Gutschein": {"w": "Gutschein", "e": "ein Papier, mit dem man etwas bekommt, ohne zu bezahlen", "en": "voucher, gift card", "b": "Ich schenke ihr einen Gutschein fürs Kino."}, "Gutscheine": {"w": "Gutschein", "e": "ein Papier, mit dem man etwas bekommt, ohne zu bezahlen", "en": "voucher, gift card", "b": "Ich schenke ihr einen Gutschein fürs Kino."}, "Schnäppchen": {"w": "Schnäppchen", "e": "etwas, das man sehr günstig kauft", "en": "bargain", "b": "Die Jacke war ein echtes Schnäppchen."}, "Rabatt": {"w": "Rabatt", "e": "ein Preis, der niedriger ist als normal", "en": "discount", "b": "Heute gibt es 30 Prozent Rabatt."}, "Rabatte": {"w": "Rabatt", "e": "ein Preis, der niedriger ist als normal", "en": "discount", "b": "Heute gibt es 30 Prozent Rabatt."}, "Retouren": {"w": "Retouren", "e": "Sachen, die man an einen Shop zurückschickt", "en": "returns", "b": "Retouren sind schlecht für die Umwelt."}, "Retoure": {"w": "Retouren", "e": "Sachen, die man an einen Shop zurückschickt", "en": "returns", "b": "Retouren sind schlecht für die Umwelt."}, "Rückgaberecht": {"w": "Rückgaberecht", "e": "das Recht, gekaufte Sachen zurückzugeben", "en": "right of return", "b": "Online gibt es ein Rückgaberecht von 14 Tagen."}, "Kulanz": {"w": "Kulanz", "e": "der Laden hilft freiwillig, obwohl er nicht muss", "en": "goodwill", "b": "Aus Kulanz bekommen Sie einen Gutschein."}, "Second-Hand": {"w": "Second-Hand", "e": "gebraucht, schon von jemandem benutzt", "en": "second-hand", "b": "Ich kaufe gern Second-Hand-Kleidung."}, "Second Hand": {"w": "Second-Hand", "e": "gebraucht, schon von jemandem benutzt", "en": "second-hand", "b": "Ich kaufe gern Second-Hand-Kleidung."}, "nachhaltig": {"w": "nachhaltig", "e": "gut für die Umwelt, langfristig gedacht", "en": "sustainable", "b": "Gebrauchte Sachen zu kaufen ist nachhaltig."}, "Mitbringsel": {"w": "Mitbringsel", "e": "ein kleines Geschenk, das man von einer Reise mitbringt", "en": "souvenir, small gift", "b": "Ich habe dir ein Mitbringsel aus Italien."}, "Reklamation": {"w": "Reklamation", "e": "eine Beschwerde, weil etwas kaputt oder falsch ist", "en": "complaint", "b": "Ich möchte eine Reklamation machen."}, "Konsum": {"w": "Konsum", "e": "das Kaufen und Verbrauchen von Dingen", "en": "consumption", "b": "Zu Weihnachten steigt der Konsum stark."}, "Konsumfalle": {"w": "Konsum", "e": "das Kaufen und Verbrauchen von Dingen", "en": "consumption", "b": "Zu Weihnachten steigt der Konsum stark."}, "verwöhnen": {"w": "verwöhnen", "e": "jemandem sehr viel geben, oft zu viel", "en": "to spoil", "b": "Großeltern verwöhnen ihre Enkel gern."}, "Erlebnis": {"w": "Erlebnis", "e": "etwas Besonderes, das man erlebt", "en": "experience", "b": "Ein Konzert ist ein tolles Erlebnis."}, "Erlebnisse": {"w": "Erlebnis", "e": "etwas Besonderes, das man erlebt", "en": "experience", "b": "Ein Konzert ist ein tolles Erlebnis."}, "Einzelhandel": {"w": "Einzelhandel", "e": "Geschäfte, in denen man direkt einkauft", "en": "retail", "b": "Der Einzelhandel leidet unter Online-Shopping."}, "Hausmittel": {"w": "Hausmittel", "e": "einfache Hilfe gegen Krankheit, die man zu Hause hat", "en": "home remedy", "b": "Tee mit Honig ist ein gutes Hausmittel."}, "Hausmittels": {"w": "Hausmittel", "e": "einfache Hilfe gegen Krankheit, die man zu Hause hat", "en": "home remedy", "b": "Tee mit Honig ist ein gutes Hausmittel."}, "Krankmeldung": {"w": "Krankmeldung", "e": "Info an den Arbeitgeber, dass man krank ist (oft vom Arzt)", "en": "sick note", "b": "Ab dem vierten Tag brauche ich eine Krankmeldung."}, "krankmelden": {"w": "Krankmeldung", "e": "Info an den Arbeitgeber, dass man krank ist (oft vom Arzt)", "en": "sick note", "b": "Ab dem vierten Tag brauche ich eine Krankmeldung."}, "krankgeschrieben": {"w": "krankgeschrieben", "e": "der Arzt bestätigt, dass man nicht arbeiten kann", "en": "on sick leave", "b": "Ich bin bis Freitag krankgeschrieben."}, "Krankschreibung": {"w": "krankgeschrieben", "e": "der Arzt bestätigt, dass man nicht arbeiten kann", "en": "on sick leave", "b": "Ich bin bis Freitag krankgeschrieben."}, "krankschreiben": {"w": "krankgeschrieben", "e": "der Arzt bestätigt, dass man nicht arbeiten kann", "en": "on sick leave", "b": "Ich bin bis Freitag krankgeschrieben."}, "anstecken": {"w": "anstecken", "e": "eine Krankheit an andere weitergeben", "en": "to infect", "b": "Bleib zu Hause, sonst steckst du alle an."}, "Ansteckung": {"w": "anstecken", "e": "eine Krankheit an andere weitergeben", "en": "to infect", "b": "Bleib zu Hause, sonst steckst du alle an."}, "Ansteckungen": {"w": "anstecken", "e": "eine Krankheit an andere weitergeben", "en": "to infect", "b": "Bleib zu Hause, sonst steckst du alle an."}, "Lüften": {"w": "Lüften", "e": "die Fenster öffnen, damit frische Luft hereinkommt", "en": "airing the room", "b": "Im Winter ist Lüften sehr wichtig."}, "lüften": {"w": "Lüften", "e": "die Fenster öffnen, damit frische Luft hereinkommt", "en": "airing the room", "b": "Im Winter ist Lüften sehr wichtig."}, "Apotheke": {"w": "Apotheke", "e": "Geschäft, in dem man Medikamente kauft", "en": "pharmacy", "b": "In der Apotheke bekomme ich Hustensaft."}, "Versichertenkarte": {"w": "Versichertenkarte", "e": "Karte von der Krankenkasse, die man beim Arzt zeigt", "en": "health insurance card", "b": "Ihre Versichertenkarte, bitte."}, "Präsentismus": {"w": "Präsentismus", "e": "krank zur Arbeit gehen", "en": "presenteeism", "b": "Präsentismus schadet am Ende allen."}, "Grippeimpfung": {"w": "Grippeimpfung", "e": "Impfung, die vor der Grippe schützt", "en": "flu shot", "b": "Viele Ältere bekommen eine Grippeimpfung."}, "Winterblues": {"w": "Winterblues", "e": "schlechte Laune im Winter, weil es dunkel ist", "en": "winter blues", "b": "Gegen den Winterblues hilft ein Spaziergang."}, "Lohnfortzahlung": {"w": "Lohnfortzahlung", "e": "man bekommt sein Gehalt weiter, auch wenn man krank ist", "en": "continued pay during illness", "b": "Die Lohnfortzahlung gilt bis zu sechs Wochen."}, "Attest": {"w": "Attest", "e": "Bestätigung vom Arzt, dass man krank ist", "en": "medical certificate", "b": "Für die Schule brauche ich ein Attest."}, "Notdienst": {"w": "Notdienst", "e": "Arzt oder Apotheke, die auch nachts und am Wochenende helfen", "en": "emergency service", "b": "Am Sonntag hat nur der Notdienst offen."}, "Kita": {"w": "Kita", "e": "Kindertagesstätte: Ort, an dem kleine Kinder tagsüber betreut werden", "en": "daycare", "b": "Mein Sohn geht in die Kita."}, "Fehlzeiten": {"w": "Fehlzeiten", "e": "Zeit, in der jemand nicht bei der Arbeit war", "en": "absences", "b": "Die Fehlzeiten sind im Winter höher."}, "Placebo-Effekt": {"w": "Placebo-Effekt", "e": "man fühlt sich besser, weil man glaubt, dass etwas hilft", "en": "placebo effect", "b": "Vielleicht ist das nur ein Placebo-Effekt."}, "Antriebslosigkeit": {"w": "Antriebslosigkeit", "e": "man hat keine Energie und keine Lust, etwas zu tun", "en": "lack of drive", "b": "Im Winter kennen viele Antriebslosigkeit."}, "antriebslos": {"w": "Antriebslosigkeit", "e": "man hat keine Energie und keine Lust, etwas zu tun", "en": "lack of drive", "b": "Im Winter kennen viele Antriebslosigkeit."}, "Schnupfen": {"w": "Schnupfen", "e": "die Nase läuft oder ist zu", "en": "runny nose, cold", "b": "Ich habe nur einen leichten Schnupfen."}, "Halsschmerzen": {"w": "Halsschmerzen", "e": "der Hals tut weh", "en": "sore throat", "b": "Bei Halsschmerzen trinke ich warmen Tee."}, "Rezeption": {"w": "Rezeption", "e": "der Empfang im Hotel", "en": "reception", "b": "Fragen Sie an der Rezeption."}, "Frist": {"w": "Frist", "e": "der letzte Termin, bis wann etwas fertig sein muss", "en": "deadline", "b": "Die Frist ist am Freitag."}, "Aufschub": {"w": "Aufschub", "e": "mehr Zeit, eine spätere Frist", "en": "postponement, extension", "b": "Wir bitten den Kunden um zwei Tage Aufschub."}, "Ingwer": {"w": "Ingwer", "e": "scharfe Wurzel, oft im Tee gegen Erkältung", "en": "ginger", "b": "Ich koche Tee mit Ingwer und Zitrone."}, "Black Friday": {"w": "Black Friday", "e": "Tag Ende November mit vielen Rabatten", "en": "Black Friday", "b": "Am Black Friday sind die Läden voll."}, "Paket": {"w": "Paket", "e": "eine Sendung mit der Post", "en": "parcel", "b": "Mein Paket ist beim Nachbarn."}, "Paketdienst": {"w": "Paket", "e": "eine Sendung mit der Post", "en": "parcel", "b": "Mein Paket ist beim Nachbarn."}, "Einkaufszettel": {"w": "Einkaufszettel", "e": "Liste mit Sachen, die man kaufen will", "en": "shopping list", "b": "Hast du den Einkaufszettel dabei?"}, "Abendbrot": {"w": "Abendbrot", "e": "kaltes Abendessen mit Brot", "en": "supper (cold evening meal)", "b": "Zum Abendbrot gibt es Brot mit Käse."}, "Deko": {"w": "Deko", "e": "Dekoration: Sachen, die einen Raum schön machen", "en": "decorations", "b": "Wann hängst du die Weihnachtsdeko auf?"}, "Weihnachtsdeko": {"w": "Deko", "e": "Dekoration: Sachen, die einen Raum schön machen", "en": "decorations", "b": "Wann hängst du die Weihnachtsdeko auf?"}, "Weihnachtsmarkt": {"w": "Weihnachtsmarkt", "e": "Markt im Advent mit Buden, Lichtern und Glühwein", "en": "Christmas market", "b": "Wir treffen uns auf dem Weihnachtsmarkt."}, "Erwartungsdruck": {"w": "Erwartungsdruck", "e": "das Gefühl, dass andere viel von einem erwarten", "en": "pressure of expectations", "b": "An Feiertagen ist der Erwartungsdruck groß."}, "Zusammenhalt": {"w": "Zusammenhalt", "e": "Menschen halten zusammen und helfen sich", "en": "cohesion, solidarity", "b": "Feste stärken den Zusammenhalt."}};
+if (window.SK_NEU) for (var _g in SK_NEU.glossar) SK_GLOSSAR[_g] = SK_NEU.glossar[_g];
 var SK_GL_KEYS = Object.keys(SK_GLOSSAR).sort(function(a,b){ return b.length - a.length; });
 function skMarkiere(html){
   if (!html) return html;
@@ -1092,6 +1147,7 @@ schwierig: [
 
 /* ---------- Zustand ---------- */
 var niveau  = 'einfach';
+if (window.SK_NEU) for (var _k in SK_NEU.karten) KARTEN[_k] = SK_NEU.karten[_k];
 var bereich = BEREICHE[0].id;
 var stapel  = {};          /* "bereich|niveau" -> {folge:[...], weg:{}} */
 var offen   = null;        /* gerade gezeigte Karte: {i, pos} */
@@ -1187,7 +1243,7 @@ function zeigen(pos, remote){
       var html = _liste(txt);
       if (id === 'gkRede') {
         html = '<b>Satzanfänge</b>' + html;
-        if (k[6]) html += '<b>&#128173; Ideen zum Reden</b><div class="gk-ideen">' + k[6].split('||').map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+        if (k[6]) html += '<b>Ideen zum Reden</b><div class="gk-ideen">' + k[6].split('||').map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
       }
       document.getElementById(id + 'T').innerHTML = (id === 'gkFolge') ? skMarkiere(html) : html;
     }
@@ -1302,8 +1358,61 @@ window.addEventListener('message', function(ev){
   }catch(e){}
 });
 
+/* ===== Bibliothek, Thema der Woche, Leitfaden (Oskar 06.12.2026) ===== */
+function skMontag(d){ var m=new Date(d); m.setHours(12,0,0,0); m.setDate(m.getDate()-((m.getDay()+6)%7)); return m; }
+function skIso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function themaDerWoche(){
+  var W=window.SK_WOCHE||{}, mo=skIso(skMontag(new Date())), best=null;
+  Object.keys(W).sort().forEach(function(k){ if(k<=mo) best=W[k]; });
+  for (var i=0;i<BEREICHE.length;i++) if (BEREICHE[i].id===best) return BEREICHE[i];
+  return BEREICHE[BEREICHE.length-1];
+}
+function schonGespielt(id){
+  var W=window.SK_WOCHE||{}, mo=skIso(skMontag(new Date()));
+  return Object.keys(W).some(function(k){ return k<mo && W[k]===id; });
+}
+function wocheText(){ var mo=skMontag(new Date()), so=new Date(mo); so.setDate(so.getDate()+6);
+  var f=function(d){ return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'; }; return f(mo)+' – '+f(so); }
+function startBauen(){
+  var t=themaDerWoche();
+  var el=document.getElementById('tdw');
+  el.className='tdw'+(t.bild?' mitbild':'');
+  el.innerHTML=(t.bild?'<div class="tdw-bild" style="background-image:url('+t.bild+')"></div>':'')
+    +'<div class="tdw-txt"><span class="tdw-lab">Thema der Woche · '+wocheText()+'</span>'+(t.wunsch?'<span class="tdw-wunsch">'+t.wunsch+'</span>':'')
+    +'<h2>'+t.name+'</h2><p>'+t.unter+'</p>'
+    +'<button class="knopf voll" type="button" data-oeffne="'+t.id+'">Los geht\'s</button></div>';
+  var r=document.getElementById('bibRaster');
+  r.innerHTML=BEREICHE.filter(function(b){return b.id!==t.id;}).map(function(b){
+    return '<button class="bib-karte" type="button" data-oeffne="'+b.id+'" style="--bf:'+b.f+'"><b>'+b.name+'</b><span>'+b.unter+'</span>'
+      +(schonGespielt(b.id)?'<em>schon gespielt</em>':'')+'</button>';
+  }).join('');
+}
+function zeigeDeck(id){
+  if (id) for (var i=0;i<BEREICHE.length;i++) if (BEREICHE[i].id===id) bereich=id;
+  document.getElementById('startAnsicht').hidden=true;
+  document.getElementById('deckAnsicht').hidden=false;
+  tabsBauen(); zumachen(); zeichnen(); window.scrollTo({top:0,behavior:'instant'});
+}
+function zeigeStart(){
+  zumachen();
+  document.getElementById('deckAnsicht').hidden=true;
+  document.getElementById('startAnsicht').hidden=false;
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('startAnsicht').addEventListener('click',function(e){
+  var b=e.target.closest('[data-oeffne]'); if(b) zeigeDeck(b.getAttribute('data-oeffne'));
+});
+document.getElementById('bibAuf').addEventListener('click',function(){
+  var r=document.getElementById('bibRaster'); r.hidden=!r.hidden;
+  this.textContent=r.hidden?'Andere Themen aus der Bibliothek':'Bibliothek zuklappen';
+});
+document.getElementById('zurStart').addEventListener('click',zeigeStart);
+window.addEventListener('message',function(ev){ var d=ev.data; if(d&&d.type==='dow-karte-show'){ document.getElementById('startAnsicht').hidden=true; document.getElementById('deckAnsicht').hidden=false; } });
+
 tabsBauen();
 zeichnen();
+startBauen();
+(function(){ try{ var wb=new URLSearchParams(location.search).get('bereich'); for (var i=0;i<BEREICHE.length;i++) if (BEREICHE[i].id===wb) { zeigeDeck(wb); return; } }catch(e){} })();
 </script>
 <div class="sk-pop" id="skPop" hidden><div class="sk-pop-k"><button class="sk-pop-x" aria-label="schließen">✕</button><div class="sk-pop-w" id="skPopW"></div><div class="sk-pop-e" id="skPopE"></div><div class="sk-pop-en">🇬🇧 <span id="skPopEn"></span></div><div class="sk-pop-b">„<span id="skPopB"></span>“</div></div></div>
 </body></html>
