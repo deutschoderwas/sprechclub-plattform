@@ -61,6 +61,23 @@ export const FREEBIES = {
   },
 };
 
+/* Julia, 06.12.2026: Die Freebie-Bibliothek (/freebie-bibliothek) –
+   einmal eintragen, alle Spickzettel frei. Steht bewusst NICHT in
+   FREEBIES, damit sie auf /freebies nicht als einzelnes Heft auftaucht.
+   Die Mail schickt den Link zur Bibliothek, ?frei=1 schaltet sie dort
+   auch auf einem anderen Geraet frei. Listen: 10 Newsletter + 14
+   Interessenten (Auftrag Julius 04.12.). */
+export const BIBLIOTHEK = {
+  augen:  'Freebie-Bibliothek',
+  titel:  'Deine Freebie-Bibliothek',
+  zeile2: 'ist freigeschaltet',
+  stark:  '',
+  zitat:  '', unter: '', punkte: [], bild: '',
+  datei:  '/freebie-bibliothek?frei=1',
+  knopf:  'Gratis freischalten',
+  listen: [10, 14],
+};
+
 /* Wird ein Schlüssel benutzt, den es hier nicht gibt, zeigt die Seite
    das hier. Besser eine freundliche Seite als eine leere. */
 export const UNBEKANNT = {

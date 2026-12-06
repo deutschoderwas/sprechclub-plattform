@@ -22,7 +22,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { LISTE_WEBSEITE } from './_brevo.js';
-import { FREEBIES, UNBEKANNT, freebieVon } from './_freebies.js';
+import { FREEBIES, UNBEKANNT, BIBLIOTHEK, freebieVon } from './_freebies.js';
 
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -63,6 +63,25 @@ function mailHtml(vorname, f, link) {
 </div></body></html>`;
 }
 
+function bibMailHtml(vorname, link) {
+  return `<!doctype html><html><body style="margin:0;background:#FAF6EC;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#14181B">
+<div style="max-width:560px;margin:0 auto;padding:28px 22px">
+  <p style="font-size:17px;line-height:1.6;margin:0 0 14px">Hallo ${esc(vorname)},</p>
+  <p style="font-size:17px;line-height:1.6;margin:0 0 18px">deine <b>Freebie-Bibliothek</b> ist freigeschaltet. Alle Spickzettel kannst du dir jetzt herunterladen – auch später und auf jedem Gerät, mit diesem Knopf:</p>
+  <p style="margin:0 0 26px">
+    <a href="${esc(link)}" style="display:inline-block;background:#FFCE00;color:#14181B;font-weight:800;border:1.5px solid #14181B;
+       font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px">Zur Freebie-Bibliothek</a>
+  </p>
+  <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Unser Tipp: druck dir einen Spickzettel aus und sprich jeden Satz einmal laut – erst dann bleibt er im Kopf.</p>
+  <p style="font-size:16px;line-height:1.6;margin:0 0 6px">Neue Spickzettel kommen regelmäßig dazu – du bekommst Bescheid.</p>
+  <p style="font-size:16px;line-height:1.6;margin:0">Julia &amp; Team</p>
+  <p style="font-size:12px;line-height:1.6;color:#6B7280;margin:26px 0 0">
+    deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen ·
+    <a href="https://deutschoderwas-club.de/datenschutz.html" style="color:#0E6D85">Datenschutz</a>
+  </p>
+</div></body></html>`;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -71,7 +90,8 @@ export default async function handler(req, res) {
 
   const schluessel = String((req.query && req.query.f) || (req.body && req.body.f) || '')
     .trim().toLowerCase().slice(0, 60);
-  const f = freebieVon(schluessel);
+  const istBib = schluessel === 'bibliothek';
+  const f = istBib ? BIBLIOTHEK : freebieVon(schluessel);
 
   /* ---------- Die Seite holt ihre Texte ---------- */
   if (req.method === 'GET') {
@@ -107,7 +127,10 @@ export default async function handler(req, res) {
   const email = String((req.body && req.body.email) || '').trim().toLowerCase().slice(0, 160);
   if (!MAIL.test(email)) return res.status(400).json({ ok: false, error: 'bad_email' });
 
-  const vorname = email.split('@')[0].replace(/[._-]+/g, ' ').trim().slice(0, 60) || 'du';
+  /* Die Bibliothek fragt den Vornamen ab – den nehmen wir dann auch. */
+  const name = String((req.body && req.body.name) || '').trim().slice(0, 120);
+  const vorname = (name.split(/\s+/)[0] || '').slice(0, 60)
+    || email.split('@')[0].replace(/[._-]+/g, ' ').trim().slice(0, 60) || 'du';
   const link = seite(req) + f.datei;
   const quelle = 'freebie';
 
@@ -122,7 +145,8 @@ export default async function handler(req, res) {
       if (da && da.length) gespeichert = true;
       else {
         const { error } = await sb.from('leads').insert({
-          name: '', email, quelle, mehr: 'Freebie: ' + schluessel,
+          name: name || '', email, quelle,
+          mehr: istBib ? 'Freebie-Bibliothek freigeschaltet' : 'Freebie: ' + schluessel,
         });
         gespeichert = !error;
       }
@@ -136,6 +160,7 @@ export default async function handler(req, res) {
      Liste - vorhanden, aber von keiner Kampagne erreichbar. Darum faellt
      es jetzt auf die Webseiten-Liste zurueck statt auf gar keine. */
   const listenId = Number(f.liste || process.env.BREVO_FREEBIE_LIST_ID || 0) || LISTE_WEBSEITE;
+  const listen = Array.isArray(f.listen) && f.listen.length ? f.listen : (listenId ? [listenId] : []);
   if (process.env.BREVO_API_KEY) {
     try {
       const r = await fetch('https://api.brevo.com/v3/contacts', {
@@ -144,8 +169,8 @@ export default async function handler(req, res) {
         body: JSON.stringify(Object.assign({
           email,
           updateEnabled: true,
-          attributes: { VORNAME: vorname, QUELLE: quelle, FREEBIE: schluessel },
-        }, listenId ? { listIds: [listenId] } : {})),
+          attributes: Object.assign({ VORNAME: vorname, QUELLE: quelle, FREEBIE: schluessel }, name ? { NAME: name } : {}),
+        }, listen.length ? { listIds: listen } : {})),
       });
       inBrevo = r.ok;
       /* Festhalten, dass Brevo die Adresse hat. Bleibt brevo_at leer,
@@ -171,8 +196,8 @@ export default async function handler(req, res) {
           sender: { name: 'Julia · deutschoderwas', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
           replyTo: { email: process.env.ADMIN_EMAIL || 'deutschoderwas@gmail.com', name: 'Julia' },
           to: [{ email, name: vorname }],
-          subject: 'Dein Geschenk: ' + f.titel + ' ' + (f.zeile2 || ''),
-          htmlContent: mailHtml(vorname, f, link),
+          subject: istBib ? 'Deine Freebie-Bibliothek ist freigeschaltet' : 'Dein Geschenk: ' + f.titel + ' ' + (f.zeile2 || ''),
+          htmlContent: istBib ? bibMailHtml(vorname, link) : mailHtml(vorname, f, link),
         }),
       });
       gemailt = r.ok;
