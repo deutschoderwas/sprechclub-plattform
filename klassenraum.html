@@ -1364,7 +1364,7 @@
     catch(e){ console.warn('Raumwechsel', e); }
     window._switching = false; clearTimeout(window._switchWatchdog);
     if(istLehrer && typeof boBroadcastPos==='function') boBroadcastPos(group||0);   // Kollegen sehen, wo ich bin
-    setTimeout(()=>{ renderGrid(); if(typeof manageSubscriptions==='function') manageSubscriptions(); if(typeof applySavedBg==='function') applySavedBg(); if(typeof updateGroupNotes==='function') updateGroupNotes(); try{ var ifrG=document.getElementById('lektion'); if(ifrG && ifrG.contentWindow) ifrG.contentWindow.postMessage({type:'dow-gruppe-neu', grp:(window._currentGroup||0)},'*'); }catch(e){} }, 250);
+    setTimeout(()=>{ renderGrid(); if(typeof manageSubscriptions==='function') manageSubscriptions(); if(typeof applySavedBg==='function') applySavedBg(); if(typeof updateGroupNotes==='function') updateGroupNotes(); try{ var ifrG=document.getElementById('lektion'); if(ifrG && ifrG.contentWindow) ifrG.contentWindow.postMessage({type:'dow-gruppe-neu', grp:(window._currentGroup||0), lehrer:!!istLehrer},'*'); }catch(e){} }, 250);
   }
   // Schüler meldet sich beim Lehrer ("hello"); der Lehrer teilt ihn dann automatisch
   // der kleinsten, niveau-passenden Gruppe zu (boAutoAssignLate). user-ID-basiert –
@@ -2591,6 +2591,9 @@
         window._meId = user.id;
         const { data:prof } = await sb.from('profiles').select('is_teacher,is_admin,name').eq('id',user.id).maybeSingle();
         istLehrer = !!(prof && (prof.is_teacher||prof.is_admin));
+        /* 06.12.2026: Die Spieleshow fragt, ob hier ein Lehrer sitzt (Lehrer sieht die Gruppe live, Schüler spielen jeder für sich) */
+        if(!window._rolleRelay){ window._rolleRelay=true; window.addEventListener('message', function(ev){ var d=ev.data; if(!d || d.type!=='dow-rolle-frage' || !ev.source) return; try{ ev.source.postMessage({ type:'dow-rolle', lehrer:!!istLehrer }, '*'); }catch(e){} }); }
+        try{ var ifrR=document.getElementById('lektion'); if(ifrR && ifrR.contentWindow) ifrR.contentWindow.postMessage({ type:'dow-rolle', lehrer:!!istLehrer }, '*'); }catch(e){}
         window._meIsAdmin = !!(prof && prof.is_admin);
         window._meName = (prof && prof.name && String(prof.name).trim()) || 'Schüler:in';
       }

@@ -890,7 +890,7 @@ spiel('Ich sehe was …','… was du nicht siehst! Beschreib, wo dein Ding im Bi
  ['Eine Person zieht eine Karte – nur sie sieht das Wort.','Sie sagt nur, wo es ist: „Es liegt auf …“, „Es hängt an …“','Wer es errät, bekommt 1 Punkt und zieht als Nächstes.'],
  ()=>D.sehenTipp?D.sehenTipp[NIV()]:'',
  ()=>`<div class="sehgrid"><div><div class="szbild" onclick="bildGross('${D.szene}')" title="Antippen = ganz groß"><img src="${D.szene}" alt=""><span class="lupe-tipp">🔍 Antippen = ganz groß</span></div>${PUNKTLEISTE('Wer hat es erraten?')}</div>
-  <div class="mitte zuerst">${karteHtml('sk','tur','Geheimes Ding')}<div class="reihe" style="justify-content:center"><button class="btn kzur" onclick="karteZurueck('sehen')">‹ Zurück</button><button class="btn gold gross" onclick="sehenZieh()">Karte ziehen</button><button class="btn" onclick="allenZeigen('sehen')">👀 Auflösen</button></div></div></div>`,null,'sehen');
+  <div class="mitte zuerst">${karteHtml('sk','tur','Geheimes Ding')}<div class="reihe" style="justify-content:center"><button class="btn kzur" onclick="karteZurueck('sehen')">‹ Zurück</button><button class="btn gold gross" onclick="sehenZieh()">Karte ziehen</button></div></div></div>`,null,'sehen');
 /* ---- 3 Tabu ---- */
 spiel('Tabu','Erklär das Wort – aber sag nie die roten Wörter!',
  ['Wer dran ist, tippt auf seinen Namen und dann auf „Los!“.','60 Sekunden erklären – ohne das Wort, ohne Teile davon, ohne die roten Wörter.','„Erraten!“ = 1 Punkt für dich und für die Person, die es geraten hat. Dann sofort die nächste Karte.'],
@@ -915,7 +915,7 @@ spiel(D.lotseName||'Kaufhaus-Lotse',D.lotseEin||'Frag nach dem Weg – die ander
 spiel('Was bin ich?','Nur Ja/Nein-Fragen – wer errät den geheimen Gegenstand?',
  ['Eine Person zieht geheim einen Gegenstand.','Die anderen stellen höchstens 20 Ja/Nein-Fragen.','Erraten mit Artikel („der Regenschirm“) = 2 Punkte, ohne Artikel = 1 Punkt.'],
  D.rateHilfe.map(h=>esc(h)).join(' · ')+'<br><b>Verb auf Position 1:</b> Ist es aus Holz? Kann man es essen?',
- ()=>`<div class="zwei"><div class="mitte zuerst">${karteHtml('rk','blau','Geheimer Gegenstand')}<div class="reihe" style="justify-content:center"><button class="btn kzur" onclick="karteZurueck('rate')">‹ Zurück</button><button class="btn gold gross" onclick="rateZieh()">Karte ziehen</button><button class="btn" onclick="allenZeigen('rate')">👀 Auflösen</button></div></div>
+ ()=>`<div class="zwei"><div class="mitte zuerst">${karteHtml('rk','blau','Geheimer Gegenstand')}<div class="reihe" style="justify-content:center"><button class="btn kzur" onclick="karteZurueck('rate')">‹ Zurück</button><button class="btn gold gross" onclick="rateZieh()">Karte ziehen</button></div></div>
   <div><div class="mitte" style="background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:16px"><b style="font-family:var(--fh);font-size:20px">Fragen-Zähler</b>
    <div class="buchstabe" id="frZ" style="width:120px;height:120px;font-size:64px;background:var(--blau)">0</div>
    <div class="reihe" style="justify-content:center"><button class="btn gross" onclick="frage(1)">+1 Frage</button><button class="btn klein" onclick="frage(0)">Neu</button></div></div>${PUNKTLEISTE()}</div></div>`,
@@ -1005,12 +1005,12 @@ function quizWahl(j){ const n=D.quiz.length, q=D.quiz[(((ST.q||0)%n)+n)%n]; cons
 function quizGeh(d){ ST.q=(ST.q||0)+d; merk(); sende({t:'quiz',q:ST.q}); quizZeig(); }
 function nivWahl(k,still2){ ST.niv=k; merk(); if(!still2){ sende({t:'niv',n:k}); toast((D.niveaus||{})[k]||k); ton(660,120); } zeige(ST.i,true); }
 /* ======================= EMPFANG (Gruppe) ======================= */
-window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-gruppe-neu'){ gruppeNeu(); return; } if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
+window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-rolle'){ LEHRER=!!m.lehrer; return; } if(m&&m.type==='dow-gruppe-neu'){ if('lehrer' in m) LEHRER=!!m.lehrer; gruppeNeu(); return; } if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&!['pkt','auf','frage'].includes(m.d.t)) return; if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='auf'&&m.d.deck!=='tabu') return; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
   still(()=>{ try{
     if(d.t==='folie') zeige(d.i);
     else if(d.t==='zoom'){ ST.z=d.z; ST.zOffen=false; merk(); zoomZeig(); }
     else if(d.t==='zoomAuf'){ ST.z=d.z; ST.zOffen=true; merk(); zoomZeig(); }
-    else if(d.t==='geheim') geheimFremd(d.deck,d.k,d.niv);
+    else if(d.t==='geheim'){ if(LEHRER){ const w=wortVon(d.deck,d.k,d.niv); if(w&&$(KARTE_ID[d.deck])) karteAuf(KARTE_ID[d.deck],`<div class="aufgedeckt-h">Live aus der Gruppe</div>`+karteInhalt(d.deck,w),null); } else geheimFremd(d.deck,d.k,d.niv); }
     else if(d.t==='niv') nivWahl(d.n,true);
     else if(d.t==='tDran') tabuDran(d.i,true);
     else if(d.t==='tZahl'){ ST.tZahl=d.n; merk(); tabuRender(); }
@@ -1074,14 +1074,15 @@ function aufdeckenZeig(deck,k,niv,zusatz){ const w=wortVon(deck,k,niv), id=KARTE
 function allenZeigen(deck,zusatz){ const h=(ST.hist||{})[DK(deck)]||[]; if(!h.length){ toast('Erst eine Karte ziehen.'); return; } const k=h[h.length-1];
   sende({t:'auf',deck:deck,k:k,niv:NIV(),z:zusatz||''}); aufdeckenZeig(deck,k,NIV(),zusatz); }
 /* Neue Gruppe im Klassenraum: eigenen Stand verwerfen und den Stand der Gruppe holen */
-function gruppeNeu(){ const niv=ST.niv; Object.keys(TIMER).forEach(k=>clearInterval(TIMER[k])); TAKTIV=false;
+function gruppeNeu(){ if(!LEHRER) return; const niv=ST.niv; Object.keys(TIMER).forEach(k=>clearInterval(TIMER[k])); TAKTIV=false;
   ST={i:0,niv:niv,spieler:[{n:'Person 1',p:0},{n:'Person 2',p:0},{n:'Person 3',p:0}],decks:{}}; merk(); tafelRender(); zeige(0,true);
   FRAGT=true; setTimeout(()=>{ STILL=false; sende({t:'frage'}); },1200); setTimeout(()=>{ FRAGT=false; },6000); }
 function sehenZieh(){ const l=L('sehen'); karteZeigen('sehen',zieheIdx(DK('sehen'),l.length)); }
 function tabuWeiter(){ const l=L('tabu'); karteZeigen('tabu',zieheIdx(DK('tabu'),l.length)); }
 function rateZieh(){ const l=L('rate'); karteZeigen('rate',zieheIdx(DK('rate'),l.length)); }
 function lotseZieh(){ const l=L('lotse'); karteZeigen('lotse',zieheIdx(DK('lotse'),l.length)); }
-setTimeout(()=>{ FRAGT=true; sende({t:'frage'}); setTimeout(()=>{ FRAGT=false; },4000); },2500);
+let LEHRER=false; if(IFR){ try{ window.parent.postMessage({type:'dow-rolle-frage'},'*'); }catch(e){} }
+setTimeout(()=>{ if(!LEHRER) return; FRAGT=true; sende({t:'frage'}); setTimeout(()=>{ FRAGT=false; },4000); },2500);
 </script>
 </body>
 </html>
