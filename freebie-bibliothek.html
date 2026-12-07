@@ -60,6 +60,13 @@ h3.sec{font-family:'Space Grotesk';font-weight:700;font-size:30px;margin:0 0 18p
 .cta a{margin-left:auto;background:var(--gold-hell);color:var(--ink);font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink)}
 footer{margin-top:30px;font-size:13px;color:var(--soft);border-top:1px solid var(--hair);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--tuerkis-dunkel)}
+.zu{position:relative;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:22px;padding:26px;text-align:center}
+.zu-blaetter{display:flex;justify-content:center;gap:16px;margin:0 0 18px}
+.zu-blaetter img{width:150px;aspect-ratio:210/297;object-fit:cover;object-position:top;border:1px solid var(--hair);border-radius:8px;filter:blur(7px);opacity:.85}
+.zu-blaetter img:nth-child(1){transform:rotate(-4deg)}.zu-blaetter img:nth-child(3){transform:rotate(4deg)}
+.zu h4{font-family:'Space Grotesk';font-size:22px;margin:0 0 6px}
+.zu p{margin:0 auto 16px;max-width:520px;color:#39424B}
+@media(max-width:560px){.zu-blaetter img{width:92px}}
 </style>
 </head>
 <body>
@@ -94,8 +101,8 @@ footer a{color:var(--tuerkis-dunkel)}
     <small class="pre">Kostenlos &amp; jederzeit abbestellbar. Mit dem Eintragen meldest du dich für den deutschoderwas-Newsletter an. Infos in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</small>
   </div>
 
-  <p class="sec-k">Die Bibliothek · The library</p>
-  <h3 class="sec">Das wartet auf dich</h3>
+  <p class="sec-k" id="bibK">Die Bibliothek · The library</p>
+  <h3 class="sec" id="bibH">Das wartet auf dich</h3>
   <div class="grid" id="grid"></div>
 
   <p class="sign">Viel Spaß beim Lernen – du schaffst das!<br><span>– deine Julia</span></p>
@@ -131,6 +138,17 @@ function frei(){ try{return localStorage.getItem(KEY)==="1"}catch(e){return fals
 function render(){
   var offen=frei(), g=document.getElementById("grid"); g.innerHTML="";
   if(offen) document.getElementById("eintragen").classList.add("unlocked");
+  /* Julia 07.12.: Bibliothek erst NACH dem Eintragen sichtbar – vorher nur ein verschwommener Blick */
+  if(!offen){
+    var z=FREEBIES.filter(function(f){return f.datei}).slice(0,3);
+    g.style.display="block";
+    g.innerHTML='<div class="zu"><div class="zu-blaetter">'+z.map(function(f){return '<img src="/freebies/'+f.datei+'-1.jpg" alt="" aria-hidden="true">'}).join("")+'</div>'
+      +'<h4>'+FREEBIES.length+' Spickzettel warten auf dich</h4>'
+      +'<p>Die Bibliothek öffnet sich, sobald du dich oben mit deiner E-Mail einträgst. Danach siehst du alle Freebies und kannst jedes herunterladen – auch die neuen.<span class="en">Sign up above to open the whole library.</span></p>'
+      +'<a class="dl go" href="#eintragen">Jetzt eintragen</a></div>';
+    return;
+  }
+  g.style.display="";
   FREEBIES.forEach(function(f){
     var c=document.createElement("div"); c.className="card"+(f.datei?"":" soon");
     var thumb=f.datei?'<img class="thumb" loading="lazy" src="/freebies/'+f.datei+'-1.jpg" alt="Vorschau: '+f.titel+'">':'<div class="thumb">bald da</div>';
