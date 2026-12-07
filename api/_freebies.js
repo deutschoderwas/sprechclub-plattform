@@ -59,6 +59,26 @@ export const FREEBIES = {
     knopf:  'Schick mir die 20 Sätze',
     liste:  0,
   },
+  /* Julia, 07.12.2026: Spickzettel zum YouTube-Video „Dezember-Stress“.
+     Link fuer Videobeschreibung/Insta: deutschoderwas-club.de/f/dezember
+     Listen wie bei der Bibliothek: 30 Freebie Abonnenten + 10 Newsletter. */
+  'dezember': {
+    augen:  'Spickzettel zum YouTube-Video',
+    titel:  'Dezember-Stress',
+    zeile2: 'Alle Wörter aus dem Video',
+    stark:  'zum Mitlernen.',
+    zitat:  '„Das machen wir noch vor Weihnachten!“',
+    unter:  'Du hast es im Video gehört? Hier hast du alles zum Nachlesen.',
+    punkte: [
+      '43 Wörter und 15 Sätze, die du im Dezember überall hörst',
+      'In der Reihenfolge vom Video – mit Zeitstempel zum Hinspringen',
+      'Mit englischer Übersetzung und Platz für deine eigenen Notizen',
+    ],
+    bild:   '/freebies/vorschau/dezember-stress.jpg',
+    datei:  '/freebies/deutschoderwas_dezember-stress.pdf',
+    knopf:  'Schick mir den Spickzettel',
+    listen: [30, 10],
+  },
 };
 
 /* Julia, 06.12.2026: Die Freebie-Bibliothek (/freebie-bibliothek) –
