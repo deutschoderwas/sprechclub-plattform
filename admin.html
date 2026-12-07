@@ -2976,6 +2976,46 @@ async function amandaStandHolen(id){
   } catch (e) { el.textContent = 'Verbrauch nicht abrufbar.'; }
 }
 
+/* Livia/Julia, 07.12.2026: „Wer nicht bezahlt hat, bekommt keinen Zugang
+   und im Admin steht sichtbar, dass die Zahlung fehlt.“ Der Hinweis wird
+   NUR aus den Daten berechnet (Stripe-Status bzw. Ende der Zahlung von
+   Hand) – sobald der nächtliche Abgleich „bezahlt“ sieht oder jemand
+   die Zahlung von Hand verlängert, verschwindet er von selbst.
+   Nicht markiert: Team, Archiv, geschenkte Übergangszeit, Erstattete. */
+function zahlungFehlt(p){
+  if (!p || p.is_admin || p.is_teacher) return null;
+  var st = p.status || '';
+  if (st==='beendet' || st==='archiv' || st==='geloescht') return null;
+  var s = p.abo_stripe_status || '';
+  /* Steht noch „past_due“, aber pass_until wurde danach von einer bezahlten
+     Rechnung (invoice.paid) verlängert → bezahlt, der Stripe-Status ist nur
+     noch nicht nachgezogen (Abgleich lief 01.–07.12. nicht). Kein Hinweis. */
+  if (['past_due','unpaid','incomplete','incomplete_expired'].indexOf(s) >= 0 && !passLaeuft(p)){
+    var seit = null;
+    if (p.abo_ende){
+      var d = new Date(p.abo_ende); var plan = String(p.abo_plan||'');
+      var monate = /year|jahr/i.test(plan) ? 12 : (/6m/.test(plan) ? 6 : 1);
+      d.setMonth(d.getMonth() - monate); seit = d;
+    }
+    return { seit: seit || p.abo_geprueft_am || null, warum: 'Stripe: Abbuchung nicht durchgegangen' };
+  }
+  var h = p.bezahlt_hinweis || '';
+  if (s==='von_hand' && p.abo_ende && new Date(p.abo_ende) < new Date() && !passLaeuft(p)
+      && !/Uebergang|Übergang|erstattet/i.test(h)){
+    return { seit: p.abo_ende, warum: 'Zahlung von Hand abgelaufen' };
+  }
+  return null;
+}
+function zahlungFehltBadge(p){
+  var z = zahlungFehlt(p); if (!z) return '';
+  return ' <span class="pill" title="'+esc(z.warum)+'" style="background:#FEE2E2;color:#B30000;border:1px solid #F5A3A3;font-weight:800">💳 Zahlung fehlt'+(z.seit?' seit '+dt(z.seit):'')+'</span>';
+}
+function zahlungFehltBox(p){
+  var z = zahlungFehlt(p); if (!z) return '';
+  return '<div style="background:#FEE2E2;border:1.5px solid #B30000;border-radius:12px;padding:11px 14px;margin:0 0 12px;color:#7A0000;font-size:14px">'
+    + '<b>💳 Zahlung fehlt'+(z.seit?' seit '+dt(z.seit):'')+'</b> · '+esc(z.warum)+' · <b>kein Zugang bis zur Zahlung</b>'
+    + '<div class="muted" style="font-size:12px;margin-top:3px">Verschwindet von selbst, sobald bezahlt ist (Abgleich jeden Morgen) oder die Zahlung von Hand verlängert wird.</div></div>';
+}
 function aboBlock(p){
   var istAbo = ['community','premium','premium_plus','premiumplus'].indexOf(p.tier)>=0;
   var hatDaten = !!(p.abo_stripe_status || p.abo_ende || p.abo_start);
@@ -3295,7 +3335,7 @@ function renderSchuelerTable(){
     }
     const nivo = p.level || p.target_level || '';
     return head + `<tr onclick="openStudentCard('${p.id}')" style="cursor:pointer" onmouseover="this.style.outline='2px solid #7ED8EA'" onmouseout="this.style.outline='none'">
-      <td><b>${esc(p.name||'–')}</b>${staff?' <span class="pill">Team</span>':''}${tierBadge(p)}</td>
+      <td><b>${esc(p.name||'–')}</b>${staff?' <span class="pill">Team</span>':''}${tierBadge(p)}${zahlungFehltBadge(p)}</td>
       <td class="muted">${esc(p.email)}</td>
       <td>${nivo?`<span class="pill" style="background:#Eef;color:#2563EB;font-weight:700">${esc(nivo)}</span>`:'<span class="muted">–</span>'}</td>
       <td>${statusLabel(st)}${(gruppeVon(p)==='geht'&&p.abo_ende)?` <span class="pill" style="background:#FFF1C2;color:#7A5200;font-weight:800">bis ${dt(p.abo_ende)}</span>`:''}${p.alt_schueler?' <span class="pill" style="background:#EFEAE1;color:#5b5b5b;font-weight:800">Alte Schüler</span>':''}${((st==='pause'||st==='urlaub')&&p.inactive_until)?` <span class="muted" style="font-size:11px">bis ${p.inactive_until.split('-').reverse().join('.')}</span>`:''}</td>
@@ -3333,6 +3373,7 @@ async function openStudentCard(id){
         <div class="field" style="margin:0"><label>Status</label><select id="cStatus" onchange="document.getElementById('cInactiveWrap').style.display=(this.value==='pause'||this.value==='urlaub')?'block':'none'">${STATUS_OPT.map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select></div>
         <div class="field" id="cInactiveWrap" style="margin:0;display:${(st==='pause'||st==='urlaub')?'block':'none'}"><label>Pause/Urlaub bis</label><input id="cInactive" type="date" value="${esc(p.inactive_until||'')}"></div>
       </div>
+      ${zahlungFehltBox(p)}
       ${aboBlock(p)}
       ${amandaBlock(p)}
       <datalist id="levellist"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></datalist>
@@ -3603,7 +3644,7 @@ async function openFortschritt(id, ev){
   }
 
   html += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">'
-    + gruppenBadge(p)
+    + gruppenBadge(p) + zahlungFehltBadge(p)
     + (lz.n ? '<span class="pill" style="background:#Eef;color:#2563EB;font-weight:700">Lernziel ' + esc(String(lz.n)) + '</span>' : '')
     + (p.level ? '<span class="pill" style="background:#E0F2FE;color:#0369A1;font-weight:700">Niveau ' + esc(p.level) + '</span>' : '')
     + (lz.b ? '<span class="pill" style="background:#F3E8FF;color:#7E22CE;font-weight:700">Schwerpunkt ' + esc(String(lz.b)) + '</span>' : '')

@@ -1244,7 +1244,6 @@ export default async function handler(req, res) {
       }
     }
   } else if (trocken) {
-    bericht.abschied_gesendet = abschiedListe.map(
     bericht.zahlung_offen_gesendet = zahlungListe.map(z => ({ name: z.name || z.email, email: z.email, hinweis: 'Probelauf — nichts verschickt' }));
     bericht.abschied_gesendet = abschiedListe.map(a => ({ name: a.name || a.email, email: a.email, tier: a.tier || '—', hinweis: 'Probelauf — nichts verschickt' }));
   }
