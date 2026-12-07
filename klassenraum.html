@@ -1871,7 +1871,14 @@
     const title=document.getElementById('gnotes-title'); if(title) title.textContent='📝 Gruppen-Notiz · Gruppe '+g;
     if(window._gnGroup===g && window._gnCh) return;
     gnotesUnsub(); window._gnGroup=g; window._gnLast='';
+    /* 07.12.2026 (Julia/Diana): Beim Gruppenwechsel stand der Cursor noch in der Notiz der
+       alten Gruppe. Dann wurde die neue Notiz nicht geladen (Fokus-Schutz), das Feld blieb
+       leer – und das erste Tippen hat die Notiz der neuen Gruppe überschrieben.
+       Jetzt: Fokus raus, Schreiben gesperrt, bis die Notiz DIESER Gruppe geladen ist. */
+    window._gnReady=false;
+    if(document.activeElement===el) el.blur();
     el.innerHTML='';   /* 06.12.2026: alte Notiz der vorigen Gruppe sofort weg, nicht erst nach dem Laden */
+    el.setAttribute('contenteditable','false');
     // Gruppen-Zugehörigkeit merken (für die individuelle Nachbereitung nach der Stunde)
     /* Diese Zeile wird JETZT abgewartet, nicht mehr nebenbei abgeschickt.
        Seit dem 14.10.2026 entscheidet genau dieser Eintrag, wer die Tafel
@@ -1880,7 +1887,17 @@
        Tafel zwei Zeilen weiter manchmal zuerst — und der Raum blieb leer. */
     try{ const { data:{ user } }=await sb.auth.getUser(); if(user){ const { error:zErr } = await sb.from('class_group_members').upsert({ class_id:STUNDE, user_id:user.id, grp:g, name:(window._meName||null), updated_at:new Date().toISOString() },{ onConflict:'class_id,user_id' }); if(zErr) console.warn('Gruppen-Zuordnung', zErr); } }catch(e){}
     // aktuellen Stand aus der DB laden (für Nachzügler / Reload)
-    try{ const { data } = await sb.from('group_notes').select('notes').eq('class_id',STUNDE).eq('grp',g).maybeSingle(); const v=(data&&data.notes)||''; window._gnLast=v; if(document.activeElement!==el) el.innerHTML=v; }catch(e){}
+    for(let versuch=0; versuch<3 && window._gnGroup===g && !window._gnReady; versuch++){
+      try{
+        const { data, error } = await sb.from('group_notes').select('notes').eq('class_id',STUNDE).eq('grp',g).maybeSingle();
+        if(error) throw error;
+        if(window._gnGroup!==g) return;               // inzwischen schon weitergewechselt
+        const v=(data&&data.notes)||''; window._gnLast=v; el.innerHTML=v;   // immer die Notiz DIESER Gruppe zeigen
+        window._gnReady=true;
+      }catch(e){ console.warn('Gruppen-Notiz laden', e); await new Promise(r=>setTimeout(r,800)); }
+    }
+    if(window._gnGroup!==g) return;               // während des Ladens weitergewechselt
+    window._gnReady=true; el.setAttribute('contenteditable','true');
     // Live-Sync per Broadcast (wie Breakout/Handmeldung/Stift – unabhängig von RLS, kommt sofort bei ALLEN an)
     window._gnCh = sb.channel('gnotes-'+STUNDE+'-'+g, { config:{ broadcast:{ self:false } } })
       .on('broadcast', { event:'gn' }, ({ payload })=>{
@@ -1902,7 +1919,7 @@
     catch(e){ console.warn('Gruppen-Tafeln leeren', e); }
   }
   (function(){ const el=document.getElementById('gnotes'); if(!el) return; let tb, td;
-    el.addEventListener('input', ()=>{ const g=window._gnGroup; if(!g||g<=0||!sb) return;
+    el.addEventListener('input', ()=>{ const g=window._gnGroup; if(!g||g<=0||!sb||!window._gnReady) return;
       const notes=el.innerHTML; window._gnLast=notes;
       // sofort live an die Gruppe senden (leicht gedrosselt)
       clearTimeout(tb); tb=setTimeout(()=>{ try{ if(window._gnCh) window._gnCh.send({ type:'broadcast', event:'gn', payload:{ grp:g, notes } }); }catch(e){} }, 150);
