@@ -259,7 +259,11 @@ footer{color:#5F6B76}
 .lf-hand{font-family:'Caveat Brush',cursive;font-size:1.45rem;color:#FFCE00;margin-top:.8rem}
 .bib{max-width:820px;margin:1.6rem auto 0;text-align:center}
 .bib-raster[hidden]{display:none !important}
-.bib-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.1rem;text-align:left}
+.bib-raster{margin-top:1.2rem;text-align:left}
+.bib-gruppe{margin-top:1.4rem}
+.bib-gruppe h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0E6D85;margin:0 0 .7rem;padding-bottom:.35rem;border-bottom:1.5px solid #14181B}
+.bib-reihe{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.bib-karte em.tdw-em{background:#FFCE00;border:1.5px solid #14181B}
 .bib-karte{background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;padding:1rem 1.1rem;cursor:pointer;border-top:8px solid var(--bf,#1B9BC0);font:inherit;color:#14181B;text-align:left}
 .bib-karte:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #14181B}
 .bib-karte b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:1.1rem;margin-bottom:.2rem}
@@ -292,7 +296,7 @@ footer{color:#5F6B76}
       <p class="lf-hand">Wichtig: reden ist wichtiger als perfekt sein!</p>
     </div>
     <div class="bib">
-      <button class="knopf" id="bibAuf" type="button">Andere Themen aus der Bibliothek</button>
+      <button class="knopf" id="bibAuf" type="button">Themenbibliothek öffnen</button>
       <div class="bib-raster" id="bibRaster" hidden></div>
     </div>
   </div>
@@ -402,9 +406,23 @@ const BEREICHE = [
 const AKTIVE_BEREICHE = ['advent','geschenke','erkaeltung'];
 /* Neue Themen aus sprechkarten-themen.js (Bibliothek) */
 if (window.SK_NEU) SK_NEU.themen.forEach(function(t){ BEREICHE.push(t); AKTIVE_BEREICHE.push(t.id); });
-/* DESIGN.md: nur Markenfarben – die aktiven Bereiche reihum Tuerkis, Rot, Gold */
+/* Julia 07.12.2026: „Mach alle in die Bibliothek rein“ + „eine richtige Themenbibliothek, strukturiert“.
+   Alle Themen bleiben drin, geordnet nach Gruppen. Reihenfolge der Gruppen = SK_GRUPPEN. */
+var SK_GRUPPEN = [
+  ['wunsch',   'Eure Wunschthemen',       ['bahn','haustiere','krimis']],
+  ['saison',   'Jetzt im Winter',         ['advent','geschenke','erkaeltung']],
+  ['ich',      'Ich und mein Leben',      ['persoenlich','familie','freizeit','erinnerungen','zukunft']],
+  ['alltag',   'Alltag in Deutschland',   ['wohnen','essen','unterwegs','gesundheit','beruf']],
+  ['meinung',  'Meinungen und Debatten',  ['meinungen','diskussion']],
+  ['rolle',    'Rollenspiele',            ['rollenspiele']]
+];
+(function(){ var reihe=[]; SK_GRUPPEN.forEach(function(g){ g[2].forEach(function(id){ if(reihe.indexOf(id)<0) reihe.push(id); }); });
+  BEREICHE.forEach(function(b){ if(reihe.indexOf(b.id)<0) reihe.push(b.id); });
+  AKTIVE_BEREICHE.length=0; reihe.forEach(function(id){ AKTIVE_BEREICHE.push(id); });
+  BEREICHE.sort(function(x,y){ return reihe.indexOf(x.id)-reihe.indexOf(y.id); }); })();
+/* DESIGN.md: nur Markenfarben – innerhalb jeder Gruppe reihum Tuerkis, Rot, Gold */
 (function(){ var P=[['#1B9BC0','#0E6D85'],['#D42A21','#8C1D15'],['#C9A200','#7A6200']];
-  AKTIVE_BEREICHE.forEach(function(id,i){ BEREICHE.forEach(function(b){ if(b.id===id){ b.f=P[i%3][0]; b.d=P[i%3][1]; } }); }); })();
+  SK_GRUPPEN.forEach(function(g){ g[2].forEach(function(id,i){ BEREICHE.forEach(function(b){ if(b.id===id){ b.f=P[i%3][0]; b.d=P[i%3][1]; b.gruppe=g[0]; } }); }); }); })();
 for (var _i = BEREICHE.length - 1; _i >= 0; _i--) if (AKTIVE_BEREICHE.indexOf(BEREICHE[_i].id) < 0) BEREICHE.splice(_i, 1);
 
 /* Emilia 26.11.2026: schwierige Wörter antippbar – Erklärung (Deutsch), Englisch, Beispielsatz */
@@ -1113,34 +1131,34 @@ schwierig: [
 
 rollenspiele: {
 einfach: [
- ['Apotheke 💊 — <b>Du:</b> Apotheker:in · <b>Partner:in:</b> Kund:in. Die Kund:in braucht etwas gegen Kopfschmerzen (Ibuprofen). Spielt das Beratungsgespräch.','Was kann ich für Sie tun? · ich empfehle · nach dem Essen','medizin','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, was kann ich für Sie tun?“<br>🅱️ „Ich habe Kopfschmerzen — haben Sie etwas dagegen?“<br>🅰️ „Ich empfehle Ibuprofen, eine Tablette nach dem Essen. Vertragen Sie das?“<br>🅱️ „Ja, danke. Was kostet das?“'],
- ['Bäckerei 🍞 — <b>Du:</b> Verkäufer:in · <b>Partner:in:</b> Kund:in. Die Kund:in kauft Brötchen und ein Brot und fragt, was frisch ist.','was darf es sein? · frisch · sonst noch etwas?','brot','<b>So könnte es laufen:</b><br>🅰️ „Guten Morgen! Was darf es sein?“<br>🅱️ „Fünf Brötchen bitte. Ist das Vollkornbrot frisch?“<br>🅰️ „Ganz frisch, von heute Morgen. Sonst noch etwas?“<br>🅱️ „Nein danke, das ist alles.“'],
- ['Restaurant 🍽️ — <b>Du:</b> Kellner:in · <b>Partner:in:</b> Gast. Der Gast bestellt Essen und Trinken und hat eine Frage zur Karte.','möchten Sie bestellen? · ich hätte gern · als Vorspeise','restaurant','<b>So könnte es laufen:</b><br>🅰️ „Möchten Sie schon bestellen?“<br>🅱️ „Ja, ich hätte gern die Suppe. Ist da Fleisch drin?“<br>🅰️ „Nein, die ist vegetarisch.“<br>🅱️ „Super, dann die Suppe und ein Wasser bitte.“'],
- ['Arztpraxis 🩺 — <b>Du:</b> Empfang · <b>Partner:in:</b> Patient:in. Die Patient:in möchte einen Termin und sagt kurz, worum es geht.','ich hätte gern einen Termin · passt Ihnen · die Versichertenkarte','arzt','<b>So könnte es laufen:</b><br>🅰️ „Praxis Dr. Berg, guten Tag!“<br>🅱️ „Guten Tag, ich hätte gern einen Termin.“<br>🅰️ „Worum geht es denn? Passt Ihnen Donnerstag um 10 Uhr?“<br>🅱️ „Ja, das passt. Vielen Dank.“'],
- ['Beim Nachbarn 👋 — <b>Du:</b> klingelst beim Nachbarn · <b>Partner:in:</b> Nachbar:in. Du bittest um etwas (z. B. eine Bohrmaschine oder Salz).','entschuldige die Störung · könntest du mir · ich bringe es zurück','nachbarn','<b>So könnte es laufen:</b><br>🅰️ „Hallo, entschuldige die Störung!“<br>🅱️ „Kein Problem, was gibt es?“<br>🅰️ „Könntest du mir kurz Salz leihen? Mir ist es ausgegangen.“<br>🅱️ „Klar, ich hole welches.“'],
- ['Im Geschäft 🛒 — <b>Du:</b> Verkäufer:in · <b>Partner:in:</b> Kund:in. Die Kund:in möchte eine Jacke in einer anderen Größe.','kann ich helfen? · eine Nummer größer · die Umkleide','einkauf','<b>So könnte es laufen:</b><br>🅰️ „Kann ich Ihnen helfen?“<br>🅱️ „Ja, haben Sie diese Jacke eine Nummer größer?“<br>🅰️ „Einen Moment, ich schaue nach. In Größe L, bitte schön.“<br>🅱️ „Danke, kann ich sie anprobieren?“'],
- ['Am Bahnhof 🚆 — <b>Du:</b> Info-Schalter · <b>Partner:in:</b> Reisende:r. Die Reisende fragt nach dem nächsten Zug und dem Gleis.','wann fährt · von Gleis · umsteigen','zug','<b>So könnte es laufen:</b><br>🅰️ „Entschuldigung, wann fährt der nächste Zug nach Köln?“<br>🅱️ „Um 14:20 Uhr von Gleis 7.“<br>🅰️ „Muss ich umsteigen?“<br>🅱️ „Nein, der fährt direkt. Gute Reise!“'],
- ['Im Café ☕ — <b>Du:</b> Barista · <b>Partner:in:</b> Gast. Der Gast bestellt einen Kaffee, fragt nach Milch und zahlt.','für hier oder zum Mitnehmen? · mit Hafermilch · das macht','kaffee','<b>So könnte es laufen:</b><br>🅰️ „Hallo! Was darf es sein?“<br>🅱️ „Einen Cappuccino bitte — geht das mit Hafermilch?“<br>🅰️ „Klar. Für hier oder zum Mitnehmen?“<br>🅱️ „Zum Mitnehmen. Was macht das?“'],
+ ['Apotheke 💊 — <b>Du:</b> Apotheker · <b>Partner:</b> Kunde. Die Kunde braucht etwas gegen Kopfschmerzen (Ibuprofen). Spielt das Beratungsgespräch.','Was kann ich für Sie tun? · ich empfehle · nach dem Essen','medizin','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, was kann ich für Sie tun?“<br>🅱️ „Ich habe Kopfschmerzen — haben Sie etwas dagegen?“<br>🅰️ „Ich empfehle Ibuprofen, eine Tablette nach dem Essen. Vertragen Sie das?“<br>🅱️ „Ja, danke. Was kostet das?“'],
+ ['Bäckerei 🍞 — <b>Du:</b> Verkäufer · <b>Partner:</b> Kunde. Die Kunde kauft Brötchen und ein Brot und fragt, was frisch ist.','was darf es sein? · frisch · sonst noch etwas?','brot','<b>So könnte es laufen:</b><br>🅰️ „Guten Morgen! Was darf es sein?“<br>🅱️ „Fünf Brötchen bitte. Ist das Vollkornbrot frisch?“<br>🅰️ „Ganz frisch, von heute Morgen. Sonst noch etwas?“<br>🅱️ „Nein danke, das ist alles.“'],
+ ['Restaurant 🍽️ — <b>Du:</b> Kellner · <b>Partner:</b> Gast. Der Gast bestellt Essen und Trinken und hat eine Frage zur Karte.','möchten Sie bestellen? · ich hätte gern · als Vorspeise','restaurant','<b>So könnte es laufen:</b><br>🅰️ „Möchten Sie schon bestellen?“<br>🅱️ „Ja, ich hätte gern die Suppe. Ist da Fleisch drin?“<br>🅰️ „Nein, die ist vegetarisch.“<br>🅱️ „Super, dann die Suppe und ein Wasser bitte.“'],
+ ['Arztpraxis 🩺 — <b>Du:</b> Empfang · <b>Partner:</b> Patient. Die Patient möchte einen Termin und sagt kurz, worum es geht.','ich hätte gern einen Termin · passt Ihnen · die Versichertenkarte','arzt','<b>So könnte es laufen:</b><br>🅰️ „Praxis Dr. Berg, guten Tag!“<br>🅱️ „Guten Tag, ich hätte gern einen Termin.“<br>🅰️ „Worum geht es denn? Passt Ihnen Donnerstag um 10 Uhr?“<br>🅱️ „Ja, das passt. Vielen Dank.“'],
+ ['Beim Nachbarn 👋 — <b>Du:</b> klingelst beim Nachbarn · <b>Partner:</b> Nachbar. Du bittest um etwas (z. B. eine Bohrmaschine oder Salz).','entschuldige die Störung · könntest du mir · ich bringe es zurück','nachbarn','<b>So könnte es laufen:</b><br>🅰️ „Hallo, entschuldige die Störung!“<br>🅱️ „Kein Problem, was gibt es?“<br>🅰️ „Könntest du mir kurz Salz leihen? Mir ist es ausgegangen.“<br>🅱️ „Klar, ich hole welches.“'],
+ ['Im Geschäft 🛒 — <b>Du:</b> Verkäufer · <b>Partner:</b> Kunde. Die Kunde möchte eine Jacke in einer anderen Größe.','kann ich helfen? · eine Nummer größer · die Umkleide','einkauf','<b>So könnte es laufen:</b><br>🅰️ „Kann ich Ihnen helfen?“<br>🅱️ „Ja, haben Sie diese Jacke eine Nummer größer?“<br>🅰️ „Einen Moment, ich schaue nach. In Größe L, bitte schön.“<br>🅱️ „Danke, kann ich sie anprobieren?“'],
+ ['Am Bahnhof 🚆 — <b>Du:</b> Info-Schalter · <b>Partner:</b> Reisender. Die Reisende fragt nach dem nächsten Zug und dem Gleis.','wann fährt · von Gleis · umsteigen','zug','<b>So könnte es laufen:</b><br>🅰️ „Entschuldigung, wann fährt der nächste Zug nach Köln?“<br>🅱️ „Um 14:20 Uhr von Gleis 7.“<br>🅰️ „Muss ich umsteigen?“<br>🅱️ „Nein, der fährt direkt. Gute Reise!“'],
+ ['Im Café ☕ — <b>Du:</b> Barista · <b>Partner:</b> Gast. Der Gast bestellt einen Kaffee, fragt nach Milch und zahlt.','für hier oder zum Mitnehmen? · mit Hafermilch · das macht','kaffee','<b>So könnte es laufen:</b><br>🅰️ „Hallo! Was darf es sein?“<br>🅱️ „Einen Cappuccino bitte — geht das mit Hafermilch?“<br>🅰️ „Klar. Für hier oder zum Mitnehmen?“<br>🅱️ „Zum Mitnehmen. Was macht das?“'],
 ],
 komplexer: [
- ['Beim Arzt 🩺 — <b>Du:</b> Ärzt:in · <b>Partner:in:</b> Patient:in. Schildere deine Beschwerden genau, stell zwei Rückfragen, hör auf den Rat.','seit wann · die Beschwerden · die Nebenwirkung · sich schonen','arzt','<b>So könnte es laufen:</b><br>🅰️ „Was führt Sie zu mir?“<br>🅱️ „Ich habe seit drei Tagen Halsschmerzen und Fieber.“<br>🅰️ „Seit wann genau das Fieber? Nehmen Sie schon etwas?“<br>🅱️ „Seit gestern. Nur Tee. Ist das ansteckend?“'],
- ['Reklamation 🧾 — <b>Du:</b> Kund:in · <b>Partner:in:</b> Verkäufer:in. Ein Gerät ist nach zwei Wochen kaputt. Du willst Umtausch oder Geld zurück.','funktioniert nicht mehr · der Kassenbon · umtauschen · die Garantie','kasse','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, dieser Wasserkocher funktioniert nach zwei Wochen nicht mehr.“<br>🅱️ „Haben Sie den Kassenbon dabei?“<br>🅰️ „Ja, hier. Ich hätte gern einen neuen oder mein Geld zurück.“<br>🅱️ „Kein Problem, wir tauschen ihn um.“'],
- ['Wohnungsbesichtigung 🏠 — <b>Du:</b> Vermieter:in · <b>Partner:in:</b> Interessent:in. Klärt Miete, Nebenkosten und Einzugstermin.','die Kaltmiete · die Nebenkosten · ab wann frei · die Kaution','haus','<b>So könnte es laufen:</b><br>🅰️ „Schön, dass Sie da sind. Gefällt Ihnen die Wohnung?“<br>🅱️ „Ja, sehr. Wie hoch sind die Nebenkosten?“<br>🅰️ „150 Euro warm. Ab wann würden Sie einziehen?“<br>🅱️ „Am liebsten zum Ersten. Wie hoch ist die Kaution?“'],
- ['Beim Bürgeramt 🏛️ — <b>Du:</b> Sachbearbeiter:in · <b>Partner:in:</b> Bürger:in. Die Bürger:in will sich ummelden, aber eine Unterlage fehlt.','die Anmeldung · der Ausweis · leider fehlt · nachreichen','amt','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, ich möchte mich ummelden.“<br>🅱️ „Haben Sie die Wohnungsgeberbestätigung dabei?“<br>🅰️ „Oh, die habe ich vergessen.“<br>🅱️ „Dann können Sie die leider nachreichen — kommen Sie damit noch einmal vorbei.“'],
- ['Essen reklamieren 🍽️ — <b>Du:</b> Gast · <b>Partner:in:</b> Kellner:in. Das Essen ist kalt. Beschwer dich höflich, aber klar.','leider ist · könnten Sie · das täte mir leid · noch einmal','restaurant','<b>So könnte es laufen:</b><br>🅰️ „Entschuldigung, mein Essen ist leider kalt.“<br>🅱️ „Oh, das tut mir leid! Könnten Sie es noch einmal aufwärmen lassen?“<br>🅰️ „Natürlich, ich bringe es gleich frisch.“<br>🅱️ „Danke, das ist nett.“'],
- ['Handwerker anrufen 🔧 — <b>Du:</b> rufst an · <b>Partner:in:</b> Handwerker:in. Beschreib das Problem (z. B. der Wasserhahn tropft) und mach einen Termin.','bei mir tropft · könnten Sie vorbeikommen · wann passt es','werkzeug','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, bei mir tropft der Wasserhahn in der Küche.“<br>🅱️ „Seit wann denn?“<br>🅰️ „Seit ein paar Tagen. Könnten Sie vorbeikommen?“<br>🅱️ „Morgen Nachmittag um drei, passt das?“'],
- ['Bei der Bank 💶 — <b>Du:</b> Berater:in · <b>Partner:in:</b> Kund:in. Die Kund:in versteht eine Abbuchung nicht und will sie klären.','auf meinem Konto · die Abbuchung · ich verstehe nicht · nachsehen','geld','<b>So könnte es laufen:</b><br>🅰️ „Was kann ich für Sie tun?“<br>🅱️ „Auf meinem Konto ist eine Abbuchung, die ich nicht verstehe.“<br>🅰️ „Lassen Sie mich nachsehen … das ist die Jahresgebühr.“<br>🅱️ „Ach so — danke für die Erklärung.“'],
- ['Beim Chef 👔 — <b>Du:</b> Mitarbeiter:in · <b>Partner:in:</b> Chef:in. Bitte höflich um einen freien Tag und begründe es.','ich hätte eine Bitte · wäre es möglich · ich hole die Arbeit nach','chef','<b>So könnte es laufen:</b><br>🅰️ „Haben Sie kurz Zeit? Ich hätte eine Bitte.“<br>🅱️ „Klar, worum geht es?“<br>🅰️ „Wäre es möglich, dass ich am Freitag freinehme? Ich hole die Arbeit nach.“<br>🅱️ „Das lässt sich machen, danke für die frühe Info.“'],
+ ['Beim Arzt 🩺 — <b>Du:</b> Arzt · <b>Partner:</b> Patient. Schildere deine Beschwerden genau, stell zwei Rückfragen, hör auf den Rat.','seit wann · die Beschwerden · die Nebenwirkung · sich schonen','arzt','<b>So könnte es laufen:</b><br>🅰️ „Was führt Sie zu mir?“<br>🅱️ „Ich habe seit drei Tagen Halsschmerzen und Fieber.“<br>🅰️ „Seit wann genau das Fieber? Nehmen Sie schon etwas?“<br>🅱️ „Seit gestern. Nur Tee. Ist das ansteckend?“'],
+ ['Reklamation 🧾 — <b>Du:</b> Kunde · <b>Partner:</b> Verkäufer. Ein Gerät ist nach zwei Wochen kaputt. Du willst Umtausch oder Geld zurück.','funktioniert nicht mehr · der Kassenbon · umtauschen · die Garantie','kasse','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, dieser Wasserkocher funktioniert nach zwei Wochen nicht mehr.“<br>🅱️ „Haben Sie den Kassenbon dabei?“<br>🅰️ „Ja, hier. Ich hätte gern einen neuen oder mein Geld zurück.“<br>🅱️ „Kein Problem, wir tauschen ihn um.“'],
+ ['Wohnungsbesichtigung 🏠 — <b>Du:</b> Vermieter · <b>Partner:</b> Interessent. Klärt Miete, Nebenkosten und Einzugstermin.','die Kaltmiete · die Nebenkosten · ab wann frei · die Kaution','haus','<b>So könnte es laufen:</b><br>🅰️ „Schön, dass Sie da sind. Gefällt Ihnen die Wohnung?“<br>🅱️ „Ja, sehr. Wie hoch sind die Nebenkosten?“<br>🅰️ „150 Euro warm. Ab wann würden Sie einziehen?“<br>🅱️ „Am liebsten zum Ersten. Wie hoch ist die Kaution?“'],
+ ['Beim Bürgeramt 🏛️ — <b>Du:</b> Sachbearbeiter · <b>Partner:</b> Bürger. Die Bürger will sich ummelden, aber eine Unterlage fehlt.','die Anmeldung · der Ausweis · leider fehlt · nachreichen','amt','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, ich möchte mich ummelden.“<br>🅱️ „Haben Sie die Wohnungsgeberbestätigung dabei?“<br>🅰️ „Oh, die habe ich vergessen.“<br>🅱️ „Dann können Sie die leider nachreichen — kommen Sie damit noch einmal vorbei.“'],
+ ['Essen reklamieren 🍽️ — <b>Du:</b> Gast · <b>Partner:</b> Kellner. Das Essen ist kalt. Beschwer dich höflich, aber klar.','leider ist · könnten Sie · das täte mir leid · noch einmal','restaurant','<b>So könnte es laufen:</b><br>🅰️ „Entschuldigung, mein Essen ist leider kalt.“<br>🅱️ „Oh, das tut mir leid! Könnten Sie es noch einmal aufwärmen lassen?“<br>🅰️ „Natürlich, ich bringe es gleich frisch.“<br>🅱️ „Danke, das ist nett.“'],
+ ['Handwerker anrufen 🔧 — <b>Du:</b> rufst an · <b>Partner:</b> Handwerker. Beschreib das Problem (z. B. der Wasserhahn tropft) und mach einen Termin.','bei mir tropft · könnten Sie vorbeikommen · wann passt es','werkzeug','<b>So könnte es laufen:</b><br>🅰️ „Guten Tag, bei mir tropft der Wasserhahn in der Küche.“<br>🅱️ „Seit wann denn?“<br>🅰️ „Seit ein paar Tagen. Könnten Sie vorbeikommen?“<br>🅱️ „Morgen Nachmittag um drei, passt das?“'],
+ ['Bei der Bank 💶 — <b>Du:</b> Berater · <b>Partner:</b> Kunde. Die Kunde versteht eine Abbuchung nicht und will sie klären.','auf meinem Konto · die Abbuchung · ich verstehe nicht · nachsehen','geld','<b>So könnte es laufen:</b><br>🅰️ „Was kann ich für Sie tun?“<br>🅱️ „Auf meinem Konto ist eine Abbuchung, die ich nicht verstehe.“<br>🅰️ „Lassen Sie mich nachsehen … das ist die Jahresgebühr.“<br>🅱️ „Ach so — danke für die Erklärung.“'],
+ ['Beim Chef 👔 — <b>Du:</b> Mitarbeiter · <b>Partner:</b> Chef. Bitte höflich um einen freien Tag und begründe es.','ich hätte eine Bitte · wäre es möglich · ich hole die Arbeit nach','chef','<b>So könnte es laufen:</b><br>🅰️ „Haben Sie kurz Zeit? Ich hätte eine Bitte.“<br>🅱️ „Klar, worum geht es?“<br>🅰️ „Wäre es möglich, dass ich am Freitag freinehme? Ich hole die Arbeit nach.“<br>🅱️ „Das lässt sich machen, danke für die frühe Info.“'],
 ],
 schwierig: [
- ['Bewerbungsgespräch 📄 — <b>Du:</b> Personaler:in · <b>Partner:in:</b> Bewerber:in. Sprecht über Stärken, eine Schwäche und eine Rückfrage zur Stelle.','meine Stärke · woran ich arbeite · was mich reizt · dürfte ich fragen','bewerbung','<b>So könnte es laufen:</b><br>🅰️ „Erzählen Sie: Was würden Sie als Ihre größte Stärke bezeichnen?“<br>🅱️ „Ich arbeite sehr strukturiert — und ich frage nach, wenn etwas unklar ist.“<br>🅰️ „Und woran arbeiten Sie noch?“<br>🅱️ „Ich übe, Aufgaben besser abzugeben. Dürfte ich etwas zum Team fragen?“'],
- ['Streit mit dem Nachbarn 😠 — <b>Du:</b> gestört von lauter Musik · <b>Partner:in:</b> Nachbar:in. Sprich das Problem ruhig, aber bestimmt an.','mir ist wichtig · es stört mich · könnten wir · einen Kompromiss','streit','<b>So könnte es laufen:</b><br>🅰️ „Hast du kurz Zeit? Mir ist wichtig, dass wir gut auskommen.“<br>🅱️ „Klar, was ist los?“<br>🅰️ „Die Musik abends ist ziemlich laut — könnten wir ab zehn leiser machen?“<br>🅱️ „Oh, das wusste ich nicht. Lass uns einen Kompromiss finden.“'],
- ['Diagnose verstehen 💊 — <b>Du:</b> Patient:in · <b>Partner:in:</b> Ärzt:in. Frag kritisch nach: Was heißt die Diagnose, welche Optionen gibt es?','was bedeutet das genau · welche Möglichkeiten · die Risiken · abwägen','medizin','<b>So könnte es laufen:</b><br>🅰️ „Ihre Werte deuten auf eine leichte Entzündung hin.“<br>🅱️ „Was bedeutet das genau für mich?“<br>🅰️ „Wir könnten abwarten oder gleich behandeln.“<br>🅱️ „Welche Risiken hat das Abwarten? Ich möchte das abwägen.“'],
- ['Mieterhöhung 📝 — <b>Du:</b> Mieter:in · <b>Partner:in:</b> Vermieter:in. Die Miete soll steigen. Verhandle sachlich.','ich kann nachvollziehen · allerdings · ein Vorschlag · entgegenkommen','vertrag','<b>So könnte es laufen:</b><br>🅰️ „Ich muss die Miete leider um 80 Euro erhöhen.“<br>🅱️ „Ich kann das nachvollziehen, allerdings ist das viel auf einmal.“<br>🅰️ „Was schlagen Sie vor?“<br>🅱️ „Könnten wir die Erhöhung über zwei Schritte machen? Das käme mir entgegen.“'],
- ['Elterngespräch 🏫 — <b>Du:</b> Lehrkraft · <b>Partner:in:</b> Elternteil. Besprecht ein Problem (z. B. das Kind ist oft unkonzentriert) und findet eine Lösung.','mir ist aufgefallen · zu Hause · gemeinsam · ausprobieren','schule','<b>So könnte es laufen:</b><br>🅰️ „Mir ist aufgefallen, dass Ihr Sohn oft unkonzentriert ist.“<br>🅱️ „Zu Hause wirkt er oft müde. Woran könnte das liegen?“<br>🅰️ „Vielleicht am späten Schlafen. Probieren wir gemeinsam etwas aus?“<br>🅱️ „Gern — was schlagen Sie vor?“'],
- ['Preis verhandeln 🚗 — <b>Du:</b> Käufer:in · <b>Partner:in:</b> Verkäufer:in. Du kaufst etwas Gebrauchtes und handelst den Preis.','wäre da noch etwas · ich hätte gedacht · wir treffen uns in der Mitte','auto','<b>So könnte es laufen:</b><br>🅰️ „Das Fahrrad gefällt mir. Wäre beim Preis noch etwas möglich?“<br>🅱️ „Ich hätte eigentlich 150 gedacht.“<br>🅰️ „Die Reifen sind schon abgefahren — 120?“<br>🅱️ „Treffen wir uns in der Mitte: 135?“'],
- ['Missverständnis klären 🏢 — <b>Du:</b> Kolleg:in · <b>Partner:in:</b> Kolleg:in, die/der sich übergangen fühlt. Führ ein klärendes Gespräch.','ich wollte das ansprechen · so war es nicht gemeint · in Zukunft','buero','<b>So könnte es laufen:</b><br>🅰️ „Ich wollte das kurz ansprechen — ich glaube, es gab ein Missverständnis.“<br>🅱️ „Ehrlich gesagt fühlte ich mich übergangen.“<br>🅰️ „Das war überhaupt nicht so gemeint, das tut mir leid.“<br>🅱️ „Danke, dass du es sagst. Lass uns das in Zukunft kurz absprechen.“'],
- ['Auf dein Recht bestehen ⚖️ — <b>Du:</b> Kund:in · <b>Partner:in:</b> Service. Die erste Antwort war ein Nein. Bleib sachlich, aber bestimmt.','ich verstehe · trotzdem bestehe ich · mir steht zu · schriftlich','waage','<b>So könnte es laufen:</b><br>🅰️ „Eine Rückerstattung ist leider nicht möglich.“<br>🅱️ „Ich verstehe Ihre Lage, trotzdem bestehe ich darauf — mir steht sie zu.“<br>🅰️ „Ich müsste das mit dem Chef klären.“<br>🅱️ „Gern. Ich hätte die Zusage dann bitte schriftlich.“'],
+ ['Bewerbungsgespräch 📄 — <b>Du:</b> Personaler · <b>Partner:</b> Bewerber. Sprecht über Stärken, eine Schwäche und eine Rückfrage zur Stelle.','meine Stärke · woran ich arbeite · was mich reizt · dürfte ich fragen','bewerbung','<b>So könnte es laufen:</b><br>🅰️ „Erzählen Sie: Was würden Sie als Ihre größte Stärke bezeichnen?“<br>🅱️ „Ich arbeite sehr strukturiert — und ich frage nach, wenn etwas unklar ist.“<br>🅰️ „Und woran arbeiten Sie noch?“<br>🅱️ „Ich übe, Aufgaben besser abzugeben. Dürfte ich etwas zum Team fragen?“'],
+ ['Streit mit dem Nachbarn 😠 — <b>Du:</b> gestört von lauter Musik · <b>Partner:</b> Nachbar. Sprich das Problem ruhig, aber bestimmt an.','mir ist wichtig · es stört mich · könnten wir · einen Kompromiss','streit','<b>So könnte es laufen:</b><br>🅰️ „Hast du kurz Zeit? Mir ist wichtig, dass wir gut auskommen.“<br>🅱️ „Klar, was ist los?“<br>🅰️ „Die Musik abends ist ziemlich laut — könnten wir ab zehn leiser machen?“<br>🅱️ „Oh, das wusste ich nicht. Lass uns einen Kompromiss finden.“'],
+ ['Diagnose verstehen 💊 — <b>Du:</b> Patient · <b>Partner:</b> Arzt. Frag kritisch nach: Was heißt die Diagnose, welche Optionen gibt es?','was bedeutet das genau · welche Möglichkeiten · die Risiken · abwägen','medizin','<b>So könnte es laufen:</b><br>🅰️ „Ihre Werte deuten auf eine leichte Entzündung hin.“<br>🅱️ „Was bedeutet das genau für mich?“<br>🅰️ „Wir könnten abwarten oder gleich behandeln.“<br>🅱️ „Welche Risiken hat das Abwarten? Ich möchte das abwägen.“'],
+ ['Mieterhöhung 📝 — <b>Du:</b> Mieter · <b>Partner:</b> Vermieter. Die Miete soll steigen. Verhandle sachlich.','ich kann nachvollziehen · allerdings · ein Vorschlag · entgegenkommen','vertrag','<b>So könnte es laufen:</b><br>🅰️ „Ich muss die Miete leider um 80 Euro erhöhen.“<br>🅱️ „Ich kann das nachvollziehen, allerdings ist das viel auf einmal.“<br>🅰️ „Was schlagen Sie vor?“<br>🅱️ „Könnten wir die Erhöhung über zwei Schritte machen? Das käme mir entgegen.“'],
+ ['Elterngespräch 🏫 — <b>Du:</b> Lehrkraft · <b>Partner:</b> Elternteil. Besprecht ein Problem (z. B. das Kind ist oft unkonzentriert) und findet eine Lösung.','mir ist aufgefallen · zu Hause · gemeinsam · ausprobieren','schule','<b>So könnte es laufen:</b><br>🅰️ „Mir ist aufgefallen, dass Ihr Sohn oft unkonzentriert ist.“<br>🅱️ „Zu Hause wirkt er oft müde. Woran könnte das liegen?“<br>🅰️ „Vielleicht am späten Schlafen. Probieren wir gemeinsam etwas aus?“<br>🅱️ „Gern — was schlagen Sie vor?“'],
+ ['Preis verhandeln 🚗 — <b>Du:</b> Käufer · <b>Partner:</b> Verkäufer. Du kaufst etwas Gebrauchtes und handelst den Preis.','wäre da noch etwas · ich hätte gedacht · wir treffen uns in der Mitte','auto','<b>So könnte es laufen:</b><br>🅰️ „Das Fahrrad gefällt mir. Wäre beim Preis noch etwas möglich?“<br>🅱️ „Ich hätte eigentlich 150 gedacht.“<br>🅰️ „Die Reifen sind schon abgefahren — 120?“<br>🅱️ „Treffen wir uns in der Mitte: 135?“'],
+ ['Missverständnis klären 🏢 — <b>Du:</b> Kollege · <b>Partner:</b> Kollege, die/der sich übergangen fühlt. Führ ein klärendes Gespräch.','ich wollte das ansprechen · so war es nicht gemeint · in Zukunft','buero','<b>So könnte es laufen:</b><br>🅰️ „Ich wollte das kurz ansprechen — ich glaube, es gab ein Missverständnis.“<br>🅱️ „Ehrlich gesagt fühlte ich mich übergangen.“<br>🅰️ „Das war überhaupt nicht so gemeint, das tut mir leid.“<br>🅱️ „Danke, dass du es sagst. Lass uns das in Zukunft kurz absprechen.“'],
+ ['Auf dein Recht bestehen ⚖️ — <b>Du:</b> Kunde · <b>Partner:</b> Service. Die erste Antwort war ein Nein. Bleib sachlich, aber bestimmt.','ich verstehe · trotzdem bestehe ich · mir steht zu · schriftlich','waage','<b>So könnte es laufen:</b><br>🅰️ „Eine Rückerstattung ist leider nicht möglich.“<br>🅱️ „Ich verstehe Ihre Lage, trotzdem bestehe ich darauf — mir steht sie zu.“<br>🅰️ „Ich müsste das mit dem Chef klären.“<br>🅱️ „Gern. Ich hätte die Zusage dann bitte schriftlich.“'],
 ]
 }
 };
@@ -1339,7 +1357,7 @@ try{
 
 /* Live-Empfang: jemand anderes hat eine Karte geoeffnet -> dieselbe Karte hier zeigen.
    Bereich + Niveau werden mitgeschaltet, damit ALLE exakt dieselbe Karte sehen.
-   Nur Oeffnen wird geteilt; Schliessen bleibt lokal (jede:r kann selbst wegmachen). */
+   Nur Oeffnen wird geteilt; Schliessen bleibt lokal (jeder kann selbst wegmachen). */
 window.addEventListener('message', function(ev){
   var d = ev.data; if (!d || d.type !== 'dow-karte-show') return;
   try{
@@ -1382,10 +1400,12 @@ function startBauen(){
     +'<h2>'+t.name+'</h2><p>'+t.unter+'</p>'
     +'<button class="knopf voll" type="button" data-oeffne="'+t.id+'">Los geht\'s</button></div>';
   var r=document.getElementById('bibRaster');
-  r.innerHTML=BEREICHE.filter(function(b){return b.id!==t.id;}).map(function(b){
+  var karte=function(b){ var L=(KARTEN[b.id]&&KARTEN[b.id].einfach)||[], hilfe=L.length&&L.every(function(k){return k[4];});
     return '<button class="bib-karte" type="button" data-oeffne="'+b.id+'" style="--bf:'+b.f+'"><b>'+b.name+'</b><span>'+b.unter+'</span>'
-      +(schonGespielt(b.id)?'<em>schon gespielt</em>':'')+'</button>';
-  }).join('');
+      +(b.id===t.id?'<em class="tdw-em">Thema der Woche</em>':'')+(schonGespielt(b.id)?'<em>schon gespielt</em>':'')+(hilfe?'':'<em>ohne Folgefragen</em>')+'</button>'; };
+  r.innerHTML=SK_GRUPPEN.map(function(g){ var bs=BEREICHE.filter(function(b){ return g[2].indexOf(b.id)>=0; });
+    if(!bs.length) return '';
+    return '<div class="bib-gruppe"><h3>'+g[1]+'</h3><div class="bib-reihe">'+bs.map(karte).join('')+'</div></div>'; }).join('');
 }
 function zeigeDeck(id){
   if (id) for (var i=0;i<BEREICHE.length;i++) if (BEREICHE[i].id===id) bereich=id;
@@ -1404,7 +1424,7 @@ document.getElementById('startAnsicht').addEventListener('click',function(e){
 });
 document.getElementById('bibAuf').addEventListener('click',function(){
   var r=document.getElementById('bibRaster'); r.hidden=!r.hidden;
-  this.textContent=r.hidden?'Andere Themen aus der Bibliothek':'Bibliothek zuklappen';
+  this.textContent=r.hidden?'Themenbibliothek öffnen':'Themenbibliothek zuklappen';
 });
 document.getElementById('zurStart').addEventListener('click',zeigeStart);
 window.addEventListener('message',function(ev){ var d=ev.data; if(d&&d.type==='dow-karte-show'){ document.getElementById('startAnsicht').hidden=true; document.getElementById('deckAnsicht').hidden=false; } });
