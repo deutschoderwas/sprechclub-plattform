@@ -33,6 +33,33 @@ window.SK_NEU = {
 "f": "#D42A21",
 "d": "#8C1D15",
 "wunsch": "Schülerwunsch"
+},
+{
+"id": "heimat",
+"name": "Meine Heimat",
+"zeichen": "",
+"unter": "Woher ich komme, was mich geprägt hat, was anders ist – Fragen, Aufgaben & Rollenspiele zu dritt",
+"f": "#1B9BC0",
+"d": "#0E6D85",
+"wunsch": "Schülerwunsch"
+},
+{
+"id": "gedaechtnis",
+"name": "Gedächtnis & Lerntricks",
+"zeichen": "",
+"unter": "Merken, vergessen, Eselsbrücken – Fragen, Gedächtnisspiele & Rollenspiele zu dritt",
+"f": "#1B9BC0",
+"d": "#0E6D85",
+"wunsch": "Schülerwunsch"
+},
+{
+"id": "astrologie",
+"name": "Sterne, Horoskope & Aberglaube",
+"zeichen": "",
+"unter": "Glaubst du daran? – Fragen, Aufgaben & Rollenspiele zu dritt",
+"f": "#1B9BC0",
+"d": "#0E6D85",
+"wunsch": "Schülerwunsch"
 }
 ],
 "karten": {
@@ -1067,6 +1094,1002 @@ window.SK_NEU = {
 "Vertrauen||Detail||Widerspruch||Druck"
 ]
 ]
+},
+"heimat": {
+"einfach": [
+[
+"Woher kommst du – oder welchen Ort kennst du besonders gut? Zeig ihn auf einer Karte und erzähl drei Sätze.",
+"kommen aus · liegen · die Stadt",
+"",
+"Ich komme aus Porto. Das liegt im Norden von Portugal, direkt am Meer. Die Stadt ist alt und sehr schön.",
+"Wie viele Menschen wohnen dort?||Was kann man dort am Wochenende machen?",
+"Ich komme aus …||Das liegt im Norden von …||Die Stadt ist …",
+"am Meer||in den Bergen||groß oder klein||Hauptstadt"
+],
+[
+"Was isst man in deiner Heimat gern? Beschreib ein typisches Essen.",
+"typisch · das Gericht · schmecken",
+"",
+"Bei uns isst man gern Plov. Das ist Reis mit Fleisch und Karotten. Es schmeckt sehr gut, und meine Mutter kocht es am besten.",
+"Kann man das in Deutschland kaufen?||Kochst du das selbst?",
+"Bei uns isst man gern …||Das ist …||Es schmeckt …",
+"Reis||Suppe||süß||scharf"
+],
+[
+"Wie ist das Wetter in deiner Heimat? Was ist anders als in Deutschland?",
+"das Wetter · warm · regnen",
+"",
+"Bei uns ist es im Sommer sehr heiß, oft 35 Grad. Im Winter ist es kalt, aber es scheint oft die Sonne. In Deutschland regnet es mehr.",
+"Welche Jahreszeit magst du in deiner Heimat am liebsten?||Was ziehst du im Winter an?",
+"Bei uns ist es …||Im Sommer ist es …, im Winter …||In Deutschland ist es dagegen …",
+"Sonne||Schnee||Regen||Jahreszeiten"
+],
+[
+"Aufgabe: Du bist Reiseführer! Die anderen sind Touristen in deiner Heimatstadt. Was zeigst du ihnen zuerst?",
+"zeigen · die Sehenswürdigkeit · besuchen",
+"",
+"Zuerst zeige ich euch die Altstadt. Dann gehen wir zum Fluss. Und am Abend essen wir im besten Restaurant der Stadt!",
+"Was sollen die Touristen auf keinen Fall verpassen?||Wo ist es nicht so schön?",
+"Zuerst zeige ich euch …||Dann gehen wir …||Am Abend …",
+"Altstadt||Markt||Museum||Strand"
+],
+[
+"Welches Fest ist in deiner Heimat am wichtigsten? Wie feiert man es?",
+"das Fest · feiern · die Familie",
+"",
+"Bei uns ist Neujahr am wichtigsten. Die ganze Familie kommt zusammen. Wir essen viel und um Mitternacht gibt es Feuerwerk.",
+"Was ist anders als in Deutschland?||Feierst du das Fest auch hier?",
+"Bei uns ist … am wichtigsten.||Man …||Um Mitternacht …",
+"Familie||Essen||Geschenke||Musik"
+],
+[
+"Rollenspiel zu dritt: A kommt aus deinem Land zu Besuch nach Deutschland. B zeigt die Stadt. C fragt: „Was ist bei euch anders?“",
+"zu Besuch · anders · vergleichen",
+"",
+"C: „Was ist bei euch anders?“ A: „Bei uns sind die Geschäfte am Sonntag offen!“ B: „Ja, hier ist am Sonntag alles zu.“",
+"Was überrascht Besucher in Deutschland?||Was findet A gut?",
+"Bei uns ist …||Hier ist …||Das finde ich …",
+"Sonntag||Pünktlichkeit||Essen||Fahrrad"
+],
+[
+"Welche Sprache spricht man in deiner Heimat? Bring den anderen ein Wort bei!",
+"die Sprache · beibringen · bedeuten",
+"",
+"Bei uns spricht man Polnisch. Ein schönes Wort ist „dziękuję“. Das bedeutet „danke“. Sprecht mir nach!",
+"Ist die Sprache schwer?||Gibt es Wörter, die ähnlich wie im Deutschen sind?",
+"Bei uns spricht man …||Das Wort … bedeutet …||Sprecht mir nach: …",
+"danke||hallo||prost||ähnliche Wörter"
+],
+[
+"Was vermisst du, wenn du nicht zu Hause bist – zum Beispiel im Urlaub? Und was vermisst du gar nicht?",
+"vermissen · die Familie · gar nicht",
+"",
+"Ich vermisse meine Familie und das Essen von meiner Oma. Was ich gar nicht vermisse, ist der Verkehr. Dort gibt es jeden Tag Stau.",
+"Was nimmst du immer mit, wenn du verreist?||Was hilft dir, wenn du etwas vermisst?",
+"Ich vermisse …||Was ich gar nicht vermisse, ist …||Wenn ich weg bin, …",
+"Familie||Essen||Freunde||Verkehr"
+],
+[
+"Diskussion: Was ist besser – Leben in der Großstadt oder auf dem Land? Wie war das bei dir zu Hause?",
+"die Großstadt · das Land · ruhig",
+"",
+"Ich bin auf dem Land aufgewachsen. Es war ruhig und schön, aber es gab keinen Bus. Heute wohne ich lieber in der Stadt.",
+"Wo möchtest du später wohnen?||Was ist für Kinder besser?",
+"Ich bin in … aufgewachsen.||Das Gute war, dass …||Heute wohne ich lieber …",
+"ruhig||Natur||Bus und Bahn||Arbeit"
+],
+[
+"Aufgabe: Die anderen stellen dir Ja-Nein-Fragen und raten, aus welchem Land du kommst. Oder du denkst dir ein anderes Land aus.",
+"raten · die Ja-Nein-Frage · das Land",
+"",
+"B: „Liegt dein Land in Europa?“ A: „Nein.“ C: „Ist es heiß dort?“ A: „Ja, sehr.“ B: „Ist es Brasilien?“ A: „Richtig!“",
+"Welche Frage hat am meisten geholfen?||Welches Land war schwer?",
+"Liegt dein Land in …?||Spricht man dort …?||Ist es …?",
+"Kontinent||Sprache||Meer||Essen"
+],
+[
+"Was ist in deiner Heimat typisch – und welches Klischee stimmt gar nicht?",
+"typisch · das Klischee · stimmen",
+"",
+"Man denkt, in Italien essen alle jeden Tag Pizza. Das stimmt nicht! Aber dass wir viel mit den Händen reden, das stimmt.",
+"Welche Klischees über Deutsche stimmen?||Was hörst du oft über dein Land?",
+"Man denkt, dass …||Das stimmt nicht.||Typisch ist aber …",
+"Essen||Pünktlichkeit||laut oder leise||Familie"
+],
+[
+"Rollenspiel zu dritt: Am Flughafen. A kommt aus der Heimat zurück. B und C holen A ab und fragen alles: Wie war es? Was gibt es Neues?",
+"abholen · Neues · erzählen",
+"",
+"B: „Willkommen zurück! Wie war es?“ A: „Wunderschön! Ich habe meine Oma besucht.“ C: „Und was hast du mitgebracht?“",
+"Was bringst du immer aus der Heimat mit?||Was ist das Schönste am Nachhausekommen?",
+"Wie war es?||Was gibt es Neues?||Ich habe … mitgebracht.",
+"Familie||Geschenke||Essen||Wetter"
+]
+],
+"komplexer": [
+[
+"Stell deine Heimat in einer Minute vor: Lage, Leute, Besonderheit. Die anderen stellen danach eine Frage.",
+"vorstellen · die Lage · die Besonderheit",
+"",
+"Meine Heimat ist Georgien. Es liegt zwischen Europa und Asien, im Kaukasus. Die Menschen sind sehr gastfreundlich, und wir haben über 500 Sorten Trauben.",
+"Was sollte man unbedingt einmal probieren?||Wann ist die beste Reisezeit?",
+"Meine Heimat liegt …||Besonders ist, dass …||Die Menschen dort sind …",
+"Lage||Menschen||Essen||Natur"
+],
+[
+"Welche Tradition aus deiner Heimat würdest du gern nach Deutschland bringen?",
+"die Tradition · übernehmen · gemeinsam",
+"",
+"Ich würde gern die langen Abendessen mitbringen. Bei uns sitzt man drei Stunden am Tisch und redet. In Deutschland geht alles schneller.",
+"Welche deutsche Tradition magst du?||Feierst du deine Traditionen hier weiter?",
+"Ich würde gern … mitbringen.||Bei uns ist es üblich, dass …||Hier dagegen …",
+"Essen||Feste||Musik||Gastfreundschaft"
+],
+[
+"Was hat dich in Deutschland am Anfang überrascht – im Vergleich zu deiner Heimat?",
+"überraschen · im Vergleich zu · sich gewöhnen an",
+"",
+"Mich hat überrascht, dass man hier den Müll so genau trennt. Bei uns gibt es nur eine Tonne. Inzwischen habe ich mich daran gewöhnt.",
+"Woran hast du dich bis heute nicht gewöhnt?||Was findest du inzwischen gut?",
+"Mich hat überrascht, dass …||Im Vergleich zu meiner Heimat …||Inzwischen …",
+"Mülltrennung||Sonntag||Direktheit||Pünktlichkeit"
+],
+[
+"Rollenspiel zu dritt: Ein Stadtfest der Kulturen. A, B und C haben je einen Stand mit Essen aus ihrer Heimat und erklären es den anderen.",
+"der Stand · probieren · die Zutat",
+"",
+"A: „Probiert mal! Das sind Pierogi, gefüllte Teigtaschen.“ B: „Was ist da drin?“ A: „Kartoffeln und Quark.“ C: „Lecker! Bei uns gibt es etwas Ähnliches.“",
+"Welches Essen würdest du sofort probieren?||Was würde niemand probieren wollen?",
+"Probiert mal …||Da drin ist …||Bei uns gibt es etwas Ähnliches: …",
+"Zutaten||scharf||süß||vegetarisch"
+],
+[
+"Wie ist das Verhältnis zur Familie in deiner Heimat? Was ist anders als in Deutschland?",
+"das Verhältnis · der Zusammenhalt · ausziehen",
+"",
+"Bei uns wohnen junge Leute oft bis zur Hochzeit bei den Eltern. In Deutschland ziehen viele schon mit Anfang zwanzig aus, oft für Ausbildung oder Studium. Beides hat Vor- und Nachteile.",
+"Wann bist du ausgezogen?||Wie oft telefonierst du mit deiner Familie?",
+"Bei uns ist es üblich, dass …||In Deutschland dagegen …||Ich finde beides …",
+"zusammenwohnen||Großeltern||Sonntagsessen||Unabhängigkeit"
+],
+[
+"Aufgabe: Plant zu dritt eine Reise in die Heimat einer Person. Sie gibt Tipps: Wann fahren, was sehen, was essen?",
+"planen · die Reisezeit · der Tipp",
+"",
+"A: „Fahrt am besten im Mai, dann ist es nicht zu heiß.“ B: „Was müssen wir unbedingt sehen?“ A: „Die Altstadt und den See. Und ihr müsst Chinkali essen!“",
+"Was ist ein Geheimtipp?||Was sollte man lieber nicht machen?",
+"Fahrt am besten …||Ihr müsst unbedingt …||Lieber nicht …",
+"Reisezeit||Geheimtipp||Essen||Verkehr"
+],
+[
+"Gibt es ein Lied, einen Film oder ein Buch aus deiner Heimat, das jeder kennt? Erzähl davon.",
+"berühmt · das Lied · bekannt",
+"",
+"Bei uns kennt jeder ein altes Volkslied über einen Fluss. Man singt es auf jeder Hochzeit. Wenn ich es höre, denke ich sofort an zu Hause.",
+"Woran denkst du, wenn du es hörst?||Gibt es etwas Ähnliches in Deutschland?",
+"Bei uns kennt jeder …||Es geht um …||Wenn ich …, denke ich an …",
+"Volkslied||Film||Kinderbuch||Hochzeit"
+],
+[
+"Diskussion: Kann man zwei Heimaten haben?",
+"die Heimat · sich zu Hause fühlen · zwischen",
+"",
+"Ich glaube, ja. Meine Heimat ist da, wo meine Familie ist. Aber in Berlin fühle ich mich inzwischen auch zu Hause.",
+"Wo fühlst du dich zu Hause?||Was macht für dich Heimat aus?",
+"Für mich ist Heimat …||Ich fühle mich zu Hause, wenn …||Inzwischen …",
+"Familie||Sprache||Freunde||Gewohnheiten"
+],
+[
+"Wie begrüßt man sich in deiner Heimat? Zeigt es euch gegenseitig!",
+"begrüßen · der Kuss · die Hand geben",
+"",
+"Bei uns gibt man sich drei Küsse auf die Wange. In Deutschland gibt man sich meistens die Hand. Am Anfang fand ich das sehr distanziert.",
+"Was war am Anfang komisch für dich?||Wie begrüßt du heute deine Freunde?",
+"Bei uns begrüßt man sich, indem …||In Deutschland …||Am Anfang fand ich das …",
+"Küsschen||Hand geben||Umarmung||Verbeugung"
+],
+[
+"Rollenspiel zu dritt: B ist neu in der Stadt von A. A und C erklären, welche ungeschriebenen Regeln es dort gibt.",
+"ungeschrieben · die Regel · sich benehmen",
+"",
+"A: „Im Bus sitzt man nicht neben Fremden, wenn noch Plätze frei sind.“ C: „Und am Sonntag kein Rasenmähen!“ B: „Gut zu wissen – bei uns ist das ganz anders.“",
+"Welche ungeschriebene Regel hat dich überrascht?||Welche Regel gibt es in deiner Stadt?",
+"Hier ist es üblich, dass …||Auf keinen Fall solltest du …||Bei uns ist das ganz anders: …",
+"Bus||Sonntagsruhe||Grüßen||Pünktlichkeit"
+],
+[
+"Was ist das Schönste an deiner Heimat – und was das Schwierigste?",
+"das Schönste · schwierig · ehrlich",
+"",
+"Das Schönste sind die Natur und die Gastfreundschaft. Schwierig ist, dass es für junge Leute wenig Arbeit gibt. Deshalb sind viele weggezogen.",
+"Was wünschst du deiner Heimat für die Zukunft?||Was müsste sich ändern?",
+"Das Schönste ist …||Schwierig ist, dass …||Deshalb …",
+"Natur||Menschen||Arbeit||Zukunft"
+],
+[
+"Aufgabe: Jede Person nennt ein Wort aus ihrer Sprache, das es auf Deutsch nicht gibt, und erklärt es.",
+"unübersetzbar · erklären · das Gefühl",
+"",
+"Auf Portugiesisch gibt es „Saudade“. Das ist eine Sehnsucht nach etwas, das vielleicht nie wiederkommt. Auf Deutsch gibt es dafür kein genaues Wort.",
+"Welches deutsche Wort gibt es in deiner Sprache nicht?||Welches Wort gefällt dir am besten?",
+"In meiner Sprache gibt es das Wort …||Es bedeutet ungefähr …||Auf Deutsch würde man vielleicht sagen …",
+"Sehnsucht||Gemütlichkeit||Gefühle||Essen"
+]
+],
+"schwierig": [
+[
+"Was bedeutet „Heimat“ für dich – ein Ort, Menschen oder ein Gefühl?",
+"die Heimat · die Zugehörigkeit · verbinden",
+"",
+"Für mich ist Heimat weniger ein Ort als ein Gefühl von Zugehörigkeit. Ich verbinde sie mit Gerüchen, mit einer bestimmten Sprache und mit Menschen, die mich ohne Erklärung verstehen.",
+"Hat sich deine Vorstellung von Heimat verändert?||Gibt es in deiner Sprache ein Wort wie „Heimat“?",
+"Für mich ist Heimat weniger … als …||Ich verbinde damit …||Im Laufe der Zeit hat sich … verändert.",
+"Ort||Gefühl||Sprache||Menschen"
+],
+[
+"Welches Bild hat man in Deutschland von deiner Heimat – und wie sehr stimmt es?",
+"das Image · das Vorurteil · differenziert",
+"",
+"Viele haben ein sehr einseitiges Bild, das vor allem aus den Nachrichten kommt. Dabei ist das Land viel vielfältiger. Ich versuche, ein differenzierteres Bild zu vermitteln, wenn ich gefragt werde.",
+"Woher kommen diese Bilder?||Wie reagierst du auf Vorurteile?",
+"Das Bild ist ziemlich einseitig, weil …||Dabei wird oft übersehen, dass …||Ich versuche, … zu vermitteln.",
+"Nachrichten||Tourismus||Vorurteile||Vielfalt"
+],
+[
+"Rollenspiel zu dritt: Podiumsdiskussion „Heimat in einer globalen Welt“. A findet Heimat wichtig für die Identität, B findet den Begriff überholt, C moderiert.",
+"die Identität · überholt · die Globalisierung",
+"",
+"A: „Ohne Heimat fehlt uns Orientierung.“ B: „In einer globalen Welt ist der Begriff doch längst überholt.“ C: „Lassen Sie uns konkret werden: Was gibt Ihnen Heimat ganz praktisch?“",
+"Wer hat das Publikum überzeugt?||Wird der Begriff politisch missbraucht?",
+"Ich halte den Begriff für …, weil …||Das greift mir zu kurz: …||Lassen Sie uns konkret werden: …",
+"Identität||Globalisierung||Orientierung||Offenheit"
+],
+[
+"Wie hat sich der Ort, an dem du aufgewachsen bist, verändert – seit deiner Kindheit oder seit du weggezogen bist? Erkennst du ihn noch wieder?",
+"sich verändern · fremd · die Entwicklung",
+"",
+"Als ich letztes Jahr durch mein altes Viertel gegangen bin, war vieles fremd: neue Hochhäuser, andere Cafés, sogar die Sprache der Jugendlichen klang anders. Ich habe gemerkt, dass ich ein Bild im Kopf hatte, das es so nicht mehr gibt.",
+"Was ist gleich geblieben?||Fühlst du dich dort manchmal fremd?",
+"Mir ist aufgefallen, dass …||Ich hatte ein Bild im Kopf, das …||Gleich geblieben ist …",
+"Stadtbild||Menschen||Sprache||Preise"
+],
+[
+"Diskussion: Sollten Menschen, die seit vielen Jahren im Ausland leben, im Land ihrer Staatsbürgerschaft wählen dürfen?",
+"das Wahlrecht · das Herkunftsland · betroffen",
+"",
+"Ich finde das legitim, solange die Entscheidungen einen noch direkt betreffen – etwa weil man dort Familie, Eigentum oder Steuerpflichten hat. Kritisch sehe ich, wenn Menschen über Dinge abstimmen, mit deren Folgen sie nicht leben müssen.",
+"Wie regeln verschiedene Länder das?||Wie lange sollte das Recht gelten?",
+"Ich halte das für legitim, solange …||Kritisch sehe ich, wenn …||Ein Kompromiss könnte sein, …",
+"Staatsbürgerschaft||Steuern||Fristen||Doppelpass"
+],
+[
+"Welche Werte hast du von zu Hause mitbekommen – und welche hast du später neu gelernt, etwa im Ausland, im Beruf oder durch das Deutschlernen?",
+"der Wert · prägen · übernehmen",
+"",
+"Von zu Hause habe ich Gastfreundschaft und Respekt vor Älteren mitgenommen. Später habe ich gelernt, offen Kritik zu äußern – das war anfangs ungewohnt, aber ich schätze es inzwischen.",
+"Gab es Konflikte zwischen beiden Welten?||Was möchtest du an die nächste Generation weitergeben?",
+"Geprägt hat mich vor allem …||Neu gelernt habe ich, …||Anfangs war das ungewohnt, inzwischen …",
+"Gastfreundschaft||Direktheit||Respekt||Selbstständigkeit"
+],
+[
+"Aufgabe: Ihr seid ein Tourismusbüro. Entwickelt zu dritt einen Werbespot (drei Sätze) für die Heimat einer Person – ohne die üblichen Klischees.",
+"der Werbespot · das Klischee · vermeiden",
+"",
+"„Vergessen Sie die Postkarten. Kommen Sie zu uns, wenn Sie wissen wollen, wie man bis drei Uhr morgens über Philosophie streitet – und danach gemeinsam frühstückt.“",
+"Welcher Spot macht am meisten Lust?||Warum sind Klischees in der Werbung so beliebt?",
+"Unser Spot beginnt mit …||Wir zeigen bewusst nicht …||Die Botschaft lautet: …",
+"Menschen||Alltag||Humor||Überraschung"
+],
+[
+"Ist Heimweh für dich ein eher positives oder negatives Gefühl? Wie gehst du damit um?",
+"das Heimweh · umgehen mit · die Sehnsucht",
+"",
+"Heimweh ist für mich ambivalent: Es tut weh, zeigt aber auch, wie viel mir meine Herkunft bedeutet. Ich gehe damit um, indem ich koche – der Geruch bringt ein Stück Heimat zurück.",
+"Wann ist das Heimweh am stärksten?||Kennst du auch das Fernweh?",
+"Für mich ist das ambivalent: …||Ich gehe damit um, indem …||Am stärksten ist es, wenn …",
+"Feiertage||Gerüche||Telefonate||Fernweh"
+],
+[
+"Diskussion: Muss man sich in einem neuen Land anpassen – und wenn ja, wie weit?",
+"sich anpassen · die Integration · die eigene Identität",
+"",
+"Ich finde, gewisse Regeln und die Sprache sollte man annehmen. Aber Anpassung darf nicht bedeuten, die eigene Herkunft zu verleugnen. Integration ist für mich ein Prozess in beide Richtungen.",
+"Wer muss sich mehr bewegen – Neue oder Alteingesessene?||Wo ist für dich die Grenze?",
+"Gewisse Dinge sollte man …||Das darf aber nicht bedeuten, dass …||Für mich ist Integration …",
+"Sprache||Regeln||Herkunft||beide Seiten"
+],
+[
+"Rollenspiel zu dritt: Familienessen. A ist nach Jahren in Deutschland zu Besuch, B (Tante) kritisiert „deutsche Angewohnheiten“, C versucht zu vermitteln.",
+"die Angewohnheit · kritisieren · vermitteln",
+"",
+"B: „Seit wann kommst du denn auf die Minute pünktlich? Du bist ja richtig deutsch geworden!“ A: „Na ja, man gewöhnt sich eben an manches.“ C: „Lasst sie doch – das ist doch eher ein Kompliment!“",
+"Welche Angewohnheit hast du übernommen?||Wie reagiert deine Familie darauf?",
+"Seit wann …?||Man gewöhnt sich eben an …||Lasst sie doch, …",
+"Pünktlichkeit||Mülltrennung||Direktheit||Planung"
+],
+[
+"Welche Rolle spielt die Muttersprache für dein Gefühl von Heimat?",
+"die Muttersprache · ausdrücken · verlernen",
+"",
+"Eine große. Gewisse Dinge kann ich nur in meiner Muttersprache wirklich ausdrücken, etwa Zärtlichkeit oder Wut. Gleichzeitig merke ich, dass ich manche Wörter langsam verlerne – das macht mir ein bisschen Angst.",
+"In welcher Sprache träumst du?||Mischst du die Sprachen?",
+"Gewisse Dinge kann ich nur …||Gleichzeitig merke ich, dass …||Das macht mir …",
+"träumen||fluchen||Sprachen mischen||verlernen"
+],
+[
+"Aufgabe: Jede Person beschreibt einen Ort aus ihrer Kindheit so genau, dass die anderen ihn vor sich sehen. Die anderen fragen nach Details.",
+"beschreiben · die Kindheit · der Geruch",
+"",
+"Bei meiner Oma gab es einen Hof mit einem alten Feigenbaum. Im Sommer roch alles nach Staub und Feigen, und abends saßen die Nachbarn auf Plastikstühlen vor dem Tor und erzählten Geschichten.",
+"Was hast du dort gehört und gerochen?||Gibt es den Ort heute noch?",
+"Man sieht zuerst …||Es roch nach …||Abends …",
+"Geruch||Geräusche||Menschen||Licht"
+]
+]
+},
+"gedaechtnis": {
+"einfach": [
+[
+"Kannst du dir gut Namen merken? Was machst du, wenn du einen Namen vergessen hast?",
+"sich merken · vergessen · peinlich",
+"",
+"Ich vergesse Namen oft. Das ist manchmal peinlich. Dann sage ich einfach: „Entschuldigung, wie war noch mal dein Name?“",
+"Was kannst du dir gut merken?||Was vergisst du immer?",
+"Ich kann mir … gut merken.||Wenn ich etwas vergesse, …||Entschuldigung, wie war noch mal …?",
+"Namen||Zahlen||Gesichter||Geburtstage"
+],
+[
+"Wie lernst du neue deutsche Wörter? Zeig deinen besten Trick.",
+"lernen · der Trick · wiederholen",
+"",
+"Ich schreibe neue Wörter auf kleine Zettel und klebe sie an die Dinge in meiner Wohnung. „Der Kühlschrank“ hängt zum Beispiel am Kühlschrank.",
+"Welche App benutzt du?||Wie oft wiederholst du?",
+"Ich lerne neue Wörter, indem …||Mein bester Trick ist …||Ich wiederhole …",
+"Zettel||App||laut sprechen||Lieder"
+],
+[
+"Was hast du heute schon vergessen? Erzählt euch eure kleinen Pannen.",
+"vergessen · die Panne · zum Glück",
+"",
+"Heute Morgen habe ich meinen Schlüssel vergessen. Zum Glück war meine Nachbarin zu Hause und hatte einen Ersatzschlüssel.",
+"Was vergisst du am häufigsten?||Was hilft dir gegen das Vergessen?",
+"Heute habe ich … vergessen.||Zum Glück …||Das passiert mir oft, wenn …",
+"Schlüssel||Handy||Termin||Einkaufsliste"
+],
+[
+"Aufgabe: Kofferpacken! A sagt: „Ich packe meinen Koffer und nehme … mit.“ B wiederholt und ergänzt ein Wort. Wer etwas vergisst, ist raus.",
+"packen · mitnehmen · wiederholen",
+"",
+"A: „Ich packe meinen Koffer und nehme eine Zahnbürste mit.“ B: „… eine Zahnbürste und ein Buch mit.“ C: „… eine Zahnbürste, ein Buch und eine Sonnenbrille mit.“",
+"Wie viele Wörter habt ihr geschafft?||Welcher Trick hat geholfen?",
+"Ich packe meinen Koffer und nehme … mit.||Und dann …||Moment, was war das noch?",
+"Artikel||Bilder im Kopf||Reihenfolge||Kleidung"
+],
+[
+"Woran erinnerst du dich aus deiner Kindheit besonders gut?",
+"sich erinnern an · die Kindheit · gut",
+"",
+"Ich erinnere mich gut an meinen ersten Schultag. Ich hatte eine rote Tasche und habe geweint. Meine Mutter hat mir ein Eis gekauft.",
+"Wie alt warst du?||Warum erinnerst du dich so gut daran?",
+"Ich erinnere mich gut an …||Ich war … Jahre alt.||Ich weiß noch, dass …",
+"Schultag||Geburtstag||Urlaub||Haustier"
+],
+[
+"Rollenspiel zu dritt: A hat den Geburtstag von B vergessen. C hilft A, sich zu entschuldigen.",
+"sich entschuldigen · der Geburtstag · nachfeiern",
+"",
+"A: „Oh nein, gestern war dein Geburtstag! Es tut mir so leid!“ B: „Schon okay …“ C: „Lasst uns heute Abend zusammen nachfeiern!“",
+"Wie merkst du dir Geburtstage?||Was ist eine gute Entschuldigung?",
+"Es tut mir so leid, dass …||Ich habe total vergessen, …||Lass uns …",
+"Kuchen||Kalender||nachfeiern||Geschenk"
+],
+[
+"Machst du lieber Listen auf Papier oder im Handy? Warum?",
+"die Liste · aufschreiben · das Handy",
+"",
+"Ich schreibe meine Einkaufsliste auf Papier. Beim Schreiben merke ich mir die Sachen besser. Termine habe ich aber im Handy.",
+"Was steht heute auf deiner Liste?||Vergisst du die Liste manchmal?",
+"Ich schreibe lieber …||Beim Schreiben …||Termine habe ich …",
+"Papier||App||Kalender||Kühlschrank"
+],
+[
+"Aufgabe: Eine Person sagt fünf Wörter. Die anderen hören gut zu und sagen sie danach in der richtigen Reihenfolge.",
+"die Reihenfolge · zuhören · sich konzentrieren",
+"",
+"A: „Apfel, Bahnhof, Regenschirm, Katze, Brille.“ B: „Apfel, Bahnhof … Katze …“ C: „Regenschirm fehlt! Apfel, Bahnhof, Regenschirm, Katze, Brille.“",
+"Wie viele Wörter schafft ihr?||Hilft es, eine Geschichte zu erfinden?",
+"Moment, das erste Wort war …||Danach kam …||Ich glaube, es fehlt …",
+"Geschichte erfinden||Bilder||laut wiederholen||konzentrieren"
+],
+[
+"Wann kannst du dich am besten konzentrieren: morgens, mittags oder abends?",
+"sich konzentrieren · müde · die Pause",
+"",
+"Am besten kann ich mich morgens konzentrieren. Nach dem Mittagessen bin ich müde. Dann brauche ich eine Pause oder einen Kaffee.",
+"Was stört deine Konzentration?||Wie lange lernst du am Stück?",
+"Am besten kann ich mich … konzentrieren.||Wenn ich müde bin, …||Mich stört …",
+"Kaffee||Handy||Pause||Ruhe"
+],
+[
+"Diskussion: Ist das Handy gut oder schlecht für unser Gedächtnis?",
+"das Gedächtnis · speichern · sich verlassen auf",
+"",
+"Ich glaube, schlecht. Früher wusste ich viele Telefonnummern auswendig. Heute weiß ich nur noch meine eigene, weil alles im Handy gespeichert ist.",
+"Welche Nummer weißt du auswendig?||Was wäre, wenn du dein Handy verlierst?",
+"Ich glaube, …, weil …||Früher …, heute …||Ohne Handy …",
+"Telefonnummern||Fotos||Kalender||Navi"
+],
+[
+"Welches Lied kannst du auswendig – vielleicht noch aus deiner Kindheit? Singt oder sprecht eine Zeile vor!",
+"auswendig · das Lied · die Zeile",
+"",
+"Ich kann ein Kinderlied aus meiner Heimat auswendig. Meine Oma hat es immer gesungen. Ich vergesse es nie.",
+"Warum bleiben Lieder so gut im Kopf?||Kennst du ein deutsches Lied?",
+"Ich kann … auswendig.||In dem Lied geht es um …||Ich habe es von … gelernt.",
+"Kinderlied||Werbung||Schule||Oma"
+],
+[
+"Rollenspiel zu dritt: Im Supermarkt. A hat die Einkaufsliste zu Hause vergessen. B ist am Telefon und liest vor, C sucht die Sachen.",
+"die Einkaufsliste · vorlesen · suchen",
+"",
+"A: „Ich habe die Liste vergessen! Kannst du sie mir vorlesen?“ B: „Milch, Brot, Tomaten …“ C: „Milch habe ich, wo sind die Tomaten?“",
+"Was vergisst man am häufigsten?||Was machst du ohne Liste?",
+"Kannst du mir … vorlesen?||Wo finde ich …?||Habe ich alles?",
+"Milch||Brot||Obst||Kasse"
+]
+],
+"komplexer": [
+[
+"Welche Lerntechniken kennst du? Welche funktioniert bei dir wirklich?",
+"die Lerntechnik · funktionieren · ausprobieren",
+"",
+"Ich habe Karteikarten ausprobiert, aber das war mir zu langweilig. Bei mir funktioniert es am besten, wenn ich Wörter in Sätzen benutze und sie laut sage.",
+"Welche Technik würdest du gern ausprobieren?||Lernst du lieber allein oder in der Gruppe?",
+"Ich habe … ausprobiert.||Bei mir funktioniert … am besten.||Was gar nicht klappt, ist …",
+"Karteikarten||laut sprechen||Eselsbrücken||Gruppe"
+],
+[
+"Erklärt euch gegenseitig eine Eselsbrücke – aus der Schule oder für Deutsch.",
+"die Eselsbrücke · sich merken · erklären",
+"",
+"Für die Präpositionen mit Dativ habe ich gelernt: „Aus, bei, mit, nach, seit, von, zu – fährst immer mit dem Dativ du.“ Das reimt sich und bleibt im Kopf.",
+"Welche Eselsbrücke hast du für Artikel?||Gibt es dafür ein Wort in deiner Sprache?",
+"Ich merke mir … mit …||Das funktioniert, weil …||In meiner Sprache sagt man dazu …",
+"Reim||Bild||Geschichte||Abkürzung"
+],
+[
+"Aufgabe: Gedächtnispalast! Eine Person „legt“ fünf Gegenstände in ihre Wohnung (Tür, Sofa, Küche …). Die anderen gehen in Gedanken mit und sagen sie danach auf.",
+"der Gedächtnispalast · die Route · in Gedanken",
+"",
+"A: „An der Tür hängt eine Banane. Auf dem Sofa sitzt ein Pinguin. In der Küche steht ein Fahrrad …“ B: „Tür: Banane, Sofa: Pinguin …“",
+"Warum funktioniert das?||Wie viele Dinge könntet ihr euch so merken?",
+"An der Tür …||Auf dem Sofa …||Ich gehe in Gedanken …",
+"verrückte Bilder||feste Route||Räume||Reihenfolge"
+],
+[
+"Was vergisst du immer – und welchen Trick hast du dagegen?",
+"vergessen · der Trick · die Gewohnheit",
+"",
+"Ich vergesse immer, ob ich die Tür abgeschlossen habe. Jetzt sage ich laut „Tür ist zu!“, wenn ich abschließe. Seitdem muss ich nicht mehr zurücklaufen.",
+"Funktioniert dein Trick immer?||Was machst du, wenn du trotzdem etwas vergessen hast?",
+"Ich vergesse immer, …||Seitdem …||Mein Trick ist, …",
+"abschließen||Herd||Termine||Passwörter"
+],
+[
+"Rollenspiel zu dritt: A muss morgen eine Präsentation frei halten, ohne abzulesen, und ist nervös. B und C geben Tipps.",
+"auswendig lernen · nervös · üben",
+"",
+"A: „Ich kann mir den Text einfach nicht merken!“ B: „Lern nicht jeden Satz, sondern nur die Stichpunkte.“ C: „Und übe vor dem Spiegel oder vor uns!“",
+"Hast du schon einmal einen Blackout gehabt?||Was hilft gegen Lampenfieber?",
+"Ich kann mir … nicht merken.||An deiner Stelle würde ich …||Probier doch mal, …",
+"Stichpunkte||Spiegel||Pausen||tief atmen"
+],
+[
+"Diskussion: Muss man in der Schule noch Dinge auswendig lernen – Gedichte, Jahreszahlen –, wenn man alles googeln kann?",
+"auswendig lernen · googeln · das Wissen",
+"",
+"Ich finde, ein bisschen schon. Wenn man nichts im Kopf hat, kann man Informationen gar nicht einordnen. Aber hundert Jahreszahlen braucht heute niemand mehr.",
+"Was hast du in der Schule auswendig gelernt?||Was davon weißt du noch?",
+"Ich finde, ein bisschen schon, weil …||Man braucht Wissen im Kopf, um …||Aber …",
+"Gedichte||Jahreszahlen||Einmaleins||Google"
+],
+[
+"Was hilft deinem Gedächtnis: Schlaf, Sport, Essen? Was hast du selbst erlebt?",
+"der Schlaf · der Sport · sich auswirken",
+"",
+"Wenn ich wenig schlafe, vergesse ich viel mehr. Nach dem Joggen kann ich dagegen besser lernen. Das habe ich in der Prüfungszeit gemerkt.",
+"Wie viel Schlaf brauchst du?||Hast du einen Tipp für Prüfungen?",
+"Wenn ich …, dann …||Ich habe gemerkt, dass …||Mir hilft …",
+"Schlaf||Bewegung||Wasser trinken||Pausen"
+],
+[
+"Aufgabe: Spielt „Ich sehe was, was du nicht siehst“ mit Dingen in eurem Raum oder auf dem Bildschirm. Danach: Wer kann alle genannten Dinge aufzählen?",
+"beschreiben · die Farbe · aufzählen",
+"",
+"A: „Ich sehe was, was du nicht siehst, und das ist grün.“ B: „Die Pflanze?“ A: „Richtig!“ … C: „Wir hatten: Pflanze, Tasse, Bild und Lampe.“",
+"Wer hat sich am meisten gemerkt?||Wie habt ihr euch die Dinge gemerkt?",
+"Ich sehe was, was du nicht siehst, und das ist …||Ist es …?||Wir hatten: …",
+"Farben||Formen||Raum||Bildschirm"
+],
+[
+"Ist es dir schon einmal passiert, dass du dich an etwas falsch erinnert hast? Erzähl.",
+"sich irren · die Erinnerung · überzeugt",
+"",
+"Ich war fest überzeugt, dass unser Urlaub in Spanien im Juli war. Auf den Fotos stand dann: September. Meine Schwester hat sehr gelacht.",
+"Wer hatte am Ende recht?||Kann man seinen Erinnerungen trauen?",
+"Ich war fest überzeugt, dass …||Am Ende stellte sich heraus, dass …||Seitdem …",
+"Fotos||Streit||Datum||Familie"
+],
+[
+"Wie merkst du dir den Artikel von deutschen Wörtern: der, die oder das?",
+"der Artikel · die Farbe · die Regel",
+"",
+"Ich lerne jedes Wort mit Farbe: der in Blau, die in Rot, das in Grün. Außerdem helfe ich mir mit Regeln, zum Beispiel: Nomen mit der Endung -ung sind fast immer feminin.",
+"Welcher Artikel ist für dich am schwersten?||Welche Regeln kennst du?",
+"Ich lerne Artikel mit …||Eine Regel ist: …||Am schwersten finde ich …",
+"Farben||-ung, -heit, -keit||Bilder||Lieder"
+],
+[
+"Rollenspiel zu dritt: Bei einer Party. A trifft B wieder, weiß aber den Namen nicht mehr. C kommt dazu und muss vorgestellt werden – Hilfe!",
+"vorstellen · peinlich · retten",
+"",
+"A: „Hallo! Schön, dich zu sehen!“ (denkt: Wie heißt sie noch?) C: „Hallo, ich bin Tom.“ A: „Und das ist … ähm …“ B: „Ich bin Lena!“ A: „Genau, Lena!“",
+"Wie rettet man so eine Situation elegant?||Was ist dir schon Peinliches passiert?",
+"Schön, dich zu sehen!||Darf ich vorstellen? Das ist …||Entschuldige, dein Name ist mir gerade entfallen.",
+"ehrlich sein||Trick: andere stellen sich selbst vor||lachen||Namensschild"
+],
+[
+"Welche Erinnerung möchtest du niemals vergessen? Warum?",
+"die Erinnerung · nie vergessen · wertvoll",
+"",
+"Ich möchte den Tag nie vergessen, an dem ich meinen ersten Satz auf Deutsch verstanden habe, ohne zu übersetzen. Das war im Bus, und ich habe mich riesig gefreut.",
+"Wie hältst du Erinnerungen fest?||Schreibst du Tagebuch?",
+"Ich möchte niemals vergessen, wie …||Das war …||Ich halte Erinnerungen fest, indem …",
+"Fotos||Tagebuch||Erfolge||Menschen"
+]
+],
+"schwierig": [
+[
+"Wie funktioniert unser Gedächtnis eigentlich? Was weißt du darüber – und was vermutest du?",
+"das Kurzzeitgedächtnis · das Langzeitgedächtnis · verknüpfen",
+"",
+"Soweit ich weiß, landet vieles zuerst im Kurzzeitgedächtnis. Ins Langzeitgedächtnis kommt vor allem, was wir wiederholen, mit Bekanntem verknüpfen oder emotional erleben – deshalb erinnern wir uns an emotionale Momente so gut.",
+"Warum vergessen wir so viel?||Kann man das Gedächtnis trainieren?",
+"Soweit ich weiß, …||Ich vermute, dass …||Das würde erklären, warum …",
+"Wiederholung||Gefühle||Schlaf||Verknüpfung"
+],
+[
+"Diskussion: Machen uns Suchmaschinen und KI vergesslicher – oder befreien sie unser Gehirn für Wichtigeres?",
+"auslagern · die Abhängigkeit · befreien",
+"",
+"Ich sehe beides. Wir lagern Wissen aus und werden dadurch abhängiger. Andererseits müssen wir uns keine Fakten mehr merken und können uns aufs Denken und Verknüpfen konzentrieren – zumindest theoretisch.",
+"Welche Fähigkeiten verlieren wir gerade?||Was sollte man trotzdem im Kopf haben?",
+"Ich sehe beides: …||Andererseits …||Zumindest theoretisch …",
+"Navi||Telefonnummern||kritisches Denken||Abhängigkeit"
+],
+[
+"Aufgabe: Erklärt zu dritt die Lerntechnik „spaced repetition“ (Wiederholen in wachsenden Abständen) so, dass ein zehnjähriges Kind sie versteht.",
+"die Wiederholung · der Abstand · erklären",
+"",
+"„Stell dir vor, dein Gehirn ist ein Garten. Wenn du ein Wort lernst, ist es ein kleiner Samen. Du gießt ihn heute, dann in drei Tagen, dann in einer Woche – und irgendwann wächst er von allein.“",
+"Wer hat es am besten erklärt?||Nutzt du diese Technik?",
+"Stell dir vor, …||Der Trick ist, dass …||Am Ende …",
+"Garten||Abstände||Karteikarten||App"
+],
+[
+"Rollenspiel zu dritt: Elternabend. A will mehr Auswendiglernen an der Schule, B will lieber Projektarbeit, C ist Lehrerin und sucht einen Mittelweg.",
+"der Elternabend · die Projektarbeit · der Mittelweg",
+"",
+"A: „Die Kinder können ja nicht einmal das Einmaleins!“ B: „Dafür können sie im Team Probleme lösen.“ C: „Vielleicht brauchen wir beides: ein solides Grundwissen und Raum für eigene Projekte.“",
+"Wie war das in deiner Schulzeit?||Was braucht man im Leben mehr?",
+"Ich lege großen Wert darauf, dass …||Das eine schließt das andere nicht aus.||Ein Mittelweg wäre …",
+"Grundwissen||Kreativität||Teamarbeit||Prüfungen"
+],
+[
+"Gedächtnistraining für Ältere, Hirnjogging-Apps, Nahrungsergänzungsmittel: Was davon ist sinnvoll, was eher Geschäftemacherei?",
+"das Hirnjogging · die Geschäftemacherei · wissenschaftlich belegt",
+"",
+"Bei vielen Apps bin ich skeptisch – man wird vor allem in der App besser, nicht im Alltag. Sinnvoller scheinen mir Bewegung, soziale Kontakte und das Lernen einer neuen Sprache. Damit lässt sich allerdings weniger Geld verdienen.",
+"Hast du so etwas ausprobiert?||Was hält dich geistig fit?",
+"Ich bin skeptisch, weil …||Sinnvoller scheint mir …||Das lässt sich allerdings schlecht verkaufen.",
+"Apps||Bewegung||soziale Kontakte||Sprachen lernen"
+],
+[
+"Wie zuverlässig sind Zeugenaussagen? Was sagt das über unser Gedächtnis aus?",
+"die Zeugenaussage · zuverlässig · verfälschen",
+"",
+"Erschreckend unzuverlässig, soweit ich weiß. Erinnerungen werden bei jedem Abrufen neu zusammengesetzt und können sich dabei verändern. Schon eine suggestive Frage kann sie verfälschen.",
+"Warst du schon einmal felsenfest von einer Erinnerung überzeugt, die falsch war?||Was folgt daraus für Gerichte?",
+"Soweit ich weiß, …||Das liegt daran, dass …||Daraus folgt, dass …",
+"falsche Erinnerungen||suggestive Fragen||Gericht||Stress"
+],
+[
+"Diskussion: In der EU gibt es ein „Recht auf Vergessenwerden“ im Internet. Wie findest du das – sollten alte Einträge über Menschen gelöscht werden können?",
+"das Recht auf Vergessenwerden · löschen · die Öffentlichkeit",
+"",
+"Grundsätzlich ja. Jeder sollte die Chance haben, sich weiterzuentwickeln, ohne dass ein alter Fehler ewig auffindbar bleibt. Bei Personen des öffentlichen Lebens sehe ich das allerdings differenzierter.",
+"Wer sollte das entscheiden?||Gibt es Ausnahmen?",
+"Grundsätzlich …||Jeder sollte die Chance haben, …||Differenzierter sehe ich das bei …",
+"Datenschutz||zweite Chance||Politiker||Suchmaschinen"
+],
+[
+"Aufgabe: Jede Person erzählt eine kurze, wahre oder erfundene Kindheitserinnerung. Die anderen stellen drei Fragen und raten: echt oder erfunden?",
+"erfinden · echt · die Details",
+"",
+"„Mit sechs bin ich bei einem Hochzeitsfest in eine Torte gefallen. Das Brautpaar hat gelacht, meine Mutter nicht.“ – Echt oder erfunden?",
+"Woran habt ihr die Wahrheit erkannt?||Machen Details eine Geschichte glaubwürdiger?",
+"Ich glaube, das ist erfunden, weil …||Das Detail mit … macht es glaubwürdig.||Erzähl mal genauer: …",
+"Details||Gefühle||Widersprüche||Körpersprache"
+],
+[
+"Kollektive Erinnerung: Woran erinnert sich ein Land gemeinsam – und was wird lieber vergessen? Nimm dein Land oder ein Land, das du gut kennst.",
+"die kollektive Erinnerung · das Gedenken · verdrängen",
+"",
+"In vielen Ländern gibt es Gedenktage für Siege, aber kaum für eigene Fehler. Deutschland finde ich in diesem Punkt bemerkenswert: Hier ist die Erinnerung an die NS-Verbrechen fester Teil der Kultur geworden – man spricht von Erinnerungskultur.",
+"Welche Gedenktage gibt es bei euch?||Was passiert, wenn eine Gesellschaft verdrängt?",
+"In meinem Land erinnert man sich vor allem an …||Bemerkenswert finde ich, dass …||Verdrängt wird oft …",
+"Gedenktage||Denkmäler||Schulbücher||Familiengeschichten"
+],
+[
+"Rollenspiel zu dritt: Ein Start-up stellt ein Gerät vor, das unangenehme Erinnerungen löschen kann. A präsentiert, B ist begeistert, C hat ethische Bedenken.",
+"die Erfindung · ethische Bedenken · die Identität",
+"",
+"A: „Mit Forget-Me löschen Sie jeden peinlichen Moment!“ B: „Großartig – nie wieder an meine Abiturprüfung denken!“ C: „Aber wer bin ich noch, wenn ich mir aussuche, was ich erlebt habe?“",
+"Würdet ihr es benutzen?||Welche Erinnerung würde niemand löschen wollen?",
+"Unsere Erfindung ermöglicht …||Ich habe da erhebliche Bedenken: …||Wer garantiert, dass …?",
+"Identität||Lernen aus Fehlern||Missbrauch||Freiheit"
+],
+[
+"Was ist für dich der beste Weg, eine Sprache so zu lernen, dass sie nicht wieder verschwindet?",
+"nachhaltig · der Wortschatz · anwenden",
+"",
+"Für mich ist das Entscheidende, die Sprache regelmäßig anzuwenden – in echten Gesprächen. Was ich nur für eine Prüfung gepaukt habe, war nach wenigen Wochen weg; was ich benutzt habe, ist geblieben.",
+"Was hast du schon wieder verlernt?||Wie bleibst du dran?",
+"Für mich ist das Entscheidende, …||Was ich nur gepaukt habe, …||Geblieben ist vor allem, was …",
+"sprechen||Routine||Serien||Prüfung"
+],
+[
+"Diskussion: Wäre ein perfektes Gedächtnis ein Geschenk oder ein Fluch?",
+"das perfekte Gedächtnis · der Fluch · verarbeiten",
+"",
+"Ich glaube, eher ein Fluch. Vergessen hilft uns, Verletzungen zu verarbeiten und Menschen zu verzeihen. Wer sich an jede Kränkung erinnert, kann vermutlich schwer neu anfangen.",
+"Was würdest du gern vergessen können – allgemein gesprochen?||Was wäre der größte Vorteil?",
+"Ich halte das eher für …||Vergessen hilft uns, …||Andererseits wäre es praktisch, …",
+"verzeihen||Prüfungen||Kränkungen||neu anfangen"
+]
+]
+},
+"astrologie": {
+"einfach": [
+[
+"Welches Sternzeichen bist du? Passt es zu dir?",
+"das Sternzeichen · passen · der Charakter",
+"",
+"Ich bin Löwe. Man sagt, Löwen sind stark und mögen Aufmerksamkeit. Das passt ein bisschen – ich rede gern viel!",
+"Welches Sternzeichen haben deine Freunde?||Kennst du die Eigenschaften der Sternzeichen?",
+"Ich bin …||Man sagt, … sind …||Das passt zu mir, weil …",
+"Löwe||Fische||Widder||Jungfrau"
+],
+[
+"Liest du Horoskope? Wo und wann?",
+"das Horoskop · lesen · glauben",
+"",
+"Manchmal lese ich mein Horoskop in einer App, am Morgen beim Kaffee. Ich glaube nicht wirklich daran, aber es macht Spaß.",
+"Was stand heute in deinem Horoskop?||Hat ein Horoskop schon einmal gestimmt?",
+"Ich lese mein Horoskop …||Ich glaube nicht wirklich daran, aber …||Einmal hat es gestimmt: …",
+"App||Zeitung||Spaß||Zufall"
+],
+[
+"Aufgabe: Schreibt zusammen ein lustiges Horoskop für heute – für jemanden in der Gruppe!",
+"das Horoskop · heute · erleben",
+"",
+"„Liebe Fische, heute triffst du eine nette Person im Bus. Pass gut auf dein Handy auf! Am Abend gibt es eine Überraschung – vielleicht Pizza.“",
+"Was ist das lustigste Horoskop?||Wer glaubt daran?",
+"Heute triffst du …||Pass auf …!||Am Abend …",
+"Liebe||Arbeit||Geld||Gesundheit"
+],
+[
+"Glaubst du an Glück und Pech? Hast du einen Glücksbringer?",
+"das Glück · das Pech · der Glücksbringer",
+"",
+"Ich habe einen kleinen Stein in meiner Tasche. Den hat mir meine Oma geschenkt. Er ist mein Glücksbringer, besonders bei Prüfungen.",
+"Was bringt in deinem Land Glück?||Was bringt Pech?",
+"Mein Glücksbringer ist …||Bei uns bringt … Glück.||Pech bringt …",
+"Kleeblatt||Schornsteinfeger||schwarze Katze||Freitag, der 13."
+],
+[
+"Rollenspiel zu dritt: Auf dem Jahrmarkt. A ist Wahrsagerin. B und C fragen nach ihrer Zukunft.",
+"die Wahrsagerin · die Zukunft · voraussagen",
+"",
+"B: „Was sehen Sie in meiner Zukunft?“ A: „Ich sehe … eine Reise! Und viel Geld!“ C: „Und bei mir?“ A: „Bei Ihnen sehe ich … einen Hund.“",
+"Würdest du zu einer Wahrsagerin gehen?||Was möchtest du über die Zukunft wissen?",
+"Was sehen Sie in meiner Zukunft?||Ich sehe …||Das glaube ich nicht!",
+"Reise||Liebe||Geld||Arbeit"
+],
+[
+"Welcher Aberglaube ist in deinem Land bekannt?",
+"der Aberglaube · bekannt · Unglück bringen",
+"",
+"Bei uns sagt man, man soll kein Geschenk mit Messern machen. Das bringt Streit. Man gibt dann eine kleine Münze zurück.",
+"Machst du das auch?||Was ist in Deutschland bekannt?",
+"Bei uns sagt man, …||Das bringt …||Ich mache das auch, weil …",
+"Spiegel||Salz||Leiter||Zahlen"
+],
+[
+"Diskussion: Kann man den Charakter an den Sternen erkennen?",
+"der Charakter · erkennen · der Zufall",
+"",
+"Ich glaube nicht. Meine Schwester und ich haben das gleiche Sternzeichen, aber wir sind total verschieden. Ich denke, das ist Zufall.",
+"Kennst du jemanden, der sehr daran glaubt?||Warum glauben viele Menschen daran?",
+"Ich glaube nicht, dass …||Zum Beispiel …||Ich denke, das ist …",
+"Geschwister||Zufall||Spaß||Wissenschaft"
+],
+[
+"Schaust du gern in die Sterne? Wo hast du den schönsten Sternenhimmel gesehen?",
+"der Sternenhimmel · die Nacht · beobachten",
+"",
+"Den schönsten Sternenhimmel habe ich in den Bergen gesehen. Es war ganz dunkel, und man hat tausende Sterne gesehen. In der Stadt sieht man fast keine.",
+"Kennst du ein Sternbild?||Hast du schon eine Sternschnuppe gesehen?",
+"Den schönsten … habe ich in … gesehen.||Es war …||In der Stadt …",
+"Berge||Meer||Sternschnuppe||Großer Wagen"
+],
+[
+"Aufgabe: Eine Person beschreibt drei Eigenschaften. Die anderen raten: Welches Sternzeichen könnte das sein?",
+"die Eigenschaft · raten · erfinden",
+"",
+"A: „Diese Person ist ordentlich, ruhig und ein bisschen kritisch.“ B: „Jungfrau?“ A: „Genau!“",
+"Welche Eigenschaften passen zu deinem Sternzeichen?||Welches Sternzeichen war schwer zu raten?",
+"Diese Person ist …||Ich glaube, das ist …||Woran hast du das erkannt?",
+"ordentlich||chaotisch||mutig||romantisch"
+],
+[
+"Was machst du, wenn du einen schlechten Tag hast – glaubst du dann an „Pech“?",
+"der schlechte Tag · das Pech · die Laune",
+"",
+"Wenn alles schiefgeht, sage ich: „Heute ist nicht mein Tag.“ An Pech glaube ich nicht wirklich – eher an schlechte Laune. Dann bleibe ich zu Hause, trinke Tee und schaue einen Film.",
+"Was war dein schlimmster Pechtag?||Was hilft gegen schlechte Laune?",
+"Heute ist nicht mein Tag.||Wenn alles schiefgeht, …||Mir hilft …",
+"Tee||Film||Freunde anrufen||schlafen"
+],
+[
+"Rollenspiel zu dritt: A glaubt fest an Horoskope und will heute keinen Vertrag unterschreiben. B ist der Chef, C ein Kollege, der vermittelt.",
+"der Vertrag · unterschreiben · überzeugen",
+"",
+"A: „Laut Horoskop soll ich heute nichts Wichtiges entscheiden.“ B: „Aber der Kunde wartet!“ C: „Vielleicht unterschreibt A morgen früh? Dann ist ein neuer Tag.“",
+"Wie reagierst du auf so etwas?||Wer hat recht?",
+"Laut Horoskop …||Aber …||Wie wäre es, wenn …?",
+"Horoskop||Kunde||morgen||Kompromiss"
+],
+[
+"Würdest du gern wissen, was in einem Jahr passiert? Warum oder warum nicht?",
+"die Zukunft · wissen · die Überraschung",
+"",
+"Nein, lieber nicht. Ich mag Überraschungen. Und wenn ich etwas Schlechtes wüsste, hätte ich das ganze Jahr Angst.",
+"Was hoffst du für das nächste Jahr?||Was würdest du gern wissen?",
+"Ich würde lieber nicht wissen, …||Ich mag …||Für das nächste Jahr hoffe ich …",
+"Überraschungen||Angst||Pläne||Wünsche"
+]
+],
+"komplexer": [
+[
+"Warum lesen so viele Menschen Horoskope, auch wenn sie nicht daran glauben?",
+"die Unterhaltung · die Orientierung · neugierig",
+"",
+"Ich glaube, es ist vor allem Unterhaltung. Außerdem ist es schön, morgens etwas Positives zu lesen. Und ein bisschen neugierig sind wir doch alle.",
+"Liest du dein Horoskop?||Was ist der Unterschied zu einem Glückskeks?",
+"Ich glaube, es ist vor allem …||Außerdem …||Ein bisschen … sind wir doch alle.",
+"Unterhaltung||Neugier||Positives||Gewohnheit"
+],
+[
+"Diskussion: Ist Astrologie harmloser Spaß oder kann sie Menschen schaden?",
+"harmlos · schaden · abhängig",
+"",
+"Meistens ist es harmloser Spaß. Problematisch wird es, wenn Menschen wichtige Entscheidungen davon abhängig machen oder viel Geld für Beratungen ausgeben.",
+"Kennst du solche Fälle?||Wo ist die Grenze?",
+"Meistens ist es …||Problematisch wird es, wenn …||Die Grenze ist für mich …",
+"Entscheidungen||Geld||Beziehungen||Spaß"
+],
+[
+"Aufgabe: Ihr seid die Horoskop-Redaktion einer Zeitschrift. Schreibt zu dritt ein Wochenhoroskop für eure Gruppe – möglichst übertrieben und lustig.",
+"die Redaktion · übertreiben · voraussagen",
+"",
+"„Diese Woche gewinnt Maria im Lotto, Ahmed wird berühmt – und Tom findet endlich seinen Schlüssel wieder. Vorsicht am Freitag: Der Kaffee ist alle!“",
+"Welches Horoskop ist am lustigsten?||Was wünscht ihr euch wirklich für die Woche?",
+"Diese Woche …||Hören Sie auf …||Am Wochenende …",
+"Entscheidung||Bauchgefühl||Gespräch||Geld"
+],
+[
+"Was ist in deinem Land wichtiger: das Sternzeichen, das chinesische Tierkreiszeichen oder etwas ganz anderes?",
+"das Tierkreiszeichen · die Bedeutung · verbreitet",
+"",
+"Bei uns ist das chinesische Tierkreiszeichen wichtiger. Ich bin im Jahr des Drachen geboren. Manche Eltern planen sogar die Geburt ihrer Kinder danach.",
+"Was bist du im chinesischen Kalender?||Welche Rolle spielt das in deiner Familie?",
+"Bei uns ist … wichtiger.||Ich bin im Jahr des … geboren.||Manche …",
+"Drache||Ratte||Glückszahlen||Namenstag"
+],
+[
+"Rollenspiel zu dritt: Erstes Date. A fragt sofort nach dem Sternzeichen von B. C ist der Kellner und hört amüsiert zu.",
+"das Date · das Sternzeichen · zusammenpassen",
+"",
+"A: „Welches Sternzeichen bist du?“ B: „Skorpion. Warum?“ A: „Oh … Löwe und Skorpion – das wird schwierig.“ C: „Darf ich Ihnen vielleicht schon mal den Nachtisch bringen?“",
+"Würdest du so eine Frage stellen?||Was fragt man beim ersten Date besser?",
+"Welches Sternzeichen bist du?||Das passt gut zusammen, weil …||Ehrlich gesagt ist mir das egal.",
+"Date||Humor||gute Fragen||Nachtisch"
+],
+[
+"Welcher Aberglaube ist in Deutschland typisch? Was kennst du schon?",
+"der Aberglaube · typisch · Unglück",
+"",
+"In Deutschland klopft man auf Holz, damit etwas Gutes bleibt. Und man gratuliert nie vor dem Geburtstag – das bringt Unglück.",
+"Hältst du dich daran?||Was hat dich überrascht?",
+"In Deutschland …||Man sollte nie …||Bei uns ist es eher so, dass …",
+"auf Holz klopfen||vor dem Geburtstag gratulieren||Schornsteinfeger||Scherben bringen Glück"
+],
+[
+"Glaubst du, dass der Monat, in dem man geboren ist, den Charakter beeinflusst – auch ohne Sterne?",
+"geboren · beeinflussen · die Jahreszeit",
+"",
+"Vielleicht ein bisschen. Wer im Sommer Geburtstag hat, feiert immer draußen und ist vielleicht deshalb geselliger. Aber das ist nur meine Theorie.",
+"Wann hast du Geburtstag?||Was ist gut oder schlecht an deinem Geburtstag?",
+"Vielleicht ein bisschen, weil …||Meine Theorie ist, dass …||Aber …",
+"Sommer||Winter||Schule||feiern"
+],
+[
+"Aufgabe: Spielt „Wahr oder Mythos?“. Eine Person sagt einen Satz, die anderen sagen, ob das stimmt oder nur ein Mythos ist.",
+"stimmen · der Mythos · beweisen",
+"",
+"A: „Wenn man mit nassen Haaren rausgeht, wird man krank.“ B: „Mythos! Krank wird man durch Viren.“ C: „Aber kalt ist es trotzdem …“",
+"Welcher Satz war schwer?||Welche Sätze hast du als Kind gehört?",
+"Das stimmt, weil …||Das ist ein Mythos!||Meine Oma hat immer gesagt, …",
+"nasse Haare||Vollmond||Spinat||Fernsehen und Augen"
+],
+[
+"Was ist dir lieber: eine Wahrsagerin, ein Psychologe oder eine gute Freundin, wenn du ein Problem hast?",
+"um Rat fragen · das Problem · vertrauen",
+"",
+"Eine gute Freundin, auf jeden Fall. Sie kennt mich und sagt mir ehrlich ihre Meinung. Bei großen Problemen ist ein Psychologe aber sicher sinnvoll.",
+"Wen fragst du zuerst um Rat?||Wann braucht man Profis?",
+"Lieber frage ich …, weil …||Bei großen Problemen …||Ich vertraue …",
+"Freundin||Familie||Profi||Tagebuch"
+],
+[
+"Rollenspiel zu dritt: Familienfeier. Tante A legt allen Tarotkarten. B findet das toll, C ist skeptisch, will aber niemanden verletzen.",
+"die Tarotkarte · skeptisch · höflich",
+"",
+"A: „Zieh eine Karte!“ B: „Oh, die Sonne! Das ist gut, oder?“ C: „Ich mache lieber Fotos von euch – aber erzähl ruhig weiter, Tante!“",
+"Wie bleibt man höflich, wenn man nicht daran glaubt?||Gibt es so eine Person in deiner Familie?",
+"Zieh eine Karte!||Das ist ja spannend!||Ich bin da eher skeptisch, aber …",
+"höflich||Humor||Familie||Fotos"
+],
+[
+"Wenn du ein neues Sternzeichen für die heutige Zeit erfinden könntest – wie hieße es und welche Eigenschaften hätte es?",
+"erfinden · die Eigenschaft · modern",
+"",
+"Mein neues Sternzeichen heißt „Ladekabel“. Diese Menschen sind immer vorbereitet, haben aber oft zu wenig Energie. Sie verstehen sich gut mit „Kaffeetasse“.",
+"Welches Sternzeichen der anderen passt zu dir?||Mit wem verstehen sie sich nicht?",
+"Mein neues Sternzeichen heißt …||Diese Menschen sind …||Sie verstehen sich gut mit …",
+"Ladekabel||Kaffeetasse||Homeoffice||Wochenende"
+],
+[
+"Diskussion: Sollten Zeitungen und Apps Horoskope veröffentlichen, obwohl es dafür keine Beweise gibt?",
+"veröffentlichen · der Beweis · die Verantwortung",
+"",
+"Ich finde das in Ordnung, solange klar ist, dass es Unterhaltung ist. Wie bei einem Rätsel oder einem Comic.",
+"Sollte man einen Hinweis dazuschreiben?||Gibt es Grenzen?",
+"Ich finde das in Ordnung, solange …||Wie bei …||Problematisch wäre es, wenn …",
+"Unterhaltung||Hinweis||Werbung||Wissenschaft"
+]
+],
+"schwierig": [
+[
+"Warum erlebt die Astrologie gerade bei jungen Menschen ein Comeback – trotz Wissenschaft und Aufklärung?",
+"das Comeback · die Unsicherheit · die Selbstfindung",
+"",
+"Ich vermute, dass Astrologie in unsicheren Zeiten eine Art Sprache für die Selbstfindung bietet. Sie gibt einfache Kategorien, mit denen man über Gefühle und Beziehungen reden kann – ob man daran glaubt oder nicht.",
+"Ist das ein Trend in deinem Land?||Welche Rolle spielen soziale Medien?",
+"Ich vermute, dass …||Das hat sicher auch damit zu tun, dass …||Ob man daran glaubt oder nicht, …",
+"soziale Medien||Unsicherheit||Gemeinschaft||Selbstfindung"
+],
+[
+"Diskussion: Wo verläuft die Grenze zwischen harmlosem Spaß und Geschäft mit der Leichtgläubigkeit?",
+"die Leichtgläubigkeit · das Geschäft · ausnutzen",
+"",
+"Solange es um ein Horoskop in der Zeitung geht, sehe ich kein Problem. Kritisch wird es, wenn teure Beratungen Menschen in Krisen ausnutzen oder ihnen von medizinischer Hilfe abraten.",
+"Wer trägt die Verantwortung?||Sollte es dafür Regeln geben?",
+"Solange …, sehe ich kein Problem.||Kritisch wird es, wenn …||Man müsste …",
+"Krisen||Beratung||Verbraucherschutz||Eigenverantwortung"
+],
+[
+"Rollenspiel zu dritt: Fernsehdebatte. A ist Astrologin, B Physiker, C moderiert und lässt niemanden zu lange reden.",
+"die Debatte · wissenschaftlich · widerlegen",
+"",
+"B: „Es gibt keinen einzigen seriösen Nachweis.“ A: „Die Wissenschaft kann eben nicht alles messen.“ C: „Frau Berger, was würde Sie vom Gegenteil überzeugen?“",
+"Wer hat besser argumentiert?||Kann man so eine Debatte gewinnen?",
+"Es gibt keinerlei Belege dafür, dass …||Das ist ein Zirkelschluss.||Was würde Sie vom Gegenteil überzeugen?",
+"Belege||Erfahrung||Placebo||Offenheit"
+],
+[
+"Was ist der „Barnum-Effekt“ – und warum fallen so viele darauf herein?",
+"der Barnum-Effekt · allgemein · sich wiedererkennen",
+"",
+"Der Barnum-Effekt bedeutet, dass wir allgemeine Aussagen wie „Du bist manchmal unsicher, zeigst es aber nicht“ als sehr persönlich empfinden. Weil sie auf fast jeden zutreffen, erkennen wir uns darin wieder.",
+"Fällt dir ein Beispiel ein?||Wo nutzt man das noch – Werbung, Persönlichkeitstests?",
+"Der Effekt beschreibt, dass …||Weil solche Aussagen …||Das nutzt man auch bei …",
+"Persönlichkeitstests||Werbung||Glückskekse||Wahrsager"
+],
+[
+"Aufgabe: Formuliert zu dritt ein „Horoskop“, das auf jeden in der Gruppe zutrifft – und testet es: Wer erkennt sich wieder?",
+"zutreffen · formulieren · testen",
+"",
+"„Sie haben großes Potenzial, das Sie noch nicht ganz nutzen. Manchmal zweifeln Sie an sich, obwohl andere Sie für selbstbewusst halten. In letzter Zeit beschäftigt Sie eine Entscheidung.“",
+"Hat es bei allen funktioniert?||Was macht so einen Text glaubwürdig?",
+"Wir haben bewusst …||Es funktioniert, weil …||Erkannt hat sich …",
+"vage||schmeichelhaft||Widersprüche||Zweifel"
+],
+[
+"Diskussion: Sollten Unternehmen Bewerber nach Sternzeichen oder Persönlichkeitstests auswählen dürfen?",
+"die Personalauswahl · diskriminieren · seriös",
+"",
+"Nach Sternzeichen auf keinen Fall – das wäre schlicht Willkür. Auch bei Persönlichkeitstests bin ich vorsichtig: Manche populären Typentests sind wissenschaftlich schwach begründet.",
+"Hast du schon einmal so einen Test gemacht?||Was wäre ein faires Verfahren?",
+"Das wäre schlicht …||Auch bei … bin ich vorsichtig, weil …||Fairer wäre …",
+"Willkür||Tests||Vorurteile||Gesetze"
+],
+[
+"Glaubst du an Schicksal – oder hat jeder sein Leben selbst in der Hand?",
+"das Schicksal · selbst in der Hand haben · der Zufall",
+"",
+"Ich glaube an eine Mischung: Vieles ist Zufall, etwa in welche Familie man hineingeboren wird. Was man daraus macht, hat man aber zu einem großen Teil selbst in der Hand.",
+"Gab es in deinem Leben einen „Zufall“, der alles verändert hat?||Wie sieht man das in deiner Kultur?",
+"Ich glaube an eine Mischung: …||Vieles ist …||Was man daraus macht, …",
+"Zufall||Herkunft||Entscheidungen||Glück"
+],
+[
+"Rollenspiel zu dritt: Beratung im Verbraucherschutz. B hat 2.000 Euro für „Energiearbeit“ bezahlt und will das Geld zurück. A berät, C ist ein Freund und unterstützt.",
+"der Verbraucherschutz · die Rückforderung · der Vertrag",
+"",
+"A: „Haben Sie einen Vertrag unterschrieben?“ B: „Nur etwas am Handy bestätigt.“ C: „Man hat dir doch versprochen, dass es hilft – das kann man prüfen lassen, oder?“",
+"Wie schützt man sich vor so etwas?||Wer ist besonders gefährdet?",
+"Haben Sie …?||Ich möchte prüfen lassen, ob …||Man hat mir zugesichert, dass …",
+"Vertrag||Widerruf||Beweise||Anwalt"
+],
+[
+"Welche Rolle spielen Rituale und Aberglaube in deinem Alltag – auch wenn du rational bist?",
+"das Ritual · rational · die Sicherheit",
+"",
+"Rational weiß ich, dass es Unsinn ist, aber vor Prüfungen trage ich immer dieselbe Kette. Ich glaube, solche Rituale geben ein Gefühl von Kontrolle in Situationen, die man nicht ganz kontrollieren kann.",
+"Welches Ritual hast du?||Sind Sportler abergläubischer als andere?",
+"Rational weiß ich, dass …||Trotzdem …||Solche Rituale geben …",
+"Prüfungen||Sport||Glücksbringer||Kontrolle"
+],
+[
+"Aufgabe: Debattiert in drei Rollen: „Sollte man Astrologie an Volkshochschulen als Kurs anbieten?“ – A dafür, B dagegen, C stellt kritische Fragen an beide.",
+"die Volkshochschule · das Bildungsangebot · der Anspruch",
+"",
+"A: „Viele Menschen interessieren sich dafür – und Bildung sollte offen sein.“ B: „Eine öffentlich finanzierte Einrichtung sollte wissenschaftlichen Ansprüchen genügen.“ C: „Und was ist mit Kursen wie Yoga oder Feng Shui?“",
+"Wer war überzeugender?||Wo würdet ihr die Grenze ziehen?",
+"Ich plädiere dafür, weil …||Dem halte ich entgegen, dass …||Wie passt das zusammen mit …?",
+"Bildung||Wissenschaft||Nachfrage||Steuergeld"
+],
+[
+"Was verrät der Aberglaube über eine Kultur? Vergleicht Beispiele aus euren Ländern.",
+"verraten über · die Kultur · der Ursprung",
+"",
+"Viele abergläubische Bräuche haben einen praktischen Ursprung. Dass man nicht unter einer Leiter durchgehen soll, war vermutlich einfach eine Vorsichtsmaßnahme. Andere zeigen, wovor eine Gesellschaft früher Angst hatte.",
+"Welcher Aberglaube aus deinem Land ist besonders?||Welcher hat einen praktischen Grund?",
+"Viele abergläubische Bräuche haben …||Das war vermutlich …||Andere zeigen, wovor …",
+"Ursprung||Vorsicht||Religion||Angst"
+],
+[
+"Diskussion: Brauchen Menschen etwas zum Glauben – und wenn ja, ist Astrologie eine Antwort darauf?",
+"das Bedürfnis · der Sinn · die Antwort",
+"",
+"Ich glaube, viele Menschen haben ein Bedürfnis nach Sinn und Ordnung. Astrologie ist eine mögliche Antwort, aber eine sehr unverbindliche – sie verlangt wenig und verspricht viel.",
+"Was gibt dir Orientierung?||Ist Unverbindlichkeit eher ein Vorteil oder Nachteil?",
+"Ich glaube, viele Menschen haben ein Bedürfnis nach …||Astrologie ist eine mögliche Antwort, aber …||Sie verlangt wenig und …",
+"Sinn||Ordnung||Gemeinschaft||Unverbindlichkeit"
+]
+]
 }
 },
 "glossar": {
@@ -1351,6 +2374,126 @@ window.SK_NEU = {
 "e": "einen alten Fall noch einmal untersuchen",
 "en": "to reopen (a case)",
 "b": "Der Fall wurde nach 30 Jahren neu aufgerollt."
+},
+"Gastfreundschaft": {
+"w": "Gastfreundschaft",
+"e": "man nimmt Gäste herzlich auf und bewirtet sie",
+"en": "hospitality",
+"b": "Die Gastfreundschaft in meiner Heimat ist sprichwörtlich."
+},
+"Fettnäpfchen": {
+"w": "Fettnäpfchen",
+"e": "peinlicher Fehler, meist aus Unwissen (ins Fettnäpfchen treten)",
+"en": "faux pas",
+"b": "Mit der Frage nach dem Gehalt bin ich ins Fettnäpfchen getreten."
+},
+"Sehnsucht": {
+"w": "Sehnsucht",
+"e": "starker Wunsch nach jemandem oder etwas, das fehlt",
+"en": "longing",
+"b": "Ich habe Sehnsucht nach dem Meer."
+},
+"Heimweh": {
+"w": "Heimweh",
+"e": "Sehnsucht nach der Heimat",
+"en": "homesickness",
+"b": "An Weihnachten habe ich oft Heimweh."
+},
+"Zugehörigkeit": {
+"w": "Zugehörigkeit",
+"e": "das Gefühl, zu einer Gruppe oder einem Ort zu gehören",
+"en": "belonging",
+"b": "Sprache schafft Zugehörigkeit."
+},
+"ambivalent": {
+"w": "ambivalent",
+"e": "gleichzeitig positiv und negativ",
+"en": "ambivalent",
+"b": "Meine Gefühle dazu sind ambivalent."
+},
+"Eselsbrücke": {
+"w": "Eselsbrücke",
+"e": "kleiner Trick, mit dem man sich etwas besser merkt",
+"en": "mnemonic",
+"b": "Für die Artikel habe ich eine Eselsbrücke."
+},
+"auswendig": {
+"w": "auswendig",
+"e": "ohne nachzusehen, aus dem Kopf",
+"en": "by heart",
+"b": "Das Gedicht kann ich auswendig."
+},
+"Gedächtnispalast": {
+"w": "Gedächtnispalast",
+"e": "Lerntechnik: man legt Dinge in Gedanken an feste Orte",
+"en": "memory palace",
+"b": "Mit dem Gedächtnispalast merke ich mir Listen."
+},
+"Langzeitgedächtnis": {
+"w": "Langzeitgedächtnis",
+"e": "Teil des Gedächtnisses, der Dinge lange speichert",
+"en": "long-term memory",
+"b": "Wiederholung bringt Wörter ins Langzeitgedächtnis."
+},
+"Hirnjogging": {
+"w": "Hirnjogging",
+"e": "Übungen, die das Gehirn trainieren sollen",
+"en": "brain training",
+"b": "Hirnjogging-Apps versprechen viel."
+},
+"pauken": {
+"w": "pauken",
+"e": "intensiv lernen, oft kurz vor einer Prüfung",
+"en": "to cram",
+"b": "Vor der Prüfung habe ich die ganze Nacht gepaukt."
+},
+"Sternzeichen": {
+"w": "Sternzeichen",
+"e": "Tierkreiszeichen, das vom Geburtsdatum abhängt",
+"en": "zodiac sign",
+"b": "Mein Sternzeichen ist Skorpion."
+},
+"Horoskop": {
+"w": "Horoskop",
+"e": "Vorhersage nach der Stellung der Sterne und Planeten",
+"en": "horoscope",
+"b": "Laut Horoskop wird es eine gute Woche."
+},
+"Aberglaube": {
+"w": "Aberglaube",
+"e": "Glaube an Zeichen, die Glück oder Pech bringen sollen",
+"en": "superstition",
+"b": "Dass schwarze Katzen Pech bringen, ist Aberglaube."
+},
+"Glücksbringer": {
+"w": "Glücksbringer",
+"e": "Gegenstand, der Glück bringen soll",
+"en": "lucky charm",
+"b": "Mein Glücksbringer ist ein kleiner Stein."
+},
+"Wahrsagerin": {
+"w": "Wahrsagerin",
+"e": "Frau, die behauptet, die Zukunft zu kennen",
+"en": "fortune teller",
+"b": "Die Wahrsagerin hat mir eine Reise vorausgesagt."
+},
+"Barnum-Effekt": {
+"w": "Barnum-Effekt",
+"e": "man hält allgemeine Aussagen für sehr persönlich",
+"en": "Barnum effect",
+"b": "Viele Horoskope funktionieren durch den Barnum-Effekt."
+},
+"Leichtgläubigkeit": {
+"w": "Leichtgläubigkeit",
+"e": "man glaubt zu schnell, was andere sagen",
+"en": "gullibility",
+"b": "Manche Anbieter nutzen die Leichtgläubigkeit ihrer Kunden aus."
+},
+"Schicksal": {
+"w": "Schicksal",
+"e": "was im Leben passiert, ohne dass man es beeinflussen kann",
+"en": "fate, destiny",
+"b": "Er glaubt, dass ihr Treffen Schicksal war."
 }
 }
 };
