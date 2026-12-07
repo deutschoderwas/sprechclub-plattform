@@ -13,7 +13,8 @@ window.SK_NEU = {
 "unter": "Zug fahren, Verspätung, Tickets – Fragen, Aufgaben & Rollenspiele zu dritt",
 "f": "#1B9BC0",
 "d": "#0E6D85",
-"wunsch": "Schülerwunsch"
+"wunsch": "Schülerwunsch",
+"bild": "bilder/wort/bahnhof.jpg"
 },
 {
 "id": "haustiere",
@@ -44,7 +45,8 @@ window.SK_NEU = {
 "Ja, ich fahre oft mit dem Zug zu meiner Schwester nach Köln. Das dauert zwei Stunden. Im Zug lese ich meistens ein Buch.",
 "Fährst du lieber Zug oder Auto?||Was machst du im Zug?",
 "Ich fahre oft nach …||Am liebsten fahre ich …||Im Zug … ich meistens.",
-"zur Arbeit||Familie besuchen||Urlaub||lesen, Musik hören"
+"zur Arbeit||Familie besuchen||Urlaub||lesen, Musik hören",
+"bilder/wort-ki/bahn.webp"
 ],
 [
 "Dein Zug hat 30 Minuten Verspätung. Was machst du jetzt?",
@@ -53,7 +55,8 @@ window.SK_NEU = {
 "Zuerst schreibe ich meinem Chef eine Nachricht. Dann kaufe ich mir einen Kaffee und warte.",
 "Bist du schon einmal wegen der Bahn zu spät gekommen?||Wie fühlst du dich, wenn du warten musst?",
 "Zuerst … ich …||Dann …||Ich ärgere mich, wenn …",
-"Kaffee kaufen||Nachricht schreiben||Handy laden||sich ärgern"
+"Kaffee kaufen||Nachricht schreiben||Handy laden||sich ärgern",
+"bilder/wort/verspaetung.jpg"
 ],
 [
 "Erzähl von deiner schönsten Zugfahrt. Wohin ging die Reise?",
@@ -62,7 +65,8 @@ window.SK_NEU = {
 "Meine schönste Zugfahrt war in der Schweiz. Wir sind durch die Berge gefahren. Die Aussicht war toll.",
 "Mit wem warst du unterwegs?||Würdest du die Fahrt noch einmal machen?",
 "Meine schönste Fahrt war …||Wir sind nach … gefahren.||Besonders schön war …",
-"Berge||am Meer||mit Freunden||im Urlaub"
+"Berge||am Meer||mit Freunden||im Urlaub",
+"bilder/wort/berg.jpg"
 ],
 [
 "Aufgabe: Ihr kauft zu dritt ein Ticket am Fahrkartenautomaten. Eine Person liest vor, was auf dem Bildschirm steht, die anderen sagen, was man drücken muss.",
@@ -71,7 +75,8 @@ window.SK_NEU = {
 "A: „Hier steht: Ziel eingeben.“ B: „Schreib Hamburg.“ C: „Jetzt drückst du auf Hin- und Rückfahrt. Dann bezahlst du mit Karte.“",
 "Kaufst du Tickets lieber am Automaten oder in der App?||Was ist am Automaten schwierig?",
 "Zuerst musst du …||Dann drückst du auf …||Zum Schluss …",
-"Ziel eingeben||einfache Fahrt||hin und zurück||mit Karte zahlen"
+"Ziel eingeben||einfache Fahrt||hin und zurück||mit Karte zahlen",
+"bilder/wort-ki/fahrkarte.webp"
 ],
 [
 "Rollenspiel zu dritt: Am Schalter. A arbeitet bei der Bahn. B und C wollen am Samstag nach Berlin fahren.",
@@ -80,7 +85,8 @@ window.SK_NEU = {
 "B: „Guten Tag, wir möchten am Samstag nach Berlin fahren.“ A: „Gern. Um wie viel Uhr?“ C: „Am Vormittag, bitte. Und zurück am Sonntag.“",
 "Was fragt die Person am Schalter noch?||Was kostet so ein Ticket ungefähr?",
 "Wir möchten gern …||Wann fährt der nächste Zug nach …?||Was kostet das?",
-"Uhrzeit||Sitzplatz||Preis||Gleis"
+"Uhrzeit||Sitzplatz||Preis||Gleis",
+"bilder/wort-ki/schalter.webp"
 ],
 [
 "Im Zug ist es sehr voll. Suchst du einen Sitzplatz oder bleibst du lieber stehen?",
@@ -89,7 +95,8 @@ window.SK_NEU = {
 "Wenn es voll ist, stehe ich an der Tür. Manchmal frage ich auch: „Ist hier noch frei?“",
 "Hast du schon einmal jemandem deinen Platz angeboten?||Reservierst du einen Platz?",
 "Ich setze mich …||Ist hier noch frei?||Wenn es voll ist, …",
-"an der Tür||im Gang||reservieren||Platz anbieten"
+"an der Tür||im Gang||reservieren||Platz anbieten",
+"bilder/wort/umsteigen.jpg"
 ],
 [
 "Rollenspiel zu dritt: A sitzt auf dem reservierten Platz von B. C hilft und findet eine Lösung.",
@@ -98,7 +105,8 @@ window.SK_NEU = {
 "B: „Entschuldigung, das ist mein Platz. Ich habe reserviert.“ A: „Oh, das wusste ich nicht!“ C: „Da vorne ist noch ein Platz frei.“",
 "Wie bleibt man höflich?||Was sagst du, wenn die Person nicht aufsteht?",
 "Entschuldigung, ich glaube, das ist mein Platz.||Kein Problem, …||Da vorne ist noch ein Platz frei.",
-"höflich bleiben||Ticket zeigen||anderen Platz suchen||danke sagen"
+"höflich bleiben||Ticket zeigen||anderen Platz suchen||danke sagen",
+"bilder/wort/bahnhof.jpg"
 ],
 [
 "Was nimmst du für eine lange Zugfahrt mit? Jede Person nennt drei Dinge.",
@@ -107,7 +115,8 @@ window.SK_NEU = {
 "Ich nehme mein Handy, ein Ladekabel und Brote mit. Und natürlich eine Flasche Wasser!",
 "Was hast du schon einmal im Zug vergessen?||Kaufst du im Zug etwas zu essen oder bringst du alles mit?",
 "Ich nehme immer … mit.||Wichtig ist für mich …||Ohne … fahre ich nicht.",
-"Snacks||Kopfhörer||Buch||Ladekabel"
+"Snacks||Kopfhörer||Buch||Ladekabel",
+"bilder/wort/koffer.jpg"
 ],
 [
 "Diskussion: Zug oder Flugzeug – wie reist du lieber in den Urlaub?",
@@ -116,7 +125,8 @@ window.SK_NEU = {
 "Ich fahre lieber mit dem Zug. Das ist bequemer, und ich sehe mehr von der Landschaft. Aber das Flugzeug ist natürlich schneller.",
 "Was ist besser für die Umwelt?||Was ist bei dir billiger?",
 "Ich finde …, weil …||Der Zug ist …er als …||Aber das Flugzeug …",
-"schneller||bequemer||Gepäck||Umwelt"
+"schneller||bequemer||Gepäck||Umwelt",
+"bilder/wort/reise.jpg"
 ],
 [
 "Die Durchsage im Zug ist schwer zu verstehen. Was machst du?",
@@ -125,7 +135,8 @@ window.SK_NEU = {
 "Ich frage die Person neben mir: „Entschuldigung, was wurde gerade gesagt?“ Oder ich schaue in die App.",
 "Verstehst du Durchsagen gut?||Was war die lustigste Durchsage, die du gehört hast?",
 "Entschuldigung, was wurde gerade gesagt?||Dann schaue ich …||Manchmal verstehe ich …",
-"Nachbarn fragen||App||Anzeige lesen||nichts verstehen"
+"Nachbarn fragen||App||Anzeige lesen||nichts verstehen",
+"bilder/wort-ki/durchsage.webp"
 ],
 [
 "Aufgabe: Spielt eine Durchsage! Eine Person ist der Zugbegleiter, die anderen sagen, was sie verstanden haben.",
@@ -134,7 +145,8 @@ window.SK_NEU = {
 "A: „In wenigen Minuten erreichen wir Frankfurt Hauptbahnhof. Ausstieg in Fahrtrichtung rechts.“ B: „Wir sind gleich in Frankfurt.“ C: „Und wir steigen rechts aus.“",
 "Was sagt der Zugbegleiter oft?||Welche Wörter sind wichtig?",
 "Wir erreichen gleich …||Ausstieg in Fahrtrichtung …||Ich habe verstanden, dass …",
-"Gleis 5||Ankunft||rechts aussteigen||Verspätung"
+"Gleis 5||Ankunft||rechts aussteigen||Verspätung",
+"bilder/wort/bahnsteig.jpg"
 ],
 [
 "Rollenspiel zu dritt: A ist Kontrolleur. B hat das Ticket nur auf dem Handy, aber der Akku ist leer. C hilft.",
@@ -143,7 +155,8 @@ window.SK_NEU = {
 "A: „Die Fahrkarten, bitte!“ B: „Oh nein, mein Akku ist leer!“ C: „Ich habe eine Powerbank. Einen Moment!“",
 "Was passiert, wenn man kein Ticket zeigen kann?||Was würdest du sagen?",
 "Die Fahrkarten, bitte!||Einen Moment, bitte, …||Kann ich das später zeigen?",
-"Powerbank||Ausweis zeigen||Strafe zahlen||sich entschuldigen"
+"Powerbank||Ausweis zeigen||Strafe zahlen||sich entschuldigen",
+"bilder/wort-ki/handy.webp"
 ]
 ],
 "komplexer": [
@@ -154,7 +167,8 @@ window.SK_NEU = {
 "Ehrlich gesagt kann ich mich nicht immer auf die Bahn verlassen. Letzte Woche hatte mein Zug 40 Minuten Verspätung, deshalb habe ich ein Meeting verpasst.",
 "Wie pünktlich sind die Züge in deinem Land?||Planst du extra Zeit ein?",
 "Ehrlich gesagt …||Ich habe die Erfahrung gemacht, dass …||Deshalb plane ich …",
-"Meeting verpasst||extra Zeit||App prüfen||Glück gehabt"
+"Meeting verpasst||extra Zeit||App prüfen||Glück gehabt",
+"bilder/wort/verspaetung.jpg"
 ],
 [
 "Erzähl von einer Zugfahrt, bei der alles schiefging.",
@@ -163,7 +177,8 @@ window.SK_NEU = {
 "Einmal ist mein Zug ausgefallen. Dann habe ich den Anschluss verpasst und musste zwei Stunden in Fulda warten. Am Ende war ich erst um Mitternacht zu Hause.",
 "Wie hast du reagiert?||Was hast du daraus gelernt?",
 "Zuerst …, dann …||Am Ende …||Im Nachhinein finde ich das …",
-"Zugausfall||Umsteigen||Mitternacht||im Nachhinein lustig"
+"Zugausfall||Umsteigen||Mitternacht||im Nachhinein lustig",
+"bilder/wort-ki/sich-verspaeten.webp"
 ],
 [
 "Rollenspiel zu dritt: Der Zug fällt aus. A arbeitet am Infoschalter, B muss heute noch nach München, C hat eine Idee.",
@@ -172,7 +187,8 @@ window.SK_NEU = {
 "B: „Mein Zug nach München ist ausgefallen. Wie komme ich jetzt hin?“ A: „Sie können den ICE um 15:12 Uhr nehmen.“ C: „Oder wir suchen uns zusammen eine Mitfahrgelegenheit?“",
 "Wer bezahlt, wenn man ein Taxi nehmen muss?||Welche Lösung ist die beste?",
 "Wie komme ich jetzt nach …?||Gibt es eine Alternative?||Was halten Sie davon, wenn …?",
-"anderer Zug||Ersatzbus||Mitfahrgelegenheit||Hotel"
+"anderer Zug||Ersatzbus||Mitfahrgelegenheit||Hotel",
+"bilder/wort/bahnhof.jpg"
 ],
 [
 "Was ist dir bei einer Zugfahrt wichtiger: ein guter Sitzplatz, schnelles WLAN oder ein Bordrestaurant?",
@@ -181,7 +197,8 @@ window.SK_NEU = {
 "Mir ist ein guter Sitzplatz am wichtigsten, am liebsten am Fenster. WLAN brauche ich nicht unbedingt – im Zug lese ich lieber.",
 "Arbeitest du im Zug?||Was stört dich im Zug am meisten?",
 "Mir ist … wichtiger, weil …||Was mich stört, ist …||Im Zug kann ich gut …",
-"Fensterplatz||WLAN||Bordrestaurant||Steckdose"
+"Fensterplatz||WLAN||Bordrestaurant||Steckdose",
+"bilder/wort/wlan.jpg"
 ],
 [
 "Diskussion: Sollten laute Telefonate im Zug verboten sein?",
@@ -190,7 +207,8 @@ window.SK_NEU = {
 "Ich bin nicht für ein Verbot, aber man sollte Rücksicht nehmen. Kurze Anrufe sind okay. Lange Gespräche sollte man lieber zwischen den Wagen führen.",
 "Gibt es dafür in deinem Land Regeln?||Hast du schon einmal jemanden gebeten, leiser zu sein?",
 "Ich bin dafür, weil …||Ich bin dagegen, weil …||Ein Kompromiss wäre …",
-"Ruheabteil||Kopfhörer||zwischen den Wagen||Rücksicht"
+"Ruheabteil||Kopfhörer||zwischen den Wagen||Rücksicht",
+"bilder/wort-ki/handy.webp"
 ],
 [
 "Rollenspiel zu dritt: Im Ruheabteil telefoniert A sehr laut. B möchte schlafen. C sagt etwas – höflich, aber klar.",
@@ -199,7 +217,8 @@ window.SK_NEU = {
 "C: „Entschuldigung, das hier ist das Ruheabteil. Könnten Sie zum Telefonieren kurz rausgehen?“ A: „Oh, das habe ich gar nicht gesehen.“ B: „Danke, ich bin nämlich sehr müde.“",
 "Was machst du, wenn die Person unfreundlich wird?||Würdest du so etwas sagen?",
 "Entschuldigung, könnten Sie …?||Würde es Ihnen etwas ausmachen, …?||Das wäre sehr nett.",
-"höflich bleiben||auf das Schild zeigen||Kopfhörer||Zugbegleiter holen"
+"höflich bleiben||auf das Schild zeigen||Kopfhörer||Zugbegleiter holen",
+"bilder/wort-ki/bahn.webp"
 ],
 [
 "Deutschlandticket: Lohnt es sich für dich – oder würde es sich lohnen? Warum (nicht)?",
@@ -208,7 +227,8 @@ window.SK_NEU = {
 "Für mich lohnt es sich, weil ich jeden Tag mit der S-Bahn zur Arbeit fahre. Am Wochenende mache ich damit Ausflüge – das ist super.",
 "Welche Ausflüge kann man damit machen?||Welche Nachteile hat das Ticket?",
 "Für mich lohnt es sich, weil …||Der Vorteil ist …||Ein Nachteil ist …",
-"jeden Tag pendeln||Ausflüge||nur Regionalzüge||Preis"
+"jeden Tag pendeln||Ausflüge||nur Regionalzüge||Preis",
+"bilder/wort/ticket.jpg"
 ],
 [
 "Aufgabe: Plant zu dritt einen Wochenendausflug nur mit Regionalzügen. Wohin fahrt ihr?",
@@ -217,7 +237,8 @@ window.SK_NEU = {
 "Wir fahren nach Bamberg. Wir müssen zweimal umsteigen, aber das ist okay. Dort essen wir etwas und laufen durch die Altstadt.",
 "Wie lange dauert die Fahrt?||Was nehmt ihr mit?",
 "Wir könnten nach … fahren.||Dafür müssen wir …||Was haltet ihr von …?",
-"Altstadt||See||wandern||umsteigen"
+"Altstadt||See||wandern||umsteigen",
+"bilder/wort/berg.jpg"
 ],
 [
 "Du hast nur 5 Minuten zum Umsteigen und musst ans andere Ende vom Bahnhof. Was machst du?",
@@ -226,7 +247,8 @@ window.SK_NEU = {
 "Ich schaue schon im Zug in der App, auf welchem Gleis der Anschluss fährt. Dann steige ich vorne aus und laufe los. Wenn ich es nicht schaffe, nehme ich eben den nächsten Zug.",
 "Hast du schon einmal einen Anschluss knapp geschafft?||Wie viel Umsteigezeit planst du ein?",
 "Zuerst schaue ich, …||Wenn ich es nicht schaffe, …||Zur Sicherheit …",
-"App prüfen||vorne aussteigen||rennen||nächster Zug"
+"App prüfen||vorne aussteigen||rennen||nächster Zug",
+"bilder/wort-ki/anschluss.webp"
 ],
 [
 "Rollenspiel zu dritt: Am Bahnsteig. A ist neu in Deutschland und versteht die Anzeige nicht. B und C erklären Wagenreihung und Gleiswechsel.",
@@ -235,7 +257,8 @@ window.SK_NEU = {
 "A: „Was bedeutet Wagen 7 in Abschnitt C?“ B: „Da hält dein Wagen. Du stellst dich bei C hin.“ C: „Und Achtung, Gleiswechsel! Der Zug kommt jetzt auf Gleis 4.“",
 "Was war für dich am Anfang schwer?||Wie erklärst du das ganz einfach?",
 "Das bedeutet, dass …||Du musst …||Achtung, …",
-"Abschnitt C||Gleis 4||Wagen 7||schnell laufen"
+"Abschnitt C||Gleis 4||Wagen 7||schnell laufen",
+"bilder/wort/bahnsteig.jpg"
 ],
 [
 "Was habt ihr im Zug schon Lustiges oder Überraschendes erlebt? Erzählt.",
@@ -244,7 +267,8 @@ window.SK_NEU = {
 "Einmal hat ein Mann im Zug Gitarre gespielt, und am Ende haben alle mitgesungen. Das war wirklich schön.",
 "Sprichst du im Zug mit Fremden?||Was war deine netteste Begegnung?",
 "Einmal habe ich erlebt, dass …||Am meisten überrascht hat mich …||Das fand ich …",
-"Musik||Gespräch mit Fremden||Tier im Zug||Hilfe bekommen"
+"Musik||Gespräch mit Fremden||Tier im Zug||Hilfe bekommen",
+"bilder/wort/gleis.jpg"
 ],
 [
 "Diskussion: Sollte Bahnfahren billiger sein als Autofahren? Und wer sollte das bezahlen?",
@@ -253,7 +277,8 @@ window.SK_NEU = {
 "Ja, finde ich schon. Wenn Bahnfahren billig ist, fahren mehr Leute mit dem Zug. Aber dann muss der Staat mehr Geld dazugeben.",
 "Was kostet Bahnfahren in deinem Land?||Würdest du dann öfter Zug fahren?",
 "Meiner Meinung nach …||Wenn …, dann …||Die Frage ist, wer …",
-"Steuern||Umwelt||Pendler||Auto ist teuer"
+"Steuern||Umwelt||Pendler||Auto ist teuer",
+"bilder/wort-ki/fahrkarte.webp"
 ]
 ],
 "schwierig": [
@@ -264,7 +289,8 @@ window.SK_NEU = {
 "Ich vermute, dass lange zu wenig in die Infrastruktur investiert wurde. Viele Brücken und Gleise sind marode, und jede Baustelle bremst den ganzen Verkehr.",
 "Wie ist das in deinem Land?||Wer trägt die Verantwortung?",
 "Ich vermute, dass …||Das hängt vermutlich damit zusammen, dass …||Hinzu kommt, dass …",
-"Baustellen||zu wenig Geld||volle Strecken||Personal"
+"Baustellen||zu wenig Geld||volle Strecken||Personal",
+"bilder/wort/gleis.jpg"
 ],
 [
 "Warum machen sich so viele Menschen in Deutschland über die Bahn lustig?",
@@ -273,7 +299,8 @@ window.SK_NEU = {
 "Ich glaube, das ist eine Art Galgenhumor. Man kann es nicht ändern, also lacht man darüber. Außerdem verbindet der gemeinsame Frust.",
 "Gibt es so etwas in deinem Land auch?||Ist Humor ein guter Umgang mit Frust?",
 "Ich habe den Eindruck, dass …||Das hat sicher auch damit zu tun, dass …||Bei uns ist es eher so, dass …",
-"Galgenhumor||Memes||gemeinsamer Frust||Selbstironie"
+"Galgenhumor||Memes||gemeinsamer Frust||Selbstironie",
+"bilder/wort/verspaetung.jpg"
 ],
 [
 "Rollenspiel zu dritt: Ihr wollt Geld zurück. A arbeitet im Kundenservice, B hatte zwei Stunden Verspätung, C kennt die Fahrgastrechte.",
@@ -282,7 +309,8 @@ window.SK_NEU = {
 "B: „Mein Zug hatte zwei Stunden Verspätung. Ich hätte gern eine Entschädigung.“ A: „Dafür stellen Sie bitte einen Antrag, online oder mit dem Formular.“ C: „Bei zwei Stunden steht dir übrigens die Hälfte des Fahrpreises zu.“",
 "Hast du schon einmal Geld zurückbekommen?||Lohnt sich der Aufwand?",
 "Mir steht … zu.||Ich möchte mich über … beschweren.||Könnten Sie mir erklären, wie …?",
-"Antrag stellen||App||Hälfte des Preises||Fahrkarte aufheben"
+"Antrag stellen||App||Hälfte des Preises||Fahrkarte aufheben",
+"bilder/wort/ticket.jpg"
 ],
 [
 "Diskussion: Sollten Flüge im Inland verboten werden, wenn man die Strecke in wenigen Stunden mit dem Zug schafft?",
@@ -291,7 +319,8 @@ window.SK_NEU = {
 "Ich halte das für sinnvoll, sofern die Züge zuverlässig sind. Sonst trifft man vor allem Menschen, die beruflich schnell irgendwo sein müssen.",
 "Was spricht dagegen?||Wo sollte die Grenze liegen?",
 "Ich halte das für …, sofern …||Dagegen spricht, dass …||Entscheidend wäre …",
-"Klima||Geschäftsreisen||Zuverlässigkeit||Preise"
+"Klima||Geschäftsreisen||Zuverlässigkeit||Preise",
+"bilder/wort/reise.jpg"
 ],
 [
 "Pendeln mit dem Zug: Ist die Zeit im Zug verlorene oder gewonnene Zeit?",
@@ -300,7 +329,8 @@ window.SK_NEU = {
 "Für mich ist das eher gewonnene Zeit: Ich kann in Ruhe lesen oder Vokabeln wiederholen. Allerdings kippt das schnell, wenn der Zug überfüllt ist und ich die ganze Fahrt stehen muss – dann fühlt es sich wie verlorene Zeit an.",
 "Würdest du für eine schönere Wohnung einen längeren Arbeitsweg in Kauf nehmen?||Was würdest du für einen kürzeren Weg aufgeben?",
 "Für mich ist das eher …||Das kommt darauf an, ob …||Sinnvoll nutzen kann man …",
-"lesen||arbeiten||Podcast||abschalten"
+"lesen||arbeiten||Podcast||abschalten",
+"bilder/wort/umsteigen.jpg"
 ],
 [
 "Rollenspiel zu dritt: Krisensitzung bei der Bahn. A leitet das Treffen, B will mehr Geld für neue Gleise, C will lieber günstigere Tickets. Einigt euch!",
@@ -309,7 +339,8 @@ window.SK_NEU = {
 "B: „Ohne neue Gleise wird es nie pünktlicher.“ C: „Aber die Leute brauchen jetzt bezahlbare Tickets.“ A: „Wie wäre es, wenn wir zuerst die wichtigsten Strecken sanieren?“",
 "Wer hat die besseren Argumente?||Was würdest du zuerst machen?",
 "Meine Priorität wäre …||Ich verstehe deinen Punkt, aber …||Wie wäre es, wenn …?",
-"Gleise sanieren||Ticketpreise||mehr Personal||Digitalisierung"
+"Gleise sanieren||Ticketpreise||mehr Personal||Digitalisierung",
+"bilder/wort-ki/bahn.webp"
 ],
 [
 "Aufgabe: Schreibt zu dritt eine ehrliche Durchsage. Was würde der Zugbegleiter sagen, wenn er sagen dürfte, was er denkt?",
@@ -318,7 +349,8 @@ window.SK_NEU = {
 "„Liebe Fahrgäste, aufgrund einer ‚Störung im Betriebsablauf‘ – was auch immer das heute wieder bedeutet – verzögert sich unsere Weiterfahrt um etwa 20 Minuten. Wir bitten um Ihr Verständnis und, falls noch vorhanden, um ein bisschen Humor.“",
 "Welche echte Durchsage ist euch im Kopf geblieben?||Wie wichtig ist Humor im Service?",
 "Liebe Fahrgäste, …||Grund dafür ist …||Wir bitten um …",
-"Störung im Betriebsablauf||Verständnis||Humor||Entschuldigung"
+"Störung im Betriebsablauf||Verständnis||Humor||Entschuldigung",
+"bilder/wort-ki/durchsage.webp"
 ],
 [
 "Was sagt die Bahn über ein Land aus? Vergleiche Deutschland mit deinem Land.",
@@ -327,7 +359,8 @@ window.SK_NEU = {
 "Ich finde, die Bahn zeigt, was einem Land wichtig ist. In Deutschland braucht man beim Bahnfahren vor allem Geduld – das passt nicht so ganz zum Klischee der deutschen Pünktlichkeit.",
 "Was ist bei euch besser oder schlechter?||Stimmt das Klischee „deutsche Pünktlichkeit“ noch?",
 "Im Vergleich zu … ist …||Das sagt viel darüber aus, wie …||Das Klischee stimmt nur bedingt.",
-"Pünktlichkeit||Sauberkeit||Preise||Netz"
+"Pünktlichkeit||Sauberkeit||Preise||Netz",
+"bilder/wort/bahnhof.jpg"
 ],
 [
 "Diskussion: Wie bewertest du Schwarzfahren? Und sollte es weiterhin eine Straftat sein?",
@@ -336,7 +369,8 @@ window.SK_NEU = {
 "Wer aus Versehen das falsche Ticket kauft, sollte nicht wie ein Betrüger behandelt werden. Absichtlich schwarzzufahren finde ich dagegen unfair gegenüber allen, die bezahlen. Eine Straftat finde ich aber übertrieben – eine hohe Strafe reicht.",
 "Was ist, wenn jemand kein Geld hat?||Welche Strafe wäre fair?",
 "Ich finde das …, weil …||Das kann man nicht pauschal sagen, denn …||Fair wäre …",
-"aus Versehen||unfair||60 Euro Strafe||kostenloser Nahverkehr"
+"aus Versehen||unfair||60 Euro Strafe||kostenloser Nahverkehr",
+"bilder/wort-ki/fahrkarte.webp"
 ],
 [
 "Rollenspiel zu dritt: Der Zug ist überfüllt. A hat einen großen Koffer im Gang, B kommt mit dem Kinderwagen nicht vorbei, C vermittelt.",
@@ -345,7 +379,8 @@ window.SK_NEU = {
 "B: „Entschuldigung, ich komme mit dem Kinderwagen nicht durch.“ A: „Und wo soll ich mit meinem Koffer hin?“ C: „Vielleicht passt er hinten in die Gepäckablage – ich helfe Ihnen.“",
 "Wie bleibt man ruhig, wenn alle gestresst sind?||Wer sollte nachgeben?",
 "Ich verstehe, dass …, aber …||Wie wäre es, wenn …?||Lassen Sie uns gemeinsam …",
-"Gepäckablage||Kinderwagen||nachgeben||zusammen anpacken"
+"Gepäckablage||Kinderwagen||nachgeben||zusammen anpacken",
+"bilder/wort/koffer.jpg"
 ],
 [
 "Diskussion: Sollte der Nahverkehr kostenlos sein und über Steuern bezahlt werden?",
@@ -354,7 +389,8 @@ window.SK_NEU = {
 "Ich bin da zwiegespalten. Einerseits würden mehr Menschen das Auto stehen lassen. Andererseits müssten alle dafür zahlen, auch die, die nie Bus fahren.",
 "Kennt ihr Orte, wo das schon so ist?||Wer würde am meisten profitieren?",
 "Ich bin da zwiegespalten: …||Einerseits …, andererseits …||Letztlich kommt es darauf an, …",
-"Luxemburg||Steuern||Umwelt||Gerechtigkeit"
+"Luxemburg||Steuern||Umwelt||Gerechtigkeit",
+"bilder/wort/bus.jpg"
 ],
 [
 "Aufgabe: Ihr habt fünf Minuten, um die Bahn der Zukunft zu entwerfen. Präsentiert eure Idee in drei Sätzen.",
@@ -363,7 +399,8 @@ window.SK_NEU = {
 "Unsere Bahn der Zukunft fährt alle 15 Minuten, auch auf dem Land. Man braucht kein Ticket mehr, man zahlt automatisch mit dem Handy. Und es gibt Abteile zum Schlafen, Arbeiten und Spielen.",
 "Was davon ist realistisch?||Was wäre euch am wichtigsten?",
 "Unsere Idee ist …||Das Besondere daran ist …||Damit würde man …",
-"dichter Takt||Nachtzug||automatisch zahlen||Land verbinden"
+"dichter Takt||Nachtzug||automatisch zahlen||Land verbinden",
+"bilder/wort/u-bahn.jpg"
 ]
 ]
 },

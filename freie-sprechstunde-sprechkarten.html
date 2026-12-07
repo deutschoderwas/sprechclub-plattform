@@ -239,6 +239,12 @@ footer{color:#5F6B76}
 .gk-marke span[aria-hidden]{display:none}
 .gk-hilfe span.sk-wort{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0;font-weight:inherit}
 .gk-tipp summary{color:#14181B}
+.gk-foto{position:relative;margin:.4rem auto 1.1rem;max-width:520px;background:#fff;border:1.5px solid #14181B;box-shadow:4px 4px 0 #14181B;padding:8px 8px 8px;transform:rotate(-1deg);border-radius:4px}
+.gk-foto[hidden]{display:none}
+.gk-foto::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,206,0,.8);transform:rotate(-3deg)}
+.gk-foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:600px){.gk-foto img{aspect-ratio:4/3}}
+
 /* ---- Bibliothek / Thema der Woche / Leitfaden ---- */
 #tabs{display:none !important}
 .tdw{margin:2rem auto 0;max-width:820px;background:#fff;border:1.5px solid #14181B;box-shadow:5px 5px 0 #14181B;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr}
@@ -280,7 +286,6 @@ footer{color:#5F6B76}
   <h1 class="title">Sprech<span class="hl">karten</span></h1>
   <svg class="schwung" width="300" height="18" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 13 C80 3, 180 4, 296 9" stroke="#E0A800" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
   <p class="theme-line">…Zahl sagen, Karte umdrehen und <span class="mk">einfach losreden</span></p>
-  <p class="subtitle">Jede Woche ein neues Thema, drei Niveaus: Fragen, Diskussionen, kleine Aufgaben und Rollenspiele f&uuml;r eure Gruppe.</p>
 
   <!-- Start: Thema der Woche + Leitfaden + Bibliothek (Julia 06.12.2026: „zu viel Auswahl verwirrt – sie brauchen einen Leitfaden“) -->
   <div id="startAnsicht">
@@ -339,6 +344,7 @@ footer{color:#5F6B76}
       <span class="gk-marke" id="gkMarke"></span>
       <span class="gk-nr" id="gkNr"></span>
     </div>
+    <div class="gk-foto" id="gkFoto" hidden><img id="gkFotoImg" alt=""></div>
     <div class="gk-zeile">
       <span class="gk-bild" id="gkBild" aria-hidden="true"></span>
       <p class="gk-text" id="gkText"></p>
@@ -1249,6 +1255,8 @@ function zeigen(pos, remote){
   document.getElementById('gkNr').innerHTML = 'Karte ' + (pos + 1);
   document.getElementById('gkBild').innerHTML = Z[k[2]] || b.zeichen;
   document.getElementById('gkText').innerHTML = skMarkiere(k[0]);
+  (function(){ var f=document.getElementById('gkFoto'), im=document.getElementById('gkFotoImg');
+    if (k[7]) { im.src=k[7]; f.hidden=false; } else { f.hidden=true; im.removeAttribute('src'); } })();
   var hilfe = document.getElementById('gkHilfe');
   if (k[1]) { hilfe.style.display = ''; document.getElementById('gkHilfeT').innerHTML = skMarkiere(k[1]); }
   else hilfe.style.display = 'none';
