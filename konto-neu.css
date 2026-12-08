@@ -39,3 +39,48 @@ html:root body .view .btn.btn-primary,html:root body .view button.btn-primary,ht
 html:root body aside.sidebar .brand span{display:inline-block;white-space:nowrap;font-family:'Cabinet Grotesk','Inter',sans-serif !important;font-weight:900 !important;font-size:18px !important;color:var(--dn-ink) !important}
 html:root body aside.sidebar .brand span::after{content:"";display:block;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(90deg,#14181B 0 33.3%,#D42A21 33.3% 66.6%,#E0A800 66.6% 100%)}
 html:root body aside.sidebar .brand b,html:root body aside.sidebar .brand .c2{color:var(--dn-t) !important}
+
+/* ===== Schritt 2: Neues Menü (menu-neu.js) ===== */
+/* alte Menüpunkte im neuen Design ausblenden */
+html:root body aside.sidebar.mn-an > .navlink,html:root body aside.sidebar.mn-an > .navgrp,html:root body aside.sidebar.mn-an > .cl-buch{display:none !important}
+#mnNav{display:flex;flex-direction:column;gap:3px;padding:6px 10px 10px}
+/* Sprechclub – das Highlight */
+#mnNav .mn-club{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;width:100%;margin:4px 0 2px;padding:12px 14px 12px;border-radius:16px;
+  background:#D42A21;color:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;cursor:pointer;overflow:hidden;font-family:Inter,sans-serif;transition:transform .15s,box-shadow .15s}
+#mnNav .mn-club::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);animation:mnGlanz 4.5s ease-in-out infinite}
+@keyframes mnGlanz{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+#mnNav .mn-club:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #14181B}
+#mnNav .mn-club-k{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.92}
+#mnNav .mn-club b{font-family:'Cabinet Grotesk',Inter,sans-serif;font-weight:900;font-size:22px;line-height:1.05;letter-spacing:-.4px}
+#mnNav .mn-club-u{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;opacity:.95}
+#mnNav .mn-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFE14D;box-shadow:0 0 0 0 rgba(255,225,77,.8);animation:mnPuls 1.8s infinite}
+@keyframes mnPuls{0%{box-shadow:0 0 0 0 rgba(255,225,77,.8)}70%{box-shadow:0 0 0 8px rgba(255,225,77,0)}100%{box-shadow:0 0 0 0 rgba(255,225,77,0)}}
+#mnNav .mn-club-sub{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 8px}
+#mnNav .mn-club-sub button{flex:1;font:600 11.5px Inter,sans-serif;padding:5px 6px;border-radius:999px;border:1.5px solid #14181B;background:#fff;color:#14181B;cursor:pointer;white-space:nowrap}
+#mnNav .mn-club-sub button.aktiv{background:#FFE14D}
+/* normale Punkte */
+#mnNav .mn-l{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border-radius:12px;border:1.5px solid transparent;background:none;color:#14181B;font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;transition:background .15s,transform .15s}
+#mnNav .mn-l svg{flex:none;color:#0E6D85;transition:transform .2s}
+#mnNav .mn-l:hover{background:#fff}
+#mnNav .mn-l:hover svg{transform:scale(1.12) rotate(-4deg)}
+#mnNav .mn-l.aktiv{background:#fff;border-color:#14181B;box-shadow:2px 2px 0 #14181B;font-weight:800}
+#mnNav .mn-l.aktiv svg{color:#1B9BC0}
+#mnNav .mn-pfeil{margin-left:auto;font-style:normal;color:#5F6B76;transition:transform .2s}
+#mnNav .mn-grp.auf .mn-pfeil{transform:rotate(90deg)}
+#mnNav .mn-neu{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:#1B9BC0;color:#fff;border-radius:999px;padding:1px 7px}
+#mnNav .mn-sub{display:none;flex-direction:column;margin:2px 0 4px 31px;border-left:2px solid #1B9BC0;padding-left:8px}
+#mnNav .mn-grp.auf .mn-sub{display:flex;animation:mnAuf .25s ease}
+@keyframes mnAuf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#mnNav .mn-sub button{text-align:left;font:500 14px Inter,sans-serif;color:#39424B;background:none;border:0;padding:5px 6px;border-radius:8px;cursor:pointer}
+#mnNav .mn-sub button:hover{background:#fff}
+#mnNav .mn-sub button.aktiv{color:#14181B;font-weight:800;background:#E6F6FA}
+#mnNav .mn-klein{margin-top:12px;padding-top:10px;border-top:1.5px dashed #C9C3B4}
+#mnNav .mn-kl{font-size:13.5px;padding:6px 11px}
+#mnNav .mn-kl svg{width:17px;height:17px}
+/* Platzhalter Lesen/Sehen */
+.mn-bald{max-width:720px;margin:30px auto;background:#fff;border:1.5px solid #14181B;border-radius:22px;box-shadow:4px 4px 0 #14181B;padding:30px}
+.mn-bald .mn-k{font:700 12px 'Space Grotesk',Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#0E6D85;margin:0 0 6px}
+.mn-bald h1{margin:0 0 10px}
+.mn-bald p{font-size:16px;line-height:1.6;color:#39424B}
+.mn-tag{display:inline-block;margin-top:8px;background:#FFE14D;border:1.5px solid #14181B;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+@media(prefers-reduced-motion:reduce){#mnNav .mn-club::after,#mnNav .mn-live{animation:none}}
