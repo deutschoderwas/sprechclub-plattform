@@ -25,6 +25,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="amanda-mitschrift.js?v=1"></script>
+<script src="live-korrektur.js?v=1" defer></script>
 <style>
   :root{
     --tuerkis:#2DD4BF; --tuerkis-dunkel:#14B8A6; --tuerkis-soft:#A7F3D0;
@@ -648,6 +649,7 @@
         <button id="vc-share" onclick="vcShare()" title="Bildschirm / Präsentation teilen">🖥️ Teilen</button>
         <button id="vc-muteall" onclick="vcMuteAll()" title="Alle Schüler stummschalten (bei Hintergrundgeräuschen)" style="display:none">🔇 Alle stumm</button>
         <button id="vc-bo" onclick="toggleBoPanel()" title="Kleingruppen (Breakout-Räume) bilden" style="display:none">👥 Gruppen</button>
+        <button id="vc-lk" onclick="window.LiveKorrektur&&window.LiveKorrektur.lehrerSchalter()" title="Live-Korrektur: KI hört mit und schlägt dir Korrekturen vor – du entscheidest, was an die Tafel kommt" style="display:none">🎧 Live-Korrektur</button>
         <button id="vc-bg" onclick="toggleBgPanel()" title="Eigenen Hintergrund wählen (weichzeichnen oder Bild)">🖼️ Hintergrund</button>
         <button class="leave" onclick="vcLeave()" title="Unterricht verlassen">🚪 Verlassen</button>
       </div>
@@ -688,6 +690,7 @@
     const mb=document.getElementById('vc-muteall'); if(mb) mb.style.display = lehrer ? '' : 'none';
     const evb=document.getElementById('vc-event'); if(evb) evb.style.display = lehrer ? '' : 'none';
     const bob=document.getElementById('vc-bo'); if(bob) bob.style.display = lehrer ? '' : 'none';
+    const lkb=document.getElementById('vc-lk'); if(lkb) lkb.style.display = lehrer ? '' : 'none';
     const hb=document.getElementById('vc-hand'); if(hb) hb.style.display = lehrer ? 'none' : '';
     const tr=document.getElementById('tools-row'); if(tr) tr.classList.toggle('on', lehrer);
     if(typeof renderHands==='function') renderHands();
