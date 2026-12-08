@@ -1963,7 +1963,7 @@ html.hat-film .rhero-mitte .rhero-img.hslides{display:none}
 @media(max-width:860px){.rfb{padding:60px 0}.rfb-in{grid-template-columns:1fr;gap:34px}.rfb-tisch{height:330px;max-width:430px}.rfb-knopf{display:block;text-align:center}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="neu-style.css?v=5">
+<link rel="stylesheet" href="neu-style.css?v=6">
 </head>
 <body>
 <div class="flagbar"></div>
@@ -1986,6 +1986,7 @@ html.hat-film .rhero-mitte .rhero-img.hslides{display:none}
 <header class="rhero rhero-zwei">
 <div class="wrap rhero-in">
 <div class="rhero-txt">
+<div class="dow-test" id="dowTest"><span class="dt-gross">3 Tage kostenlose Testphase</span></div>
 <span class="reyebrow" data-i18n="nb101">Der Sprechclub von deutschoderwas</span>
 <h1 data-i18n="x02">Deutsch <span class="markde">sprechen</span> lernt man nur durch Sprechen.</h1>
 <svg class="dow-schwung" width="320" height="18" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 13 C80 3, 180 4, 296 9" stroke="#E0A800" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
@@ -2006,6 +2007,7 @@ html.hat-film .rhero-mitte .rhero-img.hslides{display:none}
 <span class="rcount-z"><b id="rcT">–</b><i data-i18n="nb42">Tagen</i><b id="rcH">–</b><i data-i18n="nb43">Std</i><b id="rcM">–</b><i data-i18n="nb44">Min</i></span>
 <span class="rcount-n" data-i18n="nb41">Wer jetzt Mitglied wird, bekommt seinen Platz zuerst.</span>
 </div>
+<p class="dow-test-fein" id="dowTestKlein">Danach 139 € im Monat · wird nach 3 Tagen automatisch abgebucht · vorher jederzeit kündbar</p>
 <div class="rtrust">
 <span data-i18n="t030"><span class="st">★★★★★</span> <b>4,8</b>/5 · 40 Bewertungen</span>
 <span data-i18n="t033">❤️ <b>800.000+</b> folgen Julia</span>
@@ -3258,6 +3260,25 @@ document.addEventListener('DOMContentLoaded',function(){premiumAnzeigen(false);}
   window.offenSetzen = setzen;
   document.addEventListener('DOMContentLoaded', function(){ setzen(); setTimeout(setzen, 700); setTimeout(setzen, 2000); });
   document.addEventListener('click', function(){ setTimeout(setzen, 150); }, true);
+})();
+</script>
+<script>
+/* Hero: „3 Tage kostenlos testen“ immer sichtbar (Julia 08.12. 18:38).
+   Vor dem 10.12. (Türen zu) mit Datum davor, ab dann mit Knopf-Text. */
+(function(){
+  function hero(){
+    var O=window.OFFEN, box=document.getElementById('dowTest'); if(!box||!O) return;
+    var g=box.querySelector('.dt-gross'), k=document.getElementById('dowTestKlein');
+    if(O.offen()){
+      g.textContent='3 Tage kostenlose Testphase';
+      k.textContent=O.text.replace(/\. /g,' · ').replace(/\.$/,'');
+      var b=document.querySelector('.rhero .rcta .zu-weg'); if(b){ b.removeAttribute('data-i18n'); b.textContent=O.knopf; }
+    } else {
+      var d=new Date(O.ab); g.textContent='Ab '+d.getDate()+'. Dezember: 3 Tage kostenlose Testphase';
+      k.textContent='Bis dahin: Trag dich auf die Warteliste – Wartelisten-Plätze zuerst.';
+    }
+  }
+  document.addEventListener('DOMContentLoaded',function(){ hero(); setTimeout(hero,800); });
 })();
 </script>
 <script src="aktionsleiste.js?v=1" defer></script>
