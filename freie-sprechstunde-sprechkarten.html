@@ -1390,6 +1390,7 @@ function skIso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'
 function themaDerWoche(){
   var W=window.SK_WOCHE||{}, mo=skIso(skMontag(new Date())), best=null;
   Object.keys(W).sort().forEach(function(k){ if(k<=mo) best=W[k]; });
+  var T=window.SK_TAG||{}, heute=skIso(new Date()); if (T[heute]) best=T[heute];
   for (var i=0;i<BEREICHE.length;i++) if (BEREICHE[i].id===best) return BEREICHE[i];
   return BEREICHE[BEREICHE.length-1];
 }

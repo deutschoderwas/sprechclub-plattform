@@ -4,6 +4,11 @@ window.SK_WOCHE = {
   '2026-11-30': 'advent',
   '2026-12-07': 'bahn'
 };
+/* Julia 08.12.2026: „Warum ist am Freitag dieselbe Stunde wie am Montag?“
+   Montag und Freitag bekommen ab jetzt verschiedene Themen. SK_TAG schlägt SK_WOCHE. */
+window.SK_TAG = {
+  '2026-12-11': 'geschenke'
+};
 window.SK_NEU = {
 "themen": [
 {
