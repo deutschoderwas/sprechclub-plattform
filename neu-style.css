@@ -238,3 +238,29 @@ html body .rhero .dow-hand{font-size:clamp(20px,2vw,26px) !important}
   html body .ra-l{color:#0E6D85 !important}
   html body .rhero-zwei .rhero-img{margin-top:70px !important}
 }
+/* ===== Video-Feedbacks im Reel-Stil (wie Julias Instagram) ===== */
+.dow-vids-wrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:10px 0 18px;scrollbar-width:none}
+.dow-vids-wrap::-webkit-scrollbar{display:none}
+.dow-vids{display:flex;gap:18px;width:max-content;margin:0 auto;padding:0 24px}
+.dow-vid{position:relative;flex:none;width:210px;aspect-ratio:9/16;margin:0;border:1.5px solid #14181B;border-radius:18px;overflow:hidden;background:#14181B;box-shadow:4px 4px 0 #14181B;cursor:pointer;scroll-snap-align:center;
+  animation:dowSchweb 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.8s);transition:box-shadow .2s}
+.dow-vid:nth-child(even){--r:1.2deg}.dow-vid:nth-child(odd){--r:-1.2deg}
+@keyframes dowSchweb{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(calc(var(--r,0deg) * -1))}}
+.dow-vid:hover{animation-play-state:paused;box-shadow:6px 6px 0 #1B9BC0}
+.dow-vid.laut{animation:none;transform:scale(1.04);box-shadow:6px 6px 0 #D42A21;z-index:2}
+.dow-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.dow-vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.55));text-align:center;pointer-events:none}
+.dow-vid figcaption b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:26px;line-height:1.05;color:#FFE14D;-webkit-text-stroke:1.5px #14181B;paint-order:stroke fill;text-shadow:2px 2px 0 #14181B}
+.dow-vid figcaption i{display:inline-block;margin-top:6px;font-style:normal;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#14181B;background:#FFE14D;border:1.5px solid #14181B;border-radius:6px;padding:2px 8px}
+.dv-play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;cursor:pointer;transition:transform .15s,opacity .2s}
+.dv-play span{position:absolute;left:52%;top:50%;transform:translate(-40%,-50%);border-left:16px solid #D42A21;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.dow-vid:hover .dv-play{transform:translate(-50%,-50%) scale(1.08)}
+.dow-vid.laut .dv-play{opacity:0}
+.dow-vids-tipp{text-align:center;font-family:'Caveat Brush',cursive;font-size:22px;margin:0 0 22px;color:#39424B}
+@media(max-width:720px){.dow-vid{width:170px}}
+@media(prefers-reduced-motion:reduce){.dow-vid{animation:none}}
+/* Text-Laufband: etwas lebendiger */
+html body .dow-band{animation-duration:45s !important}
+html body .dow-band.rueck{animation-duration:52s !important}
+html body .dow-fb{transition:transform .2s, box-shadow .2s}
+html body .dow-fb:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:5px 5px 0 #14181B !important}

@@ -1963,7 +1963,7 @@ html.hat-film .rhero-mitte .rhero-img.hslides{display:none}
 @media(max-width:860px){.rfb{padding:60px 0}.rfb-in{grid-template-columns:1fr;gap:34px}.rfb-tisch{height:330px;max-width:430px}.rfb-knopf{display:block;text-align:center}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="neu-style.css?v=6">
+<link rel="stylesheet" href="neu-style.css?v=7">
 </head>
 <body>
 <div class="flagbar"></div>
@@ -2337,6 +2337,8 @@ ist. Jeden Tag kannst du eine Stunde besuchen — Montag bis Sonntag, ohne Stund
 <!-- STIMMEN -->
 <section class="dow-stimmen" id="stimmen">
 <div class="wrap kopf"><p class="dow-kicker">Echte Stimmen aus dem Club</p><h2 data-i18n="t045">Endlich <span class="mark">sprechen, sprechen, sprechen</span></h2></div>
+<div class="dow-vids-wrap"><div class="dow-vids" id="dowVids"></div></div>
+<p class="dow-vids-tipp">Tippen zum Anhören – mit Ton</p>
 <div class="dow-band" id="dowBand1"></div>
 <div class="dow-band rueck" id="dowBand2"></div>
 </section>
@@ -2367,6 +2369,42 @@ window.DOW_FEEDBACK = window.DOW_FEEDBACK || [
   var halb=Math.ceil(L.length/2);
   if(L.length<6){ fuell('dowBand1',L); document.getElementById('dowBand2').remove(); }
   else { fuell('dowBand1',L.slice(0,halb)); fuell('dowBand2',L.slice(halb)); }
+})();
+</script>
+<script>
+/* Video-Feedbacks (Julia 08.12.: „Feedback als Videos reinnehmen“ – Schüler haben zugestimmt).
+   Dateien in /feedback-videos/. name leer = „Mitglied im Sprechclub“. */
+window.DOW_VIDEOS = window.DOW_VIDEOS || [
+  { datei:'kim', name:'Kim' },
+  { datei:'anna', name:'Anna' },
+  { datei:'katerina', name:'Katerina' },
+  { datei:'katka', name:'Katka' },
+  { datei:'mitglied-4', name:'' },
+  { datei:'mitglied-5', name:'' }
+];
+(function(){
+  var box=document.getElementById('dowVids'); if(!box) return;
+  var L=window.DOW_VIDEOS||[]; if(!L.length){ box.parentNode.style.display='none'; return; }
+  function e(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  box.innerHTML=L.map(function(v,i){
+    var n=v.name||'Club-Mitglied';
+    return '<figure class="dow-vid" style="--i:'+i+'"><video src="feedback-videos/'+e(v.datei)+'.mp4" poster="feedback-videos/'+e(v.datei)+'.jpg" preload="none" playsinline loop muted></video>'+
+      '<button type="button" class="dv-play" aria-label="Feedback von '+e(n)+' abspielen"><span></span></button>'+
+      '<figcaption><b>'+e(n)+'</b><i>Feedback</i></figcaption></figure>';
+  }).join('');
+  [].forEach.call(box.querySelectorAll('.dow-vid'),function(f){
+    var v=f.querySelector('video');
+    /* Am Computer: beim Drüberfahren stumm anspielen */
+    f.addEventListener('mouseenter',function(){ if(f.classList.contains('laut')) return; v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+    f.addEventListener('mouseleave',function(){ if(!f.classList.contains('laut')) v.pause(); });
+    /* Klick: mit Ton von vorne, alle anderen stoppen */
+    f.addEventListener('click',function(){
+      if(f.classList.contains('laut')){ v.pause(); f.classList.remove('laut'); v.muted=true; return; }
+      [].forEach.call(box.querySelectorAll('.dow-vid.laut'),function(o){ o.classList.remove('laut'); var ov=o.querySelector('video'); ov.pause(); ov.muted=true; });
+      f.classList.add('laut'); v.muted=false; v.loop=false; v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){});
+    });
+    v.addEventListener('ended',function(){ f.classList.remove('laut'); v.muted=true; v.loop=true; });
+  });
 })();
 </script>
 <section class="dow-insta" id="instagram">
