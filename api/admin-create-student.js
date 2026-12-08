@@ -27,7 +27,9 @@ export default async function handler(req, res) {
 
   const token = (req.headers.authorization || '').replace('Bearer ', '');
   let { name, email, credits, birthday, art } = req.body || {};
-  art = ['premium', 'community', 'alt'].includes(String(art || '')) ? String(art) : 'alt';
+  art = ['premium', 'community', 'alt', 'lehrer'].includes(String(art || '')) ? String(art) : 'alt';
+  /* Julia, 08.12.2026: Lehrkraefte bekommen eine eigene Einladung, nicht die Schueler-Willkommensmail. */
+  const lehrer = art === 'lehrer';
   email = (email || '').trim().toLowerCase();
   name = (name || '').trim();
   credits = Number.isFinite(+credits) ? Math.max(0, parseInt(credits, 10)) : 0;
@@ -77,6 +79,9 @@ export default async function handler(req, res) {
       const bis = new Date(Math.max(Date.now(), START));
       bis.setDate(bis.getDate() + 31);
       prof.pass_until = bis.toISOString();
+    } else if (lehrer) {
+      prof.is_teacher = true;
+      prof.alt_schueler = false;
     } else {
       /* Alte Schueler: kein Tarif, sie buchen ueber ihr Guthaben.
          Julia, 18.10.2026: "ab dem 01.11 gibt es dann eh keine ALTE
@@ -118,9 +123,22 @@ export default async function handler(req, res) {
         patch.pass_until = (jetzt && jetzt > bis) ? jetzt.toISOString() : bis.toISOString();
       }
     }
+    if (lehrer) { patch.is_teacher = true; patch.alt_schueler = false; }
     if (Object.keys(patch).length) {
       const { error: pErr } = await sb.from('profiles').update(patch).eq('id', userId);
       if (pErr) return res.status(500).json({ error: 'profile_failed', detail: pErr.message });
+    }
+  }
+
+  // 3b) Lehrkraft: in die Lehrerliste (Kalender/Klassen) eintragen, falls noch nicht drin
+  if (lehrer) {
+    const { data: schon } = await sb.from('teachers').select('id').eq('profile_id', userId).maybeSingle();
+    if (!schon) {
+      const { data: alle } = await sb.from('teachers').select('sort_order');
+      const max = Math.max(0, ...((alle || []).map(t => t.sort_order || 0)));
+      const FARBEN = ['#0e8a6a', '#c2410c', '#1d4ed8', '#9d174d', '#4d7c0f', '#7c3aed'];
+      await sb.from('teachers').insert({ name: (name || email).split(' ')[0], email, profile_id: userId,
+        active: true, sort_order: max + 1, color: FARBEN[(max + 1) % FARBEN.length] });
     }
   }
 
@@ -142,8 +160,8 @@ export default async function handler(req, res) {
             sender: { name: 'Julia | deutschoderwas', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
             replyTo: { name: 'Julia', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
             to: [{ email, name: name || undefined }],
-            subject: 'Willkommen im deutschoderwas Club – richte dein Passwort ein 💛',
-            htmlContent: welcomeEmail({ vorname, site, actionLink }),
+            subject: lehrer ? 'Willkommen im Team von deutschoderwas – dein Lehrerzugang' : 'Willkommen im deutschoderwas Club – richte dein Passwort ein 💛',
+            htmlContent: lehrer ? lehrerEmail({ vorname, site, actionLink }) : welcomeEmail({ vorname, site, actionLink }),
           }),
         });
         mailed = r.ok;
@@ -189,6 +207,49 @@ function welcomeEmail({ vorname, site, actionLink }) {
           <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
             <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
           </div>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+}
+
+/* Einladung fuer Lehrkraefte – im neuen deutschoderwas-Design (08.12.2026) */
+function lehrerEmail({ vorname, site, actionLink }) {
+  const esc = (x) => String(x == null ? '' : x).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const punkt = (t) => `<tr><td style="padding:4px 0;font-family:${ff};font-size:15px;line-height:1.5;color:#14181B"><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:#1B9BC0;color:#fff;text-align:center;font-size:12px;line-height:20px;font-weight:800;margin-right:8px">✓</span>${t}</td></tr>`;
+  return `<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#FAF6EC;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Dein Lehrerzugang ist bereit – richte jetzt dein Passwort ein.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF6EC;padding:28px 14px">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:1.5px solid #14181B;border-radius:20px;overflow:hidden">
+        <tr><td style="height:5px;background:#14181B;font-size:0">&nbsp;</td></tr>
+        <tr><td style="height:5px;background:#D42A21;font-size:0">&nbsp;</td></tr>
+        <tr><td style="height:5px;background:#FFCE00;font-size:0">&nbsp;</td></tr>
+        <tr><td style="padding:26px 30px 4px;font-family:${ff}">
+          <div style="font-weight:800;font-size:15px;color:#14181B">deutschoderwas <span style="color:#1B9BC0">club</span></div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1B9BC0;margin:20px 0 6px">Dein Lehrerzugang</div>
+          <h1 style="margin:0;font-size:27px;font-weight:900;line-height:1.15;color:#14181B">Willkommen im Team, ${esc(vorname)}!</h1>
+        </td></tr>
+        <tr><td style="padding:12px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#39424B">
+          Schön, dass du dabei bist. Julia hat dir einen <b style="color:#14181B">Lehrerzugang</b> im deutschoderwas club eingerichtet. Richte jetzt dein eigenes Passwort ein – danach meldest du dich jederzeit auf deutschoderwas-club.de an.
+        </td></tr>
+        <tr><td style="padding:20px 30px 8px">
+          <a href="${esc(actionLink)}" style="display:inline-block;background:#D42A21;color:#fff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;border:1.5px solid #14181B">Passwort einrichten</a>
+        </td></tr>
+        <tr><td style="padding:16px 30px 0"><table role="presentation" cellpadding="0" cellspacing="0">
+          ${punkt('Im <b>Lehrerbereich</b> siehst du deine Stunden und die Teilnehmer.')}
+          ${punkt('Über den <b>Klassenraum</b> startest du die Stunde mit Präsentation, Tafel und Gruppen.')}
+          ${punkt('Fragen? Schreib Julia einfach direkt.')}
+        </table></td></tr>
+        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:13px;line-height:1.6;color:#5F6B76">
+          Der Link ist aus Sicherheitsgründen nur begrenzt gültig. Ist er abgelaufen, klick auf <a href="${esc(site)}" style="color:#1B9BC0">deutschoderwas-club.de</a> beim Anmelden auf „Passwort vergessen“.
+        </td></tr>
+        <tr><td style="padding:16px 30px 26px;font-family:${ff};font-size:15px;line-height:1.6;color:#14181B">
+          Bis bald im Klassenraum!<br><b>Julia</b> &amp; das deutschoderwas-Team
         </td></tr>
       </table>
     </td></tr>
