@@ -84,3 +84,53 @@ html:root body aside.sidebar.mn-an > .navlink,html:root body aside.sidebar.mn-an
 .mn-bald p{font-size:16px;line-height:1.6;color:#39424B}
 .mn-tag{display:inline-block;margin-top:8px;background:#FFE14D;border:1.5px solid #14181B;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
 @media(prefers-reduced-motion:reduce){#mnNav .mn-club::after,#mnNav .mn-live{animation:none}}
+
+/* ===== Schritt 3: EIN Design für alle Bereiche (Nachtschicht 08./09.12.2026) =====
+   Karten aller Bereiche: weiß, schwarze Kontur, harter Schatten, runde Ecken.
+   Titel in Cabinet Grotesk, keine Unterstreichungen, Bilder mit Kontur. */
+html:root body .view .kb-card,html:root body .view .kachel,html:root body .view .pk,html:root body .view .hb-k,
+html:root body .view .ku-sw,html:root body .view .vp-thema,html:root body .view .ft-card,html:root body .view .sp-m,
+html:root body .view .vp-kasten,html:root body .view .pk-gruppe,html:root body .view .hs-post,html:root body .view .hs-bk{
+  background:#fff !important;border:1.5px solid var(--dn-ink) !important;box-shadow:3px 3px 0 var(--dn-ink) !important;border-radius:16px !important;
+  overflow:hidden;transition:transform .15s ease,box-shadow .15s ease !important}
+html:root body .view .kb-card:hover,html:root body .view .kachel:hover,html:root body .view .pk:hover,html:root body .view .hb-k:hover,
+html:root body .view .ku-sw:hover,html:root body .view .vp-thema:hover,html:root body .view .sp-m:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--dn-ink) !important}
+/* Bilder in Karten bekommen eine Trennlinie */
+html:root body .view .kb-card .cov,html:root body .view .pk .pk-bild,html:root body .view .hb-kbild,html:root body .view .ku-swbild,html:root body .view .vp-tbild{border-bottom:1.5px solid var(--dn-ink) !important}
+/* Titel in Karten: kräftig, nicht unterstrichen */
+html:root body .view .kb-card a,html:root body .view .kb-card .cbody,html:root body .view .kb-card .cbody *{text-decoration:none !important}
+html:root body .view .kb-card h3,html:root body .view .kb-card .ct,html:root body .view .kb-card b,html:root body .view .pk-tx b,
+html:root body .view .hb-kt,html:root body .view .ku-swkoerper b,html:root body .view .vp-tkoerper b,html:root body .view .sp-mt{
+  font-family:'Cabinet Grotesk','Inter',sans-serif !important;font-weight:900 !important;color:var(--dn-ink) !important;letter-spacing:-.2px}
+/* Abschnitts-Köpfe */
+html:root body .view .kb-rowhead h2,html:root body .view .kb-rowhead h3,html:root body .view .pk-kopf h2,html:root body .view .pk-kopf h3{font-size:24px !important}
+html:root body .view .pagehead h1,html:root body .view > h1,html:root body .view .kb-hero h1{font-size:clamp(32px,4.6vw,46px) !important;line-height:1.02 !important}
+/* Zähler/Etiketten */
+html:root body .view .kb-badge,html:root body .view .kb-chip,html:root body .view .sp-chip,html:root body .view .ku-chip,html:root body .view .vp-nchip,html:root body .view .chip,html:root body .view .pk-anzahl{
+  border:1.5px solid var(--dn-ink) !important;border-radius:999px !important;font-weight:800 !important;box-shadow:none !important}
+html:root body .view .kb-badge{background:#FFCE00 !important;color:var(--dn-ink) !important}
+/* Alte „ab 01.09“-Platzhalter: der Termin ist vorbei – die Bereiche gibt es jetzt (Lesen, Sehen, Sprechen, Vokabeltrainer).
+   Karten, die nur „bald“ versprechen, werden nicht mehr gezeigt. */
+html:root body .view .kb-card:has(.kb-soon){display:none !important}
+html:root body .view .kb-row:not(:has(.kb-card:not(:has(.kb-soon)))){display:none !important}
+/* Knöpfe in allen Bereichen */
+html:root body .view .btn,html:root body .view .hb-btn,html:root body .view .ft-act button{border-radius:999px !important;border:1.5px solid var(--dn-ink) !important;font-weight:800 !important}
+html:root body .view .btn:not(.btn-primary):not(.btn-ghost){background:#fff !important;color:var(--dn-ink) !important;box-shadow:2px 2px 0 var(--dn-ink) !important}
+html:root body .view .btn-ghost{background:transparent !important;color:var(--dn-ink) !important}
+html:root body .view .hb-btn{background:var(--dn-rot) !important;color:#fff !important;box-shadow:2px 2px 0 var(--dn-ink) !important}
+/* Eingabefelder */
+html:root body .view input:not([type=checkbox]):not([type=radio]):not([type=range]),html:root body .view select,html:root body .view textarea{
+  border:1.5px solid var(--dn-ink) !important;border-radius:12px !important;background:#fff !important;box-shadow:none !important}
+html:root body .view input:focus,html:root body .view select:focus,html:root body .view textarea:focus{outline:none !important;box-shadow:3px 3px 0 var(--dn-t) !important}
+/* Fortschrittsbalken */
+html:root body .view .kb-prog,html:root body .view .vbx-trk{background:#EDE7D9 !important;border-radius:99px !important}
+html:root body .view .kb-prog > *,html:root body .view .vbx-trk > *{background:var(--dn-t) !important}
+/* Ansichten weich einblenden */
+html:root body .view.active,html:root body .view[style*="block"]{animation:dnRein .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes dnRein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html:root body .view{animation:none !important}}
+/* Große Kopf-Karten (Kursbibliothek, Lernbereich …): Türkis mit Kontur statt Petrol-Verlauf */
+html:root body .view .kb-hero,html:root body .view .kbx-held,html:root body .view .hs-held,html:root body .view .lr-held{
+  background-color:var(--dn-t) !important;border:1.5px solid var(--dn-ink) !important;box-shadow:5px 5px 0 var(--dn-ink) !important;border-radius:22px !important}
+html:root body .view .kb-hero h1,html:root body .view .kbx-held h1{color:#fff !important}
+html:root body .view .kb-hero a,html:root body .view .kbx-held a,html:root body .view .kb-hero button{border:1.5px solid var(--dn-ink) !important;box-shadow:2px 2px 0 var(--dn-ink) !important;border-radius:14px !important}

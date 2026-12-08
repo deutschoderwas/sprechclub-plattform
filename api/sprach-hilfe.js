@@ -137,14 +137,8 @@ async function holeText(url, ms) {
   const r = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'Mozilla/5.0', 'accept-language': 'de-DE,de;q=0.9' } });
   clearTimeout(t); if (!r.ok) throw new Error('yt_' + r.status); return r.text();
 }
-async function ytVideos() {
-  let kanal = process.env.YT_CHANNEL_ID || '';
-  if (!kanal) {
-    const h = await holeText('https://www.youtube.com/@' + YT_HANDLE);
-    kanal = ((h.match(/"channelId":"(UC[\w-]{22})"/) || h.match(/channel\/(UC[\w-]{22})/) || [])[1]) || '';
-  }
-  if (!kanal) throw new Error('kanal_unbekannt');
-  const x = await holeText('https://www.youtube.com/feeds/videos.xml?channel_id=' + kanal);
+async function ytFeed(pl) {
+  const x = await holeText('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pl);
   const ent = (v) => v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   const out = [];
   x.replace(/<entry>([\s\S]*?)<\/entry>/g, (m, e) => {
@@ -155,6 +149,15 @@ async function ytVideos() {
     return m;
   });
   return out;
+}
+/* Julia, 08.12.2026: "bei den Videos vor allem die langen" –
+   UULF… = nur lange Videos, UUSH… = nur Shorts (YouTube-Uploadlisten). */
+async function ytVideos() {
+  const kanal = process.env.YT_CHANNEL_ID || 'UCJKrQMXFPT172XPHJtNL8Hw';
+  const rest = kanal.slice(2);
+  const [lang, kurz] = await Promise.all([ytFeed('UULF' + rest).catch(() => []), ytFeed('UUSH' + rest).catch(() => [])]);
+  if (!lang.length && !kurz.length) throw new Error('keine_videos');
+  return { lang, kurz };
 }
 async function ytUntertitel(id) {
   if (!/^[\w-]{11}$/.test(id)) throw new Error('video_ungueltig');
@@ -214,7 +217,7 @@ export default async function handler(req, res) {
     if (satz.split(/\s+/).length < 2) return res.status(200).json({ ok: true, richtig: true, besser: '', teile: [], warum: '' });
     p = promptSatz(satz, kurz(req.body?.kontext, 400), niveau, sprache); maxTok = 700;
   } else if (art === 'videos') {
-    try { return res.status(200).json({ ok: true, videos: (await ytVideos()).slice(0, 30) }); }
+    try { const v = await ytVideos(); return res.status(200).json({ ok: true, lang: v.lang, kurz: v.kurz, videos: v.lang.concat(v.kurz) }); }
     catch (e) { return res.status(502).json({ error: String(e.message || 'yt_fehler') }); }
   } else if (art === 'untertitel') {
     try { return res.status(200).json({ ok: true, ...(await ytUntertitel(kurz(req.body?.id, 20))) }); }

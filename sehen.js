@@ -50,7 +50,8 @@
       '.se-tipp div{flex:1;font-size:11.5px;font-weight:700;color:#5F6B76}',
       '.se-tipp div::before{content:"";display:block;height:6px;border-radius:3px;margin-bottom:5px;background:var(--f)}',
       '.se-h2{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:24px;margin:6px 0 14px}',
-      '.se-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:30px}',
+      '.se-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:30px}',
+      '.se-grid.kurz{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.se-grid.kurz .bild{aspect-ratio:9/12}',
       '.se-v{text-align:left;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;font-family:inherit;color:#14181B;transition:transform .15s,box-shadow .15s}',
       '.se-v:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #14181B}',
       '.se-v .bild{position:relative;aspect-ratio:16/9;background:#14181B center/cover;border-bottom:1.5px solid #14181B}',
@@ -84,17 +85,21 @@
       + '<div class="se-tipp"><div style="--f:#D42A21">zu schwer · unter 70 %</div><div style="--f:#E0A800">eine Herausforderung · 70–79 %</div>'
       + '<div style="--f:#1B9BC0">genau richtig · 80–89 %</div><div style="--f:#0E6D85">leicht · ab 90 %</div></div>'
       + '<p class="se-p" style="font-size:13px;margin-top:8px">Tipp: Wähl Videos, von denen du ungefähr 80 % verstehst. Den Rest erklärt dir der Zusammenhang – so lernst du am schnellsten.</p></div>'
-      + '<h2 class="se-h2">Neu von Julia</h2><div class="se-grid" id="seGrid"><div class="se-laed"><i></i><i></i><i></i></div></div>';
-    var zeigen = function (l) {
-      var g = document.getElementById('seGrid'); if (!g) return;
-      g.innerHTML = l.length ? l.map(function (x) {
-        return '<button class="se-v" onclick="SEHEN.oeffnen(\'' + E(x.id) + '\')"><div class="bild" style="background-image:url(https://i.ytimg.com/vi/' + E(x.id) + '/hqdefault.jpg)"></div>'
-          + '<div class="in"><b>' + E(kurzTitel(x.titel)) + '</b><span>' + E(datum(x.am)) + (/#shorts/i.test(x.titel) ? ' · Short' : '') + '</span></div></button>';
-      }).join('') : '<div class="se-leer">Die Videos lassen sich gerade nicht laden. Füge oben einen YouTube-Link ein.</div>';
+      + '<h2 class="se-h2">Julias Videos</h2><div class="se-grid" id="seGrid"><div class="se-laed"><i></i><i></i><i></i></div></div>'
+      + '<h2 class="se-h2">Kurz & knackig</h2><div class="se-grid kurz" id="seKurz"></div>';
+    var karte = function (x) {
+      return '<button class="se-v" onclick="SEHEN.oeffnen(\'' + E(x.id) + '\')"><div class="bild" style="background-image:url(https://i.ytimg.com/vi/' + E(x.id) + '/hqdefault.jpg)"></div>'
+        + '<div class="in"><b>' + E(kurzTitel(x.titel)) + '</b><span>' + E(datum(x.am)) + (x.kurz ? ' · Short' : '') + '</span></div></button>';
+    };
+    var zeigen = function (d) {
+      var g = document.getElementById('seGrid'), k = document.getElementById('seKurz'); if (!g) return;
+      var lang = (d && d.lang) || [], kurz = ((d && d.kurz) || []).map(function (x) { x.kurz = true; return x; });
+      g.innerHTML = lang.length ? lang.map(karte).join('') : '<div class="se-leer">Die Videos lassen sich gerade nicht laden. Füge oben einen YouTube-Link ein.</div>';
+      if (k) k.innerHTML = kurz.slice(0, 8).map(karte).join('');
     };
     if (VIDEOS) return zeigen(VIDEOS);
-    api({ art: 'videos' }).then(function (j) { VIDEOS = (j && j.ok && j.videos) || []; zeigen(VIDEOS); })
-      .catch(function () { zeigen([]); });
+    api({ art: 'videos' }).then(function (j) { VIDEOS = (j && j.ok) ? j : null; zeigen(VIDEOS); })
+      .catch(function () { zeigen(null); });
   }
 
   function link() {
@@ -106,9 +111,9 @@
   var AKT = null;
   function oeffnen(id) {
     var v = ziel(); if (!v) return; stil(); if (window.WortKarte) WortKarte.zu();
-    var info = (VIDEOS || []).filter(function (x) { return x.id === id; })[0] || { id: id, titel: '' };
+    var info = ((VIDEOS && VIDEOS.videos) || []).filter(function (x) { return x.id === id; })[0] || { id: id, titel: '' };
     AKT = { id: id, titel: kurzTitel(info.titel) };
-    var hoch = /#shorts/i.test(info.titel || '');
+    var hoch = !!info.kurz || /#shorts/i.test(info.titel || '');
     v.innerHTML = '<button class="se-zur" onclick="SEHEN.uebersicht()">← Alle Videos</button>'
       + '<h1 class="se-titel" id="seTitel">' + E(AKT.titel || 'Video') + '</h1>'
       + '<div class="se-player' + (hoch ? ' hoch' : '') + '"><iframe id="seFrame" src="https://www.youtube-nocookie.com/embed/' + E(id) + '?rel=0&cc_lang_pref=de&hl=de&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe></div>'
