@@ -5,6 +5,11 @@
 //    -> { ok, wort, grundform, artikel, wortart, info, bedeutung,
 //         uebersetzung, beispiel, beispiel_l1, familie: [...] }
 //  POST { art: 'uebersetzen', text, l1 } -> { ok, uebersetzung }
+//  POST { art: 'artikel', thema, niveau, interessen } -> { titel, untertitel, absaetze, fragen }
+//  POST { art: 'videos' } -> { videos:[{id,titel,am}] }   (Julias YouTube-Kanal)
+//  POST { art: 'untertitel', id } -> { titel, zeilen:[{t,text}] }
+//  POST { art: 'link', url } -> { titel, quelle, absaetze }   (Text von einer Webseite)
+//  POST { art: 'vereinfachen', text, niveau } -> { absaetze }
 //  POST { art: 'satz', satz, kontext, l1, niveau }
 //    -> { ok, richtig: bool, besser, teile: [{alt, neu}], warum }
 //  Header: Authorization: Bearer <access_token>
@@ -78,6 +83,98 @@ Gib dieses JSON zurück:
 Höchstens 6 Teile, in der Reihenfolge im Satz. Gib NUR das JSON zurück.`;
 }
 
+function promptArtikel(thema, niveau, interessen) {
+  return `Schreibe einen kurzen, interessanten Lesetext auf Deutsch für eine erwachsene Deutschlernerin.
+Niveau: ${niveau || 'B1'} (Wortschatz und Satzbau genau passend zu diesem Niveau).
+Thema: ${thema || 'Alltag in Deutschland'}${interessen ? `\nIhre Interessen: ${interessen}` : ''}
+Länge: A1/A2 ca. 150 Wörter, B1 ca. 250, B2/C1 ca. 350. 3 bis 5 Absätze. Echte, überprüfbare Fakten oder alltagsnahe Situation; nichts erfinden, was falsch sein könnte.
+Gib dieses JSON zurück:
+{"titel": "kurzer, neugierig machender Titel", "untertitel": "ein Satz, worum es geht", "absaetze": ["…", "…"], "fragen": ["2 bis 3 kurze Verständnisfragen"]}
+Gib NUR das JSON zurück.`;
+}
+
+function promptVereinfachen(text, niveau) {
+  return `Vereinfache diesen deutschen Text für Niveau ${niveau || 'B1'}. Inhalt behalten, Sätze kürzer, Wortschatz passend. Absätze behalten.
+Gib dieses JSON zurück: {"absaetze": ["…"]}
+Text:
+${text}
+Gib NUR das JSON zurück.`;
+}
+
+/* Link -> Text. Nur http(s), keine internen Adressen. */
+async function linkLesen(roh) {
+  let u;
+  try { u = new URL(roh); } catch (e) { throw new Error('link_ungueltig'); }
+  if (!/^https?:$/.test(u.protocol)) throw new Error('link_ungueltig');
+  const h = u.hostname.toLowerCase();
+  if (h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal') || /^(\d+\.){3}\d+$/.test(h) || h.includes(':'))
+    throw new Error('link_ungueltig');
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 9000);
+  const r = await fetch(u.toString(), { redirect: 'follow', signal: ctrl.signal,
+    headers: { 'user-agent': 'Mozilla/5.0 (deutschoderwas Lesehilfe)', 'accept': 'text/html' } });
+  clearTimeout(t);
+  if (!r.ok) throw new Error('link_nicht_erreichbar');
+  const html = (await r.text()).slice(0, 800000);
+  const ent = (x) => x.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n));
+  const ohne = html.replace(/<(script|style|nav|footer|header|aside|form|noscript)[\s\S]*?<\/\1>/gi, ' ');
+  const titel = ent(((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')
+    .replace(/<[^>]+>/g, '')).trim().slice(0, 160);
+  const absaetze = [];
+  ohne.replace(/<p[^>]*>([\s\S]*?)<\/p>/gi, (m, inner) => {
+    const t2 = ent(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (t2.split(' ').length >= 8) absaetze.push(t2.slice(0, 1500));
+    return m;
+  });
+  if (!absaetze.length) throw new Error('kein_text_gefunden');
+  return { titel: titel || u.hostname, quelle: u.hostname, absaetze: absaetze.slice(0, 40) };
+}
+
+/* ---------- YouTube: Julias Videos + Untertitel ---------- */
+const YT_HANDLE = process.env.YT_HANDLE || 'deutschoderwas';
+async function holeText(url, ms) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms || 9000);
+  const r = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'Mozilla/5.0', 'accept-language': 'de-DE,de;q=0.9' } });
+  clearTimeout(t); if (!r.ok) throw new Error('yt_' + r.status); return r.text();
+}
+async function ytVideos() {
+  let kanal = process.env.YT_CHANNEL_ID || '';
+  if (!kanal) {
+    const h = await holeText('https://www.youtube.com/@' + YT_HANDLE);
+    kanal = ((h.match(/"channelId":"(UC[\w-]{22})"/) || h.match(/channel\/(UC[\w-]{22})/) || [])[1]) || '';
+  }
+  if (!kanal) throw new Error('kanal_unbekannt');
+  const x = await holeText('https://www.youtube.com/feeds/videos.xml?channel_id=' + kanal);
+  const ent = (v) => v.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const out = [];
+  x.replace(/<entry>([\s\S]*?)<\/entry>/g, (m, e) => {
+    const id = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
+    const titel = ent((e.match(/<title>([^<]*)/) || [])[1] || '');
+    const am = (e.match(/<published>([^<]+)/) || [])[1] || '';
+    if (id) out.push({ id, titel, am });
+    return m;
+  });
+  return out;
+}
+async function ytUntertitel(id) {
+  if (!/^[\w-]{11}$/.test(id)) throw new Error('video_ungueltig');
+  const h = await holeText('https://www.youtube.com/watch?v=' + id + '&hl=de');
+  const m = h.match(/"captionTracks":(\[.*?\])/);
+  const titel = ((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/ - YouTube$/, '');
+  if (!m) return { titel, zeilen: [] };
+  let spuren = [];
+  try { spuren = JSON.parse(m[1].replace(/\\u0026/g, '&')); } catch (e) { return { titel, zeilen: [] }; }
+  const spur = spuren.find(s => /^de/.test(s.languageCode) && s.kind !== 'asr') || spuren.find(s => /^de/.test(s.languageCode)) || null;
+  if (!spur) return { titel, zeilen: [] };
+  const xml = await holeText(spur.baseUrl);
+  const ent = (v) => v.replace(/&amp;#39;|&#39;/g, "'").replace(/&amp;quot;|&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\n/g, ' ');
+  const zeilen = [];
+  xml.replace(/<text start="([\d.]+)"[^>]*>([\s\S]*?)<\/text>/g, (mm, st, tx) => {
+    const t = ent(tx.replace(/<[^>]+>/g, '')).trim(); if (t) zeilen.push({ t: Math.round(+st), text: t }); return mm;
+  });
+  return { titel, zeilen: zeilen.slice(0, 1500), automatisch: spur.kind === 'asr' };
+}
+
 function promptUeb(text, sprache) {
   return `Übersetze diesen deutschen Text natürlich und genau auf ${sprache}. Gib dieses JSON zurück:
 {"uebersetzung": "…"}
@@ -116,6 +213,21 @@ export default async function handler(req, res) {
     const satz = kurz(req.body?.satz, 500);
     if (satz.split(/\s+/).length < 2) return res.status(200).json({ ok: true, richtig: true, besser: '', teile: [], warum: '' });
     p = promptSatz(satz, kurz(req.body?.kontext, 400), niveau, sprache); maxTok = 700;
+  } else if (art === 'videos') {
+    try { return res.status(200).json({ ok: true, videos: (await ytVideos()).slice(0, 30) }); }
+    catch (e) { return res.status(502).json({ error: String(e.message || 'yt_fehler') }); }
+  } else if (art === 'untertitel') {
+    try { return res.status(200).json({ ok: true, ...(await ytUntertitel(kurz(req.body?.id, 20))) }); }
+    catch (e) { return res.status(502).json({ error: String(e.message || 'yt_fehler') }); }
+  } else if (art === 'link') {
+    try { return res.status(200).json({ ok: true, ...(await linkLesen(kurz(req.body?.url, 600))) }); }
+    catch (e) { return res.status(400).json({ error: String(e.message || 'link_fehler') }); }
+  } else if (art === 'artikel') {
+    p = promptArtikel(kurz(req.body?.thema, 120), niveau, kurz(req.body?.interessen, 200)); maxTok = 1600;
+  } else if (art === 'vereinfachen') {
+    const text = kurz(req.body?.text, 6000);
+    if (!text) return res.status(400).json({ error: 'kein_text' });
+    p = promptVereinfachen(text, niveau); maxTok = 2500;
   } else if (art === 'uebersetzen') {
     const text = kurz(req.body?.text, 1200);
     if (!text || !sprache) return res.status(400).json({ error: 'kein_text_oder_sprache' });
@@ -146,6 +258,11 @@ export default async function handler(req, res) {
         familie: (Array.isArray(a.familie) ? a.familie : []).slice(0, 4).map(x => kurz(x, 40)).filter(Boolean),
       });
     }
+    if (art === 'artikel') return res.status(200).json({ ok: true, titel: kurz(a.titel, 140), untertitel: kurz(a.untertitel, 200),
+      absaetze: (Array.isArray(a.absaetze) ? a.absaetze : []).slice(0, 8).map(x => kurz(x, 1500)).filter(Boolean),
+      fragen: (Array.isArray(a.fragen) ? a.fragen : []).slice(0, 3).map(x => kurz(x, 200)) });
+    if (art === 'vereinfachen') return res.status(200).json({ ok: true,
+      absaetze: (Array.isArray(a.absaetze) ? a.absaetze : []).slice(0, 40).map(x => kurz(x, 1500)).filter(Boolean) });
     if (art === 'uebersetzen') return res.status(200).json({ ok: true, uebersetzung: kurz(a.uebersetzung, 2000) });
     const richtig = a.richtig === true || !kurz(a.besser, 500);
     return res.status(200).json({
