@@ -2349,21 +2349,21 @@ ist. Jeden Tag kannst du eine Stunde besuchen — Montag bis Sonntag, ohne Stund
 window.DOW_FEEDBACK = window.DOW_FEEDBACK || [
   /* Echte Nachrichten von Mitgliedern (WhatsApp, Ordner „WEBSEITE MARKETING“ + „neue FEEDBACKS ab Mai 2026“).
      Wortlaut übernommen, nur gekürzt („…“). Ohne Namen, weil wir keine Erlaubnis für Namen haben. */
-  { text:'Die mündliche Prüfung fiel mir unglaublich leicht, und das vor allem dank deines Sprechclubs. Die Aufgaben, die wir im Club geübt haben, waren den Aufgaben im spontanen Teil der mündlichen Prüfung sehr ähnlich.', name:'Mitglied im Sprechclub', wo:'nach der B2-Prüfung' },
-  { text:'Ich bin total begeistert von dem Kurs mit Julia. Mir gefällt es sehr, dass Julia während des Unterrichts wichtige Ausdrücke aufschreibt und dabei hilft, richtige Sätze zu bilden.', name:'Mitglied im Sprechclub' },
-  { text:'Julia ist die netteste und herzlichste Lehrerin, die ich je kennengelernt habe. Bei ihr fühlt man sich einfach wohl und gleichzeitig lernt man sehr viel.', name:'Mitglied im Sprechclub' },
-  { text:'Dein Unterricht ist super! Ich finde ihn einfach toll und für mich ist er der beste auf der Welt!', name:'Mitglied im Sprechclub' },
-  { text:'Jeden Morgen lade ich mich mit positiver Energie auf und fange an, in dieser nicht einfachen Sprache zu sprechen. Die Plattform ist sehr durchdacht und nützlich!', name:'Mitglied im Sprechclub', wo:'aus dem Russischen übersetzt' },
-  { text:'Ich denke, deutschoderwas braucht keine Werbung, weil die Plattform einfach für sich selbst spricht.', name:'Mitglied im Sprechclub' },
-  { text:'Es gibt viele freie Gesprächsthemen, bei denen man einfach sprechen und seine Sprachkenntnisse verbessern kann. Aber es gibt auch Lektionen, die sich auf Grammatik konzentrieren.', name:'Mitglied im Sprechclub' },
-  { text:'Die Stimmung ist sehr angenehm und die Zeit läuft sehr schnell.', name:'Mitglied im Sprechclub' },
-  { text:'Vielen Dank für den großartigen Club! Ich lerne mit großer Freude. Matteo ist ein wunderbarer Lehrer, erklärt alles gut und sorgt für gute Laune für den ganzen Tag.', name:'Mitglied im Sprechclub', wo:'aus dem Russischen übersetzt' }
+  { text:'Die mündliche Prüfung fiel mir unglaublich leicht, und das vor allem dank deines Sprechclubs. Die Aufgaben, die wir im Club geübt haben, waren den Aufgaben im spontanen Teil der mündlichen Prüfung sehr ähnlich.', wo:'nach der B2-Prüfung' },
+  { text:'Ich bin total begeistert von dem Kurs mit Julia. Mir gefällt es sehr, dass Julia während des Unterrichts wichtige Ausdrücke aufschreibt und dabei hilft, richtige Sätze zu bilden.' },
+  { text:'Julia ist die netteste und herzlichste Lehrerin, die ich je kennengelernt habe. Bei ihr fühlt man sich einfach wohl und gleichzeitig lernt man sehr viel.' },
+  { text:'Dein Unterricht ist super! Ich finde ihn einfach toll und für mich ist er der beste auf der Welt!' },
+  { text:'Jeden Morgen lade ich mich mit positiver Energie auf und fange an, in dieser nicht einfachen Sprache zu sprechen. Die Plattform ist sehr durchdacht und nützlich!', wo:'aus dem Russischen übersetzt' },
+  { text:'Ich denke, deutschoderwas braucht keine Werbung, weil die Plattform einfach für sich selbst spricht.' },
+  { text:'Es gibt viele freie Gesprächsthemen, bei denen man einfach sprechen und seine Sprachkenntnisse verbessern kann. Aber es gibt auch Lektionen, die sich auf Grammatik konzentrieren.' },
+  { text:'Die Stimmung ist sehr angenehm und die Zeit läuft sehr schnell.' },
+  { text:'Vielen Dank für den großartigen Club! Ich lerne mit großer Freude. Matteo ist ein wunderbarer Lehrer, erklärt alles gut und sorgt für gute Laune für den ganzen Tag.', wo:'aus dem Russischen übersetzt' }
 ];
 (function(){
   var L=window.DOW_FEEDBACK||[], s=document.getElementById('stimmen'); if(!s) return;
   if(!L.length){ s.style.display='none'; return; }
   function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function karte(f){ return '<figure class="dow-fb'+(f.hand?' hand':'')+'"><blockquote class="text">„'+e(f.text)+'“</blockquote><figcaption class="wer">'+e(f.name)+(f.wo?' <span class="wo">· '+e(f.wo)+'</span>':'')+'</figcaption></figure>'; }
+  function karte(f){ return '<figure class="dow-fb'+(f.hand?' hand':'')+'"><blockquote class="text">„'+e(f.text)+'“</blockquote>'+((f.name||f.wo)?'<figcaption class="wer">'+(f.name?e(f.name):'')+(f.wo?' <span class="wo">'+(f.name?'· ':'')+e(f.wo)+'</span>':'')+'</figcaption>':'')+'</figure>'; }
   /* Laufband braucht genug Karten: Liste so oft wiederholen, dass sie breiter als der Bildschirm ist, dann verdoppeln (nahtlos) */
   function fuell(id, liste){ var b=document.getElementById(id); if(!b) return; var r=[]; while(r.length<8) r=r.concat(liste); var h=r.map(karte).join(''); b.innerHTML=h+h; }
   var halb=Math.ceil(L.length/2);
@@ -2373,21 +2373,21 @@ window.DOW_FEEDBACK = window.DOW_FEEDBACK || [
 </script>
 <script>
 /* Video-Feedbacks (Julia 08.12.: „Feedback als Videos reinnehmen“ – Schüler haben zugestimmt).
-   Dateien in /feedback-videos/. name leer = „Mitglied im Sprechclub“. */
+   Dateien in /feedback-videos/. name leer = ohne Namen. */
 window.DOW_VIDEOS = window.DOW_VIDEOS || [
   { datei:'kim', name:'Kim' },
   { datei:'anna', name:'Anna' },
   { datei:'katerina', name:'Katerina' },
   { datei:'katka', name:'Katka' },
-  { datei:'mitglied-4', name:'' },
-  { datei:'mitglied-5', name:'' }
+  { datei:'mitglied-4', name:'Rucha' },
+  { datei:'mitglied-5', name:'Florjanda' }
 ];
 (function(){
   var box=document.getElementById('dowVids'); if(!box) return;
   var L=window.DOW_VIDEOS||[]; if(!L.length){ box.parentNode.style.display='none'; return; }
   function e(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   box.innerHTML=L.map(function(v,i){
-    var n=v.name||'Club-Mitglied';
+    var n=v.name||'';
     return '<figure class="dow-vid" style="--i:'+i+'"><video src="feedback-videos/'+e(v.datei)+'.mp4" poster="feedback-videos/'+e(v.datei)+'.jpg" preload="none" playsinline loop muted></video>'+
       '<button type="button" class="dv-play" aria-label="Feedback von '+e(n)+' abspielen"><span></span></button>'+
       '<figcaption><b>'+e(n)+'</b><i>Feedback</i></figcaption></figure>';
