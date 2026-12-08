@@ -110,6 +110,8 @@
   };
 
   function geruest() {
+    /* 08.12.2026: im neuen Design zeichnet amanda-neu.js die Ansicht */
+    if (window.AMNEU) return window.AMNEU.geruest(window.AM_THEMA_ANZEIGE || window.AM_THEMA || '');
     var balken = '';
     var kraft = [0.55, 0.78, 1, 0.86, 1, 0.74, 0.5];
     for (var i = 0; i < kraft.length; i++) {
@@ -241,7 +243,7 @@
   function zeichnen() {
     var z = el('asZustand'), k = el('asBuehne'), b = el('asKnoepfe');
     if (z) z.textContent = TEXTE[G.zustand] || '';
-    if (k) k.className = 'as-buehne ' + G.zustand;
+    if (k) k.className = (window.AMNEU ? 'an-ansicht ' : 'as-buehne ') + G.zustand;
     poseSetzen();
     archivAn();
 
@@ -273,6 +275,7 @@
 
   function mitschriftZeichnen() {
     var m = el('asMit'); if (!m) return;
+    if (window.AMNEU) return window.AMNEU.mitschrift(G.mitschrift, m);
     if (!G.mitschrift.length) { m.innerHTML = ''; return; }
     m.innerHTML = '<h3 class="as-h3">Mitschrift</h3>' + G.mitschrift.map(function (z) {
       return '<div class="as-z ' + (z.wer === 'am' ? 'am' : 'du') + '">'
