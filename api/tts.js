@@ -79,7 +79,8 @@ const ANBIETERLISTE = {
     stimme(m) {
       return m
         ? (process.env.ELEVEN_VOICE_M || 'CvLyegHbActy7exgIBri')
-        : (process.env.ELEVEN_VOICE_F || '1iF3vHdwHKuVKSPDK23Z');
+        /* Julia, 08.12.2026: "auf der ganzen Plattform meine echte Stimme" */
+        : (process.env.ELEVEN_VOICE_JULIA || process.env.ELEVEN_VOICE_F || '1iF3vHdwHKuVKSPDK23Z');
     },
     // Unverändert gegenüber früher — damit der vorhandene Cache gültig bleibt.
     cachePfad(voice, speed, text) {

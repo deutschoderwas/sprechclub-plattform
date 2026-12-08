@@ -4,6 +4,7 @@
 //  POST { art: 'wort', wort, satz, l1, niveau }
 //    -> { ok, wort, grundform, artikel, wortart, info, bedeutung,
 //         uebersetzung, beispiel, beispiel_l1, familie: [...] }
+//  POST { art: 'uebersetzen', text, l1 } -> { ok, uebersetzung }
 //  POST { art: 'satz', satz, kontext, l1, niveau }
 //    -> { ok, richtig: bool, besser, teile: [{alt, neu}], warum }
 //  Header: Authorization: Bearer <access_token>
@@ -59,20 +60,29 @@ Wenn es ein Teil einer festen Wendung ist (z. B. "auf jeden Fall"), erkläre die
 Gib NUR das JSON zurück.`;
 }
 
-function promptSatz(satz, kontext, niveau) {
+function promptSatz(satz, kontext, niveau, sprache) {
   return `Satz der Lernerin (aus automatischer Spracherkennung): "${satz}"
 ${kontext ? `Amanda hatte vorher gesagt: "${kontext}"\n` : ''}Niveau: ${niveau || 'B1'}
 
-Prüfe NUR echte Fehler (Grammatik, Wortwahl, Wortstellung) oder deutlich unnatürliche Formulierungen.
-Fehlende Satzzeichen, Groß-/Kleinschreibung und offensichtliche Hörfehler der Erkennung sind KEINE Fehler.
+Julia will GRÜNDLICHE Korrektur: Korrigiere ALLE Fehler, auch kleine – Artikel, Kasus, Endungen, Verbformen,
+Präpositionen, Wortstellung, Wortwahl – und mache unnatürliche Formulierungen natürlicher (so, wie man es in Deutschland sagt).
+NICHT als Fehler zählen: fehlende Satzzeichen, Groß-/Kleinschreibung und offensichtliche Hörfehler der Spracherkennung.
 Gib dieses JSON zurück:
 {
   "richtig": true oder false,
   "besser": "der ganze Satz, korrigiert (bei richtig=true: leer)",
   "teile": [{"alt": "falscher Teil wörtlich aus dem Satz", "neu": "richtiger Teil"}],
-  "warum": "die Regel in einem einfachen Satz auf Deutsch (bei richtig=true: leer)"
+  "warum": "die Regeln kurz und einfach auf Deutsch, bei mehreren Fehlern je ein kurzer Satz (bei richtig=true: leer)",
+  "warum_l1": "${sprache ? 'dieselbe Erklärung übersetzt auf ' + sprache : ''}"
 }
-Höchstens 3 Teile, die wichtigsten zuerst. Gib NUR das JSON zurück.`;
+Höchstens 6 Teile, in der Reihenfolge im Satz. Gib NUR das JSON zurück.`;
+}
+
+function promptUeb(text, sprache) {
+  return `Übersetze diesen deutschen Text natürlich und genau auf ${sprache}. Gib dieses JSON zurück:
+{"uebersetzung": "…"}
+Text: "${text}"
+Gib NUR das JSON zurück.`;
 }
 
 export default async function handler(req, res) {
@@ -105,7 +115,11 @@ export default async function handler(req, res) {
   } else if (art === 'satz') {
     const satz = kurz(req.body?.satz, 500);
     if (satz.split(/\s+/).length < 2) return res.status(200).json({ ok: true, richtig: true, besser: '', teile: [], warum: '' });
-    p = promptSatz(satz, kurz(req.body?.kontext, 400), niveau); maxTok = 400;
+    p = promptSatz(satz, kurz(req.body?.kontext, 400), niveau, sprache); maxTok = 700;
+  } else if (art === 'uebersetzen') {
+    const text = kurz(req.body?.text, 1200);
+    if (!text || !sprache) return res.status(400).json({ error: 'kein_text_oder_sprache' });
+    p = promptUeb(text, sprache); maxTok = 900;
   } else {
     return res.status(400).json({ error: 'art_unbekannt' });
   }
@@ -132,13 +146,15 @@ export default async function handler(req, res) {
         familie: (Array.isArray(a.familie) ? a.familie : []).slice(0, 4).map(x => kurz(x, 40)).filter(Boolean),
       });
     }
+    if (art === 'uebersetzen') return res.status(200).json({ ok: true, uebersetzung: kurz(a.uebersetzung, 2000) });
     const richtig = a.richtig === true || !kurz(a.besser, 500);
     return res.status(200).json({
       ok: true, richtig,
       besser: richtig ? '' : kurz(a.besser, 500),
-      teile: richtig ? [] : (Array.isArray(a.teile) ? a.teile : []).slice(0, 3)
+      teile: richtig ? [] : (Array.isArray(a.teile) ? a.teile : []).slice(0, 6)
         .map(t => ({ alt: kurz(t.alt, 120), neu: kurz(t.neu, 120) })).filter(t => t.alt || t.neu),
-      warum: richtig ? '' : kurz(a.warum, 300),
+      warum: richtig ? '' : kurz(a.warum, 600),
+      warum_l1: (richtig || !sprache) ? '' : kurz(a.warum_l1, 700),
     });
   } catch (e) {
     console.log('[sprach-hilfe] fehler', String(e && e.message || e).slice(0, 200));

@@ -35,8 +35,10 @@
   function l1() {
     var l = window.DOW_L1 || null;
     if (!l) { try { l = localStorage.getItem('dow_l1'); } catch (e) {} }
-    return (l && l !== 'de' && l !== 'andere') ? l : '';
+    var an = true; try { an = localStorage.getItem('dow_uebers') !== '0'; } catch (e) {}
+    return (an && l && l !== 'de' && l !== 'andere') ? l : '';
   }
+  window.dowL1 = l1;
   function niveau() { try { return window.ICH ? window.ICH.niveau() : ''; } catch (e) { return ''; } }
 
   function stil() {

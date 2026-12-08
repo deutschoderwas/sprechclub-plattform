@@ -59,13 +59,34 @@
     token().then(function (t) {
       return fetch('/api/sprach-hilfe', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-        body: JSON.stringify({ art: 'satz', satz: text, kontext: kontext || '', niveau: niveau() })
+        body: JSON.stringify({ art: 'satz', satz: text, kontext: kontext || '', niveau: niveau(), l1: l1() })
       });
     }).then(function (r) { return r.json(); }).then(function (j) {
       KORR[text] = (j && j.ok) ? j : { fehler: true };
       neuZeichnen();
     }).catch(function () { KORR[text] = { fehler: true }; neuZeichnen(); });
   }
+  /* ---------- Übersetzung in die eigene Sprache (einstellbar) ---------- */
+  function l1() {
+    var l = window.DOW_L1 || null;
+    if (!l) { try { l = localStorage.getItem('dow_l1'); } catch (e) {} }
+    return (l && l !== 'de' && l !== 'andere') ? l : '';
+  }
+  function uebAn() { try { return localStorage.getItem('dow_uebers') !== '0'; } catch (e) { return true; } }
+  var UEB = {}, ZEIGE_EINMAL = {};        // text -> {laed} | {t} | {fehler}
+  function uebersetzen(text) {
+    if (UEB[text] || !l1()) return;
+    UEB[text] = { laed: true };
+    token().then(function (t) {
+      return fetch('/api/sprach-hilfe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify({ art: 'uebersetzen', text: text, l1: l1() })
+      });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      UEB[text] = (j && j.ok) ? { t: j.uebersetzung } : { fehler: true }; neuZeichnen();
+    }).catch(function () { UEB[text] = { fehler: true }; neuZeichnen(); });
+  }
+
   /* Den Satz mit Markierungen: alt durchgestrichen, neu unterstrichen */
   function markiert(text, k) {
     var h = E(text);
@@ -128,6 +149,9 @@
       '.an-regel.auf{display:block}.an-regel b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1B9BC0;margin-bottom:2px}',
       '.an-regel button{margin-top:8px;border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}',
       '.an-pruef{opacity:.85;font-weight:600}',
+      '.an-ueb{margin:8px 0 0;padding-top:8px;border-top:1.5px dashed #E4DCCD;color:#0E6D85;font-size:14.5px;line-height:1.45}',
+      '.an-ueb-k{margin-top:8px;border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:4px 11px;font-weight:700;font-size:12.5px;cursor:pointer}',
+      '.an-ueb-r{color:#0E6D85}',
       '.an-dock{position:sticky;bottom:10px;margin-top:14px;background:#fff;border:1.5px solid #14181B;box-shadow:4px 4px 0 #14181B;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px}',
       '.an-dock .as-zustand{margin:0;font-weight:700;font-size:14px;color:#14181B}',
       '.an-dock .as-uhr{margin:0;font-size:12.5px;color:#5F6B76;font-variant-numeric:tabular-nums}',
@@ -164,6 +188,9 @@
       + '<div class="an-setbox" id="anSet">'
       +   '<label><span><b>Korrekturen automatisch zeigen</b><small>Deine Sätze werden geprüft, sobald du sie gesagt hast.</small></span>'
       +   '<input type="checkbox" ' + (einstellung('korr', true) ? 'checked' : '') + ' onchange="AMNEU.setze(\'korr\',this.checked)"></label>'
+      +   '<label><span><b>Übersetzung in meine Sprache</b><small>Amandas Sätze, Wörter und Erklärungen zusätzlich in deiner Muttersprache.'
+      +     (l1() || !uebAn() ? '' : ' (Wähle deine Sprache im Profil.)') + '</small></span>'
+      +   '<input type="checkbox" ' + (uebAn() ? 'checked' : '') + ' onchange="AMNEU.uebSetzen(this.checked)"></label>'
       +   '<label><span><b>Wörter antippbar</b><small>Tipp auf ein Wort von Amanda: Bedeutung, Übersetzung, Beispiel.</small></span>'
       +   '<input type="checkbox" ' + (einstellung('wk', true) ? 'checked' : '') + ' onchange="AMNEU.setze(\'wk\',this.checked)"></label>'
       + '</div>'
@@ -201,7 +228,7 @@
         return '<div class="an-m am">' + satzweise(z.text).map(function (s) {
           return '<div class="an-s" data-satz="' + E(s) + '"><span>' + (wk ? window.WortKarte.text(s) : E(s)) + '</span>'
             + '<button class="an-play" type="button" aria-label="Satz anhören" data-sag="' + E(s) + '">▶</button></div>';
-        }).join('') + '</div>';
+        }).join('') + uebBlock(z.text) + '</div>';
       }
       zaehlen(z.text);
       var k = KORR[z.text];
@@ -215,12 +242,23 @@
           fuss = '<div class="an-kfuss"><button class="an-warum" type="button" onclick="AMNEU.warum(' + i + ')">Warum?</button></div>'
             + '<div class="an-regel" id="anR' + i + '"><b>So sagt man es</b>' + E(k.besser)
             + (k.warum ? '<br><span>' + E(k.warum) + '</span>' : '')
+            + (k.warum_l1 && uebAn() ? '<br><span class="an-ueb-r">' + E(k.warum_l1) + '</span>' : '')
             + '<br><button type="button" onclick="AMNEU.fehlerMerken(' + i + ',this)">+ In den Fehler-Trainer</button></div>';
         }
       }
       return '<div class="an-m du"><div class="an-txt">' + txt + '</div>' + fuss + '</div>';
     }).join('');
     m.scrollTop = m.scrollHeight;
+  }
+  function uebBlock(text) {
+    if (!l1()) return '';
+    if (!uebAn() && !ZEIGE_EINMAL[text]) return '<button class="an-ueb-k" type="button" onclick="AMNEU.uebEinmal(this)" data-t="' + E(text) + '">🌐 Übersetzen</button>';
+    var u = UEB[text];
+    if (!u) { uebersetzen(text); u = UEB[text]; }
+    if (!u) return '';
+    if (u.laed) return '<p class="an-ueb an-pruef">Übersetzung kommt …</p>';
+    if (u.t) return '<p class="an-ueb">' + E(u.t) + '</p>';
+    return '';
   }
   function neuZeichnen() { if (LETZTE && LETZTES_EL && document.body.contains(LETZTES_EL)) mitschrift(LETZTE, LETZTES_EL); }
 
@@ -234,6 +272,10 @@
     mitschrift: mitschrift,
     setAuf: function () { var s = document.getElementById('anSet'); if (s) s.classList.toggle('auf'); },
     setze: function (k, an) { setze(k, an); neuZeichnen(); },
+    uebSetzen: function (an) { try { localStorage.setItem('dow_uebers', an ? '1' : '0'); } catch (e) {} neuZeichnen(); },
+    uebEinmal: function (btn) { var t = btn.getAttribute('data-t');
+      UEB[t] || uebersetzen(t); btn.outerHTML = '<p class="an-ueb an-pruef">Übersetzung kommt …</p>';
+      ZEIGE_EINMAL[t] = 1; },
     warum: function (i) { var r = document.getElementById('anR' + i); if (r) r.classList.toggle('auf'); },
     fehlerMerken: function (i, btn) {
       var z = LETZTE && LETZTE[i], k = z && KORR[z.text];
