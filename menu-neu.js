@@ -73,7 +73,7 @@
     var h = '';
     /* Highlight: Sprechclub */
     h += '<button type="button" class="mn-club" data-ziel="kalender"><span class="mn-club-k">👑 Unser Highlight</span><b>Sprechclub</b><span class="mn-club-u">Live sprechen · Stunde buchen <i class="mn-live"></i></span></button>';
-    h += '<div class="mn-club-sub"><button type="button" data-ziel="kalender">Wochenplan</button><button type="button" data-ziel="stunden">Meine Stunden</button><button type="button" data-ziel="materialien">Materialien</button></div>';
+    h += '<div class="mn-club-sub"><button type="button" data-ziel="kalender">Wochenplan</button><button type="button" data-ziel="stunden">Meine Stunden</button></div>';
     HAUPT.forEach(function (p) {
       var sub = p[3];
       h += '<div class="mn-grp" data-grp="' + p[0] + '"><button type="button" class="mn-l" data-ziel="' + p[0] + '">' + ic(p[2]) + '<span>' + p[1] + '</span>' + (p[4] ? '<em class="mn-neu">neu</em>' : '') + (sub ? '<i class="mn-pfeil">›</i>' : '') + '</button>';

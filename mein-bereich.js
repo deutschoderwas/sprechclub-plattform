@@ -645,7 +645,7 @@
 
     var offen = fachLesen();
 
-    var fachUnterricht = unterricht() + material();
+    var fachUnterricht = unterricht(); /* Julia 08.12.2026: Materialien komplett raus – „alter Hut“ */
 
     var fachLernstand = kursStand()
       + karte(T('mb_fert','Meine Fertigkeiten'),
