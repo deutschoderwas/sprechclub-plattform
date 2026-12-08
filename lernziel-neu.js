@@ -30,12 +30,13 @@ var PRUEFUNGEN=[
 ];
 var NIVEAUS=['A1','A2','B1','B2','C1','C2'];
 var TEMPO=[
- {id:15,t:'15 Minuten am Tag',s:'Ruhig und stetig — rund 1,5 Stunden pro Woche'},
- {id:30,t:'30 Minuten am Tag',s:'Der Weg der meisten — rund 3,5 Stunden pro Woche'},
- {id:60,t:'1 Stunde am Tag',  s:'Du hast es eilig — rund 7 Stunden pro Woche'}
+ {id:15,e:'☕',t:'15 Minuten am Tag',s:'Ruhig und stetig — rund 1,5 Stunden pro Woche'},
+ {id:30,e:'⏱️',t:'30 Minuten am Tag',s:'Der Weg der meisten — rund 3,5 Stunden pro Woche'},
+ {id:60,e:'🔥',t:'1 Stunde am Tag',  s:'Du hast es eilig — rund 7 Stunden pro Woche'}
 ];
 var LEVELPFAD={A1:'a1',A2:'a2',B1:'b1',B2:'b2',C1:'c1',C2:'c2'};
 /* Muttersprachen — dieselben Codes wie die Oberflächen-Übersetzung */
+var FLAGGE={en:'🇬🇧',ru:'🇷🇺',uk:'🇺🇦',tr:'🇹🇷',ar:'🇸🇦',fa:'🇮🇷',es:'🇪🇸',pt:'🇵🇹',it:'🇮🇹',fr:'🇫🇷',pl:'🇵🇱',ro:'🇷🇴',bg:'🇧🇬',hr:'🇭🇷',sq:'🇦🇱',cs:'🇨🇿',hu:'🇭🇺',el:'🇬🇷',ku:'☀️',hi:'🇮🇳',fil:'🇵🇭',vi:'🇻🇳',zh:'🇨🇳'};
 var SPRACHEN=[
  {id:'en', t:'English',    s:'Englisch'},
  {id:'ru', t:'Русский',    s:'Russisch'},
@@ -63,21 +64,22 @@ var SPRACHEN=[
 ];
 /* Neu 08.12.2026: genauer fragen, damit wir den Lernweg begleiten koennen */
 var SEIT=[
- {id:'neu', t:'Ich fange gerade an'},
- {id:'u1',  t:'Weniger als 1 Jahr'},
- {id:'1-3', t:'1 bis 3 Jahre'},
- {id:'3+',  t:'Mehr als 3 Jahre'}
+ {id:'neu', t:'Ich fange gerade an', e:'🌱'},
+ {id:'u1',  t:'Weniger als 1 Jahr', e:'🌿'},
+ {id:'1-3', t:'1 bis 3 Jahre', e:'🌳'},
+ {id:'3+',  t:'Mehr als 3 Jahre', e:'🏔️'}
 ];
 var SCHWER=[
- {id:'sprechen', t:'Sprechen', s:'Mir fehlen die Worte, wenn ich reden soll'},
- {id:'hoeren',   t:'Hören',    s:'Ich verstehe Muttersprachler schlecht'},
- {id:'schreiben',t:'Schreiben',s:'E-Mails, Briefe, Texte'},
- {id:'lesen',    t:'Lesen',    s:'Lange Texte, Briefe vom Amt'},
- {id:'grammatik',t:'Grammatik',s:'Artikel, Fälle, Satzbau'},
- {id:'wortschatz',t:'Wortschatz',s:'Ich vergesse Wörter schnell'},
- {id:'aussprache',t:'Aussprache',s:'Man versteht mich nicht gut'},
- {id:'mut',      t:'Mut',      s:'Ich habe Angst vor Fehlern'}
+ {e:'🗣️',id:'sprechen', t:'Sprechen', s:'Mir fehlen die Worte, wenn ich reden soll'},
+ {e:'👂',id:'hoeren',   t:'Hören',    s:'Ich verstehe Muttersprachler schlecht'},
+ {e:'✍️',id:'schreiben',t:'Schreiben',s:'E-Mails, Briefe, Texte'},
+ {e:'📖',id:'lesen',    t:'Lesen',    s:'Lange Texte, Briefe vom Amt'},
+ {e:'🧩',id:'grammatik',t:'Grammatik',s:'Artikel, Fälle, Satzbau'},
+ {e:'🧠',id:'wortschatz',t:'Wortschatz',s:'Ich vergesse Wörter schnell'},
+ {e:'👄',id:'aussprache',t:'Aussprache',s:'Man versteht mich nicht gut'},
+ {e:'💪',id:'mut',      t:'Mut',      s:'Ich habe Angst vor Fehlern'}
 ];
+var EMO={'Reisen':'✈️','Arbeit & Karriere':'💼','Familie & Kinder':'👨‍👩‍👧','Kochen & Essen':'🍝','Gesundheit':'🩺','Sport':'⚽','Kultur & Geschichte':'🏛️','Filme & Serien':'🎬','Musik':'🎵','Nachrichten & Politik':'📰','Technik':'💻','Natur & Umwelt':'🌿','Geld & Wohnen':'🏠','Psychologie':'🧠','Mode & Beauty':'👗','Tiere':'🐾','Pflege':'🩹','Medizin':'⚕️','Büro & Verwaltung':'🗂️','IT & Technik':'🖥️','Handwerk':'🔧','Gastronomie & Hotel':'🍽️','Verkauf & Handel':'🛍️','Logistik':'🚚','Bildung & Soziales':'🎓','Studium':'📚','Schule / Ausbildung':'🎒','Zu Hause / Familie':'🏡','Auf Jobsuche':'🔎','In Rente':'🌅'};
 var INTERESSEN=['Reisen','Arbeit & Karriere','Familie & Kinder','Kochen & Essen','Gesundheit','Sport','Kultur & Geschichte','Filme & Serien','Musik','Nachrichten & Politik','Technik','Natur & Umwelt','Geld & Wohnen','Psychologie','Mode & Beauty','Tiere'];
 var BERUFE=['Pflege','Medizin','Büro & Verwaltung','IT & Technik','Handwerk','Gastronomie & Hotel','Verkauf & Handel','Logistik','Bildung & Soziales','Studium','Schule / Ausbildung','Zu Hause / Familie','Auf Jobsuche','In Rente'];
 
@@ -217,6 +219,34 @@ var NEU_CSS=[
 '.lz-opts>*:nth-child(4),.lz-chips>*:nth-child(4),.lz-grid>*:nth-child(4){animation-delay:.12s}',
 '.lz-opts>*:nth-child(n+5),.lz-chips>*:nth-child(n+5),.lz-grid>*:nth-child(n+5){animation-delay:.16s}',
 /* Karte "Profil ergaenzen" auf der Startseite */
+'.lz-am{display:flex;align-items:flex-end;gap:10px;margin:0 0 18px}',
+'.lz-am-bild{width:58px;height:58px;border-radius:50%;overflow:hidden;border:1.5px solid #14181B;box-shadow:2px 2px 0 #14181B;flex:none;background:#FFCE00;animation:lzWink 2.6s ease-in-out infinite;transform-origin:50% 90%}',
+'.lz-am-bild img{width:100%;height:100%;object-fit:cover;display:block}',
+'@keyframes lzWink{0%,100%{transform:rotate(0)}8%{transform:rotate(-8deg)}16%{transform:rotate(6deg)}24%{transform:rotate(0)}}',
+'.lz-am-blase{position:relative;background:#fff;border:1.5px solid #14181B;box-shadow:2px 2px 0 #14181B;border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:14px;font-weight:600;color:#14181B;max-width:440px;animation:lzup .5s .1s cubic-bezier(.16,1,.3,1) both}',
+'.lz-c .fl{margin-right:7px;font-size:17px;line-height:1}',
+'.lz-emo{width:46px;height:46px;border-radius:50%;background:#FFF6CC;border:1.5px solid #14181B;display:grid;place-items:center;font-size:23px;flex:none}',
+'.lz-o.on .lz-emo{background:#fff}',
+'.lz-kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-bottom:24px}',
+'.lz-kachel{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;padding:14px 8px;cursor:pointer;font-family:inherit;color:#14181B;min-height:calc(var(--h) + 70px);transition:transform .15s,box-shadow .15s}',
+'.lz-kachel:hover{transform:translateY(-3px)}',
+'.lz-kachel .em{font-size:calc(var(--h)*.6);line-height:1}',
+'.lz-kachel b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:800;font-size:15px;text-align:center;line-height:1.15}',
+'.lz-kachel.on{background:#E3F4F9;box-shadow:3px 3px 0 #1B9BC0}',
+'.lz-treppe{display:flex;align-items:flex-end;gap:8px}',
+'.lz-treppe .lz-n{flex:1;height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;padding:10px 4px}',
+'.lz-treppe .lz-n.on{background:#1B9BC0;color:#fff}.lz-treppe .lz-n.on small{color:#fff}',
+'.lz-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:24px}',
+'.lz-r{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:14px;padding:14px 6px 12px;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#14181B;text-align:center;line-height:1.2;transition:transform .15s,box-shadow .15s,background .15s;animation:lzup .45s cubic-bezier(.16,1,.3,1) both}',
+'.lz-r .em{font-size:30px;line-height:1;transition:transform .2s}',
+'.lz-r:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #14181B}',
+'.lz-r.on{background:#E3F4F9;box-shadow:3px 3px 0 #1B9BC0}',
+'.lz-r.on .em{transform:scale(1.18) rotate(-6deg)}',
+'.lz-sticker{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}',
+'.lz-sticker span{background:#FFF6CC;border:1.5px solid #14181B;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}',
+'.lz-sticker span:nth-child(odd){transform:rotate(-2deg)}.lz-sticker span:nth-child(even){transform:rotate(2deg)}',
+'.lz-sticker span.b{background:#E3F4F9}',
+'@media(max-width:560px){.lz-kacheln{grid-template-columns:repeat(2,1fr)}.lz-treppe{gap:5px}.lz-treppe .lz-n{font-size:16px}.lz-treppe .lz-n small{font-size:9.5px}}',
 '.lz-erg{display:flex;align-items:center;gap:14px;background:#FFF6CC;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;padding:14px 16px;margin-bottom:16px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:#14181B}',
 '.lz-erg:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #14181B}',
 '.lz-erg .ic{width:42px;height:42px;border-radius:50%;background:#1B9BC0;color:#fff;display:grid;place-items:center;font-size:20px;flex:none;border:1.5px solid #14181B}',
@@ -301,6 +331,16 @@ LZ.schliessen=function(){
   LZ.offen=false;
 };
 
+var AMANDA={pSprache:'Hallo, ich bin Amanda! Ein paar kurze Fragen – dann bauen wir deinen Weg.',
+ pZiel:'Was ist dein großes Ziel? Danach richte ich alles aus.',pPruefung:'Super, eine Prüfung! Welche genau?',
+ pSeit:'Ganz ehrlich – es gibt kein Falsch.',pNiveau:'Schätz einfach. Oder mach den Test, dann weißt du es genau.',
+ pSchwer:'Wo hakt es? Da üben wir zuerst.',pInteressen:'Worüber redest du gern? Dann wird Lernen nicht langweilig.',
+ pBeruf:'So passen die Wörter zu deinem Alltag.',pTermin:'Mit einem Datum wird aus einem Wunsch ein Plan.',
+ pTempo:'Lieber wenig jeden Tag als viel nie.',pFertig:'Fertig! So sieht dein Weg aus.',pErgFertig:'Danke! Jetzt kenne ich dich besser.'};
+function amanda(fn){
+  var t=AMANDA[fn.name]; if(!t) return '';
+  return '<div class="lz-am"><span class="lz-am-bild"><img src="amanda-kopf.jpg" alt="Amanda"></span><span class="lz-am-blase">'+t+'</span></div>';
+}
 function panes(){
   if(modus==='ergaenzen'){
     var e=[];
@@ -317,7 +357,7 @@ var modus='voll';
 function mal(){
   var P=panes();
   if(schritt>=P.length) schritt=P.length-1;
-  document.getElementById('lzWrap').innerHTML='<div class="lz-pane">'+P[schritt]()+'</div>';
+  document.getElementById('lzWrap').innerHTML='<div class="lz-pane">'+amanda(P[schritt])+P[schritt]()+'</div>';
   document.getElementById('lzProg').style.width=Math.round((schritt/(P.length-1))*100)+'%';
   document.getElementById('lzStep').textContent=(schritt+1)+' / '+P.length;
   document.getElementById('lzBack').hidden = schritt===0;
@@ -337,10 +377,10 @@ function pSprache(){
    +'<p class="lz-p">Damit wir dir Wörter in deiner Sprache erklären können, wenn du sie brauchst.</p>'
    +'<div class="lz-chips">'+SPRACHEN.map(function(l){
       return '<button class="lz-c'+(st.sprache===l.id?' on':'')+'" onclick="LZ.setSprache(\''+l.id+'\')">'
-        +'<span style="font-weight:700">'+l.t+'</span>'
+        +'<span class="fl">'+(FLAGGE[l.id]||'🌍')+'</span><span style="font-weight:700">'+l.t+'</span>'
         +(l.t!==l.s?'<span style="opacity:.65;font-weight:500"> · '+l.s+'</span>':'')+'</button>';
      }).join('')
-   +'<button class="lz-c'+(andere?' on':'')+'" onclick="LZ.ohneSprache()">Eine andere Sprache</button></div>'
+   +'<button class="lz-c'+(andere?' on':'')+'" onclick="LZ.ohneSprache()"><span class="fl">🌍</span>Eine andere Sprache</button></div>'
    +(andere?'<label class="lz-lab" for="lzFrei">Welche Sprache?</label>'
      +'<input class="lz-in" id="lzFrei" maxlength="60" placeholder="z. B. Georgisch" value="'+esc(st.sprache_frei||'')+'" oninput="LZ.setFrei(this.value)">':'')
    +'<div class="lz-row"><button class="lz-btn p" id="lzW" onclick="LZ.weiter()"'+(spracheOk()?'':' disabled')+'>'
@@ -356,8 +396,9 @@ function pSeit(){
   return '<div class="lz-k">Deine Erfahrung</div>'
    +'<h1 class="lz-h">Wie lange lernst du <em>schon Deutsch?</em></h1>'
    +'<p class="lz-p">Ungefähr reicht.</p>'
-   +'<div class="lz-chips">'+SEIT.map(function(x){
-      return '<button class="lz-c'+(st.lernt_seit===x.id?' on':'')+'" onclick="LZ.setSeit(\''+x.id+'\')">'+x.t+'</button>';
+   +'<div class="lz-kacheln">'+SEIT.map(function(x,i){
+      return '<button class="lz-kachel'+(st.lernt_seit===x.id?' on':'')+'" onclick="LZ.setSeit(\''+x.id+'\')" style="--h:'+(48+i*14)+'px">'
+       +'<span class="em">'+x.e+'</span><span class="sa" ></span><b>'+x.t+'</b></button>';
      }).join('')+'</div>';
 }
 LZ.setSeit=function(id){ st.lernt_seit=id; mal(); setTimeout(LZ.weiter,220); };
@@ -370,7 +411,7 @@ function pSchwer(){
    +'<p class="lz-p">Wähl alles, was passt. Genau da setzen wir an.</p>'
    +'<div class="lz-opts" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'+SCHWER.map(function(x){
       return '<button class="lz-o'+(w.indexOf(x.id)>=0?' on':'')+'" onclick="LZ.umschalten(\'schwer\',\''+x.id+'\')" style="padding:13px 15px">'
-       +'<span class="tx"><b>'+x.t+'</b><span>'+x.s+'</span></span><span class="ck">'+I('check',14)+'</span></button>';
+       +'<span class="lz-emo">'+x.e+'</span><span class="tx"><b>'+x.t+'</b><span>'+x.s+'</span></span><span class="ck">'+I('check',14)+'</span></button>';
      }).join('')+'</div>'
    +'<div class="lz-row"><button class="lz-btn p" onclick="LZ.weiter()"'+(w.length?'':' disabled')+'><span>Weiter</span>'+I('arrowR',17)+'</button></div>';
 }
@@ -380,8 +421,9 @@ function pInteressen(){
   return '<div class="lz-k">Deine Themen</div>'
    +'<h1 class="lz-h">Worüber <em>sprichst du gern?</em></h1>'
    +'<p class="lz-p">Danach suchen wir Texte, Podcasts und Wörter für dich aus. Wähl ruhig mehrere.</p>'
-   +'<div class="lz-chips">'+INTERESSEN.map(function(x){
-      return '<button class="lz-c'+(w.indexOf(x)>=0?' on':'')+'" onclick="LZ.umschalten(\'interessen\',\''+x.replace(/'/g,"")+'\')">'+x+'</button>';
+   +'<div class="lz-raster">'+INTERESSEN.map(function(x){
+      return '<button class="lz-r'+(w.indexOf(x)>=0?' on':'')+'" onclick="LZ.umschalten(\'interessen\',\''+x.replace(/'/g,"")+'\')">'
+       +'<span class="em">'+(EMO[x]||'⭐')+'</span><span>'+x+'</span></button>';
      }).join('')+'</div>'
    +'<div class="lz-row"><button class="lz-btn p" onclick="LZ.weiter()"'+(w.length?'':' disabled')+'><span>Weiter</span>'+I('arrowR',17)+'</button></div>';
 }
@@ -397,7 +439,7 @@ function pBeruf(){
    +'<h1 class="lz-h">Was <em>machst du</em> beruflich?</h1>'
    +'<p class="lz-p">Dann passen Beispiele und Wörter zu deinem Leben.</p>'
    +'<div class="lz-chips">'+BERUFE.map(function(x){
-      return '<button class="lz-c'+(b===x?' on':'')+'" onclick="LZ.setBeruf(\''+x+'\')">'+x+'</button>';
+      return '<button class="lz-c'+(b===x?' on':'')+'" onclick="LZ.setBeruf(\''+x+'\')"><span class="fl">'+(EMO[x]||'💼')+'</span>'+x+'</button>';
      }).join('')+'</div>'
    +'<label class="lz-lab" for="lzBeruf">Oder schreib es selbst</label>'
    +'<input class="lz-in" id="lzBeruf" maxlength="80" placeholder="z. B. Elektriker, Zahnärztin, Kellner" value="'+esc(bekannt?'':b)+'" oninput="LZ.setBerufText(this.value)">'
@@ -453,8 +495,8 @@ function pNiveau(){
   return '<div class="lz-k">Dein Stand</div>'
    +'<h1 class="lz-h">Wo stehst du gerade?</h1>'
    +'<p class="lz-p">Schätz ruhig. Ich passe den Weg an, sobald ich sehe, wie du wirklich arbeitest.</p>'
-   +'<div class="lz-grid">'+NIVEAUS.map(function(n){
-      return '<button class="lz-n'+(st.start===n?' on':'')+'" onclick="LZ.setStart(\''+n+'\')">'+n+'<small>'+NAM[n]+'</small></button>';
+   +'<div class="lz-grid lz-treppe">'+NIVEAUS.map(function(n,i){
+      return '<button class="lz-n'+(st.start===n?' on':'')+'" onclick="LZ.setStart(\''+n+'\')" style="--h:'+(70+i*16)+'px">'+n+'<small>'+NAM[n]+'</small></button>';
      }).join('')+'</div>'
    +(st.niveau_quelle==='test'&&st.start?'<div class="lz-test">'+I('check',17)+'<span>Aus deinem Niveau-Test übernommen: <b>'+esc(st.start)+'</b></span></div>':'')
    +'<a class="lz-link" href="#" onclick="LZ.zumTest();return false">'+I('target',17)+'<span>Ich bin unsicher — Niveau-Test machen (ca. 10 Minuten). Danach geht es hier weiter.</span></a>'
@@ -512,7 +554,7 @@ function pTempo(){
    +'<p class="lz-p">Sei ehrlich zu dir. Fünfzehn Minuten, die du jeden Tag machst, bringen mehr als zwei Stunden, die du dir vornimmst und nie schaffst.</p>'
    +'<div class="lz-opts">'+TEMPO.map(function(t){
       return '<button class="lz-o'+(st.minuten===t.id?' on':'')+'" onclick="LZ.setTempo('+t.id+')" style="padding:16px">'
-       +'<span class="tx"><b>'+t.t+'</b><span>'+t.s+'</span></span>'
+       +(t.e?'<span class="lz-emo">'+t.e+'</span>':'')+'<span class="tx"><b>'+t.t+'</b><span>'+t.s+'</span></span>'
        +'<span class="ck">'+I('check',14)+'</span></button>';
      }).join('')+'</div>'
    +'<div class="lz-row"><button class="lz-btn p" onclick="LZ.weiter()">'
@@ -552,7 +594,11 @@ function pFertig(){
    +'<li>'+I('spark',17)+'<span><b>'+st.minuten+' Minuten</b> am Tag · rund '+proWoche+' Stunden pro Woche</span></li>'
    +((st.schwer&&st.schwer.length)?'<li>'+I('target',17)+'<span>Wir üben besonders: <b>'+esc(st.schwer.map(function(id){var x=SCHWER.filter(function(y){return y.id===id;})[0];return x?x.t:id;}).join(', '))+'</b></span></li>':'')
    +'<li>'+I('chat',17)+'<span>Im Sprechclub sprichst du jeden Tag mit echten Menschen — und die Community ist immer da</span></li>'
-   +'</ul></div>'
+   +'</ul>'
+   +'<div class="lz-sticker">'
+   +((st.interessen||[]).slice(0,6).map(function(x){return '<span>'+(EMO[x]||'⭐')+' '+esc(x)+'</span>';}).join(''))
+   +(st.beruf?'<span class="b">'+(EMO[st.beruf]||'💼')+' '+esc(st.beruf)+'</span>':'')
+   +'</div></div>'
    +'<div class="lz-row"><button class="lz-btn p" id="lzSave" onclick="LZ.speichern()">'
    +I('check',17)+'<span>Los geht\'s</span></button>'
    +'<button class="lz-btn g" onclick="LZ.zurueck()">Nochmal ändern</button></div>';
