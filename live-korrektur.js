@@ -38,8 +38,10 @@
 
   /* ---------- Aussehen ---------- */
   var css = ''
-    + '#lk-leiste{position:fixed;right:14px;top:80px;width:330px;max-height:70vh;display:none;flex-direction:column;background:#fff;border:1.5px solid #14181B;border-radius:16px;box-shadow:4px 4px 0 #14181B;z-index:9000;font-family:Inter,system-ui,sans-serif;overflow:hidden}'
+    + '#lk-leiste{position:fixed;right:22px;top:70px;width:330px;max-height:min(440px,60vh);display:none;flex-direction:column;background:#fff;border:1.5px solid #14181B;border-radius:16px;box-shadow:4px 4px 0 #14181B;z-index:73;font-family:Inter,system-ui,sans-serif;overflow:hidden}'
     + '#lk-leiste.on{display:flex}'
+    + '#lk-leiste.neben-chat{right:366px}'
+    + '@media(max-width:900px){#lk-leiste{right:8px;left:8px;width:auto;top:auto;bottom:104px;max-height:40vh}#lk-leiste.neben-chat{display:none}}'
     + '#lk-kopf{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E7EBF0;background:#E6F8FC;font-weight:800;font-size:14px}'
     + '#lk-kopf small{font-weight:600;color:#5F6B76;margin-left:auto}'
     + '#lk-kopf button{border:0;background:transparent;font-size:16px;cursor:pointer}'
@@ -57,7 +59,7 @@
     + '#lk-hinweis{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:480px;width:calc(100% - 24px);background:#fff;border:1.5px solid #14181B;border-radius:16px;box-shadow:4px 4px 0 #14181B;padding:14px 16px;z-index:9100;font-family:Inter,system-ui,sans-serif;font-size:14.5px;line-height:1.45;display:none}'
     + '#lk-hinweis b{display:block;font-size:15.5px;margin-bottom:4px}'
     + '#lk-hinweis .lk-knoepfe button{font-size:14px;padding:7px 14px}'
-    + '#lk-punkt{position:fixed;left:14px;top:70px;z-index:8999;background:#E6F8FC;border:1px solid #1B9BC0;color:#0E6D85;border-radius:999px;padding:4px 10px;font:700 12px Inter,system-ui,sans-serif;display:none;cursor:pointer}'
+    + '#lk-punkt{background:#E6F8FC;border:1px solid #1B9BC0;color:#0E6D85;border-radius:999px;padding:4px 10px;font:700 12px Inter,system-ui,sans-serif;display:none;cursor:pointer;align-self:center;white-space:nowrap}'
     + '#vc-lk.on{background:#1B9BC0;border-color:#1B9BC0;color:#fff}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -74,7 +76,19 @@
     var p = document.createElement('div'); p.id = 'lk-punkt'; p.title = 'Live-Korrektur: hier tippen zum Ein-/Ausschalten für dich';
     p.textContent = '🎧 Live-Korrektur an';
     p.onclick = function () { setzeZustimmung(''); stoppe(); zeigeHinweis(); };
-    document.body.appendChild(p);
+    var leiste = document.getElementById('vid-controls');
+    (leiste || document.body).appendChild(p);
+    if (!leiste) { p.style.position = 'fixed'; p.style.left = '14px'; p.style.bottom = '14px'; p.style.zIndex = '73'; }
+    // Chat-Fenster nie überdecken: ist der Chat offen, rückt die Leiste links daneben
+    var chat = document.getElementById('chatPanel');
+    if (chat) {
+      var pruefeChat = function () {
+        var offen = getComputedStyle(chat).display !== 'none';
+        l.classList.toggle('neben-chat', !!offen);
+      };
+      new MutationObserver(pruefeChat).observe(chat, { attributes: true, attributeFilter: ['style', 'class'] });
+      pruefeChat();
+    }
   }
   function zeigeHinweis() { var h = document.getElementById('lk-hinweis'); if (h) h.style.display = 'block'; }
   function versteckeHinweis() { var h = document.getElementById('lk-hinweis'); if (h) h.style.display = 'none'; }
