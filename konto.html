@@ -5889,6 +5889,30 @@ window.addEventListener('resize',function(){ clearTimeout(_mhT); _mhT=setTimeout
 <link rel="stylesheet" href="schrift.css?v=1">
 <!-- 20.11.2026: letzte Ebene, Petrol statt Rot bei Hauptknöpfen; Kopf für Nachrichten, Abo, Amanda -->
 <link rel="stylesheet" href="ruhe-stil.css?v=1">
+<script>
+/* Neues deutschoderwas-Design (Julia 08.12.2026) – Vorschau-Schalter.
+   ?design=neu  -> neues Design an (bleibt gespeichert), ?design=alt -> aus.
+   Schüler sehen das alte Design, bis wir es für alle einschalten (DOW_NEU_FUER_ALLE = true). */
+(function(){
+  var FUER_ALLE = window.DOW_NEU_FUER_ALLE === true;
+  try{
+    var q=location.search;
+    if(/[?&]design=neu\b/.test(q)) localStorage.setItem('dow_design','neu');
+    if(/[?&]design=alt\b/.test(q)) localStorage.removeItem('dow_design');
+    if(!FUER_ALLE && localStorage.getItem('dow_design')!=='neu') return;
+  }catch(e){ if(!FUER_ALLE) return; }
+  function laden(){
+    var l=document.getElementById('dowNeuCss');
+    if(!l){ l=document.createElement('link'); l.id='dowNeuCss'; l.rel='stylesheet'; l.href='konto-neu.css?v=1'; }
+    document.body.appendChild(l); /* immer als Letztes, damit es gewinnt */
+    document.documentElement.classList.add('dow-neu');
+    var sp=document.querySelector('aside.sidebar .brand span');
+    if(sp && !sp.querySelector('b')) sp.innerHTML='deutschoderwas <b>club</b>';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',laden); else laden();
+  window.addEventListener('load',laden);
+})();
+</script>
 <!-- Die neue Huelle steht bewusst hinter allen Stilblaettern:
      lernraum-stil.css und marke.css schreiben mit "html .sidebar ..."
      staerker als "..sidebar ...". Stuende der Block wie frueher oben
