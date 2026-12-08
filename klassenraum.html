@@ -2877,6 +2877,13 @@
     window.chatSend=function(){ const i=document.getElementById('chatInput'); if(!i)return; let t=(i.value||'').trim(); if(!t)return; t=t.slice(0,500); try{ if(window._chatCh) window._chatCh.send({ type:'broadcast', event:'msg', payload:{ id:window._meId, name:(window._meName||'Teilnehmer:in'), text:t } }); }catch(e){} chatAdd(window._meName||'Du', t, true); i.value=''; i.focus(); };
     window.toggleChat=function(){ if(chatPanelOffen()) chatClose(); else chatOpen(true); };
     const _ci=document.getElementById('chatInput'); if(_ci) _ci.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); window.chatSend(); } });
+    /* Julia 08.12.2026: Das Chat-Fenster soll beim Betreten wieder da sein (am Laptop/Desktop).
+       Wer es nicht braucht, schließt es mit ✕ – dann bleibt es für diese Stunde zu. */
+    try{
+      const zuKey='dow_chat_zu_'+STUNDE;
+      if(window.matchMedia('(min-width:1025px)').matches && sessionStorage.getItem(zuKey)!=='1') chatOpen(false);
+      const _cx=document.querySelector('#chatPanel .chat-x'); if(_cx) _cx.addEventListener('click', ()=>{ try{ sessionStorage.setItem(zuKey,'1'); }catch(e){} });
+    }catch(e){}
     renderHands();
   }
 
