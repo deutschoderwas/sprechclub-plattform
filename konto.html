@@ -2108,6 +2108,8 @@ function abzeichenZeichnen(){
   if(!art){ el.hidden=true; el.className='me-abz'; return; }
   el.hidden=false;
   el.className='me-abz '+art.cls;
+  /* 09.12.2026: Lehrkräfte kommen von hier direkt in den Lehrer-Bereich */
+  if(profile&&profile.is_teacher&&!profile.is_admin){ el.innerHTML='<a href="lehrer.html" style="color:inherit;text-decoration:none;display:flex;gap:6px;align-items:center"><span>'+art.ic+'</span><span>Lehrkraft · <u>Zum Lehrer-Bereich →</u></span></a>'; return; }
   el.innerHTML='<span>'+art.ic+'</span><span>'+art.txt
     + (istLeitung() ? '' :
        '<span class="mz-n">'+(niv ? 'Niveau '+esc(niv)
@@ -5297,7 +5299,7 @@ async function logout(){ await sb.auth.signOut(); location.href='index.html'; }
 <script src="sprech-buddy.js?v=2"></script>
 <script>/* 08.12.2026: neues Start-Gespraech nur im neuen Design (Vorschau ?design=neu) */
 (function(){var neu=window.DOW_NEU_FUER_ALLE===true;try{var q=location.search;neu=neu||/[?&]design=neu\b/.test(q)||(localStorage.getItem('dow_design')==='neu'&&!/[?&]design=alt\b/.test(q));}catch(e){}
-document.write('<script src="'+(neu?'lernziel-neu.js?v=3':'lernziel.js?v=11')+'"><\/script>');})();</script>
+document.write('<script src="'+(neu?'lernziel-neu.js?v=4':'lernziel.js?v=11')+'"><\/script>');})();</script>
 <script src="benachrichtigungen.js"></script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}

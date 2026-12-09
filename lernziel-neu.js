@@ -270,6 +270,8 @@ LZ.laden=async function(){
 LZ.pruefe=async function(){
   await LZ.laden();
   LZ.spracheSetzen();
+  /* 09.12.2026: Lehrkräfte und Leitung bekommen den Schüler-Fragebogen nicht */
+  var PP=window.profile; if(PP && (PP.is_teacher || PP.is_admin)) return;
   var e=entwurfHolen();
   if(e){ try{ localStorage.removeItem('dow_lz_entwurf'); }catch(x){}
     LZ.starten(e.modus==='ergaenzen'?'ergaenzen':true); st=e.st; schritt=e.schritt||0; mal(); if(LZ.data) LZ.zeichneKarte(); return; }
@@ -732,7 +734,7 @@ LZ.kartenHTML=function(){
 LZ.zeichneKarte=function(){
   var h=LZ.kartenHTML();
   var d=LZ.data;
-  if(d && (!d.profil_ergaenzt_at || !d.muttersprache || d.muttersprache==='de')){
+  var PL=window.profile; if(d && !(PL && (PL.is_teacher || PL.is_admin)) && (!d.profil_ergaenzt_at || !d.muttersprache || d.muttersprache==='de')){
     h='<button class="lz-erg" onclick="LZ.ergaenzen()"><span class="ic">✎</span><span><b>Erzähl uns kurz mehr über dich</b>'
      +'<span class="t">4 Fragen, 1 Minute – damit dein Lernweg wirklich zu dir passt.</span></span><span class="go">Los</span></button>'+h;
   }

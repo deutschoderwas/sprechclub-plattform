@@ -48,7 +48,10 @@ async function save(){
   const { error } = await sb.auth.updateUser({ password: p1 });
   if (error) return show(false,'Fehler: '+error.message);
   show(true,'✓ Gespeichert! Du wirst angemeldet…');
-  setTimeout(()=>location.href='/schuelerbereich', 900);
+  /* 09.12.2026: Lehrkräfte landen im Lehrer-Bereich, nicht im Schülerbereich */
+  let ziel='/schuelerbereich';
+  try{ const { data:{ user } }=await sb.auth.getUser(); const { data:p }=await sb.from('profiles').select('is_teacher').eq('id',user.id).single(); if(p&&p.is_teacher) ziel='/lehrer.html'; }catch(e){}
+  setTimeout(()=>location.href=ziel, 900);
 }
 </script>
 </body>
