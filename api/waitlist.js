@@ -52,7 +52,8 @@ export default async function handler(req, res) {
          lange still, bis jemand Zeit hatte. Scheitert sie hier, holt
          api/lead-willkommen.js sie nach — der Eintrag in der Liste darf
          davon nie abhaengen. */
-      try { const r = await willkommenSenden(sb, { name, email }); willkommen = !!(r && r.ok); }
+      /* 09.12.2026: Newsletter-Anmeldungen bekommen keine Sprechclub-Willkommensmail. */
+      if (!nurMail) try { const r = await willkommenSenden(sb, { name, email }); willkommen = !!(r && r.ok); }
       catch (e) { willkommen = false; }
     } catch (e) { gespeichert = false; }
   }

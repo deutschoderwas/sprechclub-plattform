@@ -34,6 +34,12 @@ export default async function handler(req, res) {
   const { data: leads, error } = await sb.from('leads')
     .select('id,name,email,created_at,status')
     .is('mail_at', null)
+    /* 09.12.2026 Julia: Warteliste und Freebie brauchen verschiedene Mails.
+       Diese Sprechclub-Willkommensmail nur fuer Interessenten am Sprechclub –
+       NICHT fuer Freebie-Anmeldungen, Gekuendigte (die haben die Abschiedsmail)
+       oder Newsletter. Vorher bekamen in 30 Tagen 28 Freebie-Leute und 25
+       Gekuendigte faelschlich „Danke, dass du dich fuer den Sprechclub interessierst“. */
+    .or('quelle.is.null,quelle.in.(warteliste,google-formular)')
     .gte('created_at', ab)
     .order('created_at', { ascending: false })
     .limit(300);
