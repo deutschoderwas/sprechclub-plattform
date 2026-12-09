@@ -1679,7 +1679,7 @@ async function init(){
     if(_fg) localStorage.setItem('dow-folge-ziel', JSON.stringify({id:_fg, t:Date.now()}));
   }catch(e){}
   const { data:{ session } } = await sb.auth.getSession();
-  if (!session){ location.href='index.html?login=1'; return; }
+  if (!session){ var _z=(location.hash||'').slice(1); location.href='index.html?login=1'+(/^[a-z]+$/.test(_z)?'&ziel='+_z:''); return; }
   user = session.user;
   maybeStartNow(session);
   await load();

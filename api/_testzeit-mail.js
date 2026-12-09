@@ -19,7 +19,7 @@ export function datumLang(sek) {
 
 export function testzeitMailHtml({ hallo, kicker: k, titel: t, absaetze, knopfText, knopfLink }) {
   /* 09.12.2026: deutschoderwas-Maildesign (api/_mail-design.js). Text unverändert.
-     Der Hinweis „kündigen, sonst Monatsabo“ steht zusätzlich als rote Karte. */
+     Der Kündigungs-Hinweis steht im Text (rote Karte am 09.12. auf Julias Wunsch entfernt). */
   const istStart = /gestartet/i.test(k || '');
   return rahmen({
     vorschau: istStart ? 'Deine 3 kostenlosen Tage laufen – wichtig: vorher kündigen, wenn du nicht weitermachen willst.'
@@ -28,7 +28,6 @@ export function testzeitMailHtml({ hallo, kicker: k, titel: t, absaetze, knopfTe
     inhalt: kicker(k, istStart ? FARBE.tuerkisDunkel : FARBE.rot) + titel(istStart ? t.replace('Sprechclub', '*Sprechclub*') : t.replace(/(\d+ €)/, '*$1*'))
       + absatz(hallo)
       + absaetze.map(x => absatz(x)).join('')
-      + karte('<b>Kein Abo gewollt?</b> Dann kündige <b>innerhalb der 3 Tage</b> in deinem Schülerbereich unter „Mein Abo“ – mit wenigen Klicks. Sonst wird daraus automatisch ein Abo.', FARBE.rot, '#FDECEA')
       + knopf(knopfText, knopfLink, istStart ? 'gold' : 'rot')
       + (istStart ? zuruf('Viel Spaß beim Sprechen!', FARBE.tuerkisDunkel) : '')
       + gruss(),
