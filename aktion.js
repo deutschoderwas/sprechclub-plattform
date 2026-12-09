@@ -114,6 +114,7 @@
      Julia, 09.12.2026: „rollende Leiste wie immer … werbetechnisch sichtbar
      machen, dass man 3 Tage kostenlos testen kann (bitte ganz wichtig
      vermerken, dass man kündigen muss, sonst wird ein Monatsabo daraus)“.
+     10.12. Julia: Kündigungs-Hinweis raus – nur „Türen wieder geöffnet, 3 Tage kostenlos testen, jetzt anmelden, begrenzte Plätze“.
      Kein Countdown: die Anmeldung bleibt offen (Julia 16:33) – ein „noch X
      Tage“ wäre dann nicht wahr (irreführende Werbung). Läuft auf allen Seiten,
      die aktion.js laden; im Schülerbereich nicht. */
@@ -136,18 +137,16 @@
         + '@media (prefers-reduced-motion:reduce){#offen-leiste .ol-lauf{animation:none;flex-wrap:wrap;width:100%;justify-content:center}#offen-leiste .ol-teil:nth-child(2){display:none}}';
       document.head.appendChild(st);
       var p = [
-        '<b>Die Türen sind offen!</b> Der Sprechclub nimmt wieder neue Mitglieder auf',
-        '<b>3 Tage kostenlos testen</b>',
-        'Jeden Tag live sprechen – Montag bis Sonntag',
-        '<span class="ol-wichtig">Wichtig</span> Wenn du nicht weitermachen willst, kündige innerhalb der 3 Tage – sonst wird daraus automatisch ein <b>Monatsabo für ' + O.preis + ' €</b>',
-        'Kündigen geht mit wenigen Klicks in deinem Schülerbereich'
+        '<b>Die Türen sind wieder geöffnet!</b>',
+        'Du kannst sogar <b>3 Tage kostenlos testen</b>',
+        '<b>Jetzt anmelden</b> – begrenzte Plätze'
       ];
       var teil = '<span class="ol-teil">' + p.map(function (x) { return '<span class="ol-pkt">' + x + '</span>'; })
         .join('<span class="ol-pkt" aria-hidden="true">·</span>') + '<span class="ol-pkt" aria-hidden="true">·</span></span>';
       var bar = document.createElement('div');
       bar.id = 'offen-leiste';
       bar.setAttribute('role', 'button'); bar.setAttribute('tabindex', '0');
-      bar.setAttribute('aria-label', 'Der Sprechclub ist offen: 3 Tage kostenlos testen. Wichtig: innerhalb der 3 Tage kündigen, sonst wird daraus ein Monatsabo für ' + O.preis + ' Euro.');
+      bar.setAttribute('aria-label', 'Die Türen sind wieder geöffnet. Du kannst sogar 3 Tage kostenlos testen. Jetzt anmelden, begrenzte Plätze.');
       bar.innerHTML = '<div class="ol-lauf">' + teil + teil + '</div><button class="ol-zu" type="button" aria-label="Hinweis schließen">&times;</button>';
       bar.querySelector('.ol-zu').onclick = function (e) { e.stopPropagation(); bar.remove(); try { sessionStorage.setItem('dow_offen_leiste_zu', '1'); } catch (e2) {} };
       var hin = function () {
