@@ -77,6 +77,12 @@
       '.se-live{display:inline-flex;align-items:center;gap:6px;background:#14181B;color:#fff;border-radius:99px;padding:4px 11px;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}',
       '.se-live i{width:8px;height:8px;border-radius:50%;background:#D42A21;animation:sePunkt 1.4s infinite ease-in-out}',
       '.se-macht{text-align:center}.se-macht .se-laed{padding:6px 0 12px}',
+      '.se-up{background:#FFFDF7;border:1.5px dashed #14181B;border-radius:18px;padding:18px 20px}',
+      '.se-up b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:19px}',
+      '.se-up p{color:#39424B;margin:6px 0 14px;font-size:14.5px}',
+      '.se-upknopf{display:inline-block}',
+      '.se-upstand{margin-top:12px;font-weight:700;font-size:14px;color:#14181B}',
+      '.se-upfehl{color:#D42A21 !important;font-weight:700}',
       '.se-leer{border:1.5px dashed #C9BFAE;border-radius:16px;padding:18px;color:#5F6B76;background:#FFFDF7}',
       '.se-ende{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 40px}'
     ].join('\n');
@@ -146,12 +152,6 @@
     var m = document.getElementById('seMit'); if (!m || !AKT || AKT.id !== id) return;
     if (versuch) m.innerHTML = '<div class="se-leer se-macht"><div class="se-laed"><i></i><i></i><i></i></div>'
       + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert bei langen Videos etwa eine Minute. Du kannst schon schauen.</div>';
-    else setTimeout(function () {   // erst nach 2,5 s „wird erstellt“ zeigen – fertige kommen schneller
-      var mm = document.getElementById('seMit');
-      if (mm && mm.querySelector('.se-laed') && !mm.querySelector('.se-macht') && AKT && AKT.id === id)
-        mm.innerHTML = '<div class="se-leer se-macht"><div class="se-laed"><i></i><i></i><i></i></div>'
-          + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert bei langen Videos etwa eine Minute. Du kannst schon schauen.</div>';
-    }, 2500);
     api({ art: 'mitschrift', id: id, titel: AKT.titel || '' }).then(function (j) {
       if (!AKT || AKT.id !== id) return;
       if (j && j.ok && j.laeuft && versuch < 40) { setTimeout(function () { mitschriftHolen(id, versuch + 1); }, 6000); return; }
@@ -173,8 +173,14 @@
     var m = document.getElementById('seMit'); if (!m) return;
     if (j && j.titel && AKT && !AKT.titel) { AKT.titel = j.titel; var t = document.getElementById('seTitel'); if (t) t.textContent = j.titel; }
     WORTE = []; ZEILEN_EL = []; JETZT = -1; JETZT_Z = -1;
-    if (j && j.grenze) {
-      m.innerHTML = '<div class="se-leer">Für heute hast du schon einige neue Videos mitschreiben lassen. Morgen geht es weiter – Julias Videos haben ihre Mitschrift immer.</div>';
+    /* Noch keine Mitschrift: Das Team sieht den Upload, alle anderen
+       einen freundlichen Hinweis. */
+    if (j && j.ok && (j.fehlt || j.fehler) && j.team) {
+      m.innerHTML = '<div class="se-up"><b>Noch keine Live-Mitschrift für dieses Video</b>'
+        + '<p>Nur fürs Team sichtbar: Lade die Video-Datei (oder nur den Ton) einmal hoch. Danach haben alle Lernenden die Live-Mitschrift – jedes Wort antippbar.</p>'
+        + (j.fehler ? '<p class="se-upfehl">Letzter Versuch hat nicht geklappt: ' + E(j.fehler) + '</p>' : '')
+        + '<label class="se-btn rot se-upknopf">Video-Datei wählen<input type="file" accept="video/*,audio/*" onchange="SEHEN.hochladen(this.files[0])" hidden></label>'
+        + '<div class="se-upstand" id="seUpStand"></div></div>';
       return;
     }
     if (!j || !j.ok || !j.zeilen || !j.zeilen.length) {
@@ -197,6 +203,70 @@
     var weg = function () { HAND_SCROLL = Date.now(); };
     box.addEventListener('wheel', weg, { passive: true });
     box.addEventListener('touchmove', weg, { passive: true });
+  }
+
+  /* ---------- Upload fürs Team (09.12.2026) ----------
+     YouTube gibt den Ton nicht heraus. Also: Video-Datei wählen, der
+     Browser holt den Ton heraus (16 kHz mono, das reicht für Sprache),
+     teilt ihn in Stücke à 20 Min. (jedes ~38 MB, Grenze 50 MB) und lädt
+     sie in den privaten Speicher. Danach schreibt der Server mit. */
+  var TEIL_SEK = 20 * 60, HZ = 16000;
+  function stand(t, fehler) {
+    var s = document.getElementById('seUpStand');
+    if (s) s.innerHTML = '<span class="' + (fehler ? 'se-upfehl' : '') + '">' + E(t) + '</span>';
+  }
+  function wav(daten) {   // Float32 mono -> 16-bit PCM WAV
+    var b = new ArrayBuffer(44 + daten.length * 2), v = new DataView(b), i, o = 44;
+    function str(p, s) { for (var k = 0; k < s.length; k++) v.setUint8(p + k, s.charCodeAt(k)); }
+    str(0, 'RIFF'); v.setUint32(4, 36 + daten.length * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, HZ, true);
+    v.setUint32(28, HZ * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data');
+    v.setUint32(40, daten.length * 2, true);
+    for (i = 0; i < daten.length; i++, o += 2) { var x = Math.max(-1, Math.min(1, daten[i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7FFF, true); }
+    return new Blob([b], { type: 'audio/wav' });
+  }
+  function hochladen(datei) {
+    if (!datei || !AKT) return;
+    var id = AKT.id, knopf = document.querySelector('.se-upknopf');
+    if (knopf) knopf.style.display = 'none';
+    stand('Ton wird aus der Datei geholt … (bei langen Videos bis zu einer Minute)');
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    datei.arrayBuffer().then(function (buf) {
+      var ctx = new Ctx();
+      return new Promise(function (ok, nein) { ctx.decodeAudioData(buf, ok, nein); })
+        .then(function (ton) { try { ctx.close(); } catch (e) {} return ton; });
+    }).then(function (ton) {
+      var laenge = Math.ceil(ton.duration * HZ);
+      var off = new OfflineAudioContext(1, laenge, HZ), q = off.createBufferSource();
+      q.buffer = ton; q.connect(off.destination); q.start(0);
+      stand('Ton wird vorbereitet …');
+      return off.startRendering();
+    }).then(function (mono) {
+      var d = mono.getChannelData(0), pro = TEIL_SEK * HZ, n = Math.ceil(d.length / pro), i = 0;
+      if (n > 12) throw new Error('Das Video ist zu lang (mehr als 4 Stunden).');
+      var weiter = function () {
+        if (i >= n) return Promise.resolve(n);
+        stand('Ton wird hochgeladen … Teil ' + (i + 1) + ' von ' + n);
+        var stueck = wav(d.subarray(i * pro, Math.min(d.length, (i + 1) * pro)));
+        return window.sb.storage.from('video-ton').upload(id + '/teil-' + i + '.wav', stueck, { upsert: true, contentType: 'audio/wav' })
+          .then(function (r) { if (r && r.error) throw new Error(r.error.message || 'Upload fehlgeschlagen'); i++; return weiter(); });
+      };
+      return weiter();
+    }).then(function (n) {
+      stand('Hochgeladen. Jetzt wird jedes Wort mitgeschrieben … (ca. 1 Minute, Seite bitte offen lassen)');
+      return api({ art: 'mitschrift', id: id, titel: AKT.titel || '', teile: n });
+    }).then(function (j) {
+      if (!AKT || AKT.id !== id) return;
+      if (j && j.ok && j.zeilen && j.zeilen.length) return zeigeMitschrift(j);
+      if (knopf) knopf.style.display = '';
+      stand('Hat nicht geklappt' + (j && (j.fehler || j.error) ? ': ' + (j.fehler || j.error) : '') + '. Bitte nochmal versuchen.', true);
+    }).catch(function (e) {
+      if (knopf) knopf.style.display = '';
+      var t = String((e && e.message) || e || '');
+      stand(/decode|EncodingError|Unable to decode/i.test(t)
+        ? 'Diese Datei kann der Browser nicht lesen. Bitte als MP4 (oder MP3/M4A) versuchen.'
+        : 'Hat nicht geklappt: ' + t, true);
+    });
   }
 
   /* letzter Eintrag mit Zeit <= t (binäre Suche) */
@@ -272,5 +342,5 @@
   window.addEventListener('load', function () { setTimeout(wennSehen, 300); });
   setTimeout(wennSehen, 800);
 
-  window.SEHEN = { uebersicht: uebersicht, link: link, oeffnen: oeffnen, springe: springe, mitAmanda: mitAmanda };
+  window.SEHEN = { uebersicht: uebersicht, link: link, oeffnen: oeffnen, springe: springe, mitAmanda: mitAmanda, hochladen: hochladen };
 })();

@@ -23,7 +23,214 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-  function niveau() { try { return (window.ICH && window.ICH.niveau()) || (window.LZ && LZ.data && LZ.data.start_niveau) || 'B1'; } catch (e) { return 'B1'; } }
+  /* 09.12.2026 (Julia: „auch beim Lesen muss man das Niveau ändern
+     können“): Wer oben ein Lese-Niveau wählt, bekommt Texte auf diesem
+     Niveau – unabhängig vom Profil. Ohne Wahl gilt das Profil. */
+  var NIVEAUS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  function leseNiveau() { try { var n = localStorage.getItem('dow_lesen_niveau'); return NIVEAUS.indexOf(n) >= 0 ? n : ''; } catch (e) { return ''; } }
+  function profilNiveau() { try { return (window.ICH && window.ICH.niveau()) || (window.LZ && LZ.data && LZ.data.start_niveau) || 'B1'; } catch (e) { return 'B1'; } }
+  function niveau() { var n = leseNiveau() || String(profilNiveau() || 'B1').slice(0, 2).toUpperCase(); return NIVEAUS.indexOf(n) >= 0 ? n : 'B1'; }
+  function niveauWahl(aktiv, fn) {
+    return '<div class="le-niv" role="group" aria-label="Niveau">' + NIVEAUS.map(function (n) {
+      return '<button type="button" class="' + (n === aktiv ? 'an' : '') + '" onclick="LESEN.' + fn + '(\'' + n + '\')">' + n + '</button>';
+    }).join('') + '</div>';
+  }
+  function niveauSetzen(n) { try { localStorage.setItem('dow_lesen_niveau', n); } catch (e) {} uebersicht(); }
+
+  /* ---------- Wort für Wort (09.12.2026, Vorbild aus Julias Screenshot) ----------
+     Jeder Satz steht in eigener Zeile. Tipp auf ein Wort: Der Satz wird
+     markiert, das Wort eingerahmt, und DIREKT UNTER DEM SATZ steht, was
+     es heißt (Grundform mit Artikel, Plural/Info, Übersetzung, Bedeutung,
+     „+ Vokabeltrainer“, „Mehr“). Nichts verdeckt den Text. Rechts am Satz:
+     ganzen Satz übersetzen / anhören. Nachgeschlagene Wörter bekommen
+     einen Rahmen; oben zählt „Wörter · N“ mit. Alles pro Text gemerkt. */
+  function wortKey(w) { return String(w || '').toLowerCase(); }
+  function satzZeile(s, a, k) {
+    var inner = String(s).split(/(\s+)/).map(function (t) {
+      if (/^\s+$/.test(t)) return t;
+      var m = t.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}][\p{L}\p{N}'’\-]*)([^\p{L}\p{N}]*)$/u);
+      if (!m) return E(t);
+      return E(m[1]) + '<span class="le-w" data-k="' + E(wortKey(m[2])) + '">' + E(m[2]) + '</span>' + E(m[3]);
+    }).join('');
+    return '<div class="le-s" data-satz="' + E(s) + '" id="leS' + a + '_' + k + '"><div class="le-s-txt">' + inner + '</div>'
+      + '<div class="le-s-k"><button type="button" class="le-sk" data-was="ueb" aria-label="Satz übersetzen">🌐</button>'
+      + '<button type="button" class="le-sk" data-was="hoer" aria-label="Satz anhören">▶</button></div></div>'
+      + '<div class="le-info" id="leI' + a + '_' + k + '" hidden></div>';
+  }
+  function woerterZahl() { var n = Object.keys((AKT && AKT.woerter) || {}).length, z = document.getElementById('leWZ'); if (z) z.textContent = n; return n; }
+  function gesehenMarkieren() {
+    var g = (AKT && AKT.woerter) || {};
+    document.querySelectorAll('#v-lesen .le-w').forEach(function (el) { el.classList.toggle('le-gesehen', !!g[el.getAttribute('data-k')]); });
+    woerterZahl();
+  }
+  function wortMerkenImText(key, d) {
+    var l = texte(), t = l.filter(function (x) { return x.id === AKT.id; })[0];
+    AKT.woerter = AKT.woerter || {}; AKT.woerter[key] = d;
+    if (t) { t.woerter = AKT.woerter; speichern(l); }
+  }
+  function infoHtml(d, neu) {
+    var kopf = (d.artikel ? d.artikel + ' ' : '') + (d.grundform || d.wort);
+    var haupt = d.uebersetzung || d.bedeutung || '';
+    return '<div class="le-wi"><span class="le-wi-ic">Aa</span><b>' + E(kopf) + '</b>'
+      + (d.info ? '<span class="le-wi-plu">' + E(d.info) + '</span>' : '')
+      + (haupt ? '<span class="le-wi-ueb">' + E(haupt) + '</span>' : '')
+      + (neu ? '<span class="le-wi-neu">Neu</span>' : '')
+      + '<span class="le-wi-rechts"><button type="button" class="le-wi-b" data-was="sag" data-sag="' + E(kopf) + '" aria-label="Wort anhören">▶</button>'
+      + '<button type="button" class="le-wi-b gelb" data-was="merk">+ Vokabeltrainer</button>'
+      + '<button type="button" class="le-wi-b" data-was="mehr">Mehr ▾</button></span></div>'
+      + '<div class="le-wi-mehr" hidden>'
+      + (d.uebersetzung && d.bedeutung ? '<p><b>Auf Deutsch:</b> ' + E(d.bedeutung) + '</p>' : '')
+      + (d.wortart ? '<p><b>Wortart:</b> ' + E(d.wortart) + '</p>' : '')
+      + (d.beispiel ? '<p><b>Beispiel:</b> ' + E(d.beispiel) + (d.beispiel_l1 ? '<br><i>' + E(d.beispiel_l1) + '</i>' : '') + '</p>' : '')
+      + (d.familie && d.familie.length ? '<p><b>Wortfamilie:</b> ' + d.familie.map(E).join(' · ') + '</p>' : '') + '</div>';
+  }
+  function satzAktiv(zeile) {
+    document.querySelectorAll('#v-lesen .le-s.an').forEach(function (x) { if (x !== zeile) x.classList.remove('an'); });
+    document.querySelectorAll('#v-lesen .le-info').forEach(function (x) { if (x.previousElementSibling !== zeile) { x.hidden = true; x.innerHTML = ''; } });
+    document.querySelectorAll('#v-lesen .le-w.auf').forEach(function (x) { x.classList.remove('auf'); });
+    zeile.classList.add('an');
+    return zeile.nextElementSibling;
+  }
+  function wortAntippen(w) {
+    var zeile = w.closest('.le-s'), info = satzAktiv(zeile), wort = w.textContent.trim(), key = w.getAttribute('data-k');
+    w.classList.add('auf'); info.hidden = false; info.setAttribute('data-k', key);
+    var schon = AKT.woerter && AKT.woerter[key];
+    if (schon) { info.innerHTML = infoHtml(schon, false); info._d = schon; return; }
+    info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">Aa</span><b>' + E(wort) + '</b><span class="le-wi-ueb le-laed-t">wird nachgeschlagen …</span></div>';
+    api({ art: 'wort', wort: wort, satz: zeile.getAttribute('data-satz'), l1: l1(), niveau: AKT.niveau || niveau() }).then(function (d) {
+      if (!d || !d.ok) throw 0;
+      d.satz = zeile.getAttribute('data-satz'); wortMerkenImText(key, d);
+      if (info.getAttribute('data-k') !== key || info.hidden) return gesehenMarkieren();
+      info.innerHTML = infoHtml(d, true); info._d = d; gesehenMarkieren();
+    }).catch(function () {
+      if (info.getAttribute('data-k') === key) info.innerHTML = '<div class="le-wi"><b>' + E(wort) + '</b><span class="le-wi-ueb">Kam gerade nicht an – tipp nochmal aufs Wort.</span></div>';
+    });
+  }
+  function satzUebersetzen(zeile) {
+    var info = satzAktiv(zeile), satz = zeile.getAttribute('data-satz');
+    info.hidden = false; info.setAttribute('data-k', '');
+    if (!l1()) { info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb">Wähl im Profil deine Muttersprache – dann übersetze ich dir jeden Satz.</span></div>'; return; }
+    if (UEB['s:' + satz]) { info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(UEB['s:' + satz]) + '</span></div>'; return; }
+    info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb le-laed-t">wird übersetzt …</span></div>';
+    api({ art: 'uebersetzen', text: satz, l1: l1() }).then(function (j) {
+      if (!j || !j.ok) throw 0; UEB['s:' + satz] = j.uebersetzung;
+      if (!info.hidden && info.getAttribute('data-k') === '') info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(j.uebersetzung) + '</span></div>';
+    }).catch(function () { info.innerHTML = '<div class="le-wi"><span class="le-wi-ueb">Die Übersetzung kam gerade nicht an.</span></div>'; });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !AKT) return;
+    var w = e.target.closest('#v-lesen .le-w');
+    if (w) { e.preventDefault(); return wortAntippen(w); }
+    var sk = e.target.closest('#v-lesen .le-sk');
+    if (sk) {
+      var zeile = sk.closest('.le-s');
+      if (sk.getAttribute('data-was') === 'hoer') { if (window.sagen) window.sagen(zeile.getAttribute('data-satz')); return; }
+      return satzUebersetzen(zeile);
+    }
+    var b = e.target.closest('#v-lesen .le-wi-b');
+    if (b) {
+      var info = b.closest('.le-info'), d = info && info._d, was = b.getAttribute('data-was');
+      if (was === 'sag' && window.sagen) window.sagen(b.getAttribute('data-sag'));
+      if (was === 'mehr') { var m = info.querySelector('.le-wi-mehr'); if (m) { m.hidden = !m.hidden; b.textContent = m.hidden ? 'Mehr ▾' : 'Weniger ▴'; } }
+      if (was === 'merk' && d && !b.classList.contains('drin')) {
+        if (typeof window.vokMerken !== 'function') { b.textContent = 'Vokabeltrainer nicht geladen'; return; }
+        b.textContent = 'Wird gemerkt …';
+        Promise.resolve(window.vokMerken({ wort: d.grundform || d.wort, artikel: d.artikel, bedeutung: d.uebersetzung || d.bedeutung,
+          bsp: d.beispiel, niveau: AKT.niveau || niveau(), thema: 'Aus dem Lesen: ' + AKT.titel }))
+          .then(function (ok) { if (ok === false) { b.textContent = '+ Vokabeltrainer'; return; } b.classList.add('drin'); b.textContent = '✓ Im Trainer'; });
+      }
+    }
+  });
+  /* ---------- Lernkarten aus den nachgeschlagenen Wörtern (09.12.2026) ----------
+     Julia: „Die Wörter, die die Schüler markieren, landen in der Liste
+     Wörter, und da entstehen Flashcards – in unserem Design, mit Bild.“
+     Vorderseite: Bild + Wort + der Satz aus dem Text (Wort markiert).
+     Rückseite: der/die/das + Grundform, Übersetzung, Bedeutung, Beispiel.
+     Bild: geprüftes Foto aus wort-ki.js (über 1.500 Wörter), sonst das
+     Bild des Textes. „Nochmal“ legt die Karte hinten wieder an. */
+  var KA = null;
+  function wortBild(d) {
+    var m = window.WORT_KI || {}, g = String(d.grundform || d.wort || '').toLowerCase(), a = String(d.artikel || '').toLowerCase();
+    var treffer = (a && m[a + ' ' + g]) || m[g] || m[String(d.wort || '').toLowerCase()];
+    if (treffer || g.length < 4) return treffer || '';
+    /* sonst: ein Bild, auf dem das Wort als ganzes Wort vorkommt (z. B. „der Termin ist am Montag.“) */
+    var ks = Object.keys(m);
+    for (var i = 0; i < ks.length; i++) if (ks[i].split(/[^a-zäöüß]+/).indexOf(g) >= 0) return m[ks[i]];
+    return '';
+  }
+  function kartenListe(art) {
+    var w = (AKT && AKT.woerter) || {}, keys = Object.keys(w);
+    if (art === 'text') {
+      var reihe = AKT.absaetze.join(' ').toLowerCase().split(/[^\p{L}\p{N}'’\-]+/u);
+      keys.sort(function (x, y) { return reihe.indexOf(x) - reihe.indexOf(y); });
+    } else { for (var i = keys.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var z = keys[i]; keys[i] = keys[j]; keys[j] = z; } }
+    return keys.map(function (k) { return Object.assign({ key: k }, w[k]); });
+  }
+  function kartenAuf(art) {
+    if (!AKT) return; stil();
+    if (!Object.keys(AKT.woerter || {}).length) {
+      var t = document.querySelector('.le-tipp'); if (t) { t.classList.add('le-wackel'); setTimeout(function () { t.classList.remove('le-wackel'); }, 600); }
+      return;
+    }
+    mitVokBild(function () {
+      KA = { art: art || 'text', liste: kartenListe(art || 'text'), i: 0, offen: false, gewusst: 0, runde: 0 };
+      KA.gesamt = KA.liste.length;
+      var d = document.getElementById('leKa'); if (!d) { d = document.createElement('div'); d.id = 'leKa'; document.body.appendChild(d); }
+      d.className = 'le-ka-hg neu'; setTimeout(function () { d.classList.remove('neu'); }, 260); d.onclick = function (e) { if (e.target === d) kartenZu(); };
+      document.addEventListener('keydown', kartenTaste); document.body.style.overflow = 'hidden';
+      karteZeigen();
+    });
+  }
+  function kartenZu() { var d = document.getElementById('leKa'); if (d) d.remove(); document.removeEventListener('keydown', kartenTaste); document.body.style.overflow = ''; KA = null; }
+  function kartenTaste(e) {
+    if (!KA) return;
+    if (e.key === 'Escape') return kartenZu();
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); return KA.offen ? karteWeiter(true) : karteDrehen(); }
+    if (KA.offen && e.key === '1') karteWeiter(false);
+    if (KA.offen && e.key === '2') karteWeiter(true);
+  }
+  function satzMitWort(satz, wort) {
+    var s = String(satz || ''), w = String(wort || '');
+    var m = w && new RegExp('(?<![\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'iu').exec(s);
+    if (!m) return E(s);
+    return E(s.slice(0, m.index)) + '<mark>' + E(m[0]) + '</mark>' + E(s.slice(m.index + m[0].length));
+  }
+  function karteZeigen() {
+    var d = document.getElementById('leKa'); if (!d || !KA) return;
+    var kopf = '<div class="le-ka-box"><div class="le-ka-kopf"><h3>Deine Wörter</h3>'
+      + '<div class="le-ka-art"><button class="' + (KA.art === 'text' ? 'an' : '') + '" onclick="LESEN.kartenAuf(\'text\')">Wie im Text</button>'
+      + '<button class="' + (KA.art === 'mix' ? 'an' : '') + '" onclick="LESEN.kartenAuf(\'mix\')">Gemischt</button></div>'
+      + '<button class="le-ka-x" onclick="LESEN.kartenZu()" aria-label="Schließen">✕</button></div>';
+    if (KA.i >= KA.liste.length) {
+      d.innerHTML = kopf + '<div class="le-ka-fertig"><div class="le-ka-konf">🎉</div><h4>Geschafft!</h4><p>Du hast alle ' + KA.gesamt + ' Wörter aus „' + E(AKT.titel) + '“ geübt.</p>'
+        + '<div class="le-ka-knoepfe"><button class="le-btn hell" onclick="LESEN.kartenAuf(\'mix\')">Nochmal üben</button>'
+        + '<button class="le-btn rot" onclick="LESEN.kartenZu()">Weiterlesen</button></div></div></div>';
+      return;
+    }
+    var k = KA.liste[KA.i], bild = wortBild(k) || bildVon(AKT), foto = !!wortBild(k), kopfWort = (k.artikel ? k.artikel + ' ' : '') + (k.grundform || k.wort);
+    var pz = Math.round(KA.i / KA.liste.length * 100);
+    d.innerHTML = kopf
+      + '<div class="le-ka-stand"><span>Karte ' + (KA.i + 1) + ' von ' + KA.liste.length + '</span><div class="le-ka-balken"><i style="width:' + pz + '%"></i></div></div>'
+      + '<div class="le-ka-karte' + (KA.offen ? ' offen' : '') + '"><div class="le-ka-bild' + (foto ? '' : ' zeichnung') + '"><img src="' + E(bild) + '" alt="" onerror="this.src=\'bilder/lesen/allgemein.webp\'"></div>'
+      + '<div class="le-ka-in"><div class="le-ka-wort">' + E(k.wort || k.grundform) + '</div>'
+      + '<p class="le-ka-satz">' + satzMitWort(k.satz || '', String(k.wort || '').toLowerCase()) + '</p>'
+      + (KA.offen ? '<div class="le-ka-rueck"><b>' + E(kopfWort) + '</b>' + (k.info ? '<span class="le-ka-info">' + E(k.info) + '</span>' : '')
+        + (k.uebersetzung ? '<div class="le-ka-ueb">' + E(k.uebersetzung) + '</div>' : '')
+        + (k.bedeutung ? '<p>' + E(k.bedeutung) + '</p>' : '')
+        + (k.beispiel ? '<p class="le-ka-bsp">„' + E(k.beispiel) + '“</p>' : '') + '</div>' : '')
+      + '<button class="le-ka-hoer" onclick="window.sagen&&sagen(\'' + E(kopfWort).replace(/'/g, '') + '\')">▶ Anhören</button></div></div>'
+      + (KA.offen
+        ? '<div class="le-ka-knoepfe zwei"><button class="le-ka-b nochmal" onclick="LESEN.karteWeiter(false)">↻ Nochmal <kbd>1</kbd></button>'
+          + '<button class="le-ka-b gewusst" onclick="LESEN.karteWeiter(true)">✓ Gewusst <kbd>2</kbd></button></div>'
+        : '<button class="le-ka-b zeigen" onclick="LESEN.karteDrehen()">Antwort zeigen <kbd>Leertaste</kbd></button>')
+      + '</div>';
+  }
+  function karteDrehen() { if (!KA) return; KA.offen = true; karteZeigen(); }
+  function karteWeiter(gewusst) {
+    if (!KA) return; var k = KA.liste[KA.i];
+    if (!gewusst) KA.liste.push(k); else KA.gewusst++;
+    KA.i++; KA.offen = false; karteZeigen();
+  }
   function l1() { var l = window.DOW_L1 || null; if (!l) { try { l = localStorage.getItem('dow_l1'); } catch (e) {} } return (l && l !== 'de' && l !== 'andere') ? l : ''; }
   function uebAn() { try { return localStorage.getItem('dow_uebers') !== '0'; } catch (e) { return true; } }
   function token() { return window.sb.auth.getSession().then(function (r) { return r.data.session.access_token; }); }
@@ -144,6 +351,95 @@
       '.le-werk .le-btn{padding:9px 15px;font-size:13.5px}',
       '.le-abs{position:relative;background:#fff;border:1.5px solid #14181B;border-radius:16px;padding:16px 18px 12px;margin-bottom:14px;font-size:18.5px;line-height:1.7}',
       '.le-abs-fuss{display:flex;gap:6px;margin-top:6px}',
+      /* jedes Wort sichtbar antippbar (auch am Handy, ohne Maus-Hover) */
+      '.le-abs{padding:10px 10px 10px!important}',
+      '.le-s{display:flex;align-items:flex-start;gap:8px;border-radius:12px;padding:6px 8px;margin:2px 0;transition:background .15s}',
+      '.le-s:hover{background:#FAF6EC}',
+      '.le-s.an{background:#FFCE00;box-shadow:inset 0 0 0 1.5px #14181B}',
+      '.le-s-txt{flex:1;min-width:0}',
+      '.le-s-k{display:flex;gap:5px;opacity:.35;transition:opacity .15s;flex:none;padding-top:2px}',
+      '.le-s:hover .le-s-k,.le-s.an .le-s-k{opacity:1}',
+      '.le-sk{width:32px;height:32px;border-radius:50%;border:1.5px solid #14181B;background:#fff;font-size:13px;cursor:pointer;display:grid;place-items:center;padding:0}',
+      '.le-sk:hover{background:#14181B;color:#fff}',
+      '.le-w{cursor:pointer;border-radius:7px;padding:1px 2px;border-bottom:2px dotted rgba(27,155,192,.55);transition:background .12s}',
+      '.le-w:hover{background:#E3F4F9}',
+      '.le-w.le-gesehen{box-shadow:inset 0 0 0 1.5px #1B9BC0;background:#E3F4F9;border-bottom-color:transparent}',
+      '.le-w.auf{background:#14181B;color:#fff;box-shadow:none;border-bottom-color:transparent}',
+      '.le-info{margin:4px 0 10px 8px;background:#FAF6EC;border:1.5px solid #14181B;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.45;animation:leRein .18s ease-out}',
+      '@keyframes leRein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}',
+      '.le-wi{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
+      '.le-wi-ic{font-weight:900;color:#1B9BC0;font-size:14px}',
+      '.le-wi>b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:19px}',
+      '.le-wi-plu{color:#5F6B76;font-size:14px}',
+      '.le-wi-ueb{color:#14181B;font-weight:600}',
+      '.le-wi-satz{color:#0E6D85;font-weight:600}',
+      '.le-laed-t{color:#5F6B76;font-style:italic;font-weight:500}',
+      '.le-wi-neu{background:#1B9BC0;color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800}',
+      '.le-wi-rechts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}',
+      '.le-wi-b{border:1.5px solid #14181B;background:#fff;border-radius:99px;padding:5px 11px;font:700 12.5px Inter,sans-serif;cursor:pointer}',
+      '.le-wi-b.gelb{background:#FFCE00}',
+      '.le-wi-b.drin{background:#14181B;color:#fff}',
+      '.le-wi-mehr{margin-top:8px;padding-top:8px;border-top:1.5px dashed #E4DCCD;font-size:14.5px}',
+      '.le-wi-mehr p{margin:4px 0}',
+      '.le-wz{display:inline-flex;align-items:center;gap:6px;background:#14181B;color:#fff;border-radius:99px;padding:7px 15px;font-weight:800;font-size:14px;margin:0 0 10px;box-shadow:3px 3px 0 #FFCE00}',
+      '.le-wz{border:none;cursor:pointer;font-family:Inter,sans-serif;transition:transform .15s}.le-wz:hover{transform:translate(-1px,-1px)}',
+      '.le-wackel{animation:leWackel .5s}@keyframes leWackel{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}',
+      '.le-ka-hg{position:fixed;inset:0;z-index:9999;background:rgba(20,24,27,.55);display:grid;place-items:center;padding:16px;overflow:auto}',
+      '.le-ka-box{width:min(620px,100%);background:#FAF6EC;border:1.5px solid #14181B;box-shadow:6px 6px 0 #14181B;border-radius:26px;padding:20px 22px 22px}','.le-ka-hg.neu .le-ka-box{animation:leRein .2s ease-out}',
+      '.le-ka-kopf{display:flex;align-items:center;gap:10px;margin-bottom:12px}',
+      '.le-ka-kopf h3{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:26px;margin:0;flex:1}',
+      '.le-ka-art{display:flex;border:1.5px solid #14181B;border-radius:99px;overflow:hidden;background:#fff}',
+      '.le-ka-art button{border:none;background:#fff;font:700 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}',
+      '.le-ka-art button.an{background:#14181B;color:#fff}',
+      '.le-ka-x{width:36px;height:36px;border-radius:50%;border:1.5px solid #14181B;background:#fff;cursor:pointer;font-size:15px}',
+      '.le-ka-stand{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-weight:800;font-size:14px;color:#5F6B76}',
+      '.le-ka-balken{height:10px;border:1.5px solid #14181B;border-radius:99px;background:#fff;overflow:hidden}',
+      '.le-ka-balken i{display:block;height:100%;background:#1B9BC0;transition:width .3s}',
+      '.le-ka-karte{background:#fff;border:1.5px solid #14181B;box-shadow:4px 4px 0 #14181B;border-radius:22px;overflow:hidden;margin-bottom:16px}',
+      '.le-ka-bild{height:200px;background:#FFF6CC;border-bottom:1.5px solid #14181B;display:grid;place-items:center;overflow:hidden}',
+      '.le-ka-bild img{width:100%;height:100%;object-fit:cover}',
+      '.le-ka-bild.zeichnung img{object-fit:contain;padding:10px}',
+      '.le-ka-in{padding:18px 20px 16px;text-align:center}',
+      '.le-ka-wort{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(34px,7vw,48px);line-height:1.05}',
+      '.le-ka-satz{font-size:18px;line-height:1.5;margin:10px 0 4px;color:#14181B}',
+      '.le-ka-satz mark{background:#FFCE00;border:1.5px solid #14181B;border-radius:8px;padding:0 5px;color:#14181B}',
+      '.le-ka-rueck{margin-top:12px;padding-top:12px;border-top:1.5px dashed #E4DCCD;animation:leRein .2s ease-out}',
+      '.le-ka-rueck b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:22px}',
+      '.le-ka-info{display:block;color:#5F6B76;font-size:14px;margin-top:2px}',
+      '.le-ka-ueb{display:inline-block;margin:8px 0 2px;background:#E3F4F9;border:1.5px solid #1B9BC0;border-radius:99px;padding:4px 14px;font-weight:800;color:#0E6D85;font-size:17px}',
+      '.le-ka-rueck p{margin:6px 0 0;font-size:15.5px}.le-ka-bsp{font-style:italic;color:#5F6B76}',
+      '.le-ka-hoer{margin-top:12px;border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:7px 16px;font:800 13.5px Inter,sans-serif;cursor:pointer}',
+      '.le-ka-b{width:100%;border:1.5px solid #14181B;box-shadow:4px 4px 0 #14181B;border-radius:18px;padding:16px;font:900 18px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}',
+      '.le-ka-b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #14181B}',
+      '.le-ka-b kbd{font:700 12px Inter,sans-serif;border:1.5px solid currentColor;border-radius:6px;padding:2px 7px;opacity:.75}',
+      '.le-ka-b.zeigen{background:#14181B;color:#fff;box-shadow:4px 4px 0 #FFCE00}',
+      '.le-ka-knoepfe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}',
+      '.le-ka-knoepfe.zwei .le-ka-b{flex:1}',
+      '.le-ka-b.nochmal{background:#fff}.le-ka-b.gewusst{background:#FFCE00}',
+      '.le-ka-fertig{text-align:center;padding:24px 10px 8px}.le-ka-konf{font-size:56px}',
+      '.le-ka-fertig h4{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:32px;margin:6px 0}',
+      '.le-ka-fertig p{color:#5F6B76;margin:0 0 18px}',
+      '@media(max-width:560px){.le-ka-bild{height:150px}.le-ka-kopf h3{font-size:21px}.le-ka-art button{padding:6px 9px;font-size:12px}}',
+      '.le-thema{background:#fff;border:1.5px solid #14181B;box-shadow:4px 4px 0 #14181B;border-radius:20px;padding:16px 18px;margin:0 0 20px}',
+      '.le-thema label b{display:block;font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:22px}',
+      '.le-thema label span{font-size:14px;color:#5F6B76;font-weight:600}',
+      '.le-thema-z{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}',
+      '.le-thema-z input{flex:1;min-width:200px;border:1.5px solid #14181B;border-radius:99px;padding:12px 18px;font:600 16px Inter,sans-serif;background:#FAF6EC;outline:none}',
+      '.le-thema-z input:focus{background:#fff;box-shadow:0 0 0 3px #FFCE00}',
+      '.le-thema-st{margin:8px 0 0;font-size:13.5px;color:#5F6B76;min-height:1em}',
+      '@media(max-width:760px){.le-s-k{opacity:1}.le-sk{width:30px;height:30px}.le-wi-rechts{margin-left:0;width:100%}}',
+      '.le-tipp{color:#5F6B76;font-size:14px;margin:0 0 12px}.le-tipp b{color:#14181B}',
+      '.le-niv{display:inline-flex;border:1.5px solid #14181B;border-radius:99px;overflow:hidden;background:#fff;flex:none}',
+      '.le-niv button{border:none;border-right:1.5px solid #14181B;background:#fff;font:800 13.5px Inter,sans-serif;padding:8px 13px;cursor:pointer;color:#14181B}',
+      '.le-niv button:last-child{border-right:none}',
+      '.le-niv button.an{background:#14181B;color:#fff}',
+      '.le-niv button.laed{background:#FFCE00}',
+      '.le-niv button:disabled{cursor:wait}',
+      '.le-nivbox{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:18px;padding:12px 16px;margin:0 0 20px}',
+      '.le-nivbox b{display:block;font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:18px}',
+      '.le-nivbox span{font-size:13px;color:#5F6B76;font-weight:600}',
+      '.le-nivlabel{align-self:center;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5F6B76;margin-left:4px}',
+      '.le-nivstand{align-self:center;font-size:13px;font-weight:700;color:#14181B}',
       '.le-mini{border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:4px 11px;font-weight:700;font-size:12.5px;cursor:pointer}',
       '.le-ueb{margin-top:8px;padding-top:8px;border-top:1.5px dashed #E4DCCD;color:#0E6D85;font-size:15.5px;line-height:1.55}',
       '.le-fragen{background:#FFF6CC;border:1.5px solid #14181B;border-radius:18px;padding:18px 20px;margin:20px 0}',
@@ -196,7 +492,13 @@
     var v = ziel(); if (!v) return; stil(); if (window.WortKarte) WortKarte.zu();
     var l = texte(), letzt = l.filter(function (t) { return !t.gelesen; })[0] || l[0];
     var h = '<div class="le-kopf"><div><p class="le-k">Lesen</p><h1 class="le-h1">Lesen, Wort für Wort</h1></div>'
-      + '<button class="le-btn" onclick="LESEN.importAuf()">⤓ Text importieren</button></div>';
+      + '<button class="le-btn" onclick="LESEN.importAuf()">⤓ Text importieren</button></div>'
+      + '<div class="le-nivbox"><div><b>Dein Lese-Niveau</b><span>Neue Texte werden auf diesem Niveau geschrieben.'
+      + (leseNiveau() ? '' : ' (Aus deinem Profil.)') + '</span></div>' + niveauWahl(niveau(), 'niveauSetzen') + '</div>';
+    h += '<form class="le-thema" onsubmit="LESEN.eigenesThema(this);return false">'
+      + '<label for="leThemaIn"><b>Worüber willst du lesen?</b><span>Schreib ein Thema – die KI schreibt dir sofort einen Text auf ' + E(niveau()) + '.</span></label>'
+      + '<div class="le-thema-z"><input id="leThemaIn" maxlength="120" autocomplete="off" placeholder="z. B. Fußball, Kochen in Italien, mein erster Arbeitstag …">'
+      + '<button class="le-btn rot" type="submit">Text schreiben ✨</button></div><p class="le-thema-st" id="leThemaSt"></p></form>';
     if (letzt) {
       h += '<div class="le-hero" onclick="LESEN.oeffnen(\'' + E(letzt.id) + '\')"><div class="le-hero-bild">' + bildImg(letzt, 'le-hb') + '</div>'
         + '<div class="le-hero-in"><small>' + (letzt.gelesen ? 'Nochmal lesen' : 'Weiterlesen') + ' · ' + E(letzt.niveau || niveau()) + '</small>'
@@ -210,7 +512,7 @@
     h += '<h2 class="le-h2">Deine Texte</h2>';
     h += l.length ? '<div class="le-grid">' + l.map(function (t) {
       return '<button class="le-karte" onclick="LESEN.oeffnen(\'' + E(t.id) + '\')">' + bildImg(t, 'le-kb')
-        + '<b>' + E(t.titel) + '</b><span>' + E(t.quelle || 'deutschoderwas') + (t.gelesen ? ' · ✓ gelesen' : '') + '</span></button>';
+        + '<b>' + E(t.titel) + '</b><span>' + E(t.quelle || 'deutschoderwas') + (t.niveau ? ' · ' + E(t.niveau) : '') + (t.gelesen ? ' · ✓ gelesen' : '') + '</span></button>';
     }).join('') + '</div>' : '<div class="le-leer">Noch keine Texte. Wähl oben eine Idee – oder importiere einen Text oder einen Link.</div>';
     v.innerHTML = h;
     AKT_IDEEN = ideen();
@@ -227,6 +529,21 @@
       ablegen(t); oeffnen(t.id);
     }).catch(function () {
       if (k) { k.classList.remove('laed'); k.querySelector('b').textContent = 'Hat nicht geklappt – nochmal tippen'; }
+    });
+  }
+
+  /* Lernende geben selbst ein Thema ein – die KI schreibt sofort. */
+  function eigenesThema(f) {
+    var inp = f.querySelector('input'), st = document.getElementById('leThemaSt'), b = f.querySelector('button');
+    var thema = String(inp.value || '').trim().slice(0, 120); if (thema.length < 2) { inp.focus(); return; }
+    inp.disabled = b.disabled = true; b.textContent = 'Wird geschrieben …'; if (st) st.textContent = 'Einen Moment – dein Text über „' + thema + '“ entsteht (ca. 10 Sekunden).';
+    api({ art: 'artikel', thema: thema, niveau: niveau(), interessen: thema }).then(function (j) {
+      if (!j || !j.ok || !j.absaetze || !j.absaetze.length) throw 0;
+      var t = { id: 'a' + Date.now(), titel: j.titel || thema, untertitel: j.untertitel, absaetze: j.absaetze, fragen: j.fragen || [],
+        quelle: 'deutschoderwas', niveau: niveau(), em: '📖', thema: thema, interesse: thema, am: Date.now() };
+      ablegen(t); oeffnen(t.id);
+    }).catch(function () {
+      inp.disabled = b.disabled = false; b.textContent = 'Text schreiben ✨'; if (st) st.textContent = 'Hat gerade nicht geklappt – tipp nochmal.';
     });
   }
 
@@ -293,15 +610,16 @@
     var h = '<div class="le-leser"><button class="le-zur" onclick="LESEN.uebersicht()">← Alle Texte</button>'
       + '<div class="le-kopfbild">' + bildImg(t, 'le-kbild') + '<div class="le-kopf-in"><p class="le-k">' + E(t.interesse || 'Lesen') + '</p>'
       + '<h1 class="le-titel">' + E(t.titel) + '</h1>' + (t.untertitel ? '<p class="le-unter">' + E(t.untertitel) + '</p>' : '')
+      + '<button type="button" class="le-wz" onclick="LESEN.kartenAuf(\'text\')" title="Deine Wörter als Lernkarten">📚 Wörter · <b id="leWZ">' + Object.keys(t.woerter || {}).length + '</b></button>'
       + '<div class="le-meta"><span>' + min + ' Min. Lesezeit</span><span>' + woerter + ' Wörter</span>'
       + (t.niveau ? '<span>Niveau ' + E(t.niveau) + '</span>' : '') + '<span>' + E(t.quelle || 'deutschoderwas') + '</span></div></div></div>'
       + '<div id="leBW"></div>'
       + '<div class="le-werk"><button class="le-btn tk" onclick="LESEN.allesHoeren()">▶ Alles anhören</button>'
-      + (t.importiert ? '<button class="le-btn hell" id="leVer" onclick="LESEN.vereinfachen()">Auf mein Niveau (' + E(niveau()) + ') vereinfachen</button>' : '')
-      + (l1() ? '<button class="le-btn hell" onclick="LESEN.alleUeb()">🌐 Alles übersetzen</button>' : '') + '</div>'
-      + '<p style="color:#5F6B76;font-size:14px;margin:0 0 12px">Tipp auf ein Wort: Bedeutung, Übersetzung, Beispiel – und ab in deinen Vokabeltrainer.</p>'
+      + (l1() ? '<button class="le-btn hell" onclick="LESEN.alleUeb()">🌐 Alles übersetzen</button>' : '')
+      + '<span class="le-nivlabel">Niveau</span>' + niveauWahl(t.niveau || '', 'umschreiben') + '<span class="le-nivstand" id="leVer"></span></div>'
+      + '<p class="le-tipp">👆 Tipp auf <b>jedes Wort</b>: Die Bedeutung erscheint direkt unter dem Satz. 🌐 übersetzt den ganzen Satz, ▶ liest ihn vor.</p>'
       + t.absaetze.map(function (a, i) {
-        return '<div class="le-abs" id="leA' + i + '">' + saetze(a)
+        return '<div class="le-abs" id="leA' + i + '">' + String(a).split(/(?<=[.!?…])\s+/).filter(Boolean).map(function (s, k) { return satzZeile(s, i, k); }).join('')
           + '<div class="le-abs-fuss"><button class="le-mini" onclick="LESEN.hoeren(' + i + ')">▶ Anhören</button>'
           + (l1() ? '<button class="le-mini" onclick="LESEN.ueb(' + i + ')">🌐 Übersetzen</button>' : '') + '</div>'
           + '<div id="leU' + i + '"></div></div>';
@@ -312,6 +630,7 @@
       + '<button class="le-btn rot" onclick="LESEN.mitAmanda()">🎙 Mit Amanda darüber sprechen</button></div></div>'
       + '<div class="le-ende"><button class="le-btn hell" onclick="LESEN.fertig()">' + (t.gelesen ? '✓ Gelesen' : '✓ Fertig gelesen') + '</button></div></div>';
     v.innerHTML = h; window.scrollTo({ top: 0, behavior: 'instant' });
+    gesehenMarkieren();
     bildWoerter(t); uebungen(t);
   }
   function gespraechHtml(t) {
@@ -438,15 +757,29 @@
     }).catch(function () { z.innerHTML = '<div class="le-ueb">Die Übersetzung kam nicht an. Tipp nochmal.</div>'; });
   }
   function alleUeb() { if (AKT) AKT.absaetze.forEach(function (a, i) { var z = document.getElementById('leU' + i); if (z && !z.innerHTML) ueb(i); }); }
-  function vereinfachen() {
-    var b = document.getElementById('leVer'); if (!AKT || !b) return;
-    b.disabled = true; b.textContent = 'Wird vereinfacht …';
-    api({ art: 'vereinfachen', text: AKT.absaetze.join('\n\n').slice(0, 6000), niveau: niveau() }).then(function (j) {
-      if (!j || !j.ok || !j.absaetze.length) throw 0;
-      var t = Object.assign({}, AKT, { id: AKT.id + 'v', titel: AKT.titel + ' (einfach)', absaetze: j.absaetze, niveau: niveau(), importiert: false });
+  /* Diesen Text auf ein anderes Niveau umschreiben (leichter ODER
+     schwerer). Jede Fassung wird gemerkt: einmal geschrieben, danach
+     sofort da. Alle Fassungen hängen am Grundtext (basis). */
+  function umschreiben(n) {
+    if (!AKT || NIVEAUS.indexOf(n) < 0 || AKT.niveau === n) return;
+    var basis = AKT.basis || AKT.id, fertig = holen(basis + '~' + n);
+    if (fertig) return oeffnen(fertig.id);
+    var s = document.getElementById('leVer'), bs = document.querySelectorAll('.le-werk .le-niv button');
+    bs.forEach(function (b) { b.disabled = true; if (b.textContent === n) b.classList.add('laed'); });
+    if (s) s.textContent = 'Wird auf ' + n + ' umgeschrieben …';
+    var quelle = holen(basis) || AKT;
+    api({ art: 'vereinfachen', text: quelle.absaetze.join('\n\n').slice(0, 6000), niveau: n }).then(function (j) {
+      if (!j || !j.ok || !j.absaetze || !j.absaetze.length) throw 0;
+      var titel = String(quelle.titel || '').replace(/\s*\((einfach|A1|A2|B1|B2|C1)\)$/, '');
+      var t = Object.assign({}, quelle, { id: basis + '~' + n, basis: basis, titel: titel, absaetze: j.absaetze, niveau: n,
+        importiert: false, gelesen: false, woerter: {}, am: Date.now() });
       ablegen(t); oeffnen(t.id);
-    }).catch(function () { b.disabled = false; b.textContent = 'Hat nicht geklappt – nochmal'; });
+    }).catch(function () {
+      bs.forEach(function (b) { b.disabled = false; b.classList.remove('laed'); });
+      if (s) s.textContent = 'Hat nicht geklappt – nochmal tippen';
+    });
   }
+  function vereinfachen() { umschreiben(niveau()); }
   function fertig() {
     if (!AKT) return;
     var l = texte().map(function (x) { if (x.id === AKT.id) x.gelesen = true; return x; }); speichern(l);
@@ -468,5 +801,6 @@
 
   window.LESEN = { uebersicht: uebersicht, schreiben: schreiben, importAuf: importAuf, tab: tab, zu: zu, importieren: importieren,
     oeffnen: oeffnen, hoeren: hoeren, allesHoeren: allesHoeren, ueb: ueb, alleUeb: alleUeb, vereinfachen: vereinfachen,
+    umschreiben: umschreiben, niveauSetzen: niveauSetzen, eigenesThema: eigenesThema, kartenAuf: kartenAuf, kartenZu: kartenZu, karteDrehen: karteDrehen, karteWeiter: karteWeiter,
     fertig: fertig, mitAmanda: mitAmanda, rf: rf, bq: bq, lu: lu, uebNeu: uebNeu };
 })();

@@ -8,7 +8,7 @@
 //  POST { art: 'artikel', thema, niveau, interessen } -> { titel, untertitel, absaetze, fragen }
 //  POST { art: 'videos' } -> { videos:[{id,titel,am}] }   (Julias YouTube-Kanal)
 //  POST { art: 'untertitel', id } -> { titel, zeilen:[{t,text}] }   (alt, YouTube-Untertitel)
-//  POST { art: 'mitschrift', id, titel } -> { zeilen:[{t,text,w:[[wort,start,ende],…]}] }
+//  POST { art: 'mitschrift', id, titel[, teile] } -> { zeilen:[{t,text,w:[[wort,start,ende],…]}] } | { fehlt, team }
 //       | { laeuft:true }  (wird gerade erstellt – in ein paar Sekunden nochmal fragen)
 //       Eigene Mitschrift mit Zeit für JEDES Wort (ElevenLabs Scribe holt
 //       den Ton selbst von YouTube). Einmal erstellt, für alle gespeichert
@@ -118,7 +118,12 @@ Gib NUR das JSON zurück.`;
 }
 
 function promptVereinfachen(text, niveau) {
-  return `Vereinfache diesen deutschen Text für Niveau ${niveau || 'B1'}. Inhalt behalten, Sätze kürzer, Wortschatz passend. Absätze behalten.
+  /* 09.12.2026 (Julia: „beim Lesen muss man das Niveau ändern können“):
+     nicht nur vereinfachen – auch auf ein höheres Niveau umschreiben. */
+  return `Schreib diesen deutschen Text genau für Niveau ${niveau || 'B1'} (GER) um. Inhalt behalten, Absätze behalten.
+Ist der Text schwerer als ${niveau || 'B1'}: kürzere Sätze, einfachere Wörter, einfachere Grammatik.
+Ist er leichter: natürlichere, längere Sätze, Nebensätze, reicherer Wortschatz, passend zu ${niveau || 'B1'}.
+A1/A2: sehr kurze Hauptsätze, Präsens und Perfekt, Alltagswörter. B1: Nebensätze mit weil/dass/wenn. B2/C1: auch Passiv, Konjunktiv, Fachwörter.
 Gib dieses JSON zurück: {"absaetze": ["…"]}
 Text:
 ${text}
@@ -204,13 +209,18 @@ async function ytUntertitel(id) {
 
 /* ---------- Eigene Video-Mitschrift (09.12.2026) ----------
    Julia: „wie Teacher AI – LIVE Mitschrift von den Videos, und wenn
-   man auf das Wort klickt, erscheint die Bedeutung“. YouTube gibt
-   unserem Server die Untertitel nicht heraus. ElevenLabs Scribe holt
-   den Ton aber selbst über den YouTube-Link (source_url) und liefert
-   jedes Wort mit Start- und Endzeit. Das kostet einmal pro Video
-   (ca. 0,40 $ pro Stunde Ton) und liegt danach für alle bereit. */
-const MIT_PRO_TAG = Number(process.env.VIDEO_MITSCHRIFT_PRO_TAG || 5);   // neue fremde Videos pro Person und Tag
-const MIT_LAEUFT_MS = 6 * 60 * 1000;                                     // so lange gilt „wird erstellt“
+   man auf das Wort klickt, erscheint die Bedeutung“.
+   YouTube gibt den Ton weder unserem Server noch ElevenLabs heraus
+   (Live-Test 09.12.: „Failed to download … upstream 400“). Darum:
+   Das Team lädt die Video-Datei EINMAL auf der Video-Seite hoch. Der
+   Browser löst den Ton heraus (16 kHz mono WAV, in Stücken à 20 Min.,
+   jedes < 50 MB) und legt ihn in den privaten Speicher „video-ton“.
+   Hier holt ElevenLabs Scribe die Stücke über signierte Links, jedes
+   Wort bekommt seine Zeit, alles wird in video_mitschrift gespeichert
+   und die Tonstücke werden wieder gelöscht. Kosten ca. 0,40 $ pro
+   Stunde Ton, einmal pro Video. */
+const MIT_LAEUFT_MS = 6 * 60 * 1000;   // so lange gilt „wird erstellt“
+const TEIL_SEK = 20 * 60;              // Länge eines Tonstücks (muss zu sehen.js passen)
 
 function zeilenAusWoertern(words) {
   const ws = (words || []).filter(w => w && w.type === 'word' && String(w.text || '').trim() && w.start != null);
@@ -229,14 +239,14 @@ function zeilenAusWoertern(words) {
   return zeilen.map(z => ({ t: z.t, text: z.w.map(x => x[0]).join(' '), w: z.w })).slice(0, 4000);
 }
 
-async function scribe(id) {
+async function scribeUrl(url) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error('eleven_key_missing');
   let letzter = '';
   for (const modell of ['scribe_v2', 'scribe_v1']) {
     const fd = new FormData();
     fd.append('model_id', modell);
-    fd.append('source_url', 'https://www.youtube.com/watch?v=' + id);
+    fd.append('source_url', url);
     fd.append('language_code', 'de');
     fd.append('timestamps_granularity', 'word');
     fd.append('tag_audio_events', 'false');
@@ -244,50 +254,61 @@ async function scribe(id) {
       method: 'POST', headers: { 'xi-api-key': key }, body: fd, signal: AbortSignal.timeout(280000),
     });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && Array.isArray(j.words)) return { zeilen: zeilenAusWoertern(j.words), sprache: j.language_code || '', dauer: j.audio_duration_secs || null, modell };
+    if (r.ok && Array.isArray(j.words)) return { words: j.words, sprache: j.language_code || '', dauer: +j.audio_duration_secs || 0, modell };
     letzter = r.status + ' ' + JSON.stringify(j).slice(0, 240);
     if (!(r.status === 400 || r.status === 422) || !/model/i.test(letzter)) break;   // nur bei unbekanntem Modell das nächste probieren
   }
   throw new Error('scribe ' + letzter);
 }
 
-async function videoMitschrift(admin, uid, id, titel) {
+async function istTeam(admin, uid) {
+  const { data } = await admin.from('profiles').select('is_admin,is_teacher').eq('id', uid).maybeSingle();
+  return !!(data && (data.is_admin || data.is_teacher));
+}
+
+async function videoMitschrift(admin, uid, id, titel, teile) {
   if (!/^[\w-]{11}$/.test(id)) throw new Error('video_ungueltig');
   const { data: da } = await admin.from('video_mitschrift').select('status,zeilen,titel,quelle,erstellt_am,aktualisiert_am').eq('video_id', id).maybeSingle();
-  if (da && da.status === 'fertig' && Array.isArray(da.zeilen) && da.zeilen.length) {
-    return { titel: da.titel || titel, zeilen: da.zeilen, quelle: da.quelle || 'scribe' };
-  }
+  const fertig = da && da.status === 'fertig' && Array.isArray(da.zeilen) && da.zeilen.length;
+  if (fertig && !teile) return { titel: da.titel || titel, zeilen: da.zeilen, quelle: da.quelle || 'scribe' };
   if (da && da.status === 'laeuft' && Date.now() - new Date(da.aktualisiert_am || da.erstellt_am).getTime() < MIT_LAEUFT_MS) {
     return { laeuft: true };
   }
+  const team = await istTeam(admin, uid);
+  if (!teile) return { fehlt: true, team };           // noch nichts da – das Team kann hochladen
+  if (!team) return { fehlt: true, team: false };
 
-  /* Fremde Videos (eigener Link) kosten Geld: pro Person begrenzt.
-     Julias eigene Videos laufen immer. */
-  let eigenes = false;
-  try { const v = await ytVideos(); eigenes = v.lang.concat(v.kurz).some(x => x.id === id); } catch (e) {}
-  if (!eigenes) {
-    const seit = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    const { count } = await admin.from('video_mitschrift').select('video_id', { count: 'exact', head: true })
-      .eq('erstellt_von', uid).gte('erstellt_am', seit);
-    if ((count || 0) >= MIT_PRO_TAG) return { grenze: true };
-  }
-
+  /* Hochgeladene Tonstücke mitschreiben lassen */
+  const n = Math.max(1, Math.min(12, Math.floor(+teile || 0)));
   const jetzt = new Date().toISOString();
   await admin.from('video_mitschrift').upsert({ video_id: id, titel: titel || null, status: 'laeuft', erstellt_von: uid,
     erstellt_am: jetzt, aktualisiert_am: jetzt }, { onConflict: 'video_id' });
-
+  const pfade = Array.from({ length: n }, (_, i) => id + '/teil-' + i + '.wav');
   try {
-    const s = await scribe(id);
-    if (!s.zeilen.length) throw new Error('scribe_leer');
-    await admin.from('video_mitschrift').update({ status: 'fertig', zeilen: s.zeilen, sprache: s.sprache, dauer_sek: s.dauer,
-      quelle: s.modell, aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
-    return { titel, zeilen: s.zeilen, quelle: s.modell };
+    const { data: links, error: le } = await admin.storage.from('video-ton').createSignedUrls(pfade, 3600);
+    if (le || !links || links.length !== n || links.some(l => !l.signedUrl)) throw new Error('ton_fehlt ' + (le ? le.message : ''));
+    const ergebnisse = await Promise.all(links.map(l => scribeUrl(l.signedUrl)));
+    const alle = [];
+    ergebnisse.forEach((er, i) => {
+      const ab = i * TEIL_SEK;
+      er.words.forEach(w => alle.push(Object.assign({}, w, {
+        start: w.start != null ? +w.start + ab : null, end: w.end != null ? +w.end + ab : null })));
+    });
+    const zeilen = zeilenAusWoertern(alle);
+    if (!zeilen.length) throw new Error('scribe_leer');
+    const dauer = ergebnisse.reduce((s, e) => s + (e.dauer || 0), 0);
+    await admin.from('video_mitschrift').update({ status: 'fertig', zeilen, sprache: ergebnisse[0].sprache, dauer_sek: dauer || null,
+      quelle: 'upload-' + ergebnisse[0].modell, aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+    await admin.storage.from('video-ton').remove(pfade).catch(() => {});
+    return { titel, zeilen, quelle: 'upload-' + ergebnisse[0].modell };
   } catch (e) {
     console.log('[sprach-hilfe] mitschrift', id, String(e && e.message || e).slice(0, 300));
-    await admin.from('video_mitschrift').delete().eq('video_id', id).eq('status', 'laeuft');
-    /* Rückfall: YouTube-Untertitel, falls sie doch kommen (ohne Wortzeiten). */
-    const alt = await ytUntertitel(id).catch(() => ({ zeilen: [] }));
-    return { titel: titel || alt.titel, zeilen: alt.zeilen || [], automatisch: !!alt.automatisch, quelle: 'youtube' };
+    if (fertig) {   // alte Mitschrift behalten
+      await admin.from('video_mitschrift').update({ status: 'fertig', aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+    } else {
+      await admin.from('video_mitschrift').delete().eq('video_id', id).eq('status', 'laeuft');
+    }
+    return { fehler: String(e && e.message || e).slice(0, 160), team: true };
   }
 }
 
@@ -336,7 +357,7 @@ export default async function handler(req, res) {
     try { return res.status(200).json({ ok: true, ...(await ytUntertitel(kurz(req.body?.id, 20))) }); }
     catch (e) { return res.status(502).json({ error: String(e.message || 'yt_fehler') }); }
   } else if (art === 'mitschrift') {
-    try { return res.status(200).json({ ok: true, ...(await videoMitschrift(admin, uid, kurz(req.body?.id, 20), kurz(req.body?.titel, 200))) }); }
+    try { return res.status(200).json({ ok: true, ...(await videoMitschrift(admin, uid, kurz(req.body?.id, 20), kurz(req.body?.titel, 200), req.body?.teile)) }); }
     catch (e) { return res.status(502).json({ error: String(e.message || 'mitschrift_fehler') }); }
   } else if (art === 'link') {
     try { return res.status(200).json({ ok: true, ...(await linkLesen(kurz(req.body?.url, 600))) }); }
