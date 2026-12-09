@@ -43,6 +43,10 @@
    selbst lässt im Zweifel durch: lieber einmal jemand zu viel
    drin als eine zahlende Teilnehmerin ausgesperrt.
    ============================================================ */
+/* 09.12.2026: Julias Stimme statt Gerätestimme auf allen Lektionsseiten (stimme-ueberall.js) */
+(function () { try { var me = document.currentScript, b = me && me.src ? me.src.replace(/[^\/]*$/, '') : '/';
+  if (!window.__dowStimmeUeberall && !document.querySelector('script[src*="stimme-ueberall.js"]')) { var s = document.createElement('script'); s.src = b + 'stimme-ueberall.js?v=1'; document.head.appendChild(s); } } catch (e) {} })();
+
 (function () {
   'use strict';
   if (window.__lektionKonto) return;
