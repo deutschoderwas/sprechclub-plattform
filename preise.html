@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stimmen.css?v=1">
 <link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800,900&display=swap" rel="stylesheet">
 <script src="https://js.stripe.com/v3/"></script>
 <style>
@@ -126,6 +127,8 @@ h1,h2,h3,.cg{font-family:'Cabinet Grotesk',Inter,sans-serif;font-weight:900;lett
 .vergleich tr.wow td{font-weight:800}
 /* Stimmen */
 .stimmen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pr-stimmen{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:4px 0 8px}
+.pr-stimmen:hover .dow-band{animation-play-state:paused}
 .stimme{background:#fff;border:1.5px solid var(--ink);border-top:6px solid var(--t);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:20px 22px;font-size:15.5px;line-height:1.55;margin:0}
 .stimme figcaption{margin-top:10px;font-size:13px;color:var(--soft);font-weight:700}
 /* FAQ */
@@ -288,11 +291,14 @@ h1,h2,h3,.cg{font-family:'Cabinet Grotesk',Inter,sans-serif;font-weight:900;lett
 
   <section class="abschnitt">
     <div class="kopf rein"><p class="kicker">Echte Stimmen</p><h2>Das sagen <span class="mk">unsere Mitglieder</span></h2></div>
-    <div class="stimmen">
-      <figure class="stimme rein">„Die mündliche Prüfung fiel mir unglaublich leicht, und das vor allem dank deines Sprechclubs.“<figcaption>nach der B2-Prüfung</figcaption></figure>
-      <figure class="stimme rein">„Mir gefällt es sehr, dass Julia während des Unterrichts wichtige Ausdrücke aufschreibt und dabei hilft, richtige Sätze zu bilden.“</figure>
-      <figure class="stimme rein">„Es gibt viele freie Gesprächsthemen, bei denen man einfach sprechen und seine Sprachkenntnisse verbessern kann.“</figure>
+    <!-- 09.12.2026 Julia: Videos + laufende Text-Feedbacks wie auf der Startseite (stimmen.js) -->
+    <div class="pr-stimmen" id="stimmen">
+      <div class="dow-vids-wrap"><div class="dow-vids" id="dowVids"></div></div>
+      <p class="dow-vids-tipp">Tippen zum Anhören – mit Ton</p>
+      <div class="dow-band" id="dowBand1"></div>
+      <div class="dow-band rueck" id="dowBand2"></div>
     </div>
+    <script src="stimmen.js?v=1"></script>
   </section>
 
   <section class="abschnitt">
