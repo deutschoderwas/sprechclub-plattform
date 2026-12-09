@@ -61,6 +61,26 @@
     'Mode & Beauty': ['Was trägt man im deutschen Winter?', 'Second Hand ist in'],
     'Tiere': ['Hunde in der Stadt', 'Tierheim statt Kauf']
   };
+  /* 09.12.2026 Julia: „Bild zum Text, schön worum es geht, Übungen –
+     alles anschaulich, dass das Auge lernen will“. Titelbild aus
+     bilder/lesen (gleicher Zeichenstil), Wörter mit echtem Foto aus vok-bild. */
+  var BILD_NACH_INTERESSE = { 'Reisen': 'reise', 'Arbeit & Karriere': 'buero', 'Familie & Kinder': 'familie', 'Kochen & Essen': 'cafe',
+    'Gesundheit': 'praxis', 'Sport': 'sport', 'Kultur & Geschichte': 'bibliothek', 'Filme & Serien': 'kino', 'Musik': 'musik',
+    'Nachrichten & Politik': 'zettel', 'Technik': 'handy', 'Natur & Umwelt': 'fahrrad', 'Geld & Wohnen': 'wohnung',
+    'Psychologie': 'yoga', 'Mode & Beauty': 'friseur', 'Tiere': 'tier' };
+  var BILD_WORT = [[/brot|bäcker/i, 'baeckerei'], [/kaffee|kuchen|café|cafe/i, 'cafe'], [/bahn|zug|ticket/i, 'bahn'], [/fahrrad/i, 'fahrrad'],
+    [/wohnung|miete|nebenkosten|umzug/i, 'wohnung'], [/arzt|praxis/i, 'praxis'], [/schule|kita|elternabend/i, 'schule'], [/müll/i, 'muell'],
+    [/handy|smartphone/i, 'handy'], [/hund|katze|tier/i, 'tier'], [/kino|film|tatort|serie/i, 'kino'], [/musik|lied|schlager/i, 'musik'],
+    [/job|arbeit|kolleg|büro|feierabend/i, 'buero'], [/familie|eltern|kinder/i, 'familie'], [/supermarkt|einkauf/i, 'supermarkt'],
+    [/fußball|sport|verein/i, 'sport'], [/reise|urlaub|weihnachtsm|alpen/i, 'reise'], [/bibliothek|buch|lesen/i, 'bibliothek']];
+  function bildVon(t) {
+    var n = (t && t.bild) || '';
+    if (!n) { var q = ((t && t.titel) || '') + ' ' + ((t && t.thema) || ''); for (var i = 0; i < BILD_WORT.length; i++) if (BILD_WORT[i][0].test(q)) { n = BILD_WORT[i][1]; break; } }
+    if (!n) n = BILD_NACH_INTERESSE[t && t.interesse] || 'allgemein';
+    return 'bilder/lesen/' + n + '.webp';
+  }
+  function bildImg(t, kl) { return '<img class="' + kl + '" src="' + bildVon(t) + '" alt="" loading="lazy" onerror="this.src=\'bilder/lesen/allgemein.webp\'">'; }
+
   function ideen() {
     var inter = (window.LZ && LZ.data && LZ.data.interessen) || [];
     if (!inter.length) inter = ['Reisen', 'Kochen & Essen', 'Arbeit & Karriere', 'Kultur & Geschichte'];
@@ -133,6 +153,37 @@
       '.le-laed{display:flex;gap:6px;justify-content:center;padding:40px}.le-laed i{width:11px;height:11px;border-radius:50%;background:#1B9BC0;animation:wkPunkt 1s infinite ease-in-out}',
       '.le-laed i:nth-child(2){animation-delay:.15s}.le-laed i:nth-child(3){animation-delay:.3s}',
       '@keyframes wkPunkt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}',
+      /* 09.12. bunt: Bilder + Übungen */
+      '.le-hero-bild{background:#F6EBD6 !important;background-image:none !important}.le-hb{width:100%;height:100%;max-height:300px;object-fit:contain;display:block}',
+      '.le-kb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1.5px solid #14181B;background:#F6EBD6;margin-bottom:4px}',
+      '.le-kopfbild{display:grid;grid-template-columns:220px 1fr;gap:0;background:#fff;border:1.5px solid #14181B;box-shadow:5px 5px 0 #14181B;border-radius:22px;overflow:hidden;margin:4px 0 22px}',
+      '.le-kbild{width:100%;height:100%;min-height:200px;object-fit:cover;background:#F6EBD6;border-right:1.5px solid #14181B}',
+      '.le-kopf-in{padding:22px 24px}.le-kopf-in .le-titel{margin-top:2px}.le-unter{color:#39424B;font-size:17px;margin:0 0 12px}',
+      '.le-bw-kopf{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 10px}.le-bw-kopf b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:20px}.le-bw-kopf span{color:#5F6B76;font-size:13.5px}',
+      '.le-bw{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 10px;margin-bottom:12px}',
+      '.le-bw button{flex:0 0 118px;background:#fff;border:1.5px solid #14181B;box-shadow:3px 3px 0 #14181B;border-radius:16px;padding:8px;cursor:pointer;font:800 14px Inter,sans-serif;color:#14181B;transition:transform .15s}',
+      '.le-bw button:hover{transform:translateY(-3px) rotate(-1deg)}.le-bw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}',
+      '.le-ueb-box{background:#fff;border:1.5px solid #14181B;box-shadow:4px 4px 0 #1B9BC0;border-radius:20px;padding:20px 20px 16px;margin:22px 0}',
+      '.le-ueb-box h3,.le-amanda h3{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:24px;margin:2px 0 14px}',
+      '.le-rf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #E4DCCD;border-radius:14px;margin-bottom:10px;font-size:16.5px;transition:background .2s}',
+      '.le-rf div{display:flex;gap:6px;flex-shrink:0}',
+      '.le-rf button,.le-bq button,.le-lu button{border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:7px 14px;font:800 14px Inter,sans-serif;cursor:pointer;color:#14181B;transition:transform .12s}',
+      '.le-rf button:hover,.le-bq button:hover,.le-lu button:hover{transform:translateY(-2px)}',
+      '#leUeb button.gut{background:#2FA36B !important;color:#fff;border-color:#14181B;animation:leHopp .4s}',
+      '#leUeb button.schlecht{background:#FDECEA !important;color:#D42A21;text-decoration:line-through}',
+      '#leUeb button:disabled{cursor:default;transform:none}',
+      '.le-rf.fertig{background:#EAF7F0;border-color:#2FA36B}.le-rf.daneben{background:#FFF6CC;border-color:#E3A21A}',
+      '.le-bq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}',
+      '.le-bq{border:1.5px solid #E4DCCD;border-radius:16px;padding:10px;text-align:center}.le-bq.fertig{border-color:#2FA36B;background:#EAF7F0}',
+      '.le-bq img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:10px}.le-bq div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}',
+      '.le-lu{padding:12px 14px;border:1.5px solid #E4DCCD;border-radius:14px;margin-bottom:10px}.le-lu.fertig{border-color:#2FA36B;background:#EAF7F0}',
+      '.le-lu p{font-size:17px;line-height:1.6;margin:0 0 10px}.le-lu div{display:flex;flex-wrap:wrap;gap:6px}',
+      '.gap{display:inline-block;min-width:70px;border-bottom:2.5px solid #1B9BC0;text-align:center;font-weight:800;color:#0E6D85}.gap.voll{color:#1F7A4D;border-color:#2FA36B;animation:leHopp .4s}',
+      '.le-stand{text-align:center;font-weight:800;font-size:16px;margin:4px 0 18px;min-height:22px}',
+      '.le-amanda{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:#E3F3F8;border:1.5px solid #14181B;box-shadow:5px 5px 0 #14181B;border-radius:22px;padding:20px 22px;margin:26px 0 14px}',
+      '.le-amanda img{width:100%;max-height:210px;object-fit:contain;border-radius:16px}.le-amanda ul{margin:0 0 14px;padding-left:20px;line-height:1.6;font-size:16px}',
+      '@keyframes leHopp{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}',
+      '@media(max-width:760px){.le-kopfbild,.le-amanda{grid-template-columns:1fr}.le-kbild{min-height:160px;max-height:200px;border-right:none;border-bottom:1.5px solid #14181B}.le-amanda img{max-width:120px}.le-rf{flex-direction:column;align-items:flex-start}}',
       '@media(max-width:760px){.le-hero{grid-template-columns:1fr}.le-hero-bild{min-height:140px;font-size:64px;border-right:none;border-bottom:1.5px solid #14181B}.le-abs{font-size:17px}}'
     ].join('\n');
     document.head.appendChild(s);
@@ -147,18 +198,18 @@
     var h = '<div class="le-kopf"><div><p class="le-k">Lesen</p><h1 class="le-h1">Lesen, Wort für Wort</h1></div>'
       + '<button class="le-btn" onclick="LESEN.importAuf()">⤓ Text importieren</button></div>';
     if (letzt) {
-      h += '<div class="le-hero" onclick="LESEN.oeffnen(\'' + E(letzt.id) + '\')"><div class="le-hero-bild">' + (letzt.em || '📖') + '</div>'
+      h += '<div class="le-hero" onclick="LESEN.oeffnen(\'' + E(letzt.id) + '\')"><div class="le-hero-bild">' + bildImg(letzt, 'le-hb') + '</div>'
         + '<div class="le-hero-in"><small>' + (letzt.gelesen ? 'Nochmal lesen' : 'Weiterlesen') + ' · ' + E(letzt.niveau || niveau()) + '</small>'
         + '<h2>' + E(letzt.titel) + '</h2>' + (letzt.untertitel ? '<p>' + E(letzt.untertitel) + '</p>' : '')
         + '<div><button class="le-btn rot" type="button">Lesen →</button></div></div></div>';
     }
     h += '<h2 class="le-h2">Ideen für dich</h2><div class="le-grid">' + ideen().map(function (x, i) {
-      return '<button class="le-karte" id="leIdee' + i + '" onclick="LESEN.schreiben(' + i + ')"><span class="em">' + (EMO[x.interesse] || '📖') + '</span>'
+      return '<button class="le-karte" id="leIdee' + i + '" onclick="LESEN.schreiben(' + i + ')">' + bildImg(x, 'le-kb')
         + '<b>' + E(x.thema) + '</b><span>' + E(x.interesse) + '</span><span class="tag">Niveau ' + E(niveau()) + '</span></button>';
     }).join('') + '</div>';
     h += '<h2 class="le-h2">Deine Texte</h2>';
     h += l.length ? '<div class="le-grid">' + l.map(function (t) {
-      return '<button class="le-karte" onclick="LESEN.oeffnen(\'' + E(t.id) + '\')"><span class="em">' + (t.em || '📖') + '</span>'
+      return '<button class="le-karte" onclick="LESEN.oeffnen(\'' + E(t.id) + '\')">' + bildImg(t, 'le-kb')
         + '<b>' + E(t.titel) + '</b><span>' + E(t.quelle || 'deutschoderwas') + (t.gelesen ? ' · ✓ gelesen' : '') + '</span></button>';
     }).join('') + '</div>' : '<div class="le-leer">Noch keine Texte. Wähl oben eine Idee – oder importiere einen Text oder einen Link.</div>';
     v.innerHTML = h;
@@ -172,7 +223,7 @@
     api({ art: 'artikel', thema: x.thema, niveau: niveau(), interessen: x.interesse }).then(function (j) {
       if (!j || !j.ok || !j.absaetze || !j.absaetze.length) throw 0;
       var t = { id: 'a' + Date.now(), titel: j.titel || x.thema, untertitel: j.untertitel, absaetze: j.absaetze, fragen: j.fragen || [],
-        quelle: 'deutschoderwas', niveau: niveau(), em: EMO[x.interesse] || '📖', am: Date.now() };
+        quelle: 'deutschoderwas', niveau: niveau(), em: EMO[x.interesse] || '📖', thema: x.thema, interesse: x.interesse, am: Date.now() };
       ablegen(t); oeffnen(t.id);
     }).catch(function () {
       if (k) { k.classList.remove('laed'); k.querySelector('b').textContent = 'Hat nicht geklappt – nochmal tippen'; }
@@ -240,9 +291,11 @@
     var v = ziel(); if (!v) return;
     var woerter = t.absaetze.join(' ').split(/\s+/).length, min = Math.max(1, Math.round(woerter / 130));
     var h = '<div class="le-leser"><button class="le-zur" onclick="LESEN.uebersicht()">← Alle Texte</button>'
-      + '<h1 class="le-titel">' + E(t.titel) + '</h1>'
+      + '<div class="le-kopfbild">' + bildImg(t, 'le-kbild') + '<div class="le-kopf-in"><p class="le-k">' + E(t.interesse || 'Lesen') + '</p>'
+      + '<h1 class="le-titel">' + E(t.titel) + '</h1>' + (t.untertitel ? '<p class="le-unter">' + E(t.untertitel) + '</p>' : '')
       + '<div class="le-meta"><span>' + min + ' Min. Lesezeit</span><span>' + woerter + ' Wörter</span>'
-      + (t.niveau ? '<span>Niveau ' + E(t.niveau) + '</span>' : '') + '<span>' + E(t.quelle || 'deutschoderwas') + '</span></div>'
+      + (t.niveau ? '<span>Niveau ' + E(t.niveau) + '</span>' : '') + '<span>' + E(t.quelle || 'deutschoderwas') + '</span></div></div></div>'
+      + '<div id="leBW"></div>'
       + '<div class="le-werk"><button class="le-btn tk" onclick="LESEN.allesHoeren()">▶ Alles anhören</button>'
       + (t.importiert ? '<button class="le-btn hell" id="leVer" onclick="LESEN.vereinfachen()">Auf mein Niveau (' + E(niveau()) + ') vereinfachen</button>' : '')
       + (l1() ? '<button class="le-btn hell" onclick="LESEN.alleUeb()">🌐 Alles übersetzen</button>' : '') + '</div>'
@@ -253,12 +306,126 @@
           + (l1() ? '<button class="le-mini" onclick="LESEN.ueb(' + i + ')">🌐 Übersetzen</button>' : '') + '</div>'
           + '<div id="leU' + i + '"></div></div>';
       }).join('')
-      + (t.fragen && t.fragen.length ? '<div class="le-fragen"><b>Hast du alles verstanden?</b><ol>'
-          + t.fragen.map(function (f) { return '<li>' + E(f) + '</li>'; }).join('') + '</ol></div>' : '')
-      + '<div class="le-ende"><button class="le-btn rot" onclick="LESEN.mitAmanda()">🎙 Mit Amanda darüber sprechen</button>'
-      + '<button class="le-btn hell" onclick="LESEN.fertig()">' + (t.gelesen ? '✓ Gelesen' : '✓ Fertig gelesen') + '</button></div></div>';
+      + '<div id="leUeb"></div>'
+      + '<div class="le-amanda"><img src="amanda/a-kaffee.webp" alt="" onerror="this.remove()"><div><p class="le-k">Jetzt sprechen</p>'
+      + '<h3>Erzähl Amanda davon</h3><div id="leGespr">' + gespraechHtml(t) + '</div>'
+      + '<button class="le-btn rot" onclick="LESEN.mitAmanda()">🎙 Mit Amanda darüber sprechen</button></div></div>'
+      + '<div class="le-ende"><button class="le-btn hell" onclick="LESEN.fertig()">' + (t.gelesen ? '✓ Gelesen' : '✓ Fertig gelesen') + '</button></div></div>';
     v.innerHTML = h; window.scrollTo({ top: 0, behavior: 'instant' });
+    bildWoerter(t); uebungen(t);
   }
+  function gespraechHtml(t) {
+    var g = (t.ueb && t.ueb.gespraech && t.ueb.gespraech.length) ? t.ueb.gespraech : (t.fragen || []);
+    return g.length ? '<ul>' + g.map(function (f) { return '<li>' + E(f) + '</li>'; }).join('') + '</ul>' : '<p>Was hast du verstanden? Was denkst du darüber?</p>';
+  }
+  /* Nomen aus dem Text, für die es ein geprüftes Bild gibt (wort-ki.js:
+     nur Schlüssel mit der/die/das = Nomen, ein einzelnes Wort). */
+  var NOMEN = null;
+  function nomenListe() {
+    if (NOMEN) return NOMEN; var m = window.WORT_KI; if (!m) return null; NOMEN = {};
+    Object.keys(m).forEach(function (k) { var r = k.match(/^(der|die|das) ([a-zäöüß]{3,})$/); if (r && !NOMEN[r[2]]) NOMEN[r[2]] = { art: r[1], bild: m[k] }; });
+    return NOMEN;
+  }
+  function fotoWoerter(t) {
+    var m = nomenListe(); if (!m) return [];
+    var gesehen = {}, out = [];
+    t.absaetze.join(' ').split(/[^A-Za-zÄÖÜäöüß]+/).forEach(function (w) {
+      if (w.length < 3 || w[0] === w[0].toLowerCase()) return;
+      var n = w.toLowerCase(), kand = [n, n.replace(/(en|er|n|e|s)$/, ''), n.replace(/e?n$/, ''), n.replace(/ä/, 'a').replace(/e$/, '')];
+      for (var i = 0; i < kand.length; i++) { var k = kand[i];
+        if (m[k] && !gesehen[k]) { gesehen[k] = 1; out.push({ wort: k.charAt(0).toUpperCase() + k.slice(1), art: m[k].art, bild: m[k].bild }); break; } }
+    });
+    return out.slice(0, 8);
+  }
+  function mitVokBild(fn) {
+    if (window.WORT_KI) return fn();
+    var s = document.getElementById('wortKiIdx');
+    if (!s) { s = document.createElement('script'); s.id = 'wortKiIdx'; s.src = 'wort-ki.js?v=1'; document.head.appendChild(s); }
+    s.addEventListener('load', fn);
+  }
+  var FOTOS = [];
+  function bildWoerter(t) {
+    mitVokBild(function () {
+      if (!AKT || AKT.id !== t.id) return;
+      FOTOS = fotoWoerter(t); var z = document.getElementById('leBW'); if (!z || !FOTOS.length) return;
+      z.innerHTML = '<div class="le-bw-kopf"><b>Wörter im Text</b><span>Schau sie dir an, bevor du liest – tipp zum Anhören</span></div><div class="le-bw">'
+        + FOTOS.map(function (f) { return '<button onclick="window.sagen&&sagen(\'' + E(f.art + ' ' + f.wort).replace(/'/g, '') + '\')"><img src="' + f.bild + '" alt="" loading="lazy" onerror="this.parentNode.remove()"><span><i>' + E(f.art) + '</i> ' + E(f.wort) + '</span></button>'; }).join('')
+        + '</div>';
+      zeigeUeb(t);
+    });
+  }
+  function mischen(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function uebungen(t) {
+    var z = document.getElementById('leUeb'); if (!z) return;
+    if (t.ueb) return zeigeUeb(t);
+    z.innerHTML = '<div class="le-ueb-box"><p class="le-k">Übungen</p><h3>Deine Übungen werden vorbereitet …</h3><div class="le-laed"><i></i><i></i><i></i></div></div>';
+    api({ art: 'textuebungen', text: t.absaetze.join('\n\n').slice(0, 5000), niveau: t.niveau || niveau() }).then(function (j) {
+      if (!j || !j.ok) throw 0;
+      t.ueb = { richtig_falsch: j.richtig_falsch || [], luecken: j.luecken || [], gespraech: j.gespraech || [] };
+      if (j.bild && !t.bild) t.bild = j.bild;
+      ablegen(t); if (AKT && AKT.id === t.id) { AKT = t; zeigeUeb(t);
+        var g = document.getElementById('leGespr'); if (g) g.innerHTML = gespraechHtml(t);
+        if (j.bild) { var kb = document.querySelector('.le-kbild'); if (kb) kb.src = bildVon(t); } }
+    }).catch(function () {
+      z.innerHTML = '<div class="le-ueb-box"><p class="le-k">Übungen</p><h3>Die Übungen kamen nicht an.</h3><button class="le-btn" onclick="LESEN.uebNeu()">Nochmal versuchen</button></div>';
+    });
+  }
+  var PUNKTE = { ok: 0, alle: 0 };
+  function zeigeUeb(t) {
+    var z = document.getElementById('leUeb'); if (!z || !t.ueb) return;
+    var u = t.ueb, nr = 0, h = '';
+    PUNKTE = { ok: 0, alle: 0 };
+    if (u.richtig_falsch.length) {
+      nr++; h += '<div class="le-ueb-box"><p class="le-k">Übung ' + nr + '</p><h3>Richtig oder falsch?</h3>'
+        + u.richtig_falsch.map(function (r, i) {
+          return '<div class="le-rf" id="leRF' + i + '"><span>' + E(r.satz) + '</span><div><button class="ja" onclick="LESEN.rf(' + i + ',true)">✓ richtig</button><button class="nein" onclick="LESEN.rf(' + i + ',false)">✗ falsch</button></div></div>';
+        }).join('') + '</div>';
+    }
+    if (FOTOS.length >= 3) {
+      nr++; var runden = mischen(FOTOS).slice(0, 3);
+      h += '<div class="le-ueb-box"><p class="le-k">Übung ' + nr + '</p><h3>Welches Wort passt zum Bild?</h3><div class="le-bq-grid">'
+        + runden.map(function (f, i) {
+          var opt = mischen([f.wort].concat(mischen(FOTOS.filter(function (x) { return x.wort !== f.wort; })).slice(0, 2).map(function (x) { return x.wort; })));
+          return '<div class="le-bq" id="leBQ' + i + '"><img src="' + f.bild + '" alt=""><div>' + opt.map(function (o) {
+            return '<button onclick="LESEN.bq(' + i + ',this,' + (o === f.wort) + ')">' + E(o) + '</button>'; }).join('') + '</div></div>';
+        }).join('') + '</div></div>';
+    }
+    if (u.luecken.length) {
+      nr++; h += '<div class="le-ueb-box"><p class="le-k">Übung ' + nr + '</p><h3>Was fehlt?</h3>'
+        + u.luecken.map(function (l, i) {
+          var opt = mischen([l.loesung].concat(l.falsch));
+          return '<div class="le-lu" id="leLU' + i + '"><p>' + E(l.satz).replace('___', '<span class="gap">&nbsp;?&nbsp;</span>') + '</p><div>'
+            + opt.map(function (o) { return '<button onclick="LESEN.lu(' + i + ',this,' + (o === l.loesung) + ')">' + E(o) + '</button>'; }).join('') + '</div></div>';
+        }).join('') + '</div>';
+    }
+    if (nr) h += '<div class="le-stand" id="leStand"></div>';
+    z.innerHTML = h;
+  }
+  function stand() {
+    var s = document.getElementById('leStand'); if (!s) return;
+    s.innerHTML = PUNKTE.ok + ' richtig · weiter so!';
+    if (PUNKTE.alle && !document.querySelector('#leUeb button:not([disabled])')) s.innerHTML = '🎉 Geschafft: ' + PUNKTE.ok + ' von ' + PUNKTE.alle + ' beim ersten Versuch richtig. Jetzt erzähl Amanda davon!';
+  }
+  function antwort(box, btn, ok) {
+    if (!box || box.dataset.fertig) return;
+    if (!box.dataset.versucht) { PUNKTE.alle++; if (ok) PUNKTE.ok++; box.dataset.versucht = 1; }
+    if (ok) { btn.classList.add('gut'); box.dataset.fertig = 1; box.classList.add('fertig');
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; }); }
+    else { btn.classList.add('schlecht'); btn.disabled = true; }
+    stand();
+  }
+  function rf(i, wahl) {
+    var box = document.getElementById('leRF' + i), r = AKT && AKT.ueb && AKT.ueb.richtig_falsch[i]; if (!box || !r) return;
+    var ok = (wahl === r.richtig), btn = box.querySelector(wahl ? '.ja' : '.nein');
+    if (!ok) { box.dataset.fertig = ''; antwort(box, btn, false); var other = box.querySelector(wahl ? '.nein' : '.ja'); antwort(box, other, true); box.classList.add('daneben'); return; }
+    antwort(box, btn, true);
+  }
+  function bq(i, btn, ok) { antwort(document.getElementById('leBQ' + i), btn, ok); }
+  function lu(i, btn, ok) {
+    var box = document.getElementById('leLU' + i); antwort(box, btn, ok);
+    if (ok) { var g = box.querySelector('.gap'); if (g) { g.textContent = btn.textContent; g.classList.add('voll'); } }
+  }
+  function uebNeu() { if (AKT) { delete AKT.ueb; uebungen(AKT); } }
   function hoeren(i) { if (window.sagen && AKT) window.sagen(AKT.absaetze[i]); }
   function allesHoeren() { if (window.sagen && AKT) window.sagen(AKT.absaetze.join(' ')); }
   function ueb(i) {
@@ -301,5 +468,5 @@
 
   window.LESEN = { uebersicht: uebersicht, schreiben: schreiben, importAuf: importAuf, tab: tab, zu: zu, importieren: importieren,
     oeffnen: oeffnen, hoeren: hoeren, allesHoeren: allesHoeren, ueb: ueb, alleUeb: alleUeb, vereinfachen: vereinfachen,
-    fertig: fertig, mitAmanda: mitAmanda };
+    fertig: fertig, mitAmanda: mitAmanda, rf: rf, bq: bq, lu: lu, uebNeu: uebNeu };
 })();

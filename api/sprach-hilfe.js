@@ -15,6 +15,7 @@
 //       in der Tabelle video_mitschrift.
 //  POST { art: 'link', url } -> { titel, quelle, absaetze }   (Text von einer Webseite)
 //  POST { art: 'vereinfachen', text, niveau } -> { absaetze }
+//  POST { art: 'textuebungen', text, niveau } -> { bild, richtig_falsch, luecken, gespraech }  (09.12.)
 //  POST { art: 'satz', satz, kontext, l1, niveau }
 //    -> { ok, richtig: bool, besser, teile: [{alt, neu}], warum }
 //  Header: Authorization: Bearer <access_token>
@@ -41,6 +42,7 @@ const SYSTEM = `Du bist Amanda, Deutschlehrerin im deutschoderwas club. Du hilfs
 Ton: klar, freundlich, knapp. Kein Gendern, keine Emojis.
 Du gibst AUSSCHLIESSLICH gültiges JSON zurück, ohne Text davor oder danach.`;
 
+const LESE_BILDER = ['allgemein','amt','anzeige','apotheke','aufzug','aushang','auto','baeckerei','bahn','bibliothek','buero','bus','cafe','fahrrad','familie','fitness','friseur','handwerker','handy','hausmeister','kino','kita','mail','muell','musik','nachbar','nachbarschaft','paket','praxis','reinigung','reise','schild','schule','schwimmbad','spielplatz','sport','sprachschule','strasse','supermarkt','tier','umzug','werkstatt','wohnung','yoga','zahnarzt','zettel'];
 function kurz(x, n) { return String(x == null ? '' : x).trim().slice(0, n); }
 function json(t) {
   const s = t.indexOf('{'), e = t.lastIndexOf('}');
@@ -95,6 +97,22 @@ Thema: ${thema || 'Alltag in Deutschland'}${interessen ? `\nIhre Interessen: ${i
 Länge: A1/A2 ca. 150 Wörter, B1 ca. 250, B2/C1 ca. 350. 3 bis 5 Absätze. Echte, überprüfbare Fakten oder alltagsnahe Situation; nichts erfinden, was falsch sein könnte.
 Gib dieses JSON zurück:
 {"titel": "kurzer, neugierig machender Titel", "untertitel": "ein Satz, worum es geht", "absaetze": ["…", "…"], "fragen": ["2 bis 3 kurze Verständnisfragen"]}
+Gib NUR das JSON zurück.`;
+}
+
+function promptTextUeb(text, niveau, bilder) {
+  return `Hier ist ein deutscher Lesetext für Deutschlernende (Niveau ${niveau || 'B1'}).
+Erstelle anschauliche Übungen NUR zu diesem Text. Alles muss im Text stehen, nichts dazuerfinden.
+Gib dieses JSON zurück:
+{
+  "bild": "das EINE passende Wort aus dieser Liste für ein Titelbild, sonst leer: ${bilder}",
+  "richtig_falsch": [{"satz": "kurze Aussage über den Text", "richtig": true}],
+  "luecken": [{"satz": "ein Satz aus dem Text, ein Wort durch ___ ersetzt", "loesung": "das fehlende Wort genau wie im Text", "falsch": ["zwei passende falsche Wörter derselben Wortart"]}],
+  "gespraech": ["2 offene, persönliche Fragen zum Thema für ein Gespräch"]
+}
+4 Aussagen bei richtig_falsch (gemischt richtig und falsch), 3 Lücken. Einfache Sprache passend zum Niveau.
+Text:
+${text}
 Gib NUR das JSON zurück.`;
 }
 
@@ -324,6 +342,10 @@ export default async function handler(req, res) {
     catch (e) { return res.status(400).json({ error: String(e.message || 'link_fehler') }); }
   } else if (art === 'artikel') {
     p = promptArtikel(kurz(req.body?.thema, 120), niveau, kurz(req.body?.interessen, 200)); maxTok = 1600;
+  } else if (art === 'textuebungen') {
+    const text = kurz(req.body?.text, 5000);
+    if (!text) return res.status(400).json({ error: 'kein_text' });
+    p = promptTextUeb(text, niveau, LESE_BILDER.join(', ')); maxTok = 1400;
   } else if (art === 'vereinfachen') {
     const text = kurz(req.body?.text, 6000);
     if (!text) return res.status(400).json({ error: 'kein_text' });
@@ -361,6 +383,17 @@ export default async function handler(req, res) {
     if (art === 'artikel') return res.status(200).json({ ok: true, titel: kurz(a.titel, 140), untertitel: kurz(a.untertitel, 200),
       absaetze: (Array.isArray(a.absaetze) ? a.absaetze : []).slice(0, 8).map(x => kurz(x, 1500)).filter(Boolean),
       fragen: (Array.isArray(a.fragen) ? a.fragen : []).slice(0, 3).map(x => kurz(x, 200)) });
+    if (art === 'textuebungen') {
+      const bild = kurz(a.bild, 30).toLowerCase();
+      return res.status(200).json({ ok: true, bild: LESE_BILDER.includes(bild) ? bild : '',
+        richtig_falsch: (Array.isArray(a.richtig_falsch) ? a.richtig_falsch : []).slice(0, 5)
+          .map(x => ({ satz: kurz(x && x.satz, 220), richtig: !!(x && x.richtig === true) })).filter(x => x.satz),
+        luecken: (Array.isArray(a.luecken) ? a.luecken : []).slice(0, 4)
+          .map(x => ({ satz: kurz(x && x.satz, 300), loesung: kurz(x && x.loesung, 40),
+            falsch: (Array.isArray(x && x.falsch) ? x.falsch : []).slice(0, 2).map(w => kurz(w, 40)).filter(Boolean) }))
+          .filter(x => x.satz.includes('___') && x.loesung && x.falsch.length),
+        gespraech: (Array.isArray(a.gespraech) ? a.gespraech : []).slice(0, 3).map(x => kurz(x, 200)).filter(Boolean) });
+    }
     if (art === 'vereinfachen') return res.status(200).json({ ok: true,
       absaetze: (Array.isArray(a.absaetze) ? a.absaetze : []).slice(0, 40).map(x => kurz(x, 1500)).filter(Boolean) });
     if (art === 'uebersetzen') return res.status(200).json({ ok: true, uebersetzung: kurz(a.uebersetzung, 2000) });
