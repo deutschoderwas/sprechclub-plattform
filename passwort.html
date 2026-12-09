@@ -50,7 +50,7 @@ async function save(){
   show(true,'✓ Gespeichert! Du wirst angemeldet…');
   /* 09.12.2026: Lehrkräfte landen im Lehrer-Bereich, nicht im Schülerbereich */
   let ziel='/schuelerbereich';
-  try{ const { data:{ user } }=await sb.auth.getUser(); const { data:p }=await sb.from('profiles').select('is_teacher').eq('id',user.id).single(); if(p&&p.is_teacher) ziel='/lehrer.html'; }catch(e){}
+  try{ const { data:{ user } }=await sb.auth.getUser(); const { data:p }=await sb.from('profiles').select('is_teacher').eq('id',user.id).single(); if(p&&p.is_teacher) ziel='/admin.html'; }catch(e){}
   setTimeout(()=>location.href=ziel, 900);
 }
 </script>
