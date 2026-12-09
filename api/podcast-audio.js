@@ -44,7 +44,11 @@ const SITE    = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
 const BUCKET  = 'podcast';
 
 // Julias geklonte Stimme. Wird in Vercel gesetzt, sobald der Klon steht.
-const STIMME  = process.env.ELEVEN_VOICE_JULIA || process.env.ELEVEN_VOICE_F || '';
+/* 09.12.2026, Julia: „für die PODCASTS, die wir veröffentlichen, ganz wichtig
+   überall diesen ECHTEN Ton, die echte STIMME“. Deshalb KEIN Ersatz mehr durch
+   eine fremde Stimme (früher ELEVEN_VOICE_F): Fehlt Julias Stimme, bleibt die
+   Folge ein Entwurf (503 stimme_fehlt), statt mit falscher Stimme zu erscheinen. */
+const STIMME  = process.env.ELEVEN_VOICE_JULIA || '';
 const MODELL  = process.env.ELEVEN_MODEL || 'eleven_multilingual_v2';
 
 /* Es muss klar Julia sein. Deshalb wird ihre Stimme NICHT mehr gebremst:
