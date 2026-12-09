@@ -24,6 +24,7 @@ import { createClient } from '@supabase/supabase-js';
 import { LISTE_WEBSEITE } from './_brevo.js';
 import { FREEBIES, UNBEKANNT, BIBLIOTHEK, freebieVon } from './_freebies.js';
 
+import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, liste, gruss, esc as mEsc, FARBE } from './_mail-design.js';
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const esc = (s) => String(s == null ? '' : s)
@@ -44,42 +45,33 @@ function seite(req) {
 }
 
 function mailHtml(vorname, f, link) {
-  return `<!doctype html><html><body style="margin:0;background:#FFF8E0;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-<div style="max-width:560px;margin:0 auto;padding:28px 22px">
-  <p style="font-size:17px;line-height:1.6;margin:0 0 14px">Hallo ${esc(vorname)},</p>
-  <p style="font-size:17px;line-height:1.6;margin:0 0 18px">hier ist dein Geschenk: <b>${esc(f.titel)} ${esc(f.zeile2 || '')} ${esc(f.stark || '')}</b></p>
-  <p style="margin:0 0 26px">
-    <a href="${esc(link)}" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;
-       font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px">PDF öffnen</a>
-  </p>
-  <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Unser Tipp: druck es aus und leg es neben dich.
-     Sprich jeden Satz einmal laut — erst dann bleibt er im Kopf.</p>
-  <p style="font-size:16px;line-height:1.6;margin:0 0 6px">Wir lesen alle Nachrichten und beantworten sie.</p>
-  <p style="font-size:16px;line-height:1.6;margin:0">Julia &amp; Team</p>
-  <p style="font-size:12px;line-height:1.6;color:#6B7280;margin:26px 0 0">
-    deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen ·
-    <a href="https://deutschoderwas-club.de/datenschutz.html" style="color:#0F766E">Datenschutz</a>
-  </p>
-</div></body></html>`;
+  /* 09.12.2026: deutschoderwas-Maildesign – eigene Freebie-Mail, keine Sprechclub-Werbung. */
+  const name = [f.titel, f.zeile2, f.stark].filter(Boolean).join(' ');
+  return rahmen({
+    vorschau: 'Hier ist dein Spickzettel – druck ihn aus und sprich die Sätze laut.',
+    grund: 'Du bekommst diese Mail, weil du dir ein Freebie auf deutschoderwas-club.de geholt hast.',
+    inhalt: kicker('Dein Geschenk', FARBE.rot) + titel(`Hier ist dein *Geschenk*, ${vorname || 'du'}`)
+      + karte(etikett('Gratis') + `<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:8px 0 2px">${mEsc(name)}</div><div style="color:${FARBE.grau}">PDF zum Ausdrucken</div>`, FARBE.goldDunkel, FARBE.creme)
+      + knopf('PDF öffnen', link)
+      + zuruf('Unser Tipp: Sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
+      + absatz('Druck es aus und leg es neben dich. Was du laut sagst, bleibt im Kopf.')
+      + absatz('Noch mehr Spickzettel findest du in der <a href="https://www.deutschoderwas-club.de/freebies.html" style="color:#0E6D85;font-weight:700">Freebie-Bibliothek</a>.')
+      + gruss('Julia'),
+  });
 }
 
 function bibMailHtml(vorname, link) {
-  return `<!doctype html><html><body style="margin:0;background:#FAF6EC;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#14181B">
-<div style="max-width:560px;margin:0 auto;padding:28px 22px">
-  <p style="font-size:17px;line-height:1.6;margin:0 0 14px">Hallo ${esc(vorname)},</p>
-  <p style="font-size:17px;line-height:1.6;margin:0 0 18px">deine <b>Freebie-Bibliothek</b> ist freigeschaltet. Alle Spickzettel kannst du dir jetzt herunterladen – auch später und auf jedem Gerät, mit diesem Knopf:</p>
-  <p style="margin:0 0 26px">
-    <a href="${esc(link)}" style="display:inline-block;background:#FFCE00;color:#14181B;font-weight:800;border:1.5px solid #14181B;
-       font-size:17px;text-decoration:none;padding:15px 26px;border-radius:999px">Zur Freebie-Bibliothek</a>
-  </p>
-  <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Unser Tipp: druck dir einen Spickzettel aus und sprich jeden Satz einmal laut – erst dann bleibt er im Kopf.</p>
-  <p style="font-size:16px;line-height:1.6;margin:0 0 6px">Neue Spickzettel kommen regelmäßig dazu – du bekommst Bescheid.</p>
-  <p style="font-size:16px;line-height:1.6;margin:0">Julia &amp; Team</p>
-  <p style="font-size:12px;line-height:1.6;color:#6B7280;margin:26px 0 0">
-    deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen ·
-    <a href="https://deutschoderwas-club.de/datenschutz.html" style="color:#0E6D85">Datenschutz</a>
-  </p>
-</div></body></html>`;
+  /* 09.12.2026: deutschoderwas-Maildesign */
+  return rahmen({
+    vorschau: 'Alle Spickzettel zum Herunterladen – auch später und auf jedem Gerät.',
+    grund: 'Du bekommst diese Mail, weil du dich für die Freebie-Bibliothek auf deutschoderwas-club.de angemeldet hast.',
+    inhalt: kicker('Freebie-Bibliothek', FARBE.rot) + titel(`Deine *Bibliothek* ist offen, ${vorname || 'du'}!`)
+      + absatz('Alle Spickzettel kannst du dir jetzt herunterladen – auch später und auf jedem Gerät, mit diesem Knopf:')
+      + knopf('Zur Freebie-Bibliothek', link)
+      + zuruf('Druck dir einen aus und sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
+      + absatz('Neue Spickzettel kommen regelmäßig dazu – du bekommst Bescheid.')
+      + gruss('Julia'),
+  });
 }
 
 export default async function handler(req, res) {
