@@ -2739,7 +2739,9 @@ function authTab(t){
   const m=document.getElementById('loginMsg'); m.textContent=''; m.className='msg';
 }
 function authMsg(ok, text){ const m=document.getElementById('loginMsg'); m.className='msg '+(ok?'ok':'err'); m.textContent=text; }
-function afterAuth(u, regDest){ setLoggedIn(u); closeLogin(); if (regDest){ pendingAction=null; location.href=regDest; return; } if (pendingAction){ const a=pendingAction; pendingAction=null; a(); } else location.href='/schuelerbereich'; }
+function afterAuth(u, regDest){ setLoggedIn(u); closeLogin(); if (regDest){ pendingAction=null; location.href=regDest; return; } if (pendingAction){ const a=pendingAction; pendingAction=null; a(); } else zumBereich(u); }
+/* 09.12.2026: Lehrkräfte (ohne Admin) landen nach dem Login im Team-Bereich admin.html */
+async function zumBereich(u){ let ziel='/schuelerbereich'; try{ const { data:p }=await sb.from('profiles').select('is_teacher,is_admin').eq('id',u.id).single(); if(p&&p.is_teacher&&!p.is_admin) ziel='/admin.html'; }catch(e){} location.href=ziel; }
 async function doLogin(){
   if(!sb) return authMsg(false,'ℹ️ Vorschau: Login & Zahlung laufen erst auf der Live-Seite (deutschoderwas-club.de).');
   const email=document.getElementById('loginEmail').value.trim(), pass=document.getElementById('loginPass').value;
