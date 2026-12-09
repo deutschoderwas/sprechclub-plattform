@@ -1,0 +1,73 @@
+/* ============================================================
+   klassenraum-neu.css – Klassenzimmer im deutschoderwas-Stil (09.12.2026)
+   Julia: „bewegter … lebenslustig, froh, unterhaltsam … Wiedererkennungswert“.
+   Nur Aussehen – keine Funktion wird hier verändert.
+   ============================================================ */
+:root{ --dn-ink:#14181B; --dn-gold:#FFCE00; --dn-gold2:#E0A800; --dn-rot:#D42A21; --dn-tk:#1B9BC0; --dn-tk2:#0E6D85; --dn-grund:#FAF6EC; }
+html body{ background:var(--dn-grund) !important; }
+/* Alte Minz-Farben (#2DD4BF) durch die Markenfarben ersetzen – wirkt überall, wo der Raum die Variablen nutzt */
+html:root{ --tuerkis:#1B9BC0; --tuerkis-dunkel:#0E6D85; --tuerkis-soft:#E6F8FC; --auf-tuerkis:#FFFFFF; --rot:#D42A21; --creme:#FAF6EC; }
+html body .fb-actions .send{ background:var(--dn-gold) !important; color:var(--dn-ink) !important; border:2px solid var(--dn-ink) !important; box-shadow:3px 3px 0 var(--dn-ink) !important; font-weight:800 !important; }
+
+/* Kopf: Schwarz-Rot-Gold-Türkis-Streifen wie auf Webseite und in den Mails */
+html body header{ position:relative; background:#fff !important; border-bottom:2px solid var(--dn-ink) !important; }
+html body header::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:4px;
+  background:linear-gradient(90deg,var(--dn-ink) 0 25%,var(--dn-rot) 25% 50%,var(--dn-gold2) 50% 75%,var(--dn-tk) 75% 100%); z-index:2; }
+html body .wortmarke{ font-family:'Cabinet Grotesk','Space Grotesk',sans-serif !important; font-weight:900 !important; }
+html body .wortmarke .ow{ color:var(--dn-tk) !important; }
+html body .toggle{ background:#fff !important; border:2px solid var(--dn-ink); }
+html body .toggle button.active{ background:var(--dn-gold) !important; color:var(--dn-ink) !important; box-shadow:none !important; font-weight:800; }
+
+/* Karten: schwarze Kontur + harter Schatten */
+html body .lektion-card, html body .tafel, html body .video-card, html body .chat-panel{
+  border:2px solid var(--dn-ink) !important; box-shadow:4px 4px 0 var(--dn-ink) !important; border-radius:18px !important; }
+html body .lekt-kopf{ background:#fff !important; border-bottom:2px solid var(--dn-ink) !important; }
+html body h1, html body h2, html body h3{ font-family:'Cabinet Grotesk','Space Grotesk',sans-serif !important; font-weight:900 !important; }
+
+/* Knöpfe: klar, mit Kontur, gelb als Hauptfarbe, Verlassen rot */
+html body .tools-row button, html body .vid-controls button, html body .rx{ border:1.5px solid var(--dn-ink) !important; border-radius:10px !important; font-weight:700 !important;
+  transition:transform .12s ease, box-shadow .12s ease !important; }
+html body .tools-row button:hover, html body .vid-controls button:hover, html body .rx:hover{ transform:translate(-1px,-1px); box-shadow:2px 2px 0 var(--dn-ink) !important; }
+html body .leave{ background:var(--dn-rot) !important; color:#fff !important; border:2px solid var(--dn-ink) !important; box-shadow:3px 3px 0 var(--dn-ink) !important; }
+
+/* Lebendige Reaktionen: größer, mit Schwung */
+html body .rx-fly{ font-size:3.4rem !important; filter:drop-shadow(2px 2px 0 rgba(20,24,27,.35));
+  animation:dnRx 2.6s cubic-bezier(.2,.8,.3,1) forwards !important; }
+@keyframes dnRx{ 0%{opacity:0; transform:translateY(0) scale(.4) rotate(-10deg);} 12%{opacity:1; transform:translateY(-20px) scale(1.25) rotate(8deg);}
+  40%{transform:translateY(-110px) scale(1.05) rotate(-6deg);} 100%{opacity:0; transform:translateY(-260px) scale(1.3) rotate(10deg);} }
+html body .rx:active{ transform:scale(1.25) rotate(-8deg) !important; }
+/* Handmeldung wackelt, damit der Lehrer sie sieht */
+html body #vc-hand.on{ background:var(--dn-gold) !important; color:var(--dn-ink) !important; animation:dnWinke 1.2s ease-in-out infinite; }
+html body #hand-queue > *{ animation:dnWinke 1.4s ease-in-out infinite; }
+@keyframes dnWinke{ 0%,100%{transform:rotate(0)} 20%{transform:rotate(-8deg)} 40%{transform:rotate(7deg)} 60%{transform:rotate(-4deg)} 80%{transform:rotate(3deg)} }
+
+/* Bunter Redezeit-Timer */
+html body .timer-pill{ background:var(--dn-gold) !important; color:var(--dn-ink) !important; border:2.5px solid var(--dn-ink) !important;
+  box-shadow:4px 4px 0 var(--dn-ink) !important; font-family:'Cabinet Grotesk','Space Grotesk',sans-serif !important; font-weight:900 !important;
+  font-size:2rem !important; padding:8px 22px !important; border-radius:16px !important; letter-spacing:.5px; }
+html body .timer-pill.knapp{ background:#FFE6A8 !important; animation:dnTick .6s ease-in-out infinite; }
+html body .timer-pill.end{ background:var(--dn-rot) !important; color:#fff !important; animation:dnWackel .45s ease-in-out 4 !important; }
+@keyframes dnTick{ 0%,100%{transform:translateX(-50%) scale(1)} 50%{transform:translateX(-50%) scale(1.08)} }
+@keyframes dnWackel{ 0%,100%{transform:translateX(-50%) rotate(0)} 25%{transform:translateX(-50%) rotate(-5deg)} 75%{transform:translateX(-50%) rotate(5deg)} }
+
+/* Begrüßung + Abschluss */
+.dn-hallo{ position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center; pointer-events:none;
+  background:rgba(250,246,236,.86); animation:dnHalloWeg 3.4s ease forwards; }
+.dn-hallo .box{ text-align:center; transform:rotate(-2deg); animation:dnRein .6s cubic-bezier(.2,1.4,.4,1) both; }
+.dn-hallo .k{ font:800 13px Inter,sans-serif; letter-spacing:3px; text-transform:uppercase; color:var(--dn-tk2); }
+.dn-hallo .t{ font-family:'Cabinet Grotesk','Arial Black',sans-serif; font-weight:900; font-size:clamp(40px,7vw,86px); line-height:1; color:var(--dn-gold);
+  -webkit-text-stroke:3px var(--dn-ink); paint-order:stroke fill; text-shadow:5px 5px 0 var(--dn-ink); margin:10px 0 12px; }
+.dn-hallo .s{ display:inline-block; font-family:'Caveat Brush',cursive; font-size:clamp(22px,3vw,34px); color:var(--dn-rot); }
+.dn-hallo .thema{ display:inline-block; margin-top:14px; font:800 16px Inter,sans-serif; background:#fff; border:2px solid var(--dn-ink); border-radius:12px; padding:8px 16px; box-shadow:3px 3px 0 var(--dn-ink); }
+@keyframes dnRein{ from{opacity:0; transform:translateY(30px) scale(.8) rotate(-6deg)} to{opacity:1; transform:rotate(-2deg)} }
+@keyframes dnHalloWeg{ 0%,78%{opacity:1} 100%{opacity:0; visibility:hidden} }
+.dn-konfetti{ position:fixed; inset:0; pointer-events:none; z-index:96; overflow:hidden; }
+.dn-konfetti i{ position:absolute; top:-20px; width:10px; height:16px; border-radius:2px; animation:dnFall 2.8s ease-in forwards; }
+@keyframes dnFall{ to{ transform:translateY(110vh) rotate(720deg); opacity:.9; } }
+html body .fb-card{ border:2.5px solid var(--dn-ink) !important; box-shadow:6px 6px 0 var(--dn-ink) !important; border-radius:22px !important; }
+.dn-danke{ text-align:center; margin:-4px 0 12px; }
+.dn-danke b{ display:block; font-family:'Cabinet Grotesk','Arial Black',sans-serif; font-weight:900; font-size:28px; line-height:1.1; color:var(--dn-ink); }
+.dn-danke b span{ background:linear-gradient(transparent 55%,var(--dn-gold) 55%); }
+.dn-danke i{ display:block; font-style:normal; font-family:'Caveat Brush',cursive; font-size:22px; color:var(--dn-rot); margin-top:4px; }
+.dn-danke small{ display:block; font:600 13px Inter,sans-serif; color:#5F6B76; margin-top:6px; }
+@media (prefers-reduced-motion:reduce){ .dn-hallo, .dn-hallo .box, .rx-fly, #vc-hand.on, .timer-pill{ animation:none !important; } .dn-konfetti{ display:none; } }
