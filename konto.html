@@ -739,7 +739,6 @@ body{background:radial-gradient(1200px 520px at 84% -14%,#FFFFFF 0%,#FFFFFF 60%)
         <button class="navlink" data-view="sprechen" onclick="go('sprechen')"><span class="ic">💭</span><span data-i18n="nv_gespraeche">Gespräche üben</span></button>
         <button class="navlink" data-view="amandasprechen" onclick="go('amandasprechen')"><span class="ic">🎙️</span><span data-i18n="nv_amanda_sp">Mit Amanda sprechen</span></button>
         <button class="navlink" data-view="amanda" onclick="go('amanda')"><span class="ic">🤖</span><span data-i18n="nv_amanda_fr">Amanda fragen</span></button>
-        <button class="navlink" data-view="buddy" onclick="go('buddy')"><span class="ic">👥</span><span data-i18n="nv_tandem">Sprech-Tandem</span></button>
       </div>
     </div>
 
@@ -1947,7 +1946,7 @@ function updateTopbar(v){
   }
   setz(s, t[0]); setz(b, t[1]);
 }
-function routeFromHash(){ let v=(location.hash||'#dashboard').slice(1);
+function routeFromHash(){ let v=(location.hash||'#dashboard').slice(1); if(v==='buddy'){ v='sprechen'; try{history.replaceState(null,'','#sprechen');}catch(e){} } /* 09.12. Julia: Sprech-Tandem weg */
   /* Nach aussen heisst der Bereich "Chat". #chat fuehrt deshalb auf
      dieselbe Ansicht wie das alte #community — Links aus alten Mails
      funktionieren weiter. */
@@ -5290,7 +5289,7 @@ async function logout(){ await sb.auth.signOut(); location.href='index.html'; }
 <script src="bereiche-anschluss.js?v=1"></script>
 <script src="lern-struktur.js?v=1"></script>
 <script src="lern-start.js?v=1"></script>
-<script src="fertigkeiten.js?v=6"></script>
+<script src="fertigkeiten.js?v=7"></script>
 <script src="nachueben.js"></script>
 <script src="community.js?v=tipp2"></script>
 <script src="direct-messages.js?v=2"></script>
@@ -5845,7 +5844,7 @@ if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="am
 <script src="lernpfad.js?v=4"></script>
 <script src="lernpfad-b1.js"></script>
 <script src="lernpfad-weg.js?v=1"></script>
-<script src="start.js?v=8"></script>
+<script src="start.js?v=9"></script>
 <script src="mein-bereich.js?v=2" defer></script>
 <!-- Der eine Weg. Muss NACH kurs.js und start.js stehen: er stellt
      kursStand, kursOeffnen und kursUebersicht auf die Kursbibliothek um. -->
@@ -5926,7 +5925,7 @@ if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="am
 })();
 </script>
 <script src="whatsapp-karte.js?v=1" defer></script>
-<script src="menu-neu.js?v=3" defer></script>
+<script src="menu-neu.js?v=4" defer></script>
 <!-- Die neue Huelle steht bewusst hinter allen Stilblaettern:
      lernraum-stil.css und marke.css schreiben mit "html .sidebar ..."
      staerker als "..sidebar ...". Stuende der Block wie frueher oben

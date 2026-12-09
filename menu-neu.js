@@ -35,7 +35,7 @@
     ['lesen', 'Lesen', 'lesen', null, 'neu'],
     ['medien', 'Hören', 'hoeren'],
     ['sehen', 'Sehen', 'sehen', null, 'neu'],
-    ['sprechen', 'Sprechen', 'sprechen', [['sprechen', 'Gespräche üben'], ['amandasprechen', 'Mit Amanda sprechen'], ['buddy', 'Sprech-Tandem']]],
+    ['sprechen', 'Sprechen', 'sprechen', [['sprechen', 'Gespräche üben'], ['amandasprechen', 'Mit Amanda sprechen']]],
     ['schreiben', 'Schreiben', 'schreiben', [['schreiben', 'Schreibaufgaben'], ['szenen', 'Sprachspiele']]],
     ['vokabeln', 'Vokabeltrainer', 'vokabeln', [['vokabeln', 'Meine Wörter'], ['fehler', 'Meine Fehler']]]
   ];

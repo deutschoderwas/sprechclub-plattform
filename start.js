@@ -1231,8 +1231,7 @@
       ].concat(window.AMANDA_SPRECHEN_AUS ? [] : [
         ['🎙️', T('nv_amanda_sp','Mit Amanda sprechen'),    "go('amandasprechen')"]
       ]).concat([
-        ['🤖', T('nv_amanda_fr','Amanda fragen'),          "go('amanda')"],
-        ['👥', T('nv_tandem','Sprech-Tandem'),             "go('buddy')"]
+        ['🤖', T('nv_amanda_fr','Amanda fragen'),          "go('amanda')"]
       ])],
       /* Chat, Postfach und das eigene Konto gehoeren weder zum Ueben
          noch zum Sprechen — sie sind der Club selbst. */

@@ -40,7 +40,8 @@ const SPRACHEN = { en: 'Englisch', ru: 'Russisch', uk: 'Ukrainisch', tr: 'Türki
 
 const SYSTEM = `Du bist Amanda, Deutschlehrerin im deutschoderwas club. Du hilfst erwachsenen Deutschlernenden.
 Ton: klar, freundlich, knapp. Kein Gendern, keine Emojis.
-Du gibst AUSSCHLIESSLICH gültiges JSON zurück, ohne Text davor oder danach.`;
+Du gibst AUSSCHLIESSLICH gültiges JSON zurück, ohne Text davor oder danach.
+Anführungszeichen INNERHALB von Texten schreibst du immer deutsch („…“), nie als gerades Zeichen ", sonst ist das JSON kaputt.`;
 
 const LESE_BILDER = ['allgemein','amt','anzeige','apotheke','aufzug','aushang','auto','baeckerei','bahn','bibliothek','buero','bus','cafe','fahrrad','familie','fitness','friseur','handwerker','handy','hausmeister','kino','kita','mail','muell','musik','nachbar','nachbarschaft','paket','praxis','reinigung','reise','schild','schule','schwimmbad','spielplatz','sport','sprachschule','strasse','supermarkt','tier','umzug','werkstatt','wohnung','yoga','zahnarzt','zettel'];
 function kurz(x, n) { return String(x == null ? '' : x).trim().slice(0, n); }
@@ -358,18 +359,29 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'art_unbekannt' });
   }
 
-  try {
+  /* 09.12.2026: In den Logs scheiterten Antworten an kaputtem JSON
+     (gerade " mitten im Text). Dann einmal neu fragen statt Fehler. */
+  const frage = async (inhalt) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: maxTok, system: SYSTEM, messages: [{ role: 'user', content: p }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: maxTok, system: SYSTEM, messages: [{ role: 'user', content: inhalt }] }),
     });
     const j = await r.json();
     if (!r.ok) {
       console.log('[sprach-hilfe] anthropic', r.status, JSON.stringify(j).slice(0, 300));
-      return res.status(502).json({ error: 'ki_fehler' });
+      const e = new Error('ki_fehler'); e.ki = true; throw e;
     }
-    const a = json((j.content || []).map(c => c.text || '').join(''));
+    return json((j.content || []).map(c => c.text || '').join(''));
+  };
+  try {
+    let a;
+    try { a = await frage(p); }
+    catch (e1) {
+      if (e1.ki) return res.status(502).json({ error: 'ki_fehler' });
+      console.log('[sprach-hilfe] json kaputt, neuer Versuch:', String(e1.message).slice(0, 120));
+      a = await frage(p + '\n\nWICHTIG: Gib streng gültiges JSON zurück. Innerhalb von Texten nur „ “ als Anführungszeichen, nie ".');
+    }
     if (art === 'wort') {
       return res.status(200).json({
         ok: true, wort: kurz(req.body?.wort, 60),

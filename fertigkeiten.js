@@ -62,7 +62,6 @@
       ueben: ['aussprache', 'shadowing'], pruef: 'sprechen',
       karten: [
         { t: 'Amanda', u: 'Deine Gesprächspartnerin. Jederzeit, ohne Termin.', k: 'Sprechen', a: function () { gehe('amanda'); } },
-        { t: 'Sprech-Tandem', u: 'Ein Mensch aus dem Club auf deinem Niveau.', k: 'Tandem öffnen', a: function () { gehe('buddy'); } },
         { t: 'Aussprache & Nachsprechen', u: 'Laute üben, hören, aufnehmen, vergleichen.', k: 'Üben', a: function () { ubRaum('aussprache'); } },
         { t: 'Sprechen in der Prüfung', u: 'Vorstellen, beschreiben, planen — wie im Test.', k: 'Zur Prüfung', a: function () { gehe('pruefung'); } }
       ]
