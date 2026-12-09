@@ -149,6 +149,10 @@
       '.an-regel.auf{display:block}.an-regel b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1B9BC0;margin-bottom:2px}',
       '.an-regel button{margin-top:8px;border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}',
       '.an-pruef{opacity:.85;font-weight:600}',
+      '.an-besser{margin-top:9px;background:#FFCE00;color:#14181B;border:1.5px solid #14181B;border-radius:12px;padding:8px 11px;font-size:15.5px;font-weight:700;line-height:1.4;animation:anRein .35s ease-out}',
+      '.an-besser small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;opacity:.75;margin-bottom:1px}',
+      '@keyframes anRein{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}',
+      '.an-laeuft{opacity:.75}',
       '.an-ueb{margin:8px 0 0;padding-top:8px;border-top:1.5px dashed #E4DCCD;color:#0E6D85;font-size:14.5px;line-height:1.45}',
       '.an-ueb-k{margin-top:8px;border:1.5px solid #14181B;background:#FAF6EC;border-radius:99px;padding:4px 11px;font-weight:700;font-size:12.5px;cursor:pointer}',
       '.an-ueb-r{color:#0E6D85}',
@@ -223,6 +227,12 @@
     var wk = einstellung('wk', true) && window.WortKarte, korr = einstellung('korr', true);
     var vorher = '';
     m.innerHTML = zeilen.map(function (z, i) {
+      /* Zeile wächst noch (Gemini): nur zeigen – geprüft, gezählt und
+         übersetzt wird erst der fertige Satz. */
+      if (z.laeuft) {
+        if (z.wer === 'am') vorher = z.text;
+        return '<div class="an-m ' + (z.wer === 'am' ? 'am' : 'du') + ' an-laeuft"><div class="an-txt">' + E(z.text) + ' <span class="an-pruef">…</span></div></div>';
+      }
       if (z.wer === 'am') {
         vorher = z.text;
         return '<div class="an-m am">' + satzweise(z.text).map(function (s) {
@@ -239,9 +249,12 @@
         else if (k.richtig) fuss = '<div class="an-kfuss"><span class="ok">✓ richtig</span></div>';
         else if (!k.fehler) {
           txt = markiert(z.text, k);
-          fuss = '<div class="an-kfuss"><button class="an-warum" type="button" onclick="AMNEU.warum(' + i + ')">Warum?</button></div>'
-            + '<div class="an-regel" id="anR' + i + '"><b>So sagt man es</b>' + E(k.besser)
-            + (k.warum ? '<br><span>' + E(k.warum) + '</span>' : '')
+          /* Live (09.12.2026): Der richtige Satz steht SOFORT sichtbar
+             da – nicht erst hinter „Warum?“. Dort steht nur noch die Regel. */
+          fuss = '<div class="an-besser"><small>✎ So sagt man es</small>' + E(k.besser) + '</div>'
+            + '<div class="an-kfuss"><button class="an-warum" type="button" onclick="AMNEU.warum(' + i + ')">Warum?</button></div>'
+            + '<div class="an-regel" id="anR' + i + '"><b>Die Regel</b>'
+            + (k.warum ? '<span>' + E(k.warum) + '</span>' : '')
             + (k.warum_l1 && uebAn() ? '<br><span class="an-ueb-r">' + E(k.warum_l1) + '</span>' : '')
             + '<br><button type="button" onclick="AMNEU.fehlerMerken(' + i + ',this)">+ In den Fehler-Trainer</button></div>';
         }

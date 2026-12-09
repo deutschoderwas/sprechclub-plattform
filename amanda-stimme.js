@@ -285,9 +285,25 @@
     m.scrollTop = m.scrollHeight;
   }
 
+  /* Zeile, die gerade noch wächst (Gemini, 09.12.2026): sie steht
+     schon sichtbar da, wird aber erst mit sagen() fertig – erst dann
+     wird geprüft und gespeichert. */
+  function sagenLaufend(wer, text) {
+    text = String(text || '').trim();
+    if (!text) return;
+    var letzte = G.mitschrift[G.mitschrift.length - 1];
+    if (letzte && letzte.laeuft && letzte.wer === wer) letzte.text = text;
+    else G.mitschrift.push({ wer: wer, text: text, laeuft: true });
+    mitschriftZeichnen();
+  }
+
   function sagen(wer, text) {
     text = String(text || '').trim();
     if (!text) return;
+    /* Eine noch laufende Zeile dieses Sprechers wird zur fertigen. */
+    for (var i = G.mitschrift.length - 1; i >= 0 && i >= G.mitschrift.length - 3; i--) {
+      if (G.mitschrift[i].laeuft && G.mitschrift[i].wer === wer) { G.mitschrift.splice(i, 1); break; }
+    }
     var letzte = G.mitschrift[G.mitschrift.length - 1];
     if (letzte && letzte.wer === wer && letzte.text === text) return;
     G.mitschrift.push({ wer: wer, text: text });
@@ -405,6 +421,7 @@
           return window.AMGEMINI.start(karte, function (was, wert) {
             if (was === 'hoert')   { G.zustand = 'hoert';   zeichnen(); return; }
             if (was === 'spricht') { G.zustand = 'spricht'; zeichnen(); return; }
+            if (was === 'du~' || was === 'am~') { sagenLaufend(was.charAt(0) === 'd' ? 'du' : 'am', wert); return; }
             if (was === 'du' || was === 'am') { sagen(was, wert); return; }
             if (was === 'zu') { G.grund = String(wert || ''); aufraeumen(false); }
           }).then(function () {

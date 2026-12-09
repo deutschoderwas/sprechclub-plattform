@@ -69,6 +69,14 @@
       '.se-titel{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.08;margin:6px 0 4px}',
       '.se-mit{background:#fff;border:1.5px solid #14181B;border-radius:18px;padding:16px 18px;max-height:420px;overflow-y:auto;font-size:17px;line-height:1.7}',
       '.se-mit .z{display:flex;gap:10px}.se-mit .z small{flex:none;width:40px;color:#5F6B76;font-variant-numeric:tabular-nums;font-size:12px;padding-top:5px;cursor:pointer}',
+      '.se-mit{position:relative;scroll-behavior:smooth}',
+      '.se-mit .z{padding:3px 8px;margin:0 -8px;border-radius:10px;transition:background .2s}',
+      '.se-mit .z.an{background:#FFF6CC}',
+      '.se-mit .wk-w.jetzt{background:#FFCE00;box-shadow:0 0 0 2px #FFCE00;color:#14181B}',
+      '.se-mitkopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:#5F6B76;font-weight:600}',
+      '.se-live{display:inline-flex;align-items:center;gap:6px;background:#14181B;color:#fff;border-radius:99px;padding:4px 11px;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase}',
+      '.se-live i{width:8px;height:8px;border-radius:50%;background:#D42A21;animation:sePunkt 1.4s infinite ease-in-out}',
+      '.se-macht{text-align:center}.se-macht .se-laed{padding:6px 0 12px}',
       '.se-leer{border:1.5px dashed #C9BFAE;border-radius:16px;padding:18px;color:#5F6B76;background:#FFFDF7}',
       '.se-ende{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 40px}'
     ].join('\n');
@@ -122,24 +130,134 @@
       + '<a class="se-btn hell" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + E(id) + '">Auf YouTube öffnen</a></div>';
     window.scrollTo({ top: 0, behavior: 'instant' });
     window.WK_QUELLE = 'Aus einem Video';
-    api({ art: 'untertitel', id: id }).then(function (j) {
-      var m = document.getElementById('seMit'); if (!m) return;
-      if (j && j.titel && !AKT.titel) { AKT.titel = j.titel; var t = document.getElementById('seTitel'); if (t) t.textContent = j.titel; }
-      if (!j || !j.ok || !j.zeilen || !j.zeilen.length) {
-        m.innerHTML = '<div class="se-leer">Für dieses Video gibt es (noch) keine Mitschrift. Schau es trotzdem an – und sprich danach mit Amanda darüber, was du verstanden hast.</div>';
-        return;
-      }
-      m.innerHTML = '<div class="se-mit">' + j.zeilen.map(function (z) {
-        var mm = Math.floor(z.t / 60) + ':' + ('0' + (z.t % 60)).slice(-2);
-        return '<div class="z" data-satz="' + E(z.text) + '"><small onclick="SEHEN.springe(' + z.t + ')">' + mm + '</small><span>'
-          + (window.WortKarte ? WortKarte.text(z.text) : E(z.text)) + '</span></div>';
-      }).join('') + '</div>' + (j.automatisch ? '<p class="se-p" style="font-size:12.5px;margin-top:6px">Automatische Untertitel von YouTube – kleine Fehler sind möglich.</p>' : '');
+    spielerAn();
+    mitschriftHolen(id, 0);
+  }
+
+  /* ---------- LIVE-Mitschrift (09.12.2026) ----------
+     Julia: „wie Teacher AI – LIVE Mitschrift, und wenn man auf das
+     Wort klickt, erscheint die Bedeutung“. Die Mitschrift kommt jetzt
+     von uns selbst (api art 'mitschrift', jedes Wort mit Zeit). Das
+     Wort, das gerade gesprochen wird, leuchtet; der Text läuft mit.
+     Tipp auf ein Wort: Video hält an, die Wort-Karte geht auf. */
+  var SP = null, UHR = null, WORTE = [], ZEILEN_EL = [], JETZT = -1, JETZT_Z = -1, HAND_SCROLL = 0;
+
+  function mitschriftHolen(id, versuch) {
+    var m = document.getElementById('seMit'); if (!m || !AKT || AKT.id !== id) return;
+    if (versuch) m.innerHTML = '<div class="se-leer se-macht"><div class="se-laed"><i></i><i></i><i></i></div>'
+      + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert bei langen Videos etwa eine Minute. Du kannst schon schauen.</div>';
+    else setTimeout(function () {   // erst nach 2,5 s „wird erstellt“ zeigen – fertige kommen schneller
+      var mm = document.getElementById('seMit');
+      if (mm && mm.querySelector('.se-laed') && !mm.querySelector('.se-macht') && AKT && AKT.id === id)
+        mm.innerHTML = '<div class="se-leer se-macht"><div class="se-laed"><i></i><i></i><i></i></div>'
+          + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert bei langen Videos etwa eine Minute. Du kannst schon schauen.</div>';
+    }, 2500);
+    api({ art: 'mitschrift', id: id, titel: AKT.titel || '' }).then(function (j) {
+      if (!AKT || AKT.id !== id) return;
+      if (j && j.ok && j.laeuft && versuch < 40) { setTimeout(function () { mitschriftHolen(id, versuch + 1); }, 6000); return; }
+      zeigeMitschrift(j);
     }).catch(function () {
-      var m = document.getElementById('seMit');
-      if (m) m.innerHTML = '<div class="se-leer">Die Mitschrift lässt sich gerade nicht laden.</div>';
+      var mm = document.getElementById('seMit');
+      if (mm) mm.innerHTML = '<div class="se-leer">Die Mitschrift lässt sich gerade nicht laden.</div>';
     });
   }
+
+  function wortHtml(w, s) {
+    var m = String(w).match(/^([^\p{L}\d]*)(.*?)([^\p{L}\d]*)$/u) || ['', '', w, ''];
+    if (!m[2]) return E(w);
+    return E(m[1]) + '<span class="wk-w" data-s="' + s + '">' + E(m[2]) + '</span>' + E(m[3]);
+  }
+  function mmss(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+
+  function zeigeMitschrift(j) {
+    var m = document.getElementById('seMit'); if (!m) return;
+    if (j && j.titel && AKT && !AKT.titel) { AKT.titel = j.titel; var t = document.getElementById('seTitel'); if (t) t.textContent = j.titel; }
+    WORTE = []; ZEILEN_EL = []; JETZT = -1; JETZT_Z = -1;
+    if (j && j.grenze) {
+      m.innerHTML = '<div class="se-leer">Für heute hast du schon einige neue Videos mitschreiben lassen. Morgen geht es weiter – Julias Videos haben ihre Mitschrift immer.</div>';
+      return;
+    }
+    if (!j || !j.ok || !j.zeilen || !j.zeilen.length) {
+      m.innerHTML = '<div class="se-leer">Für dieses Video gibt es (noch) keine Mitschrift. Schau es trotzdem an – und sprich danach mit Amanda darüber, was du verstanden hast.</div>';
+      return;
+    }
+    var mitWorten = !!(j.zeilen[0] && j.zeilen[0].w);
+    m.innerHTML = '<div class="se-mitkopf"><span class="se-live"><i></i>Live-Mitschrift</span><span>Tipp auf ein Wort – das Video hält an und du siehst die Bedeutung.</span></div>'
+      + '<div class="se-mit" id="seMitBox">' + j.zeilen.map(function (z, i) {
+        var inhalt = mitWorten
+          ? z.w.map(function (w) { return wortHtml(w[0], w[1]); }).join(' ')
+          : (window.WortKarte ? WortKarte.text(z.text) : E(z.text));
+        return '<div class="z" data-satz="' + E(z.text) + '" data-t="' + z.t + '"><small onclick="SEHEN.springe(' + z.t + ')">' + mmss(z.t) + '</small><span>' + inhalt + '</span></div>';
+      }).join('') + '</div>'
+      + (j.automatisch ? '<p class="se-p" style="font-size:12.5px;margin-top:6px">Automatische Untertitel von YouTube – kleine Fehler sind möglich.</p>'
+        : '<p class="se-p" style="font-size:12.5px;margin-top:6px">Automatisch mitgeschrieben – kleine Fehler sind möglich.</p>');
+    var box = document.getElementById('seMitBox');
+    ZEILEN_EL = Array.prototype.slice.call(box.querySelectorAll('.z')).map(function (el) { return { t: +el.getAttribute('data-t'), el: el }; });
+    if (mitWorten) WORTE = Array.prototype.slice.call(box.querySelectorAll('.wk-w[data-s]')).map(function (el) { return { s: +el.getAttribute('data-s'), el: el }; });
+    var weg = function () { HAND_SCROLL = Date.now(); };
+    box.addEventListener('wheel', weg, { passive: true });
+    box.addEventListener('touchmove', weg, { passive: true });
+  }
+
+  /* letzter Eintrag mit Zeit <= t (binäre Suche) */
+  function suche(liste, t, feld) {
+    var lo = 0, hi = liste.length - 1, r = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (liste[mid][feld] <= t) { r = mid; lo = mid + 1; } else hi = mid - 1; }
+    return r;
+  }
+  function takt() {
+    if (!document.getElementById('seFrame')) { clearInterval(UHR); UHR = null; SP = null; return; }
+    if (!SP || typeof SP.getCurrentTime !== 'function') return;
+    var t = +SP.getCurrentTime() || 0;
+    if (WORTE.length) {
+      var w = suche(WORTE, t + 0.05, 's');
+      if (w !== JETZT) {
+        if (JETZT >= 0 && WORTE[JETZT]) WORTE[JETZT].el.classList.remove('jetzt');
+        if (w >= 0) WORTE[w].el.classList.add('jetzt');
+        JETZT = w;
+      }
+    }
+    var z = suche(ZEILEN_EL, t + 0.05, 't');
+    if (z !== JETZT_Z) {
+      if (JETZT_Z >= 0 && ZEILEN_EL[JETZT_Z]) ZEILEN_EL[JETZT_Z].el.classList.remove('an');
+      if (z >= 0) {
+        ZEILEN_EL[z].el.classList.add('an');
+        var box = document.getElementById('seMitBox');
+        var spielt = SP.getPlayerState && SP.getPlayerState() === 1;
+        if (box && spielt && Date.now() - HAND_SCROLL > 4000) {
+          box.scrollTo({ top: Math.max(0, ZEILEN_EL[z].el.offsetTop - box.clientHeight / 3), behavior: 'smooth' });
+        }
+      }
+      JETZT_Z = z;
+    }
+  }
+  function ytApi(fertig) {
+    if (window.YT && window.YT.Player) return fertig();
+    var vorher = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { try { vorher && vorher(); } catch (e) {} fertig(); };
+    if (!document.getElementById('seYtApi')) {
+      var s = document.createElement('script'); s.id = 'seYtApi'; s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  }
+  function spielerAn() {
+    SP = null; if (UHR) { clearInterval(UHR); UHR = null; }
+    ytApi(function () {
+      var f = document.getElementById('seFrame'); if (!f) return;
+      try { SP = new window.YT.Player('seFrame', {}); } catch (e) { SP = null; }
+      if (!UHR) UHR = setInterval(takt, 120);
+    });
+  }
+  /* Wort in der Mitschrift angetippt: Video anhalten. Die Karte
+     selbst öffnet wortkarte.js (class wk-w). */
+  document.addEventListener('click', function (e) {
+    var w = e.target.closest && e.target.closest('#seMit .wk-w');
+    if (w && SP && typeof SP.pauseVideo === 'function') { try { SP.pauseVideo(); } catch (er) {} }
+  }, true);
+
   function springe(sek) {
+    HAND_SCROLL = 0;
+    if (SP && typeof SP.seekTo === 'function') { try { SP.seekTo(sek, true); SP.playVideo(); return; } catch (e) {} }
     var f = document.getElementById('seFrame'); if (!f) return;
     try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [sek, true] }), '*'); } catch (e) {}
   }

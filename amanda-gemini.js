@@ -46,8 +46,27 @@
     stumm: false,
     naechste: 0,       // wann das nächste Stück abgespielt wird
     spieler: [],       // laufende Wiedergaben, zum Abbrechen
-    aufHand: null      // Rückmeldungen an die Oberfläche
+    aufHand: null,     // Rückmeldungen an die Oberfläche
+    duText: '',        // was die Lernende gerade sagt (Stücke gesammelt)
+    amText: ''         // was Amanda gerade sagt (Stücke gesammelt)
   };
+
+  /* 09.12.2026 (Julia: „Amanda muss ganz klar LIVE korrigieren“):
+     Gemini liefert die Mitschrift in Bruchstücken von ein paar
+     Wörtern. Früher wurde jedes Stück eine eigene Zeile – und jedes
+     Stück einzeln „geprüft“, was nie einen ganzen Satz ergab. Jetzt
+     sammeln wir: 'du~'/'am~' = läuft noch (Text wächst sichtbar mit),
+     'du'/'am' = fertig. Fertig ist der Satz der Lernenden, sobald
+     Amanda zu antworten beginnt – genau dann startet die Korrektur. */
+  function sauber(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  function duFertig() {
+    var t = sauber(G.duText); G.duText = '';
+    if (t) melden('du', t);
+  }
+  function amFertig() {
+    var t = sauber(G.amText); G.amText = '';
+    if (t) melden('am', t);
+  }
 
   /* ---------- Werkzeug ---------- */
   function b64Von(bytes) {
@@ -183,13 +202,20 @@
     if (sc.interrupted) { wiedergabeStoppen(); melden('hoert'); }
 
     if (sc.inputTranscription && sc.inputTranscription.text) {
-      melden('du', sc.inputTranscription.text);
+      if (G.amText) amFertig();             // sie redet Amanda dazwischen
+      G.duText += sc.inputTranscription.text;
+      melden('du~', sauber(G.duText));
     }
     if (sc.outputTranscription && sc.outputTranscription.text) {
-      melden('am', sc.outputTranscription.text);
+      if (G.duText) duFertig();             // Amanda antwortet -> Satz ist fertig
+      G.amText += sc.outputTranscription.text;
+      melden('am~', sauber(G.amText));
     }
 
     var teile = sc.modelTurn && sc.modelTurn.parts;
+    if (teile && teile.length && G.duText) duFertig();
+    if (sc.turnComplete || sc.generationComplete || sc.interrupted) amFertig();
+
     if (teile && teile.length) {
       for (var i = 0; i < teile.length; i++) {
         var d = teile[i].inlineData;
@@ -226,6 +252,7 @@
   }
 
   function aufraeumen() {
+    try { duFertig(); amFertig(); } catch (e) {}
     wiedergabeStoppen();
     try { G.knoten && (G.knoten.onaudioprocess = null); } catch (e) {}
     try { G.quelle && G.quelle.disconnect(); } catch (e) {}
