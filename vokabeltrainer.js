@@ -354,6 +354,15 @@
   }
 
   // Zu welchen Wörtern gibt es ein echtes Bild? (vok-bild/index.js)
+  /* 09.12.2026 Julia: „Welches Bild passt?“ nur, wenn man das Wort auf einem
+     Foto wirklich erkennen kann: ein einzelnes Nomen (der Apfel, die Wohnung).
+     Abstrakte Wörter (häufig, selten), Verben und Wendungen bekommen keine
+     Bild-Aufgabe mehr, und auch als falsche Antwort taucht nur ein Nomen-Foto auf. */
+  function bildFrage(v) {
+    if (!hatBild(v) || v.art !== 'nomen') return false;
+    var w = String(v.wort || v.de || '').replace(/^(der|die|das)\s+/i, '').trim();
+    return !!w && !/[\/,;]|\s/.test(w);
+  }
   function hatBild(v) {
     var m = window.VOK_BILD;
     if (!m) return false;
@@ -530,7 +539,7 @@
   function leichterTyp(v) {
     var m = [];
     if (trWort(v)) m.push('uebersetzung');
-    if (hatBild(v)) m.push('bild');
+    if (bildFrage(v)) m.push('bild');
     if (erklaerungOk(v)) m.push('erklaerung');
     m.push('hoeren');
     return zufall(m);
@@ -585,7 +594,7 @@
     var lang = /\s/.test((v.wort || v.de).trim());
     var kannL = !!luecken(v);
     var m = [];
-    if (st <= 1) { m = hatTr ? ['uebersetzung'] : []; if (hatBild(v)) m.push('bild'); if (!m.length) m = ['hoeren']; }
+    if (st <= 1) { m = hatTr ? ['uebersetzung'] : []; if (bildFrage(v)) m.push('bild'); if (!m.length) m = ['hoeren']; }
     else if (st === 2) {
       m = ['rueckwaerts', 'hoeren'];
       if (artikelFrage(v)) m.push('artikel');
@@ -617,7 +626,7 @@
       if (st <= 1 && eOk) m.push('erklaerung');
       if (st >= 2 && eOk) m.push('bedeutung');
     }
-    if (!m.length) m = hatBild(v) ? ['bild'] : ['hoeren'];
+    if (!m.length) m = bildFrage(v) ? ['bild'] : ['hoeren'];
     return zufall(m);
   }
 
@@ -1129,7 +1138,7 @@
   }
   var TRAINING = [
     { typ: 'karte', nm: 'Karteikarten', tx: 'Wort ansehen, Karte umdrehen, ehrlich bewerten.', f: '#E0A800', ok: function () { return true; } },
-    { typ: 'bild', nm: 'Bild zuordnen', tx: 'Zum Wort das passende Foto finden.', f: '#1B9BC0', ok: function (v) { return hatBild(v); } },
+    { typ: 'bild', nm: 'Bild zuordnen', tx: 'Zum Wort das passende Foto finden.', f: '#1B9BC0', ok: function (v) { return bildFrage(v); } },
     { typ: 'erklaerung', nm: 'Erklärung zum Wort', tx: 'Eine Erklärung lesen und das passende Wort wählen.', f: '#0E6D85', ok: function (v) { return erklaerungOk(v); } },
     { typ: 'bedeutung', nm: 'Was bedeutet das?', tx: 'Zum Wort die richtige Erklärung finden.', f: '#0E6D85', ok: function (v) { return erklaerungOk(v); } },
     { typ: 'artikel', nm: 'der, die, das', tx: 'Bei jedem Nomen den Artikel wählen.', f: '#1B9BC0', ok: function (v) { return artikelFrage(v); } },
@@ -1672,7 +1681,7 @@
         }).join('') + '</div>';
 
     } else if (typ === 'bild') {
-      var mitBild = POOL.filter(function (x) { return x.id !== v.id && hatBild(x); });
+      var mitBild = POOL.filter(function (x) { return x.id !== v.id && bildFrage(x); });
       var nah = mitBild.filter(function (x) { return x.niveau === v.niveau; });
       var kand = mische((nah.length >= 3 ? nah : mitBild).slice(0, 60)).slice(0, 3).concat([v]);
       kand = mische(kand);
