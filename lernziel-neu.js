@@ -613,6 +613,14 @@ function profilAbgleichen(row){
       p_native_language:nat, p_birthday:null, p_level:row.start_niveau||null }).then(function(r){
         if(!r.error){ P.native_language=nat; if(row.start_niveau) P.level=row.start_niveau; if(row.ziel_niveau) P.target_level=row.ziel_niveau; }
       });
+    /* 09.12.2026: Wer sein Niveau hier selbst gewählt hat, dessen Stufe gilt
+       auch für Geführten Kurs und Vokabeltrainer (lesen profiles.stufe).
+       Vorher wurde nur level geschrieben – 44 Konten zeigten zwei Niveaus. */
+    if(row.start_niveau && row.niveau_quelle==='selbst'){
+      window.sb.rpc('stufe_setzen',{ p_stufe:row.start_niveau, p_prozent:null, p_quelle:'selbst' }).then(function(r){
+        if(r && r.data && r.data.ok) P.stufe=r.data.stufe;
+      });
+    }
   }catch(e){}
 }
 

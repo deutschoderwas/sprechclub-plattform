@@ -28,7 +28,7 @@
 
   function daten() {
     var P = window.profile || {}, L = (window.LZ && LZ.data) || {};
-    var jetzt = niv(P.level) || niv(P.stufe) || niv(L.start_niveau) || '';
+    var jetzt = niv(P.stufe) || niv(P.level) || niv(L.start_niveau) || '';   // wie Geführter Kurs + Vokabeltrainer: stufe zuerst
     var start = niv(L.start_niveau) || jetzt;
     var ziel = niv(L.ziel_niveau) || niv(P.target_level) || '';
     var termin = L.termin ? new Date(L.termin) : null;
@@ -165,7 +165,7 @@
     var d = daten();
     var tage = d.termin ? Math.max(0, Math.ceil((d.termin - new Date()) / 86400000)) : null;
     var titel = d.jetzt
-      ? 'Du bist bei <em>' + d.jetzt + '</em>' + (d.ziel && d.ziel !== d.jetzt ? ' – dein Ziel ist <em>' + d.ziel + '</em>' : '') + '.'
+      ? 'Du bist bei <em>' + d.jetzt + '</em>' + (d.ziel && d.ziel !== d.jetzt ? (['A1','A2','B1','B2','C1','C2'].indexOf(d.ziel) < ['A1','A2','B1','B2','C1','C2'].indexOf(d.jetzt) ? ' – dein Ziel <em>' + d.ziel + '</em> hast du schon geschafft' : ' – dein Ziel ist <em>' + d.ziel + '</em>') : '') + '.'
       : 'Wo stehst du gerade?';
     var h = '<section class="mw-karte"><p class="mw-k">Dein Weg</p><h2 class="mw-h">' + titel + '</h2>'
       + '<p class="mw-p">' + (d.jetzt ? NAM[d.jetzt] + (d.ziel && d.ziel !== d.jetzt ? ' → ' + NAM[d.ziel] : '') : 'Trag dein Niveau unten ein oder mach den Niveau-Test – dann zeigen wir dir deinen Weg.') + '</p>'

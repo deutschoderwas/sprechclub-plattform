@@ -2686,6 +2686,18 @@
   }
   window.vokabelStand = standNachAussen;
 
+  /* 08.12.2026: für vokabel-reise.js (Wortweg „Ich lerne → Ich verstehe →
+     Ich spreche“). Nur lesen, nichts wird hier verändert. */
+  window.vokReise = function () {
+    if (!POOL || !POOL.length) return null;
+    return alleWoerter().map(function (v) {
+      return { id: v.id, wort: v.wort || v.de, de: v.de, artikel: v.artikel || '',
+               bsp: v.bsp || '', bedeutung: v.bedeutung || '', tr: trWort(v),
+               k: kastenVon(v), geuebt: !!BEKANNT[v.id], eigen: !!v.eigen,
+               luecke: !!luecken(v), bild: bildEmoji(v, 'gross') };
+    });
+  };
+
   /* Die Zahlen muessen stehen, BEVOR jemand den Trainer oeffnet — die
      Startseite fragt sie beim allerersten Blick ab. Vorher wurde der
      Stand erst beim Betreten der Vokabelansicht geholt, und wer nie

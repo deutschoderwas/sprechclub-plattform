@@ -1901,7 +1901,7 @@ function collectVocab(){
 const VIEWS=['dashboard','fuerdich','weg','lernen','sprechen','medien','bereiche','kurs','pruefung','schreiben','kurse','ueben','community','dm','lernpfad','szenen','kalender','stunden','materialien','vokabeln','fortschritt','abo','nachrichten','amanda','profil','fehler','buddy','fertigkeit','podcast','amandasprechen'];
 function go(v){ location.hash=v; }
 function toggleNav(){ document.body.classList.toggle('nav-open'); }
-const VIEW_TITLES={dashboard:['Schülerbereich','Startseite'],fuerdich:['Lernen','Für dich'],fertigkeit:['Lernen','Fertigkeiten'],weg:['Lernen','Mein Kurs'],lernen:['Lernen','Dein Lernbereich'],sprechen:['Sprechen','Live und mit Amanda'],medien:['Medien','Podcast und Material'],kurs:['Lernbereich','Dein Kurs'],pruefung:['Prüfung','Prüfungsvorbereitung'],schreiben:['Lernen','Schreibtrainer'],kurse:['Lernen','Kursbibliothek'],kalender:['Live Unterricht','Kalender'],stunden:['Live Unterricht','Meine Stunden'],community:['Community-Chat','Deine Themen'],ueben:['Lernen','Üben'],vokabeln:['Lernen','Vokabeltrainer'],materialien:['Lernen','Materialien'],fortschritt:['Schülerbereich','Mein Bereich'],nachrichten:['Nachrichten','Team'],amanda:['Amanda','KI-Sprechpartnerin'],lernpfad:['Lernen','Mein Lernplan'],szenen:['Lernen','Meine Szenen'],fehler:['Lernen','Fehler-Trainer'],buddy:['Lernen','Sprech-Buddy'],abo:['Konto','Mein Abo'],profil:['Konto','Profil'],podcast:['Medien','Podcast'],amandasprechen:['Sprechen','Mit Amanda']};
+const VIEW_TITLES={dashboard:['Schülerbereich','Startseite'],fuerdich:['Lernen','Für dich'],fertigkeit:['Lernen','Fertigkeiten'],weg:['Lernen','Mein Kurs'],lernen:['Lernen','Dein Lernbereich'],sprechen:['Sprechen','Live und mit Amanda'],medien:['Medien','Podcast'],kurs:['Lernbereich','Dein Kurs'],pruefung:['Prüfung','Prüfungsvorbereitung'],schreiben:['Lernen','Schreibtrainer'],kurse:['Lernen','Kursbibliothek'],kalender:['Live Unterricht','Kalender'],stunden:['Live Unterricht','Meine Stunden'],community:['Community-Chat','Deine Themen'],ueben:['Lernen','Üben'],vokabeln:['Lernen','Vokabeltrainer'],materialien:['Lernen','Materialien'],fortschritt:['Schülerbereich','Mein Bereich'],nachrichten:['Nachrichten','Team'],amanda:['Amanda','KI-Sprechpartnerin'],lernpfad:['Lernen','Mein Lernplan'],szenen:['Lernen','Meine Szenen'],fehler:['Lernen','Fehler-Trainer'],buddy:['Lernen','Sprech-Buddy'],abo:['Konto','Mein Abo'],profil:['Konto','Profil'],podcast:['Medien','Podcast'],amandasprechen:['Sprechen','Mit Amanda']};
 /* Die beiden Zeilen oben links (Bereich und Titel) standen in jeder
    Sprache auf Deutsch. Der Grund stand in einer einzigen Zeile:
 
@@ -5297,7 +5297,7 @@ async function logout(){ await sb.auth.signOut(); location.href='index.html'; }
 <script src="sprech-buddy.js?v=2"></script>
 <script>/* 08.12.2026: neues Start-Gespraech nur im neuen Design (Vorschau ?design=neu) */
 (function(){var neu=window.DOW_NEU_FUER_ALLE===true;try{var q=location.search;neu=neu||/[?&]design=neu\b/.test(q)||(localStorage.getItem('dow_design')==='neu'&&!/[?&]design=alt\b/.test(q));}catch(e){}
-document.write('<script src="'+(neu?'lernziel-neu.js?v=2':'lernziel.js?v=11')+'"><\/script>');})();</script>
+document.write('<script src="'+(neu?'lernziel-neu.js?v=3':'lernziel.js?v=11')+'"><\/script>');})();</script>
 <script src="benachrichtigungen.js"></script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
@@ -5405,10 +5405,13 @@ var KB_IMG={
  medizin:'medizin-l1',pflege:'pflege-l1',buero:'buero-l1',
  a1:'a1-l1',a2:'kat-alltag',b1:'kat-alltag',b2:'a1-l3',c1:'kat-alltag',c2:'kat-alltag',
  sk_lesen:'kat-skills',sk_schreiben:'kat-skills',sk_grammatik:'kat-skills',sk_hoeren:'kat-skills',sk_bausteine:'kat-skills',sk_sprechen:'kat-skills',
- v_grammatik:'kat-video',v_aussprache:'kat-video',v_alltag:'kat-video'
+ v_grammatik:'kat-video',v_aussprache:'kat-video',v_alltag:'kat-video',
+ /* 09.12.2026 Julia: Themen aus dem Sprechclub mit richtigen Bildern */
+ uk_grammatikbib:'bilder/bereich/ub-grammatik.webp',uk_wortschatzbib:'bilder/bereich/ub-wortschatz.webp',uk_relativsaetze:'bilder/bereich/ub-grammatik-3.webp',uk_konnektoren:'bilder/bereich/ub-grammatik-2.webp',
+ as_a1:'bilder/bereich/ub-aussprache.webp',as_a2:'bilder/bereich/ub-aussprache-2.webp',as_b1:'bilder/bereich/ub-aussprache-3.webp',as_b2:'bilder/bereich/ub-aussprache-4.webp'
 };
 var KB_SHADE='linear-gradient(to top,rgba(14,14,14,.42) 0%,rgba(14,14,14,.06) 55%,rgba(14,14,14,0) 100%)';
-var KB_OV={pruefung:KB_SHADE,beruf:KB_SHADE,alltag:KB_SHADE,skills:KB_SHADE,video:'linear-gradient(to top,rgba(14,14,14,.72),rgba(14,14,14,.3))'};
+var KB_OV={pruefung:KB_SHADE,beruf:KB_SHADE,alltag:KB_SHADE,skills:KB_SHADE,unterricht:KB_SHADE,aussprache:KB_SHADE,video:'linear-gradient(to top,rgba(14,14,14,.72),rgba(14,14,14,.3))'};
 var KB_IC={unterricht:'book',pruefung:'target',beruf:'briefcase',alltag:'house',skills:'layers',aussprache:'mic'};
 var KB_LESSONS={
  goethetelc:[{n:1,t:'Lesen \u2014 die Aufgabentypen und ihre Fallen'},{n:2,t:'H\u00f6ren \u2014 was wirklich gefragt wird'},{n:3,t:'Schreiben \u2014 der Brief, der Punkte holt'},{n:4,t:'Sprachbausteine \u2014 die Muster, die immer kommen'},{n:5,t:'Sprechen \u2014 ein Thema pr\u00e4sentieren'},{n:6,t:'Sprechen \u2014 gemeinsam etwas planen'}],
@@ -5437,7 +5440,7 @@ function kbFortschritt(id){
   reg.forEach(function(r){ var k=d[id+'-'+r.n]; if(k&&k.done) f++; });
   return Math.round(f/reg.length*100);
 }
-function kbimg(id,big){return KB_IMG[id]?('illu/'+KB_IMG[id]+(big?'':'-s')+'.jpg'):'';}
+function kbimg(id,big){var x=KB_IMG[id];if(!x)return '';if(x.indexOf('/')>=0)return x;return 'illu/'+x+(big?'':'-s')+'.jpg';}
 function kbMatch(c){ if(kbLevel==='alle')return true; var i=KB_LV.indexOf(kbLevel); return i>=c.lv[0]&&i<=c.lv[1]; }
 function kbTitle(c){ return c.tk?('<span data-i18n="'+c.tk+'">'+c.t+'</span>'):c.t; }
 function kbMeta(cat,c){
@@ -5465,7 +5468,8 @@ function kbCard(cat,c,i){
     +'<span class="kb-prog"><i style="width:'+kbFortschritt(c.id)+'%"></i></span></span></'+_tag+'>';
 }
 function kbRow(cat,ri){
-  var cs=cat.courses.filter(kbMatch); if(!cs.length)return '';
+  /* 09.12.2026 Julia: „ab 01.09“ komplett weglassen – wir zeigen nur, was es gibt. */
+  var cs=cat.courses.filter(kbMatch).filter(function(c){return !cat.soon&&(c.href||kbLek(c.id).length);}); if(!cs.length)return '';
   var _ci=(window.ICON?window.ICON(KB_IC[cat.id]||'book',19):cat.icon);
   return '<section class="kb-row" style="--rd:'+(ri*70)+'ms"><div class="kb-rowhead"><span class="ic">'+_ci+'</span>'
     +'<div><h2><span data-i18n="'+cat.ck+'">'+cat.cat+'</span><span class="kb-count">'+cs.length+'</span></h2><p data-i18n="'+cat.dk+'">'+cat.desc+'</p></div></div>'
@@ -5757,7 +5761,7 @@ window.addEventListener('resize',function(){ clearTimeout(_mhT); _mhT=setTimeout
 <script src="amanda-gemini.js?v=1"></script>
 <script>/* 08.12.2026: Amanda neu (Text, Wort-Karte, Korrektur) – nur im neuen Design */
 (function(){var neu=window.DOW_NEU_FUER_ALLE===true;try{var q=location.search;neu=neu||/[?&]design=neu\b/.test(q)||(localStorage.getItem('dow_design')==='neu'&&!/[?&]design=alt\b/.test(q));}catch(e){}
-if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="amanda-neu.js?v=2"><\/script><script src="lesen.js?v=1"><\/script><script src="sehen.js?v=2"><\/script><script src="bereich-weg.js?v=1"><\/script>');}})();</script>
+if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="amanda-neu.js?v=2"><\/script><script src="lesen.js?v=1"><\/script><script src="sehen.js?v=2"><\/script><script src="bereich-weg.js?v=2"><\/script><script src="vokabel-reise.js?v=1"><\/script>');}})();</script>
 <script src="amanda-stimme.js?v=7-neu"></script>
 <script src="vokabel-saetze.js?v=2"></script>
 <script src="vokabel-saetze-neu.js?v=2"></script>
@@ -5769,7 +5773,7 @@ if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="am
 <script src="vokabeln.js"></script>
 <!-- MUSS nach vokabeln.js stehen: beide setzen window.renderVokabeln,
      und der letzte gewinnt. Der ausgebaute Trainer soll gewinnen. -->
-<script src="vokabeltrainer.js?v=18"></script>
+<script src="vokabeltrainer.js?v=19"></script>
 <script src="niveau.js"></script>
 <!-- Der Kurs- und Pruefungsstapel (a1.js bis pruefung-bereich.js,
      32 Dateien, rund 1,5 MB) laedt spaeter — die Liste steht weiter
@@ -5909,7 +5913,7 @@ if(neu){document.write('<script src="wortkarte.js?v=3"><\/script><script src="am
   }catch(e){ if(!FUER_ALLE) return; }
   function laden(){
     var l=document.getElementById('dowNeuCss');
-    if(!l){ l=document.createElement('link'); l.id='dowNeuCss'; l.rel='stylesheet'; l.href='konto-neu.css?v=4'; }
+    if(!l){ l=document.createElement('link'); l.id='dowNeuCss'; l.rel='stylesheet'; l.href='konto-neu.css?v=8'; }
     document.body.appendChild(l); /* immer als Letztes, damit es gewinnt */
     document.documentElement.classList.add('dow-neu');
     var sp=document.querySelector('aside.sidebar .brand span');
