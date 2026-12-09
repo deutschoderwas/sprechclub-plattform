@@ -391,9 +391,16 @@ export default async function handler(req, res) {
               if (pe) uid = pe.id;
             }
             if (uid) {
-              const { data: frueher } = await sb.from('credit_log').select('id').eq('user_id', uid)
-                .or('reason.like.trial:%,reason.like.abo:%,reason.like.kauf:%,reason.like.pending_apply:%').limit(1);
+              /* 10.12.2026 Julia: „Wer schon Mitglied war, zahlt sofort den
+                 ganzen Betrag.“ Frueher nur trial/abo/kauf geprueft - 14 alte
+                 Mitglieder (purchase, migration, Buchungen) waeren durchgerutscht.
+                 Jetzt: JEDER Eintrag im Guthaben-Log oder jede Buchung = war schon da. */
+              const { data: frueher } = await sb.from('credit_log').select('id').eq('user_id', uid).limit(1);
               if (frueher && frueher.length) trialDays = 0;
+              if (trialDays > 0) {
+                const { data: gebucht } = await sb.from('bookings').select('id').eq('user_id', uid).limit(1);
+                if (gebucht && gebucht.length) trialDays = 0;
+              }
               const { data: pt } = await sb.from('profiles').select('tier').eq('id', uid).maybeSingle();
               if (pt && pt.tier) trialDays = 0;   // laeuft gerade schon eine Mitgliedschaft
             }
