@@ -8,7 +8,10 @@
         st=document.getElementById('stimmen'), ab=document.getElementById('ablauf');
     var nach=proof||hero;
     if(nach&&st){ nach.parentNode.insertBefore(st, nach.nextSibling); nach=st; }
-    if(nach&&ab){ nach.parentNode.insertBefore(ab, nach.nextSibling); }
+    if(nach&&ab){ nach.parentNode.insertBefore(ab, nach.nextSibling); nach=ab; }
+    /* 16:19 Julia: „Wochenplan fehlt“ + „unter den Lehrern“ */
+    var wp=document.getElementById('wochenplan'), le=document.getElementById('lehrerteam');
+    if(le&&wp){ le.parentNode.insertBefore(wp, le.nextSibling); }
     function oben(){ document.body.classList.toggle('sm-oben', (window.scrollY||0) < window.innerHeight*1.1); }
     oben(); window.addEventListener('scroll', oben, {passive:true});
   }
