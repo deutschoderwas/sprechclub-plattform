@@ -24,6 +24,12 @@
    ============================================================ */
 (function () {
   'use strict';
+  /* 10.12.2026 Oskar: AUS, bis Julias Profi-Klon fertig ist. Die Datei war
+     versehentlich schon live – mit der alten Stimme würde /api/tts tausende
+     Sätze erzeugen und das ElevenLabs-Guthaben verbrauchen (Cache hängt an
+     der Voice ID). Wenn der Klon da ist: AN = true und pushen. */
+  var AN = false;
+  if (!AN) return;
   if (window.__dowStimmeUeberall) return; window.__dowStimmeUeberall = true;
   var ss = window.speechSynthesis;
   if (!ss || !window.fetch || !window.Audio) return;

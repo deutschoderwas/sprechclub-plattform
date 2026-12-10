@@ -2693,6 +2693,18 @@ async function doRegister(){
   if (!email.includes('@')) return authMsg(false,'Bitte gültige E-Mail eingeben.');
   if (pass.length<8) return authMsg(false,'Das Passwort braucht mindestens 8 Zeichen.');
     try{ const _chk=await fetch('/api/can-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})}); const _cj=await _chk.json(); if(_cj && _cj.eligible===false){ authMsg(false,'Für den Schülerbereich brauchst du zuerst eine Mitgliedschaft. Wähle unten deinen Zugang (ab 12 €/Monat) — danach kannst du dich mit dieser E-Mail registrieren. 💛'); try{ if(typeof closeLogin==="function") closeLogin(); }catch(e){} var _p=document.getElementById('preise')||document.getElementById('pakete'); if(_p){ _p.scrollIntoView({behavior:'smooth'}); } else { location.hash='#preise'; } return; } }catch(e){}
+  /* 10.12.2026: Wer bezahlt hat, bekommt das Konto direkt (ohne Bestätigungsmail).
+     Grund: Brevo hing beim Newsletter-Versand, signUp lief in HTTP 504. */
+  authMsg(true,'Einen Moment …');
+  try{
+    const _r = await fetch('/api/registrieren',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,name})});
+    const _rj = await _r.json();
+    if (_rj && _rj.ok){
+      const { data:_an, error:_anErr } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (!_anErr && _an?.user){ authMsg(true,'✓ Konto erstellt — du bist drin!'); return afterAuth(_an.user, '/preise'); }
+    }
+    if (_rj && _rj.grund==='schon_konto') return authMsg(false,'Diese E-Mail hat schon ein Konto. Wechsle auf „Anmelden“ – oder setze dein Passwort zurück.');
+  }catch(e){ console.error('registrieren', e); }
   const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data:{name}, emailRedirectTo: location.origin + '/preise' } });
   if (error){ if (/already|registered/i.test(error.message)) return authMsg(false,'Diese E-Mail hat schon ein Konto. Wechsle auf „Anmelden“.'); return authMsg(false,'Fehler: '+error.message); }
   if (data?.user && !data?.session) {
