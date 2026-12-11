@@ -15,8 +15,8 @@ g=json.dumps(d['glossar'],ensure_ascii=False,indent=0).strip()[1:-1].strip()
 s=ins(s,'"glossar": {\n', g+',\n')
 open(p,'w',encoding='utf-8').write(s)
 h='freie-sprechstunde-sprechkarten.html'; t=open(h,encoding='utf-8').read()
-m=re.search(r"\['%s',\s*'[^']*',\s*\["%gruppe, t)
+m=re.search(r"\['%s',\s*'[^']*',\s*\[[^\]]*"%gruppe, t)
 if not m: sys.exit('gruppe fehlt')
-t=t[:m.end()]+"'%s',"%tid+t[m.end():]
+t=t[:m.end()]+",'%s'"%tid+t[m.end():]   # ans Ende der Gruppe
 open(h,'w',encoding='utf-8').write(t)
 print('eingebaut',tid,'in',gruppe)

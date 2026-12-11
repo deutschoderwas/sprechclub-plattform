@@ -12,6 +12,15 @@ window.SK_TAG = {
 window.SK_NEU = {
 "themen": [
 {
+"id": "weihnachten",
+"name": "Weihnachten mit der Familie",
+"zeichen": "",
+"unter": "Besuch, Traditionen, Stress und schöne Momente – Fragen, Rollenspiele & Debatte zu dritt",
+"f": "#D42A21",
+"d": "#8C1D15",
+"bild": "bilder/tabu/feiertage.jpg"
+},
+{
 "id": "pakete",
 "name": "Pakete & Online-Shopping",
 "zeichen": "",
@@ -79,6 +88,374 @@ window.SK_NEU = {
 }
 ],
 "karten": {
+"weihnachten": {
+"einfach": [
+[
+"Feierst du Weihnachten? Wenn nicht: Welches Fest ist in deiner Familie das größte?",
+"feiern · das Fest · die Familie",
+"",
+"Ja, wir feiern Weihnachten mit der ganzen Familie. Bei meiner Freundin aus der Türkei ist das Zuckerfest das große Familienfest.",
+"Wer kommt zu euch?||Was macht ihr an diesem Tag?",
+"Bei uns feiern wir …||Das wichtigste Fest ist …||Dann kommen …",
+"Weihnachten||Neujahr||Zuckerfest||Diwali",
+"bilder/tabu/feiertage.jpg"
+],
+[
+"Wie feiert ihr Heiligabend oder euer Familienfest? Erzähl: Was macht ihr zuerst, dann und zum Schluss?",
+"Heiligabend · zuerst · danach",
+"",
+"Zuerst gehen wir spazieren. Dann essen wir zusammen. Danach packen wir die Geschenke aus.",
+"Was ist dein Lieblingsmoment?||Was ist in Deutschland anders?",
+"Zuerst …||Dann …||Zum Schluss …",
+"essen||Geschenke||Kirche||singen",
+"bilder/wimmel/weihnachtsmarkt/weihnachtsbaum.jpg"
+],
+[
+"Was gibt es bei euch an Weihnachten oder an Festtagen zu essen? Beschreib dein Lieblingsessen.",
+"das Essen · lecker · traditionell",
+"",
+"Bei uns gibt es traditionell Gans mit Rotkohl und Knödeln. Am liebsten esse ich aber den Nachtisch.",
+"Wer kocht bei euch?||Kennst du deutsches Weihnachtsessen?",
+"Bei uns gibt es …||Am liebsten esse ich …||Das schmeckt …",
+"Gans||Kartoffelsalat mit Würstchen||Fisch||Nachtisch",
+"bilder/tabu/weihnachtsgans.jpg"
+],
+[
+"Rollenspiel zu dritt: Die Einladung. A ruft an und lädt B und C zum Weihnachtsessen ein. B sagt gern zu. C muss leider absagen.",
+"einladen · zusagen · absagen",
+"",
+"A: „Habt ihr Lust, am 25. zum Essen zu kommen?“ B: „Ja, sehr gern! Was kann ich mitbringen?“ C: „Das ist lieb, aber leider kann ich nicht. Ich fahre zu meinen Eltern.“",
+"Wie sagt man höflich ab?||Was bringt man als Gast mit?",
+"Habt ihr Lust, …?||Gern, ich komme! Soll ich … mitbringen?||Das ist lieb, aber leider …",
+"Wein||Blumen||Nachtisch||leider keine Zeit",
+"bilder/dialog/einladung-absagen.jpg"
+],
+[
+"Wer ist bei euch an den Feiertagen dabei? Stell deine Familie vor.",
+"die Großeltern · der Onkel · die Cousine",
+"",
+"Meistens sind wir zehn Personen: meine Eltern, meine Oma, mein Bruder mit seiner Frau und meine zwei Cousinen.",
+"Wer ist am lustigsten?||Feierst du auch mal mit Freunden?",
+"Bei uns sind meistens …||Am lustigsten ist …||Leider kann … nicht kommen.",
+"Großeltern||Geschwister||Freunde||Nachbarn",
+"bilder/thema/familie.jpg"
+],
+[
+"Diskussion: Echter Weihnachtsbaum oder künstlicher? Was findest du besser?",
+"echt · künstlich · der Duft",
+"",
+"Ich finde einen echten Baum schöner. Er riecht so gut. Aber er verliert viele Nadeln.",
+"Hast du einen Baum zu Hause?||Was hängt bei dir am Baum?",
+"Ich finde … besser, weil …||Ein Vorteil ist …||Ein Nachteil ist …",
+"Duft||Nadeln||Umwelt||jedes Jahr neu",
+"bilder/wimmel/weihnachtsmarkt/weihnachtsbaum.jpg"
+],
+[
+"Rollenspiel zu dritt: Besuch bei den Schwiegereltern. A und B sind ein Paar und kommen zu Besuch. C ist die Schwiegermutter und bietet immer mehr Essen an.",
+"anbieten · satt · probieren",
+"",
+"C: „Nehmt doch noch ein Stück Kuchen!“ A: „Danke, der ist sehr lecker, aber ich bin wirklich satt.“ B: „Ich probiere gern noch ein kleines Stück.“",
+"Wie sagt man höflich nein?||Ist das bei euch auch so?",
+"Nimm doch noch …!||Danke, aber ich bin wirklich satt.||Na gut, ein kleines Stück.",
+"satt||lecker||nur ein bisschen||danke",
+"bilder/wortschatz/ein-rp-einladung.webp"
+],
+[
+"Was ist für dich an den Feiertagen am schönsten? Und was ist stressig?",
+"schön · stressig · die Ruhe",
+"",
+"Am schönsten ist, dass alle zusammen sind. Stressig ist das Einkaufen kurz vor Weihnachten.",
+"Wie entspannst du dich?||Was würdest du gern weglassen?",
+"Am schönsten ist …||Stressig finde ich …||Ich entspanne mich, wenn …",
+"zusammen sein||Einkaufen||Kochen||frei haben",
+"bilder/tabu/kerze.jpg"
+],
+[
+"So sagt man das wirklich: „Wir machen es uns gemütlich.“ „Ich bin pappsatt.“ „Das war echt schön.“ Erzähl mit diesen Sätzen von einem schönen Familienabend.",
+"gemütlich · pappsatt · echt",
+"",
+"Wir haben es uns mit Tee auf dem Sofa gemütlich gemacht. Nach dem Essen war ich pappsatt. Das war echt schön.",
+"Was ist für dich gemütlich?||Wann warst du zuletzt pappsatt?",
+"Wir machen es uns … gemütlich.||Nach dem Essen war ich …||Das war echt …",
+"gemütlich = warm und ruhig||pappsatt = sehr satt||echt = wirklich",
+"bilder/wimmel/wohnzimmer/sofa.jpg"
+],
+[
+"Redewendung der Woche: „Alle Jahre wieder …“ sagt man mit einem Lächeln, wenn etwas jedes Jahr gleich passiert. Was passiert bei euch alle Jahre wieder?",
+"jedes Jahr · gleich · lachen",
+"",
+"Alle Jahre wieder ist unser Baum zu groß für das Wohnzimmer. Und alle Jahre wieder vergisst mein Vater die Batterien für die Lichterkette.",
+"Was nervt dich alle Jahre wieder?||Was freut dich alle Jahre wieder?",
+"Alle Jahre wieder …||Jedes Jahr passiert …||Darüber lachen wir, weil …",
+"der Baum||zu viel Essen||zu spät||dasselbe Geschenk",
+"bilder/dialog/c1-feier-woher-kommen-sie.jpg"
+],
+[
+"Aufgabe zu dritt: Ihr plant zusammen ein Festessen für 8 Personen. Was kocht ihr? Wer kauft ein? Wer macht was? Am Ende stellt ihr euren Plan vor.",
+"planen · einkaufen · sich aufteilen",
+"",
+"A: „Ich mache die Suppe.“ B: „Dann kaufe ich ein und mache den Salat.“ C: „Und ich backe den Kuchen und decke den Tisch.“",
+"Wer hatte die meiste Arbeit?||Was darf auf keinen Fall fehlen?",
+"Ich übernehme …||Dann kannst du …||Wer macht …?",
+"Vorspeise||Hauptgericht||Nachtisch||Tisch decken",
+"bilder/thema/essen.jpg"
+],
+[
+"Spiel: Wer ist das? Eine Person beschreibt ein Familienmitglied ohne das Wort, zum Beispiel: „Sie ist die Mutter meiner Mutter.“ Die anderen raten.",
+"die Mutter meiner Mutter · der Bruder meines Vaters · raten",
+"",
+"„Er ist der Sohn meiner Tante.“ „Dein Cousin!“ „Richtig!“",
+"Wer hat die schwierigste Frage gestellt?||Wie heißen diese Wörter in deiner Sprache?",
+"Er/Sie ist der/die … von …||Das ist dein …!||Ich glaube, das ist …",
+"Oma||Onkel||Cousine||Schwager",
+"bilder/tabu/feiertage.jpg"
+]
+],
+"komplexer": [
+[
+"Welche Traditionen aus deiner Kindheit möchtest du weitergeben, und welche lieber nicht?",
+"die Tradition · weitergeben · die Kindheit",
+"",
+"Ich möchte unbedingt das gemeinsame Backen weitergeben. Aber das lange Sitzen in der Kirche lasse ich lieber weg.",
+"Welche neue Tradition hast du angefangen?||Was hat sich seit deiner Kindheit verändert?",
+"Weitergeben möchte ich …||Weglassen würde ich …, weil …||Neu bei uns ist …",
+"backen||singen||Kirche||Spiele",
+"bilder/thema/familie.jpg"
+],
+[
+"Was ist in Deutschland an Weihnachten anders als in deinem Land? Was hat dich überrascht?",
+"überraschen · der Unterschied · die Bescherung",
+"",
+"Mich hat überrascht, dass die Geschenke schon am 24. Dezember am Abend ausgepackt werden. Bei uns kommen sie erst am Morgen des 25.",
+"Was gefällt dir an deutschen Bräuchen?||Was vermisst du?",
+"Mich hat überrascht, dass …||Bei uns …, in Deutschland …||Ich vermisse …",
+"24. Dezember||Adventskranz||ruhige Feiertage||Geschäfte zu",
+"bilder/tabu/weihnachtsmann.jpg"
+],
+[
+"Rollenspiel zu dritt: Wo feiern wir dieses Jahr? A und B sind ein Paar. Die Eltern von A und die Eltern von B wollen beide, dass ihr kommt. C ist die Schwester von A und schlägt einen Kompromiss vor.",
+"sich einigen · der Kompromiss · enttäuschen",
+"",
+"A: „Meine Eltern sind traurig, wenn wir nicht kommen.“ B: „Aber letztes Jahr waren wir schon bei deinen Eltern!“ C: „Wie wäre es, wenn ihr am 24. hier und am 25. dort feiert?“",
+"Wie löst ihr das in eurer Familie?||Ist ein Kompromiss immer gut?",
+"Letztes Jahr waren wir schon …||Ich verstehe dich, aber …||Wie wäre es, wenn …?",
+"abwechseln||beide einladen||Videoanruf||Streit vermeiden",
+"bilder/dialog/b2-weihnachten-aufteilen.jpg"
+],
+[
+"Rollenspiel zu dritt: Streit am Esstisch. Onkel A will über Politik reden. B findet das unangenehm. C versucht, das Thema zu wechseln.",
+"das Thema wechseln · unangenehm · ablenken",
+"",
+"A: „Und was sagt ihr zu den Nachrichten?“ B: „Ach, lass uns heute nicht darüber reden.“ C: „Wer möchte noch Nachtisch? Und erzählt mal von eurem Urlaub!“",
+"Welche Themen sind bei euch tabu?||Wie wechselt man elegant das Thema?",
+"Lass uns heute nicht über … reden.||Apropos …||Übrigens, wie war …?",
+"Politik||Geld||Kinderwunsch||Arbeit",
+"bilder/dialog/streit-klaeren.jpg"
+],
+[
+"Debatte: Echter Weihnachtsbaum oder künstlicher Baum? Zwei Gruppen sammeln Argumente, dann wird diskutiert. Am Ende stimmen alle ab.",
+"die Umwelt · nachhaltig · die Tradition",
+"",
+"Gruppe 1: „Ein echter Baum gehört zur Tradition und riecht wunderbar.“ Gruppe 2: „Ein künstlicher Baum hält viele Jahre. Man muss nicht jedes Jahr einen Baum fällen.“",
+"Hat jemand seine Meinung geändert?||Gibt es eine dritte Lösung?",
+"Ein Vorteil ist, dass …||Das stimmt, aber …||Trotzdem finde ich …",
+"Duft||Plastik||jahrelang benutzen||Baum im Topf",
+"bilder/wimmel/weihnachtsmarkt/weihnachtsbaum.jpg"
+],
+[
+"Geschenke für alle oder lieber Wichteln? Wie macht ihr das in der Familie?",
+"das Wichteln · der Druck · die Preisgrenze",
+"",
+"Wir machen seit zwei Jahren Wichteln. Jeder schenkt nur einer Person etwas, höchstens für 30 Euro. Das ist viel entspannter.",
+"Was war dein bestes Wichtelgeschenk?||Sollte es eine Preisgrenze geben?",
+"Bei uns machen wir …||Das ist entspannter, weil …||Ich finde, …",
+"Preisgrenze||Überraschung||selbst gemacht||Gutschein",
+"bilder/tabu/feiertage.jpg"
+],
+[
+"Weihnachten allein: Was kann man tun, wenn man an den Feiertagen nicht nach Hause fahren kann?",
+"allein · einsam · Pläne machen",
+"",
+"Mein erstes Weihnachten in Deutschland war ich allein. Dann haben mich Kollegen eingeladen. Seitdem feiern wir jedes Jahr zusammen.",
+"Kennst du jemanden, der allein feiert?||Wie kann man helfen?",
+"Wenn man allein ist, kann man …||Ich habe einmal …||Es hilft, wenn …",
+"Freunde einladen||Videoanruf||ehrenamtlich helfen||Ausflug",
+"bilder/tabu/kerze.jpg"
+],
+[
+"Aufgabe zu dritt: Schreibt zusammen eine kurze Weihnachtsnachricht an eine Kollegin, die ihr nicht so gut kennt. Nicht zu persönlich, aber herzlich!",
+"herzlich · förmlich · wünschen",
+"",
+"„Liebe Frau Weber, ich wünsche Ihnen und Ihrer Familie schöne Feiertage und einen guten Rutsch ins neue Jahr!“",
+"Duzt oder siezt ihr eure Kollegen?||Schickst du Karten oder Nachrichten?",
+"Ich wünsche dir/Ihnen …||Erholsame Feiertage und …||Herzliche Grüße …",
+"schöne Feiertage||guten Rutsch||erholsam||herzliche Grüße",
+"bilder/dialog/einladung-absagen.jpg"
+],
+[
+"So sagt man das wirklich: „Das artet in Stress aus.“ „Ich bin fix und fertig.“ „Jetzt mal halblang!“ Erzähl von einem Familienfest, das stressig wurde.",
+"ausarten · fix und fertig · halblang",
+"",
+"Das Kochen ist total in Stress ausgeartet. Am Ende war ich fix und fertig. Als mein Bruder dann noch meckerte, habe ich gesagt: „Jetzt mal halblang!“",
+"Was stresst dich an Festen?||Wann sagst du „Jetzt mal halblang“?",
+"Das ist in Stress ausgeartet, weil …||Am Ende war ich fix und fertig.||Jetzt mal halblang, …",
+"ausarten = schlimm werden||fix und fertig = sehr müde||halblang = übertreib nicht",
+"bilder/dialog/c1-feier-woher-kommen-sie.jpg"
+],
+[
+"Redewendung der Woche: „Viele Köche verderben den Brei.“ Wenn zu viele Leute mitmachen, wird das Ergebnis schlecht. Stimmt das in eurer Küche an Feiertagen?",
+"der Koch · verderben · mitreden",
+"",
+"Absolut! Wenn meine Mutter, meine Tante und meine Oma zusammen kochen, redet jede mit, und am Ende ist die Soße versalzen.",
+"Wo stimmt dieses Sprichwort noch?||Gibt es das auch in deiner Sprache?",
+"Das stimmt, denn …||Bei uns kocht deshalb nur …||In meiner Sprache sagt man …",
+"Küche||Arbeit||Projekte||Urlaub planen",
+"bilder/wort/kochen.jpg"
+],
+[
+"Wie viel gibst du für Weihnachten aus? Ist Weihnachten zu kommerziell geworden?",
+"kommerziell · ausgeben · der Sinn",
+"",
+"Ehrlich gesagt gebe ich zu viel aus. Ich finde, Weihnachten ist sehr kommerziell geworden. Die Lebkuchen gibt es schon im September.",
+"Was ist für dich der Sinn der Feiertage?||Wie kann man weniger ausgeben?",
+"Ehrlich gesagt …||Ich finde, Weihnachten ist …||Für mich geht es eigentlich um …",
+"Werbung||Lebkuchen im September||Zeit statt Geld||Familie",
+"bilder/tabu/weihnachtsmann.jpg"
+],
+[
+"Spiel zu dritt: Pantomime. Eine Person spielt eine Situation ohne Worte vor (Baum schmücken, Geschenk einpacken, Gans in den Ofen schieben …). Die anderen beschreiben in ganzen Sätzen, was sie sehen.",
+"schmücken · einpacken · vorspielen",
+"",
+"„Du schmückst gerade den Baum. Jetzt hängst du eine Kugel auf. Oh, sie ist runtergefallen!“",
+"Was war am schwierigsten zu raten?||Wer war der beste Schauspieler?",
+"Du … gerade …||Jetzt …||Ich glaube, du …",
+"Baum schmücken||einpacken||backen||Kerzen anzünden",
+"bilder/tabu/plaetzchen.jpg"
+]
+],
+"schwierig": [
+[
+"Ist Weihnachten heute eher ein religiöses Fest, ein Familienfest oder ein Konsumfest?",
+"religiös · der Konsum · der Stellenwert",
+"",
+"Für viele Menschen in Deutschland hat Weihnachten kaum noch einen religiösen Stellenwert. Es ist vor allem ein Familienfest, das allerdings stark vom Konsum geprägt ist.",
+"Wie ist das in deinem Umfeld?||Hat sich deine Sicht verändert?",
+"Für viele Menschen …||Allerdings ist es stark geprägt von …||In meinem Umfeld …",
+"Kirche||Familie||Geschenke||Werbung",
+"bilder/tabu/weihnachtsmann.jpg"
+],
+[
+"Warum gibt es gerade an Feiertagen so oft Streit in Familien?",
+"die Erwartung · die Harmonie · der Druck",
+"",
+"Ich glaube, die Erwartungen sind zu hoch. Alle wollen perfekte Harmonie, und genau dieser Druck führt zu Konflikten.",
+"Wie kann man Streit vorbeugen?||Gibt es bei euch Rituale gegen Streit?",
+"Ich glaube, das liegt an …||Genau dieser Druck führt dazu, dass …||Vorbeugen kann man, indem …",
+"hohe Erwartungen||alte Konflikte||wenig Platz||Müdigkeit",
+"bilder/dialog/streit-klaeren.jpg"
+],
+[
+"Debatte: Sollte man an Weihnachten auf Geschenke verzichten und stattdessen spenden?",
+"verzichten · spenden · die Freude",
+"",
+"Pro: „Die meisten von uns haben alles. Eine Spende hilft Menschen, die wirklich etwas brauchen.“ Contra: „Ein persönliches Geschenk zeigt, dass man an jemanden gedacht hat. Diese Freude kann eine Spende nicht ersetzen.“",
+"Wäre ein Mittelweg möglich?||Wie würden Kinder darauf reagieren?",
+"Ein starkes Argument dafür ist …||Dem kann man entgegenhalten, dass …||Ein Mittelweg wäre …",
+"Kinder||Konsum||Spende||Mittelweg",
+"bilder/tabu/feiertage.jpg"
+],
+[
+"Rollenspiel zu dritt: Das Festessen wird neu verhandelt. A will dieses Jahr vegetarisch kochen. B (der Vater) besteht auf der traditionellen Gans. C moderiert und sucht eine Lösung, mit der alle leben können.",
+"bestehen auf · die Tradition · der Kompromiss",
+"",
+"A: „Ich würde dieses Jahr gern vegetarisch kochen.“ B: „Weihnachten ohne Gans? Das kommt nicht infrage!“ C: „Was haltet ihr davon, wenn es beides gibt?“",
+"Wie wichtig ist euch das traditionelle Essen?||Wer setzt sich in deiner Familie meistens durch?",
+"Ich würde gern …||Das kommt nicht infrage, weil …||Was haltet ihr davon, wenn …?",
+"Gans||Gemüse||beides||jeder bringt etwas mit",
+"bilder/tabu/weihnachtsgans.jpg"
+],
+[
+"Wie verändern sich die Feiertage, wenn man im Ausland lebt? Verliert man Traditionen, oder gewinnt man neue?",
+"im Ausland · die Wurzeln · sich anpassen",
+"",
+"Am Anfang habe ich meine Traditionen sehr vermisst. Inzwischen mische ich beides: Wir essen das Gericht aus meiner Heimat, aber wir haben auch einen Adventskranz.",
+"Welche Tradition würdest du nie aufgeben?||Was hast du von Deutschland übernommen?",
+"Am Anfang habe ich …||Inzwischen …||Niemals aufgeben würde ich …",
+"Heimweh||Mischung||neue Freunde||Videoanruf",
+"bilder/tabu/kerze.jpg"
+],
+[
+"Aufgabe zu dritt: Ihr seid der Familienrat. Entwerft drei Regeln für entspannte Feiertage, zum Beispiel: „Handys bleiben beim Essen in der Küche.“ Begründet jede Regel und stellt sie vor.",
+"die Regel · begründen · entspannt",
+"",
+"„Regel 1: Jeder kocht nur einen Gang. So hat niemand zu viel Stress. Regel 2: Politik ist am 24. tabu.“",
+"Welche Regel ist am realistischsten?||Würde sich deine Familie daran halten?",
+"Regel Nummer eins lautet: …||Das ist sinnvoll, weil …||Wer sich nicht daran hält, …",
+"Handys||Politik||Geschenke||Aufgaben verteilen",
+"bilder/thema/familie.jpg"
+],
+[
+"Ist das Bild vom „perfekten Weihnachten“ aus Filmen und Werbung eher Inspiration oder Belastung?",
+"das Ideal · die Belastung · inszeniert",
+"",
+"Für mich ist es eher eine Belastung. In der Werbung ist alles harmonisch inszeniert, und das echte Leben fühlt sich dagegen chaotisch an.",
+"Welcher Film prägt deine Vorstellung von Weihnachten?||Wie sieht dein realistisches Weihnachten aus?",
+"Für mich ist das eher …||Im Gegensatz dazu …||Realistisch betrachtet …",
+"Werbung||Social Media||Erwartungen||Chaos",
+"bilder/tabu/feiertage.jpg"
+],
+[
+"So sagt man das wirklich: „Da hängt der Haussegen schief.“ Das sagt man, wenn es in einer Familie Streit gibt. Erzähl (echt oder ausgedacht) von einem Fest, bei dem der Haussegen schief hing. Wie wurde er wieder gerade?",
+"der Haussegen · sich versöhnen · die Stimmung",
+"",
+"Letztes Jahr hing bei uns der Haussegen schief, weil mein Bruder drei Stunden zu spät kam. Erst beim Nachtisch wurde die Stimmung besser, und am Ende haben wir uns versöhnt.",
+"Was hilft, um sich zu versöhnen?||Gibt es so einen Ausdruck in deiner Sprache?",
+"Bei uns hing der Haussegen schief, weil …||Erst als …, wurde …||Am Ende …",
+"zu spät||Geschenk vergessen||Politik||Versöhnung",
+"bilder/dialog/c1-feier-woher-kommen-sie.jpg"
+],
+[
+"Redewendung der Woche: „Einen guten Rutsch!“ wünscht man vor Silvester. Woher der Ausdruck kommt, ist nicht ganz klar. Was vermutest du? Und welche Neujahrswünsche gibt es in deiner Sprache?",
+"der Rutsch · der Wunsch · der Jahreswechsel",
+"",
+"Ich habe gelesen, dass „Rutsch“ vielleicht vom jiddischen „Rosch“ (Anfang) kommt, vielleicht aber auch einfach von „rutschen“ im Sinne von „reisen“. In meiner Sprache wünscht man vor allem Gesundheit.",
+"Wie feierst du den Jahreswechsel?||Welcher Wunsch gefällt dir am besten?",
+"Man wünscht …, wenn …||Vielleicht kommt der Ausdruck von …||In meiner Sprache sagt man …",
+"Silvester||Neujahr||Glück||Gesundheit",
+"bilder/tabu/kerze.jpg"
+],
+[
+"Sollten Arbeitgeber an Heiligabend und Silvester grundsätzlich freigeben? (In Deutschland sind beide Tage keine gesetzlichen Feiertage.)",
+"der Arbeitgeber · freigeben · die Ausnahme",
+"",
+"Ich finde, ja. Heiligabend ist für viele der wichtigste Familienabend. Natürlich gibt es Ausnahmen: Im Krankenhaus oder bei der Polizei muss immer jemand arbeiten.",
+"Wie ist das in deinem Job?||Würdest du freiwillig arbeiten, wenn du mehr Geld bekommst?",
+"Ich finde, grundsätzlich …||Natürlich gibt es Ausnahmen, zum Beispiel …||Fair wäre es, wenn …",
+"Familie||Zuschläge||Krankenhaus||Urlaubstag",
+"bilder/dialog/b2-weihnachten-aufteilen.jpg"
+],
+[
+"Rollenspiel zu dritt: Die Nachbarn feiern laut bis 2 Uhr nachts. A will sich beschweren. B (der Partner von A) findet, man sollte an Weihnachten tolerant sein. C ist der Nachbar an der Tür.",
+"die Nachtruhe · tolerant · sich beschweren",
+"",
+"A: „Entschuldigen Sie, es ist zwei Uhr. Könnten Sie die Musik etwas leiser machen?“ C: „Oh, wir feiern doch nur Weihnachten!“ B: „Komm, einmal im Jahr ist das doch okay.“",
+"Wie tolerant bist du bei Lärm?||Wo liegt für dich die Grenze?",
+"Entschuldigen Sie, könnten Sie …?||Ich verstehe das, aber …||Einmal im Jahr ist …",
+"Nachtruhe ab 22 Uhr||Musik||Kinder schlafen||Kompromiss",
+"bilder/dialog/nachbarn.jpg"
+],
+[
+"Spiel zu dritt: Das Weihnachts-Interview. Eine Person ist ein berühmter Gast: der Weihnachtsmann, ein Rentier oder der Weihnachtsbaum. Die anderen sind Journalisten und stellen kritische Fragen. Der Gast antwortet spontan.",
+"das Interview · kritisch · schlagfertig",
+"",
+"„Herr Weihnachtsmann, wie erklären Sie Ihre Überstunden in nur einer Nacht?“ „Nun ja, ich habe sehr gute Rentiere und eine hervorragende Logistik.“",
+"Welche Frage war am lustigsten?||Wer war am schlagfertigsten?",
+"Wie erklären Sie …?||Kritiker sagen, dass …||Nun ja, …",
+"Überstunden||Logistik||Umwelt||Rentiere",
+"bilder/tabu/weihnachtsmann.jpg"
+]
+]
+},
 "pakete": {
 "einfach": [
 [
@@ -2549,6 +2926,54 @@ window.SK_NEU = {
 }
 },
 "glossar": {
+"Heiligabend": {
+"w": "Heiligabend",
+"e": "der Abend des 24. Dezember, in Deutschland der wichtigste Familienabend an Weihnachten",
+"en": "",
+"b": "An Heiligabend packen wir die Geschenke aus."
+},
+"Bescherung": {
+"w": "Bescherung",
+"e": "der Moment, in dem die Geschenke ausgepackt werden",
+"en": "",
+"b": "Die Bescherung ist bei uns nach dem Essen."
+},
+"Schwiegereltern": {
+"w": "Schwiegereltern",
+"e": "die Eltern von meinem Mann oder meiner Frau",
+"en": "",
+"b": "Wir feiern dieses Jahr bei meinen Schwiegereltern."
+},
+"pappsatt": {
+"w": "pappsatt",
+"e": "umgangssprachlich: sehr satt, man kann nichts mehr essen",
+"en": "",
+"b": "Nach der Gans war ich pappsatt."
+},
+"Haussegen": {
+"w": "Haussegen",
+"e": "„Der Haussegen hängt schief“: In der Familie gibt es Streit.",
+"en": "",
+"b": "Seit dem Streit hängt bei uns der Haussegen schief."
+},
+"Rutsch": {
+"w": "Rutsch",
+"e": "„Guten Rutsch!“: Wunsch vor Silvester für einen guten Start ins neue Jahr",
+"en": "",
+"b": "Ich wünsche dir einen guten Rutsch!"
+},
+"Kompromiss": {
+"w": "Kompromiss",
+"e": "eine Lösung, bei der jeder ein bisschen nachgibt",
+"en": "",
+"b": "Unser Kompromiss: am 24. hier, am 25. bei deinen Eltern."
+},
+"Nachtruhe": {
+"w": "Nachtruhe",
+"e": "die Zeit, in der man leise sein muss, meistens von 22 bis 6 Uhr",
+"en": "",
+"b": "Ab 22 Uhr gilt die Nachtruhe."
+},
 "Paketbote": {
 "w": "Paketbote",
 "e": "Mann, der Pakete bringt (die Paketbotin: Frau)",
