@@ -71,6 +71,17 @@
   .ex-intro{font-size:.86rem; color:var(--muted); margin-bottom:14px;}
   .notefield{width:100%; min-height:70px; resize:vertical; font-family:'Inter',sans-serif; font-size:.95rem; color:var(--ink); background:#faf6ef; border:1.5px dashed #d8d2c6; border-radius:12px; padding:10px 12px; line-height:1.55; margin-top:6px;}
   .notefield:focus{outline:none; border-style:solid; border-color:var(--teal); background:#fff;}
+
+/* Thema des Tages (Oskar 11.12.2026: Vorbereitung passt zur Präsentation) */
+#themaHeute{display:none}
+#themaHeute.da{display:block}
+#themaHeute .th-bild{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:14px;margin:.2rem 0 1rem;display:block}
+#themaHeute .th-unter{color:#555;margin:.2rem 0 1rem}
+#themaHeute .chips{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 1.2rem}
+#themaHeute .chips span{background:#E8F6FA;border:1.5px solid #1B9BC0;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.92rem}
+#themaHeute .fr{border-left:4px solid #E0A800;padding:.5rem 0 .5rem .9rem;margin:.7rem 0}
+#themaHeute .fr b{display:block}
+#themaHeute .fr small{color:#555;display:block;margin-top:.25rem}
 </style>
 <style id="dow-design-neu">
 /* deutschoderwas-Design (00_ZENTRALE/DESIGN.md) – Oskar 06.12.2026, nur Aussehen */
@@ -133,7 +144,16 @@ details summary::after{background:#14181B;color:#FFCE00}
 </nav>
 
 <div class="tab-content active" id="tab0">
-  <div class="kern">
+  <div class="card a-teal" id="themaHeute">
+    <h2 id="thName">Unser Thema</h2>
+    <p class="th-unter" id="thUnter"></p>
+    <img class="th-bild" id="thBild" alt="" hidden>
+    <h3>Wörter, die dir helfen</h3>
+    <div class="chips" id="thWoerter"></div>
+    <h3>Darüber sprechen wir: Überleg dir schon eine Antwort</h3>
+    <div id="thFragen"></div>
+  </div>
+    <div class="kern">
     <h2>Darum geht es</h2>
     <p>In dieser Stunde ziehst du <span class="hl">Sprechkarten</span> und redest einfach los – spontan, in deiner Gruppe. Du brauchst keine perfekten Sätze. Wichtig ist nur: <strong>anfangen, im Gespräch bleiben, aufeinander eingehen.</strong> Diese Vorbereitung gibt dir die Redemittel dafür.</p>
   </div>
@@ -263,6 +283,39 @@ function checkSelect(el, correct){ el.className = el.value===correct ? 'correct'
     var o={}; fields.forEach(function(x){o[x.getAttribute('data-save')]=x.value;});
     try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
   },600);});});
+})();
+</script>
+<script src="sprechkarten-themen.js?v=2"></script>
+<script src="sprechkarten-alt-daten.js?v=1"></script>
+<script>
+/* Vorbereitung zeigt das Thema der Präsentation (?thema=<bereich>) */
+(function(){
+  try{
+    var id=new URLSearchParams(location.search).get('thema'); if(!id) return;
+    var neu=window.SK_NEU||{}, alt=window.SK_ALT||{}, t=null, k=null, istNeu=false;
+    (neu.themen||[]).forEach(function(x){ if(x.id===id){ t=x; istNeu=true; } });
+    if(t && neu.karten) k=neu.karten[id];
+    if(!t) (alt.bereiche||[]).forEach(function(x){ if(x.id===id) t=x; });
+    if(!k && alt.karten) k=alt.karten[id];
+    if(!t || !k) return;
+    var box=document.getElementById('themaHeute'); box.classList.add('da');
+    var tmp=document.createElement('div'); tmp.innerHTML=t.name; var name=tmp.textContent;
+    document.getElementById('thName').innerHTML='Unser Thema: '+t.name;
+    document.getElementById('thUnter').innerHTML=(t.unter||'').replace(/\s*–\s*Fragen.*$/,'');
+    var h=document.querySelector('.handout-title'); if(h) h.innerHTML='<span class="vk">Vorbereitung · Freie Sprechstunde</span>'+t.name;
+    document.title='Vorbereitung: '+name+' · deutschoderwas';
+    var liste=(k.einfach||[]).concat(k.komplexer||[]);
+    var bild=t.bild||''; if(!bild) liste.some(function(c){ if(c[7]){ bild=c[7]; return true; } });
+    if(bild){ var im=document.getElementById('thBild'); im.onerror=function(){ im.hidden=true; }; im.onload=function(){ im.hidden=false; }; im.src=bild; }
+    var w=[], seen={};
+    (k.einfach||[]).forEach(function(c){ String(c[1]||'').split(/\s*(?:·|&middot;)\s*/).forEach(function(x){ x=x.trim(); var key=x.toLowerCase(); if(x && !seen[key] && w.length<16){ seen[key]=1; w.push(x); } }); });
+    document.getElementById('thWoerter').innerHTML=w.map(function(x){ return '<span>'+x+'</span>'; }).join('');
+    var fr=(k.einfach||[]).filter(function(c){ return !/^(Aufgabe|Rollenspiel)/.test(String(c[0]).replace(/<[^>]+>/g,'')); }).slice(0,4);
+    document.getElementById('thFragen').innerHTML=fr.map(function(c){
+      var hilfe=istNeu && c[5] ? String(c[5]).split('||').join(' · ') : '';
+      return '<div class="fr"><b>'+c[0]+'</b>'+(hilfe?'<small>So kannst du anfangen: '+hilfe+'</small>':'')+'</div>';
+    }).join('');
+  }catch(e){ if(window.console) console.warn('thema', e); }
 })();
 </script>
 </body>
