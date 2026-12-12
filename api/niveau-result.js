@@ -2,7 +2,7 @@
 // Wird von der Hauptseite (niveautest.js) nach dem Test aufgerufen.
 // POST { email, name?, level, overall?, modules?:[{skill,pct}], mode? }
 // Öffentlich (kein Login) – nur E-Mail nötig. Erfasst den Lead in Brevo
-// (Attribut NIVEAU) und verschickt das Ergebnis im deutschoderwas-Design.
+// (Listen #10 + #32, SOURCE=Niveautest) und verschickt das Ergebnis im deutschoderwas-Design.
 
 const SKILL_NAMES = { lesen: 'Leseverstehen', hoeren: 'Hörverstehen', bausteine: 'Sprachbausteine' };
 
@@ -40,21 +40,28 @@ export default async function handler(req, res) {
   const vorname = (name || '').trim();
   const site = process.env.SITE_URL || 'https://deutschoderwas-club.de';
 
-  // 1) Lead in Brevo erfassen / aktualisieren (best effort, blockiert die Mail nicht)
+  // 1) Lead in Brevo erfassen (best effort, blockiert die Mail nicht)
+  //    Julia 12.12.2026: Niveau-Test-Abonnenten muessen in die allgemeine Liste.
+  //    #10 „EMail Newsletter STAN“ (allgemeine Liste) + #32 „Quelle: Niveautest“.
+  //    Nur vorhandene Brevo-Felder (SOURCE, VORNAME) – unbekannte Felder liessen
+  //    den Eintrag frueher scheitern. Bestehende Kontakte: SOURCE nicht ueberschreiben,
+  //    nur zu den Listen hinzufuegen (entfernt nichts).
+  const LISTEN = [10, 32];
+  const kopf = { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' };
   try {
-    await fetch('https://api.brevo.com/v3/contacts', {
-      method: 'POST',
-      headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: mail,
-        updateEnabled: true,
-        attributes: Object.assign(
-          { NIVEAU: lv, NIVEAU_TEST: mode || 'test' },
-          vorname ? { VORNAME: vorname } : {}
-        ),
-        listIds: process.env.BREVO_LIST_ID ? [Number(process.env.BREVO_LIST_ID)] : undefined
-      })
+    const attr = Object.assign({ SOURCE: 'Niveautest' }, vorname ? { VORNAME: vorname } : {});
+    const r = await fetch('https://api.brevo.com/v3/contacts', {
+      method: 'POST', headers: kopf,
+      body: JSON.stringify({ email: mail, attributes: attr, listIds: LISTEN })
     });
+    if (!r.ok) {
+      // Kontakt gibt es schon → nur in die Listen aufnehmen
+      for (const id of LISTEN) {
+        await fetch('https://api.brevo.com/v3/contacts/lists/' + id + '/contacts/add', {
+          method: 'POST', headers: kopf, body: JSON.stringify({ emails: [mail] })
+        }).catch(function () {});
+      }
+    }
   } catch (e) { /* egal – Mail trotzdem senden */ }
 
   // 2) Ergebnis-Mail verschicken
