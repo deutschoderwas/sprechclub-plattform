@@ -34,7 +34,12 @@ export const TUEREN_AUF   = Date.parse('2026-12-10T00:00:00+01:00');
 export const TESTZEIT_AB    = TUEREN_AUF;
 export const TESTZEIT_TAGE  = 3;
 export const TESTZEIT_PLAENE = ['premium_month', 'premium_6m'];
-export const testzeitAktiv = (jetzt = Date.now()) => jetzt >= TESTZEIT_AB;
+/* Julia, 12.12.2026: „Am 27.12. ist der letzte Tag, an dem man sich für die
+   3 Tage kostenlos anmelden kann. Ab dem 28.12. keine kostenlose Phase mehr,
+   die Türen bleiben offen – ganz normal kaufen.“ Wer bis 27.12. 23:59 startet,
+   behält seine vollen 3 Tage. */
+export const TESTZEIT_BIS   = Date.parse('2026-12-28T00:00:00+01:00');
+export const testzeitAktiv = (jetzt = Date.now()) => jetzt >= TESTZEIT_AB && jetzt < TESTZEIT_BIS;
 
 /* Julia, 26.11.2026 21:43: "6 monatsabo ist ab dem 1.12 30 prozent reduziert".
    Regulaer 834 EUR (6 x 139). 30 % weniger waeren 583,80 - wir nehmen 583,

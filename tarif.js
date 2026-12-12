@@ -102,7 +102,8 @@
     var proz = halb ? HALB.prozent : (AKT ? A.prozent : 0);
     setz($('pSpar'), proz ? '\u2212' + proz + ' %' : '');
     var fahne = $('pFahne');
-    if (fahne) fahne.textContent = AKT ? (A.name + ' \u00b7 \u2212' + proz + ' %') : '3 Tage kostenlos';
+    var ohneTest = !!(O && O.test && !O.test());   /* ab 28.12. ohne kostenlose Phase */
+    if (fahne) fahne.textContent = AKT ? (A.name + ' \u00b7 \u2212' + proz + ' %') : (ohneTest ? 'Sprechclub' : '3 Tage kostenlos');
     /* Ab 1.12.: beim Monat gibt es keinen Streichpreis - nur beim halben Jahr. */
     if (OFF) {
       var zeigAlt = halb ? '' : 'none';
@@ -147,7 +148,7 @@
     var mp = euro(MONAT.preis), malt = euro(MONAT.alt);
     setz($('raPreis'), mp);
     setz($('kbxText'), AKT ? (A.prozent + ' % Rabatt · ' + mp + ' statt ' + malt + ' im Monat')
-                           : ('3 Tage kostenlos · danach ' + mp + ' im Monat'));
+                           : ((O && O.test && !O.test()) ? (mp + ' im Monat · monatlich kündbar') : ('3 Tage kostenlos · danach ' + mp + ' im Monat')));
     var kn = $('kbxKnopf');
     if (kn) kn.textContent = AKT ? ('Für ' + mp + ' dabei sein') : O.knopf;
   }

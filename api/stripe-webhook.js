@@ -1129,19 +1129,24 @@ export default async function handler(req, res) {
     } else if (event.type === 'customer.subscription.deleted') {
       // Abo ist tatsächlich beendet (zum Periodenende): ALLE gesammelten Stunden verfallen -> 0.
       const sub = event.data.object;
-      let userId = sub.metadata?.userId;
+      /* 12.12.2026: Doppelt abgeschlossene Abos (z. B. zweimal auf „Bezahlen“
+         nach einem Fehler) werden mit metadata.duplikat=1 storniert. Dann
+         darf hier NICHTS am Profil passieren – das echte Abo laeuft weiter. */
+      const istDuplikat = sub.metadata?.duplikat === '1';
+      if (istDuplikat) console.log('doppeltes Abo storniert, Profil bleibt unberuehrt:', sub.id);
+      let userId = istDuplikat ? null : sub.metadata?.userId;
 
       /* Wer die Mitgliedschaft kauft, BEVOR er ein Konto hat, steht in
          pending_purchases — in der Subscription steht dann keine userId,
          und dieser Zweig lief früher ins Leere: Die Person blieb auf
          „aktiv" und behielt den Zugang. Deshalb hier zwei Auswege:
          erst über die Stripe-Kundennummer, dann über die E-Mail. */
-      if (!userId && sub.customer) {
+      if (!istDuplikat && !userId && sub.customer) {
         const { data: viaKunde } = await sb.from('profiles')
           .select('id').eq('stripe_customer_id', sub.customer).maybeSingle();
         if (viaKunde) userId = viaKunde.id;
       }
-      if (!userId && sub.customer && process.env.STRIPE_SECRET_KEY) {
+      if (!istDuplikat && !userId && sub.customer && process.env.STRIPE_SECRET_KEY) {
         try {
           const kunde = await stripe.customers.retrieve(sub.customer);
           const mail = kunde && kunde.email;
@@ -1150,7 +1155,10 @@ export default async function handler(req, res) {
               .select('id').ilike('email', mail).maybeSingle();
             if (viaMail) {
               userId = viaMail.id;
-              await sb.from('profiles').update({ stripe_customer_id: sub.customer }).eq('id', userId);
+              /* Nur setzen, wenn noch keine Kundennummer da ist – sonst
+                 ueberschreibt ein zweiter Stripe-Kunde mit derselben Mail
+                 die Nummer des laufenden Abos. */
+              await sb.from('profiles').update({ stripe_customer_id: sub.customer }).eq('id', userId).is('stripe_customer_id', null);
             }
           }
         } catch (e) { console.error('kunde nachschlagen', e && e.message); }
@@ -1190,10 +1198,25 @@ export default async function handler(req, res) {
               if (lebt) nochGueltig = 'zweites Abo ' + lebt.id + ' (' + lebt.status + ')';
             } catch (e) { console.error('zweitabo pruefen', e && e.message); }
           }
+          /* Auch bei ANDEREN Stripe-Kunden mit derselben E-Mail nachsehen
+             (dieselbe Person kann zwei Kundennummern haben). */
+          if (!nochGueltig && p?.email && process.env.STRIPE_SECRET_KEY) {
+            try {
+              const kunden = await stripe.customers.list({ email: p.email, limit: 10 });
+              for (const k of (kunden.data || [])) {
+                if (k.id === sub.customer) continue;
+                const subs = await stripe.subscriptions.list({ customer: k.id, status: 'all', limit: 20 });
+                const lebt = (subs.data || []).find(a => ['active', 'trialing', 'past_due'].includes(a.status));
+                if (lebt) { nochGueltig = 'Abo bei anderem Kunden ' + lebt.id + ' (' + lebt.status + ')'; break; }
+              }
+            } catch (e) { console.error('zweitkunde pruefen', e && e.message); }
+          }
 
           const endPatch = nochGueltig
             ? {}
-            : { credits: 0, pass_until: new Date().toISOString(), status: 'inaktiv', tier: null };
+            /* 12.12.: 'inaktiv' ist in profiles nicht erlaubt (profiles_status_chk) –
+               das Schliessen scheiterte deshalb still. So wie der Abgleich auch: 'gekuendigt'. */
+            : { credits: 0, pass_until: new Date().toISOString(), status: 'gekuendigt', tier: null };
           if (nochGueltig) console.log('abo beendet, Zugang bleibt:', nochGueltig);
           if (Object.keys(endPatch).length) {
             const { error: eErr } = await sb.from('profiles').update(endPatch).eq('id', userId);

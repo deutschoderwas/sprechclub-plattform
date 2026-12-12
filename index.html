@@ -3246,24 +3246,27 @@ document.addEventListener('DOMContentLoaded',function(){premiumAnzeigen(false);}
     var $ = function(i){ return document.getElementById(i); };
     var monat = !(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m');
     /* Klebeleiste unten */
-    var t = $('kbxTitel'); if (t) t.textContent = '👑 Sprechclub · 3 Tage kostenlos';
-    var x = $('kbxText'); if (x) x.textContent = 'danach 139 € im Monat · vorher jederzeit kündbar';
+    var ohneTest = (O.test && !O.test());   /* ab 28.12. ohne kostenlose Phase (Julia 12.12.) */
+    var t = $('kbxTitel'); if (t) t.textContent = ohneTest ? '👑 Sprechclub · jeden Tag live sprechen' : '👑 Sprechclub · 3 Tage kostenlos';
+    var x = $('kbxText'); if (x) x.textContent = ohneTest ? '139 € im Monat · monatlich kündbar' : 'danach 139 € im Monat · vorher jederzeit kündbar';
     var k = $('kbxKnopf');
     if (k && !k.dataset.offen) { k.dataset.offen = '1'; k.textContent = O.knopf; k.removeAttribute('onclick');
       k.onclick = function(){ if (typeof window.premiumKaufen === 'function') return window.premiumKaufen(); location.href = '/preise'; }; }
     /* Preise-Fenster */
     var b = $('btnP'); if (b && /np-btn-kauf/.test(b.className)) b.textContent = O.knopf;
     var f = $('feinP'); if (f) f.textContent = monat ? O.text : O.text6m;
-    var bd = $('badgeP'); if (bd) bd.textContent = 'Sprechclub · 3 Tage kostenlos testen';
+    var bd = $('badgeP'); if (bd) bd.textContent = ohneTest ? 'Sprechclub' : 'Sprechclub · 3 Tage kostenlos testen';
     /* Mitgliedschaftskarte */
     var ek = $('ekBtnK'); if (ek) { ek.removeAttribute('data-i18n'); ek.textContent = O.knopf; }
     var abr = document.querySelector('.ek-abr'); if (abr && monat) abr.textContent = O.text;
     /* Etikett im Hero */
-    var lbl = $('raLabel'); if (lbl) { lbl.removeAttribute('data-i18n'); lbl.textContent = '👑 Sprechclub · 3 Tage kostenlos'; }
+    var lbl = $('raLabel'); if (lbl) { lbl.removeAttribute('data-i18n'); lbl.textContent = ohneTest ? '👑 Sprechclub' : '👑 Sprechclub · 3 Tage kostenlos'; }
     /* FAQ "Bin ich langfristig gebunden?" */
     var faq = document.querySelector('[data-i18n="t196"]');
     if (faq) { faq.removeAttribute('data-i18n');
-      faq.textContent = 'Nein. Der Sprechclub ist monatlich kündbar. Neu dabei? Dann testest du die ersten 3 Tage kostenlos. Danach buchen wir automatisch 139 € im Monat ab (beim Halbjahr 583 € für 6 Monate). Kündigst du vorher in deinem Schülerbereich, zahlst du nichts.'; }
+      faq.textContent = ohneTest
+        ? 'Nein. Der Sprechclub kostet 139 € im Monat und ist monatlich kündbar (beim Halbjahr 583 € für 6 Monate). Kündigen kannst du jederzeit in deinem Schülerbereich.'
+        : 'Nein. Der Sprechclub ist monatlich kündbar. Neu dabei? Dann testest du die ersten 3 Tage kostenlos. Danach buchen wir automatisch 139 € im Monat ab (beim Halbjahr 583 € für 6 Monate). Kündigst du vorher in deinem Schülerbereich, zahlst du nichts.'; }
     /* Lehrerteam (Julias Worte, Livia 18:40) */
     var jl = document.querySelector('#lehrerteam [data-i18n="lt10"]');
     if (jl) { jl.removeAttribute('data-i18n'); jl.textContent = 'Gründerin und das Gesicht von deutschoderwas. Julia schult unsere Lehrer.';
@@ -3287,7 +3290,7 @@ document.addEventListener('DOMContentLoaded',function(){premiumAnzeigen(false);}
     var O=window.OFFEN, box=document.getElementById('dowTest'); if(!box||!O) return;
     var g=box.querySelector('.dt-gross'), k=document.getElementById('dowTestKlein');
     if(O.offen()){
-      g.textContent='3 Tage kostenlose Testphase';
+      g.textContent=(O.test && !O.test()) ? 'Jeden Tag live sprechen' : '3 Tage kostenlose Testphase';
       k.textContent=O.text.replace(/\. /g,' · ').replace(/\.$/,'');
       var b=document.querySelector('.rhero .rcta .zu-weg'); if(b){ b.removeAttribute('data-i18n'); b.textContent=O.knopf; }
     } else {
@@ -3487,7 +3490,7 @@ document.addEventListener('DOMContentLoaded',function(){premiumAnzeigen(false);}
   window.zurWarteliste=function(){ dwlAuf(); return false; };
   window.dprSprechclub=function(){ if(offen() && typeof window.premiumKaufen==='function') return window.premiumKaufen(); dwlAuf(); };
   function knopf(){ var b=document.getElementById('dprSprech'), f=document.getElementById('dprFein'); if(!b) return;
-    if(offen()){ b.textContent=(window.OFFEN.knopf||'3 Tage kostenlos testen'); if(f) f.textContent='3 Tage kostenlos, danach 139 € im Monat · vorher jederzeit kündbar'; }
+    if(offen()){ var oT=(window.OFFEN.test && !window.OFFEN.test()); b.textContent=(window.OFFEN.knopf||'3 Tage kostenlos testen'); if(f) f.textContent= oT ? '139 € im Monat · monatlich kündbar' : '3 Tage kostenlos, danach 139 € im Monat · vorher jederzeit kündbar'; }
     else { b.textContent='🔔 Auf die Warteliste'; if(f) f.textContent='Ab dem 10. Dezember wieder offen · monatlich kündbar'; } }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') dwlZu(); });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',knopf); else knopf();

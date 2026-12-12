@@ -4,7 +4,7 @@
 // Abbuchungsdatum in jeder Mail ausgeschrieben, dazu der Weg zum Kuendigen.
 // Unterstrich am Anfang: Vercel macht daraus keine eigene Adresse.
 import Stripe from 'stripe';
-import { testzeitAktiv } from './_tueren.js';
+import { TESTZEIT_AB } from './_tueren.js';
 
 import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, gruss, esc as mEsc, FARBE } from './_mail-design.js';
 export const KUENDIGEN_LINK = 'https://www.deutschoderwas-club.de/konto.html#abo';
@@ -113,7 +113,9 @@ export async function testzeitMail(art, to, daten) {
    gekuendigt hat, bekommt nichts. Vor dem 1.12.2026 passiert gar nichts. */
 export async function erinnerungenSenden() {
   const ergebnis = { geprueft: 0, gesendet: 0, uebersprungen: 0 };
-  if (!testzeitAktiv() || !process.env.STRIPE_SECRET_KEY) return ergebnis;
+  /* Nicht an testzeitAktiv haengen: Wer am 27.12. startet, braucht seine
+     Erinnerung noch am 29.12. – also nur 'ab Start der Testzeit'. */
+  if (Date.now() < TESTZEIT_AB || !process.env.STRIPE_SECRET_KEY) return ergebnis;
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   const jetzt = Math.floor(Date.now() / 1000);
   const FENSTER = 25 * 3600;

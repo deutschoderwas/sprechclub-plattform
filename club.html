@@ -951,7 +951,7 @@ wartelisteSchalten();
 (function(){ if (!(window.OFFEN && window.OFFEN.offen()) || (window.AKTION && window.AKTION.laeuft())) return;
   var k = document.getElementById('kaufPremium'); if (k) k.textContent = window.OFFEN.knopf + ' \u2192';
   var f = document.getElementById('pFuss'); if (f) f.textContent = window.OFFEN.text;
-  var v = document.getElementById('pVor'); if (v) v.textContent = 'Neu dabei? Dann testest du den Sprechclub 3 Tage kostenlos.';
+  var v = document.getElementById('pVor'); if (v) { if (!window.OFFEN.test || window.OFFEN.test()) v.textContent = 'Neu dabei? Dann testest du den Sprechclub 3 Tage kostenlos.'; else v.style.display = 'none'; }
 })();
 
 /* ---------- Bewegung einschalten ----------

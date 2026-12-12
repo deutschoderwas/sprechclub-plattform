@@ -87,6 +87,22 @@
     text6m: 'Danach 583 € für 6 Monate. Wird nach 3 Tagen automatisch abgebucht. Vorher jederzeit kündbar.'
   };
   O.offen = function (jetzt) { return VORSCHAU || (jetzt || Date.now()) >= O.ab; };
+  /* Julia 12.12.: Testphase nur bis einschliesslich 27.12. Ab 28.12. bleiben
+     die Tueren offen, aber ohne kostenlose Phase (Kasse: api/_tueren.js
+     TESTZEIT_BIS). Vorschau des Zustands danach: ?nachtest=1 */
+  O.bis = Date.parse('2026-12-28T00:00:00+01:00');
+  var NACHTEST = /[?&]nachtest=1/.test(location.search);
+  O.test = function (jetzt) { return !NACHTEST && O.offen(jetzt) && (jetzt || Date.now()) < O.bis; };
+  if (O.offen() && !O.test()) {
+    O.tage = 0;
+    O.knopf = 'Jetzt Mitglied werden';
+    O.text = '139 € im Monat. Monatlich kündbar.';
+    O.text6m = '583 € für 6 Monate. Verlängert sich automatisch, jederzeit kündbar.';
+    /* Frage „Wie funktionieren die 3 Tage kostenlos?“ (preise.html) ausblenden */
+    document.addEventListener('DOMContentLoaded', function () {
+      var q = document.getElementById('faqTest'); if (q && q.closest) { var d = q.closest('details'); if (d) d.style.display = 'none'; }
+    });
+  }
   /* Fuer window.TUEREN_AUF: ein Zeitpunkt, ab dem die Tueren offen sind. */
   O.aufAb = function () { return VORSCHAU ? 1 : O.ab; };
   window.OFFEN = O;
@@ -119,7 +135,7 @@
      Tage“ wäre dann nicht wahr (irreführende Werbung). Läuft auf allen Seiten,
      die aktion.js laden; im Schülerbereich nicht. */
   (function offenLeiste() {
-    if (!O.offen() || A.laeuft()) return;
+    if (!O.test() || A.laeuft()) return;   /* nur waehrend der Testphase (bis 27.12.) */
     function bau() {
       if (document.getElementById('offen-leiste')) return;
       try { if (sessionStorage.getItem('dow_offen_leiste_zu') === '1') return; } catch (e) {}

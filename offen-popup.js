@@ -17,6 +17,7 @@
 
   var O = window.OFFEN, A = window.AKTION;
   if (!O || !O.offen || !O.offen()) return;
+  if (O.test && !O.test()) return;   /* Julia 12.12.: Pop-up nur bis 27.12. */
   if (A && A.laeuft && A.laeuft()) return;
 
   var SCHUBLADE = 'dow_offen_popup';
