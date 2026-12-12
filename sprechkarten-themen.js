@@ -758,7 +758,7 @@ window.SK_NEU = {
 "",
 "Ich denke, Einkaufen allein reicht nicht mehr. Innenstädte müssen zum Erlebnis werden, mit Cafés, Kultur und Begegnung.",
 "Was müsste deine Innenstadt bieten?||Wann warst du zuletzt bummeln?",
-"Ich denke, dass …||Damit … , müssten …||Langfristig …",
+"Ich denke, dass …||Damit …, müssten …||Langfristig …",
 "Cafés||Veranstaltungen||kleine Läden||Begegnung",
 "bilder/thema/einkaufen.jpg"
 ],
