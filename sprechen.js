@@ -582,39 +582,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was machst du, wenn du erkältet bist?",
+"q": "Was machst du, wenn du erkältet bist? Nenne zwei Dinge.",
+"bsp": "Ich trinke viel <m>Tee</m> und gehe in die <m>Apotheke</m>. Ich kaufe Halstabletten.",
 "folge": [
-"Trinkst du Tee?",
-"Gehst du zur Arbeit?"
+"Gehst du zum Arzt?",
+"Was hilft dir am besten?"
 ],
 "antw": [
-"Wenn ich erkältet bin, trinke ich …",
-"Ich bleibe im Bett und …",
-"Meine Mutter sagt immer: …"
+"Ich trinke …",
+"Ich kaufe …",
+"Ich bleibe im Bett."
 ]
 },
 {
-"q": "Wie ist eine Apotheke in deinem Land?",
+"q": "Was hast du immer zu Hause, wenn du krank bist?",
+"bsp": "Ich habe immer <m>Tabletten gegen Kopfschmerzen</m> und Pflaster zu Hause.",
 "folge": [
-"Ist sie anders als in Deutschland?",
-"Bekommt man dort alles ohne Rezept?"
+"Wo kaufst du das?",
+"Was fehlt dir oft?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland ist es anders, weil …",
-"Bei uns kann man …"
+"Ich habe immer … zu Hause.",
+"Tabletten gegen …",
+"Ich brauche oft …"
 ]
 },
 {
-"q": "Hast du ein Hausmittel gegen Erkältung?",
+"q": "Welches Hausmittel aus deinem Land hilft bei Erkältung?",
+"bsp": "In meinem Land trinkt man <m>heiße Milch mit Honig</m>. Das hilft gegen Halsschmerzen.",
 "folge": [
-"Hilft es wirklich?",
-"Woher kennst du es?"
+"Machst du das hier auch?",
+"Was macht man in Deutschland?"
 ],
 "antw": [
-"Ich trinke immer Tee mit …",
-"Meine Oma hat immer …",
-"Das hilft, weil …"
+"In meinem Land trinkt / isst man …",
+"Das hilft gegen …",
+"Meine Oma sagt: …"
 ]
 }
 ],
@@ -637,7 +640,16 @@ window.SPRECHEN={
 "Notdienst"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission in der Apotheke",
+"aufgaben": [
+"Frag nach einem Mittel: „Haben Sie etwas gegen Halsschmerzen?“",
+"Frag, wie man es nimmt: „Wie oft muss ich das nehmen?“",
+"Sag, wenn du etwas nicht verstehst: „Können Sie das bitte wiederholen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gekauft – und was hat die Apothekerin gesagt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -1192,36 +1204,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Gehst du bei Beschwerden lieber zuerst in die Apotheke oder zum Arzt?",
+"q": "Was machst du gegen Stress oder schlechten Schlaf?",
+"bsp": "Ich gehe abends <m>spazieren</m> und trinke einen Tee. Tabletten nehme ich nicht so gern.",
 "folge": [
-"Warum?",
-"Was ist in deinem Land üblich?"
+"Was hilft dir wirklich?",
+"Was hast du schon probiert?"
 ],
 "antw": [
-"Ich gehe zuerst …, weil …",
-"Das hängt davon ab, ob …"
+"Wenn ich gestresst bin, …",
+"Mir hilft …",
+"Ich nehme nicht gern …"
 ]
 },
 {
-"q": "Wie wichtig ist dir eine persönliche Beratung?",
+"q": "Kaufst du Medikamente lieber in der Apotheke oder online? Warum?",
+"bsp": "Ich kaufe sie <m>online</m>, weil es billiger ist. Aber bei Fragen gehe ich in die Apotheke.",
 "folge": [
-"Kaufst du Medikamente auch online?",
-"Was sind die Vorteile?"
+"Ist online sicher?",
+"Wann brauchst du eine Beratung?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
-"Online ist zwar …, aber …"
+"Ich kaufe lieber …, weil …",
+"Bei Fragen …",
+"Ein Vorteil ist, dass …"
 ]
 },
 {
-"q": "Was hat dich am deutschen Gesundheitssystem überrascht?",
+"q": "Was ist in Apotheken in deinem Land anders als in Deutschland?",
+"bsp": "Bei uns bekommt man <m>viele Medikamente ohne Rezept</m>. Hier braucht man oft ein Rezept.",
 "folge": [
-"Was findest du gut?",
-"Was ist kompliziert?"
+"Was findest du besser?",
+"Was hat dich überrascht?"
 ],
 "antw": [
+"Bei uns …, hier …",
 "Mich hat überrascht, dass …",
-"Kompliziert finde ich …"
+"Besser finde ich …"
 ]
 }
 ],
@@ -1242,7 +1260,16 @@ window.SPRECHEN={
 "Wenn es nicht besser wird, …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission in der Apotheke",
+"aufgaben": [
+"Lass dich beraten: „Was würden Sie mir empfehlen?“",
+"Frag nach Nebenwirkungen: „Gibt es dazu Nebenwirkungen?“",
+"Prüf, ob du alles verstanden hast: „Habe ich das richtig verstanden: …?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hat man dir empfohlen?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -1801,36 +1828,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollten mehr Medikamente rezeptfrei sein – oder weniger?",
+"q": "Sollten Medikamente im Supermarkt verkauft werden dürfen – wie in anderen Ländern?",
+"bsp": "Ich sehe das kritisch. <m>Ich habe Bedenken, was</m> die Beratung <m>betrifft</m> – viele wissen nicht, was sie nehmen.",
 "folge": [
-"Wer trägt die Verantwortung?",
+"Was spricht dafür?",
+"Wo ist die Grenze?"
+],
+"antw": [
+"Ich habe Bedenken, was … betrifft.",
+"Einerseits …, andererseits …",
+"Sinnvoll wäre …"
+]
+},
+{
+"q": "Vertraust du eher der Schulmedizin oder Hausmitteln? Nenne ein Beispiel.",
+"bsp": "Bei Erkältung nehme ich Hausmittel, bei Fieber gehe ich zum Arzt. <m>Mich würde interessieren, ob</m> Hausmittel wirklich wirken.",
+"folge": [
+"Was sagen deine Eltern dazu?",
+"Hast du schlechte Erfahrungen gemacht?"
+],
+"antw": [
+"Bei … nehme ich …",
+"Mich würde interessieren, ob …",
+"Ich vertraue eher …"
+]
+},
+{
+"q": "Sollten Medikamente für alle kostenlos sein? Warum (nicht)?",
+"bsp": "<m>Wäre es nicht sinnvoller</m>, nur wichtige Medikamente kostenlos zu machen? Sonst steigen die Kosten zu stark.",
+"folge": [
+"Wer soll das bezahlen?",
 "Wie ist das in deinem Land?"
 ],
 "antw": [
-"Einerseits …, andererseits …",
-"Entscheidend ist meiner Ansicht nach …"
-]
-},
-{
-"q": "Vertraust du eher Ärzten, Apothekern oder dem Internet?",
-"folge": [
-"Warum?",
-"Wie prüfst du Informationen?"
-],
-"antw": [
-"Ich verlasse mich eher auf …, weil …",
-"Es kommt darauf an, ob …"
-]
-},
-{
-"q": "Wie hat sich dein Blick auf Gesundheit verändert, seit du in Deutschland lebst?",
-"folge": [
-"Was machst du heute anders?",
-"Was vermisst du?"
-],
-"antw": [
-"Mir ist aufgefallen, dass …",
-"Inzwischen …"
+"Wäre es nicht sinnvoller, …?",
+"Das hätte zur Folge, dass …",
+"In meinem Land …"
 ]
 }
 ],
@@ -1852,7 +1885,16 @@ window.SPRECHEN={
 "Entscheidend ist …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission in der Apotheke",
+"aufgaben": [
+"Frag nach dem Unterschied: „Inwiefern unterscheidet sich das Generikum vom Original?“",
+"Frag nach Wechselwirkungen mit etwas, das du schon nimmst.",
+"Lies einen Beipackzettel und erklär uns ein schwieriges Wort daraus."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du Neues erfahren?"
+}
 }
 },
 "sp-supermarkt": {
@@ -4327,38 +4369,41 @@ window.SPRECHEN={
 "fragen": [
 {
 "q": "Was ist dein Lieblingsessen im Restaurant?",
+"bsp": "Mein Lieblingsessen ist <m>Pizza Margherita</m>. Ich bestelle immer ein Wasser dazu.",
 "folge": [
-"Wo isst du das?",
-"Kannst du es auch kochen?"
+"Wie oft gehst du essen?",
+"Was isst du nie?"
 ],
 "antw": [
-"Am liebsten esse ich …",
-"Das gibt es bei …",
-"Ich koche das (nicht) selbst, weil …"
+"Mein Lieblingsessen ist …",
+"Ich bestelle immer …",
+"Ich esse nie …"
 ]
 },
 {
-"q": "Wie ist es in Restaurants in deinem Land?",
+"q": "Gibst du in Deutschland Trinkgeld? Wie viel?",
+"bsp": "Ja, ich gebe ungefähr <m>10 Prozent</m>. Ich sage: „Stimmt so.“",
 "folge": [
-"Gibt man Trinkgeld?",
-"Wie bezahlt man?"
+"Wie ist das in deinem Land?",
+"Wann gibst du kein Trinkgeld?"
 ],
 "antw": [
+"Ich gebe ungefähr …",
 "In meinem Land …",
-"Trinkgeld gibt man …",
-"Anders als in Deutschland …"
+"Ich sage: „Stimmt so.“"
 ]
 },
 {
-"q": "Welche deutsche Spezialität hast du schon probiert?",
+"q": "Mit wem gehst du gern essen – und wohin?",
+"bsp": "Ich gehe gern mit <m>meiner Familie</m> zum Italiener. Das Essen ist gut und nicht teuer.",
 "folge": [
-"Hat es dir geschmeckt?",
-"Was möchtest du noch probieren?"
+"Wer bezahlt?",
+"Kochst du lieber selbst?"
 ],
 "antw": [
-"Ich habe schon … probiert.",
-"Das hat mir (nicht) geschmeckt, weil …",
-"Ich möchte noch …"
+"Ich gehe gern mit … essen.",
+"Wir gehen zum …",
+"Das Essen ist …"
 ]
 }
 ],
@@ -4381,7 +4426,16 @@ window.SPRECHEN={
 "Trinkgeld"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Restaurant oder Café",
+"aufgaben": [
+"Bestell auf Deutsch: „Für mich bitte …“",
+"Frag nach einer Empfehlung: „Was können Sie empfehlen?“",
+"Bezahl und sag: „Zusammen, bitte. Stimmt so.“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du bestellt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -4926,36 +4980,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie wichtig ist dir guter Service im Restaurant?",
+"q": "Was war dein bestes Restauranterlebnis? Erzähl kurz.",
+"bsp": "Mein bestes Erlebnis war in <m>Lissabon</m>. Der Kellner hat uns einen Fisch empfohlen – er war fantastisch.",
 "folge": [
-"Was ärgert dich?",
-"Gibst du dann weniger Trinkgeld?"
+"Was war das Besondere?",
+"Würdest du wieder hingehen?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
-"Es ärgert mich, wenn …"
+"Mein bestes Erlebnis war …",
+"Besonders gut war …",
+"Ich würde …"
 ]
 },
 {
-"q": "Kochst du lieber selbst oder gehst du essen?",
+"q": "Was machst du, wenn das Essen kalt oder falsch ist?",
+"bsp": "Ich sage es <m>höflich</m>: „Entschuldigung, ich glaube, das ist nicht mein Gericht.“",
 "folge": [
-"Warum?",
-"Was ist günstiger, was gesünder?"
+"Bist du dann eher still oder direkt?",
+"Wie reagieren Kellner meistens?"
 ],
 "antw": [
-"Ich koche lieber …, weil …",
-"Essen gehen ist zwar …, aber …"
+"Ich sage es höflich: …",
+"Meistens …",
+"Ich würde nie …"
 ]
 },
 {
-"q": "Hast du schon einmal Essen reklamiert?",
+"q": "Teilst du die Rechnung lieber oder bezahlt einer für alle?",
+"bsp": "Mit Freunden <m>teilen wir</m> die Rechnung. Wenn ich einlade, bezahle ich natürlich alles.",
 "folge": [
-"Was ist passiert?",
-"Wie hat das Restaurant reagiert?"
+"Wie ist das in deinem Land?",
+"Was ist dir unangenehm?"
 ],
 "antw": [
-"Einmal …",
-"Das Restaurant hat …"
+"Mit Freunden …",
+"Wenn ich einlade, …",
+"In meinem Land …"
 ]
 }
 ],
@@ -4976,7 +5036,16 @@ window.SPRECHEN={
 "Trinkgeld …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Restaurant",
+"aufgaben": [
+"Reservier einen Tisch am Telefon: „Ich würde gern einen Tisch für Freitag reservieren.“",
+"Ändere etwas an deinem Gericht: „Könnte ich statt … bekommen?“",
+"Frag nach dem Tagesgericht."
+],
+"satz": "Erzähl uns nächstes Mal: Hat alles geklappt?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -5547,36 +5616,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie viel Einfluss haben Online-Bewertungen auf deine Restaurantwahl?",
+"q": "Sollten Restaurants Gäste ohne Reservierung abweisen dürfen, wenn noch Platz ist?",
+"bsp": "<m>Ich halte das für nachvollziehbar</m>, wenn der Tisch später reserviert ist – sonst nicht.",
 "folge": [
-"Vertraust du ihnen?",
-"Hast du selbst schon welche geschrieben?"
+"Was ärgert dich an Restaurants?",
+"Wie sollten sie mit No-Shows umgehen?"
 ],
 "antw": [
-"Ich verlasse mich …",
-"Es kommt darauf an, ob …"
+"Ich halte das für …",
+"Unter der Bedingung, dass …",
+"Andererseits …"
 ]
 },
 {
-"q": "Sollte Trinkgeld abgeschafft und dafür der Lohn erhöht werden?",
+"q": "Sind Online-Bewertungen fair gegenüber Restaurants?",
+"bsp": "Nicht immer. <m>Wir waren</m> einmal <m>enttäuscht</m>, haben aber trotzdem fair bewertet – viele schreiben nur aus Wut.",
 "folge": [
-"Wie ist das in anderen Ländern?",
-"Wer würde profitieren?"
+"Schreibst du selbst Bewertungen?",
+"Liest du sie vorher?"
 ],
 "antw": [
-"Einerseits …, andererseits …",
-"Ich würde mir wünschen, dass …"
+"Nicht immer, weil …",
+"Viele schreiben …",
+"Fair wäre …"
 ]
 },
 {
-"q": "Was macht für dich echte Gastfreundschaft aus?",
+"q": "Wie sollte ein Restaurant auf eine Beschwerde reagieren?",
+"bsp": "<m>Das hätte nicht passieren dürfen</m> – das sollte man zuerst sagen. Dann eine echte Lösung anbieten.",
 "folge": [
-"Hast du ein Beispiel?",
-"Gibt es kulturelle Unterschiede?"
+"Was ist eine gute Lösung?",
+"Was ist eine schlechte Reaktion?"
 ],
 "antw": [
-"Was mich besonders beeindruckt, ist …",
-"In meiner Kultur …"
+"Zuerst sollte man …",
+"Eine gute Lösung wäre …",
+"Auf keinen Fall …"
 ]
 }
 ],
@@ -5597,7 +5672,16 @@ window.SPRECHEN={
 "Lösungen wären …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Restaurant",
+"aufgaben": [
+"Gib nach dem Essen eine ehrliche Rückmeldung: „Ich möchte Ihnen gern eine Rückmeldung geben.“",
+"Frag nach Konditionen für eine Gruppe oder Feier.",
+"Schreib eine kurze, faire Bewertung auf Deutsch und bring sie mit."
+],
+"satz": "Erzähl uns nächstes Mal: Wie hat das Restaurant reagiert?"
+}
 }
 },
 "sp-friseur": {
@@ -6173,39 +6257,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie oft gehst du zum Friseur?",
+"q": "Wie oft gehst du zum Friseur – und was kostet das?",
+"bsp": "Ich gehe <m>alle zwei Monate</m> zum Friseur. Es kostet ungefähr 30 Euro.",
 "folge": [
-"Wo gehst du hin?",
-"Schneidest du selbst?"
+"Ist das teuer?",
+"Schneidest du manchmal selbst?"
 ],
 "antw": [
-"Ich gehe ungefähr alle … zum Friseur.",
-"Ich gehe zu …, weil …",
-"Ich schneide meine Haare (nicht) selbst."
+"Ich gehe alle … zum Friseur.",
+"Es kostet …",
+"Ich schneide (nie) selbst."
 ]
 },
 {
-"q": "Wie ist ein Friseur in deinem Land?",
-"folge": [
-"Ist es teurer oder billiger?",
-"Was ist anders?"
-],
-"antw": [
-"In meinem Land …",
-"In Deutschland ist es …",
-"Anders ist, dass …"
-]
-},
-{
-"q": "Was war deine verrückteste Frisur?",
+"q": "Welche Frisur hattest du als Kind?",
+"bsp": "Als Kind hatte ich <m>lange Haare</m> mit einem Zopf. Jetzt habe ich kurze Haare.",
 "folge": [
 "Hast du ein Foto?",
-"Was haben die anderen gesagt?"
+"Welche Frisur willst du nie wieder?"
 ],
 "antw": [
-"Einmal hatte ich …",
-"Meine Familie hat gesagt …",
-"Heute finde ich das …"
+"Als Kind hatte ich …",
+"Jetzt habe ich …",
+"Nie wieder …"
+]
+},
+{
+"q": "Was sagst du beim Friseur, damit er versteht, was du willst?",
+"bsp": "Ich zeige ein <m>Foto</m> und sage: „Nur die Spitzen, bitte.“",
+"folge": [
+"Was passiert, wenn du nichts sagst?",
+"Warst du schon mal unzufrieden?"
+],
+"antw": [
+"Ich zeige …",
+"Ich sage: …",
+"Einmal …"
 ]
 }
 ],
@@ -6227,7 +6314,16 @@ window.SPRECHEN={
 "Danach …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Friseur",
+"aufgaben": [
+"Mach einen Termin am Telefon: „Ich möchte einen Termin machen. Haben Sie morgen Zeit?“",
+"Sag genau, was du willst: „Ein bisschen kürzer, bitte.“",
+"Frag am Ende: „Was kostet das?“"
+],
+"satz": "Erzähl uns nächstes Mal: Bist du zufrieden mit deiner Frisur?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -6790,36 +6886,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Ist es dir wichtig, wie deine Haare aussehen?",
+"q": "Würdest du einmal etwas ganz Neues ausprobieren – Farbe oder kurze Haare?",
+"bsp": "Ja, ich würde gern <m>blond</m> probieren. Aber ich habe Angst, dass es nicht passt.",
 "folge": [
-"Wie viel Zeit brauchst du morgens?",
-"Was ist dir wichtiger: schön oder praktisch?"
+"Was hält dich zurück?",
+"Wer würde dich beraten?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
-"Ehrlich gesagt …"
+"Ich würde gern …",
+"Aber ich habe Angst, dass …",
+"Vielleicht …"
 ]
 },
 {
-"q": "Gehst du immer zum gleichen Friseur?",
+"q": "Ist ein Friseur in Deutschland teurer als in deinem Land?",
+"bsp": "Ja, viel teurer. In meinem Land zahle ich <m>nur 10 Euro</m>, hier über 40.",
 "folge": [
-"Warum (nicht)?",
-"Was macht einen guten Friseur aus?"
+"Lohnt sich der Preis?",
+"Gehst du im Urlaub zum Friseur?"
 ],
 "antw": [
-"Ich gehe immer zu …, weil …",
-"Ein guter Friseur …"
+"Hier zahle ich …, bei uns …",
+"Der Preis lohnt sich (nicht), weil …",
+"Im Urlaub …"
 ]
 },
 {
-"q": "Sollten Frauen und Männer beim Friseur gleich viel bezahlen?",
+"q": "Wie sagst du dem Friseur höflich, dass dir etwas nicht gefällt?",
+"bsp": "Ich sage: „<m>Könnten Sie an der Seite noch etwas wegnehmen?</m>“ – nicht: „Das ist schlecht.“",
 "folge": [
-"Ist das fair?",
-"Wie ist das in deinem Land?"
+"Fällt dir das leicht?",
+"Was machst du, wenn es schon zu kurz ist?"
 ],
 "antw": [
-"Ich finde, …",
-"Das stimmt zwar, aber …"
+"Könnten Sie …?",
+"Mir wäre lieber, wenn …",
+"Ich würde nicht sagen …"
 ]
 }
 ],
@@ -6840,7 +6942,16 @@ window.SPRECHEN={
 "Ich finde …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Friseur",
+"aufgaben": [
+"Lass dich beraten: „Was würden Sie mir bei meinem Haartyp empfehlen?“",
+"Verschieb einen Termin höflich am Telefon.",
+"Gib eine genaue Grenze an: „Bitte nicht kürzer als …“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hat dir der Friseur empfohlen?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -7407,36 +7518,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie stark beeinflusst unser Aussehen, wie andere uns wahrnehmen?",
+"q": "Wie wichtig ist das Aussehen im Beruf – auch die Frisur?",
+"bsp": "Leider sehr wichtig. <m>Entscheidend ist für mich, dass</m> man gepflegt aussieht – aber Farbe oder Stil sollten egal sein.",
 "folge": [
-"Im Beruf?",
-"Im Privatleben?"
+"Gibt es Berufe mit strengen Regeln?",
+"Ist das fair?"
 ],
 "antw": [
-"Ich habe den Eindruck, dass …",
-"Einerseits …, andererseits …"
+"Entscheidend ist für mich, dass …",
+"Leider …",
+"Fair wäre, wenn …"
 ]
 },
 {
-"q": "Warum sind Handwerksberufe wie Friseur oft schlecht bezahlt?",
+"q": "Sollten Friseure unzufriedenen Kunden das Geld zurückgeben müssen?",
+"bsp": "<m>Das kommt darauf an</m>: Wenn klar besprochen war, was man will, ja. Sonst sollte man eine Nachbesserung anbieten.",
 "folge": [
-"Was müsste sich ändern?",
-"Würdest du mehr zahlen?"
+"Was ist dir schon passiert?",
+"Wie reagierst du?"
 ],
 "antw": [
-"Ein Grund ist, dass …",
-"Entscheidend wäre …"
+"Das kommt darauf an, ob …",
+"Eine Nachbesserung wäre …",
+"Ich würde …"
 ]
 },
 {
-"q": "Welche Rolle spielen Schönheitsideale aus Social Media?",
+"q": "Warum geben Menschen so viel Geld für ihr Aussehen aus?",
+"bsp": "<m>Ich vermute, dass</m> es um Selbstbewusstsein geht – und um Social Media.",
 "folge": [
-"Bei Jugendlichen?",
-"Bei dir selbst?"
+"Wofür gibst du Geld aus?",
+"Ist das übertrieben?"
 ],
 "antw": [
-"Ich gebe zu bedenken, dass …",
-"Mir ist aufgefallen, dass …"
+"Ich vermute, dass …",
+"Das hängt auch mit … zusammen.",
+"Ich persönlich …"
 ]
 }
 ],
@@ -7457,7 +7574,16 @@ window.SPRECHEN={
 "Ich finde bemerkenswert, dass …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Friseur",
+"aufgaben": [
+"Beschreib deinen Wunsch genau, ohne Foto: „Mir schwebt etwas vor, das …“",
+"Frag nach Pflege: „Worauf muss ich bei meiner Haarstruktur achten?“",
+"Gib am Ende ehrliches, freundliches Feedback."
+],
+"satz": "Erzähl uns nächstes Mal: Hat es geklappt, nur mit Worten?"
+}
 }
 },
 "sp-reklamation": {
@@ -8038,39 +8164,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was hast du schon einmal zurückgebracht?",
+"q": "Was hast du schon einmal zurückgebracht – und warum?",
+"bsp": "Ich habe eine <m>Hose</m> zurückgebracht, weil sie zu klein war.",
 "folge": [
-"Warum?",
-"War es leicht?"
+"Hast du das Geld zurückbekommen?",
+"Hattest du den Kassenbon?"
 ],
 "antw": [
-"Ich habe einmal … zurückgebracht.",
-"Das Problem war …",
-"Es hat (nicht) geklappt."
+"Ich habe … zurückgebracht.",
+"Sie / Er / Es war zu …",
+"Ich habe … bekommen."
 ]
 },
 {
-"q": "Wie ist das in deinem Land: Kann man Sachen leicht umtauschen?",
+"q": "Bewahrst du Kassenbons auf? Wo?",
+"bsp": "Ja, ich lege alle Kassenbons in eine <m>Box</m> in der Küche.",
 "folge": [
-"Was ist anders?",
-"Braucht man immer einen Bon?"
+"Wie lange bewahrst du sie auf?",
+"Hast du schon einen gebraucht?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …",
-"Man braucht …"
-]
-},
-{
-"q": "Hebst du Kassenbons auf?",
-"folge": [
-"Wo?",
-"Wie lange?"
-],
-"antw": [
-"Ich hebe … auf.",
 "Ich lege sie in …",
-"Ich werfe sie weg, weil …"
+"Ich werfe sie weg.",
+"Ich mache ein Foto."
+]
+},
+{
+"q": "Kaufst du Kleidung lieber im Laden oder online?",
+"bsp": "Ich kaufe lieber <m>im Laden</m>, weil ich die Sachen anprobieren kann.",
+"folge": [
+"Schickst du oft etwas zurück?",
+"Was kaufst du online?"
+],
+"antw": [
+"Ich kaufe lieber …, weil …",
+"Online kaufe ich …",
+"Ich schicke oft / selten …"
 ]
 }
 ],
@@ -8093,7 +8222,16 @@ window.SPRECHEN={
 "Geld zurück"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Geschäft",
+"aufgaben": [
+"Frag nach einer anderen Größe: „Haben Sie das in Größe M?“",
+"Frag, ob man umtauschen kann: „Kann ich das umtauschen?“",
+"Frag, wie lange: „Wie lange kann ich das zurückbringen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hat man dir gesagt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -8633,36 +8771,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Kennst du deine Rechte als Kunde in Deutschland?",
+"q": "Welches Gerät ist bei dir zu schnell kaputtgegangen?",
+"bsp": "Mein <m>Handy</m> ist nach einem Jahr kaputtgegangen. Der Akku hat nicht mehr funktioniert.",
 "folge": [
-"Was weißt du über Gewährleistung?",
-"Woher weißt du das?"
+"Hast du es reklamiert?",
+"Kaufst du jetzt andere Marken?"
 ],
 "antw": [
-"Ich weiß, dass …",
-"Ich habe gehört, dass …"
+"Mein … ist nach … kaputtgegangen.",
+"Ich habe es (nicht) reklamiert.",
+"Jetzt kaufe ich …"
 ]
 },
 {
-"q": "Bist du beim Reklamieren eher mutig oder schüchtern?",
+"q": "Gutschein oder Geld zurück – was ist dir lieber? Warum?",
+"bsp": "Ich will lieber <m>mein Geld zurück</m>, weil ich nicht weiß, ob ich dort wieder einkaufe.",
 "folge": [
-"Warum?",
-"Was hilft dir?"
+"Wann ist ein Gutschein okay?",
+"Akzeptierst du immer, was der Verkäufer sagt?"
 ],
 "antw": [
-"Ich bin eher …, weil …",
-"Mir hilft, wenn …"
+"Ich will lieber …, weil …",
+"Ein Gutschein ist okay, wenn …",
+"Ich bestehe auf …"
 ]
 },
 {
-"q": "Lohnt es sich, Dinge reparieren zu lassen statt neu zu kaufen?",
+"q": "Reparieren oder neu kaufen – was machst du meistens?",
+"bsp": "Meistens kaufe ich <m>neu</m>, weil Reparaturen so teuer sind. Das finde ich eigentlich schade.",
 "folge": [
-"Was hast du schon reparieren lassen?",
-"Was ist mit der Umwelt?"
+"Gibt es Repair-Cafés bei dir?",
+"Was hast du schon repariert?"
 ],
 "antw": [
-"Das stimmt zwar, aber …",
-"Ich finde, …"
+"Meistens …, weil …",
+"Eigentlich finde ich …",
+"Einmal habe ich …"
 ]
 }
 ],
@@ -8683,7 +8827,16 @@ window.SPRECHEN={
 "Man muss …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Geschäft",
+"aufgaben": [
+"Frag nach der Garantie: „Wie lange habe ich darauf Garantie?“",
+"Frag nach Reparatur statt Umtausch: „Wie lange dauert die Reparatur?“",
+"Lies die Rückgabe-Regeln eines Online-Shops und erklär sie uns."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -9250,36 +9403,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte es ein gesetzliches Recht auf Reparatur geben?",
+"q": "Sollten Hersteller gesetzlich verpflichtet sein, Geräte länger reparierbar zu machen?",
+"bsp": "Unbedingt. <m>Es ist für mich nicht ersichtlich, weshalb</m> ein Akku nicht austauschbar sein sollte.",
 "folge": [
-"Wer würde profitieren?",
-"Was würde es kosten?"
-],
-"antw": [
-"Einerseits …, andererseits …",
-"Entscheidend ist meiner Ansicht nach …"
-]
-},
-{
-"q": "Ist der Verbraucherschutz in Deutschland stark genug?",
-"folge": [
-"Im Vergleich zu deinem Land?",
-"Wo gibt es Lücken?"
+"Was würde das kosten?",
+"Wer profitiert davon?"
 ],
 "antw": [
 "Es ist für mich nicht ersichtlich, weshalb …",
+"Das hätte zur Folge, dass …",
 "Zumal …"
 ]
 },
 {
-"q": "Wie gehst du mit Konflikten im Alltag um – eher direkt oder diplomatisch?",
+"q": "Ist es fair, Kleidung online zu bestellen und das meiste zurückzuschicken?",
+"bsp": "<m>Ich verstehe das Anliegen</m> der Kunden, <m>möchte aber zu bedenken geben, dass</m> Rücksendungen der Umwelt schaden.",
 "folge": [
-"Ist das kulturell geprägt?",
-"Was hast du in Deutschland gelernt?"
+"Machst du das selbst?",
+"Sollten Rücksendungen etwas kosten?"
 ],
 "antw": [
-"Ich neige dazu, …",
-"Mir ist aufgefallen, dass …"
+"Ich möchte zu bedenken geben, dass …",
+"Andernfalls …",
+"Fair wäre …"
+]
+},
+{
+"q": "Wann setzt du dich gegen ein Unternehmen durch – und wann lässt du es?",
+"bsp": "Ab <m>50 Euro</m> setze ich eine Frist. Bei Kleinigkeiten lohnt sich der Ärger für mich nicht.",
+"folge": [
+"Hattest du schon Erfolg?",
+"Was hat dir geholfen?"
+],
+"antw": [
+"Ab … setze ich eine Frist.",
+"Bei Kleinigkeiten …",
+"Geholfen hat mir …"
 ]
 }
 ],
@@ -9300,7 +9459,16 @@ window.SPRECHEN={
 "Deshalb fordere ich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Schreib eine formelle Reklamations-Mail mit Frist (gern erfunden) und bring sie mit.",
+"Finde heraus: Was ist der Unterschied zwischen Garantie und Gewährleistung?",
+"Erklär einem Freund auf Deutsch, welche Rechte er beim Online-Kauf hat."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du über deine Rechte gelernt?"
+}
 }
 },
 "sp-bank": {
@@ -9873,39 +10041,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Bezahlst du lieber bar oder mit Karte?",
+"q": "Zahlst du lieber mit Karte oder bar? Warum?",
+"bsp": "Ich zahle lieber <m>mit Karte</m>, weil es schneller geht.",
 "folge": [
-"Warum?",
-"Wo bezahlst du immer bar?"
+"Wo kann man in Deutschland nicht mit Karte zahlen?",
+"Wie ist das in deinem Land?"
 ],
 "antw": [
-"Ich bezahle lieber …, weil …",
+"Ich zahle lieber …, weil …",
 "Beim Bäcker …",
-"Im Supermarkt …"
+"In meinem Land …"
 ]
 },
 {
-"q": "Wie ist eine Bank in deinem Land?",
+"q": "Was hast du gebraucht, um in Deutschland ein Konto zu eröffnen?",
+"bsp": "Ich habe meinen <m>Ausweis</m> und meine <m>Meldebescheinigung</m> gebraucht.",
 "folge": [
-"Ist es leicht, ein Konto zu eröffnen?",
-"Was ist anders?"
+"War das schwierig?",
+"Wie lange hat es gedauert?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …",
-"Anders ist …"
+"Ich habe … gebraucht.",
+"Es war (nicht) schwierig.",
+"Es hat … gedauert."
 ]
 },
 {
-"q": "Benutzt du eine Banking-App?",
+"q": "Was machst du sofort, wenn du deine Bankkarte verlierst?",
+"bsp": "Ich rufe <m>sofort die Bank an</m> und lasse die Karte sperren.",
 "folge": [
-"Was machst du damit?",
-"Findest du das sicher?"
+"Kennst du die Sperr-Nummer?",
+"Ist dir das schon passiert?"
 ],
 "antw": [
-"Ich benutze …",
-"Ich mache damit …",
-"Ich finde es (nicht) sicher, weil …"
+"Ich rufe sofort …",
+"Ich lasse die Karte sperren.",
+"Einmal …"
 ]
 }
 ],
@@ -9928,7 +10099,16 @@ window.SPRECHEN={
 "neue Karte"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Bank",
+"aufgaben": [
+"Finde die Sperr-Nummer für deine Karte und speichere sie im Handy.",
+"Frag bei deiner Bank: „Was kostet das Konto im Monat?“",
+"Heb Geld am Automaten ab und lies alle Schritte auf Deutsch."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Wörter waren neu?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -10479,36 +10659,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie organisierst du deine Finanzen?",
+"q": "Online-Bank oder Filiale – was ist dir lieber und warum?",
+"bsp": "Mir ist die <m>Online-Bank</m> lieber, weil sie kostenlos ist. Aber bei Problemen fehlt mir eine Person.",
 "folge": [
-"App, Excel oder Bauchgefühl?",
-"Sparst du jeden Monat?"
+"Wann brauchst du eine Beratung?",
+"Vertraust du Banking-Apps?"
 ],
 "antw": [
-"Ich habe angefangen, …",
-"Mir ist wichtig, dass …"
+"Mir ist … lieber, weil …",
+"Bei Problemen …",
+"Ich vertraue …"
 ]
 },
 {
-"q": "Was ist in Deutschland bei Geld anders als in deinem Land?",
+"q": "Wofür zahlst du jeden Monat automatisch?",
+"bsp": "Ich zahle per <m>Dauerauftrag</m> die Miete und per Lastschrift Handy und Strom.",
 "folge": [
-"Bargeld, Kredite, Verträge?",
-"Was hat dich überrascht?"
+"Kontrollierst du dein Konto regelmäßig?",
+"Hattest du schon eine falsche Abbuchung?"
 ],
 "antw": [
-"Mich hat überrascht, dass …",
-"Bei uns …"
+"Per Dauerauftrag zahle ich …",
+"Per Lastschrift …",
+"Ich kontrolliere …"
 ]
 },
 {
-"q": "Wie schützt du dich vor Betrug im Internet?",
+"q": "Wie erkennst du eine Betrugs-SMS oder -Mail?",
+"bsp": "Wenn ich <m>auf einen Link klicken</m> und meine PIN eingeben soll, ist es Betrug. Eine Bank fragt das nie.",
 "folge": [
-"Hast du schon eine falsche Nachricht bekommen?",
-"Was hast du gemacht?"
+"Hast du so etwas bekommen?",
+"Was machst du dann?"
 ],
 "antw": [
-"Ich achte darauf, dass …",
-"Einmal habe ich …"
+"Wenn …, ist es Betrug.",
+"Eine Bank würde nie …",
+"Ich lösche …"
 ]
 }
 ],
@@ -10529,7 +10715,16 @@ window.SPRECHEN={
 "Ein guter Trick ist …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Bank",
+"aufgaben": [
+"Richte (oder schau dir an) einen Dauerauftrag in deiner Banking-App an – auf Deutsch.",
+"Frag: „Fallen für Überweisungen ins Ausland Gebühren an?“",
+"Erklär einem Freund, woran man Phishing erkennt."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du Neues gelernt?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -11104,36 +11299,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte Finanzbildung ein Schulfach sein?",
+"q": "Sollte man in der Schule lernen, wie man mit Geld umgeht?",
+"bsp": "Unbedingt. <m>Ich halte es für dringend notwendig</m>, dass junge Leute Kredite und Zinsen verstehen.",
 "folge": [
-"Was hättest du gern früher gewusst?",
-"Wie ist das in deinem Land?"
+"Was hast du darüber gelernt?",
+"Wer sollte das unterrichten?"
+],
+"antw": [
+"Ich halte es für notwendig, dass …",
+"Viele wissen nicht, …",
+"Sinnvoll wäre …"
+]
+},
+{
+"q": "Sparen, investieren oder ausgeben – was ist für dich der richtige Mix?",
+"bsp": "Ich spare einen Teil, <m>investiere vorsichtig</m> und gönne mir trotzdem etwas. Ein Notgroschen ist mir wichtig.",
+"folge": [
+"Wie hast du das gelernt?",
+"Was würdest du nie tun?"
+],
+"antw": [
+"Mir ist wichtig, dass …",
+"Ich würde nie …",
+"Einen Teil …"
+]
+},
+{
+"q": "Ist Bargeld bald überflüssig? Was spricht dafür, was dagegen?",
+"bsp": "<m>Einerseits</m> ist Karte praktisch, <m>andererseits</m> schützt Bargeld die Privatsphäre.",
+"folge": [
+"Zahlst du noch bar?",
+"Wie ist es in deinem Land?"
 ],
 "antw": [
 "Einerseits …, andererseits …",
-"Entscheidend ist meiner Ansicht nach …"
-]
-},
-{
-"q": "Vertraust du Bankberatern?",
-"folge": [
-"Warum (nicht)?",
-"Wo informierst du dich?"
-],
-"antw": [
-"Ich möchte mich lieber unabhängig …",
-"Es kommt darauf an, ob …"
-]
-},
-{
-"q": "Wie hat sich dein Umgang mit Geld verändert, seit du in Deutschland lebst?",
-"folge": [
-"Sparst du mehr oder weniger?",
-"Was hast du gelernt?"
-],
-"antw": [
-"Mir ist aufgefallen, dass …",
-"Inzwischen …"
+"Dagegen spricht, dass …",
+"Ich persönlich …"
 ]
 }
 ],
@@ -11154,7 +11355,16 @@ window.SPRECHEN={
 "Entscheidend ist …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Vergleich zwei Konto-Angebote und erklär uns die versteckten Kosten.",
+"Frag in einer Beratung: „Erhalten Sie für diesen Abschluss eine Provision?“",
+"Lies einen Wirtschaftsartikel und bring ein neues Fachwort mit."
+],
+"satz": "Erzähl uns nächstes Mal: Was hat dich überrascht?"
+}
 }
 },
 "sp-post": {
@@ -11734,39 +11944,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Bekommst du oft Pakete?",
+"q": "Was schickst du mit der Post – und wohin?",
+"bsp": "Ich schicke <m>Pakete</m> nach Polen, zu meiner Mutter.",
 "folge": [
-"Was bestellst du?",
-"Wo werden sie abgegeben?"
+"Was schickst du ihr?",
+"Wie viel kostet das?"
 ],
 "antw": [
-"Ich bekomme oft …",
-"Ich bestelle …",
-"Die Pakete liegen oft bei …"
+"Ich schicke … nach …",
+"Es kostet …",
+"Ich schicke selten …"
 ]
 },
 {
-"q": "Schreibst du noch Briefe oder Postkarten?",
+"q": "Wo holst du deine Pakete ab, wenn du nicht zu Hause bist?",
+"bsp": "Ich hole sie bei der <m>Packstation</m> ab. Manchmal nimmt sie mein Nachbar.",
 "folge": [
-"An wen?",
-"Zu welchem Anlass?"
+"Ist das praktisch?",
+"Was ist schon schiefgegangen?"
+],
+"antw": [
+"Ich hole sie bei … ab.",
+"Manchmal …",
+"Einmal war das Paket …"
+]
+},
+{
+"q": "Schreibst du noch Briefe oder Postkarten? An wen?",
+"bsp": "Ja, ich schreibe <m>Postkarten</m> aus dem Urlaub an meine Oma.",
+"folge": [
+"Was schreibst du darauf?",
+"Bekommst du auch Post?"
 ],
 "antw": [
 "Ich schreibe … an …",
-"Zum Geburtstag …",
-"Ich schreibe keine Briefe, weil …"
-]
-},
-{
-"q": "Wie ist die Post in deinem Land?",
-"folge": [
-"Ist sie schnell?",
-"Was ist anders?"
-],
-"antw": [
-"In meinem Land …",
-"Die Post ist …",
-"Anders als in Deutschland …"
+"Ich schreibe nie …",
+"Ich bekomme …"
 ]
 }
 ],
@@ -11789,7 +12002,16 @@ window.SPRECHEN={
 "abholen"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Post",
+"aufgaben": [
+"Kauf Briefmarken: „Ich hätte gern fünf Briefmarken für Briefe in Deutschland.“",
+"Frag: „Wie lange dauert ein Paket nach …?“",
+"Hol ein Paket ab und sag: „Hier ist die Karte und mein Ausweis.“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du verschickt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -12340,36 +12562,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Packstation, Filiale oder Lieferung nach Hause – was ist dir am liebsten?",
+"q": "Was ist dir schon mit einem Paket passiert – verloren, kaputt, zu spät?",
+"bsp": "Mein Paket war <m>zwei Wochen zu spät</m>. Laut Sendungsverfolgung war es in einem anderen Ort.",
 "folge": [
-"Warum?",
-"Was hat schon mal nicht geklappt?"
+"Was hast du gemacht?",
+"Wer hat dir geholfen?"
 ],
 "antw": [
-"Mir ist am liebsten …, weil …",
-"Einmal hat …"
-]
-},
-{
-"q": "Hast du schon einmal Ärger mit einer Lieferung gehabt?",
-"folge": [
-"Was ist passiert?",
-"Wie wurde es gelöst?"
-],
-"antw": [
-"Einmal ist …",
+"Mein Paket war …",
+"Laut Sendungsverfolgung …",
 "Am Ende …"
 ]
 },
 {
-"q": "Brauchen wir in Zeiten von E-Mail noch Briefe?",
+"q": "Wann schickst du etwas per Einschreiben?",
+"bsp": "Wenn es <m>wichtig</m> ist, zum Beispiel eine Kündigung. Dann habe ich einen Nachweis.",
 "folge": [
-"Für was?",
-"Wann schreibst du handschriftlich?"
+"Was war dein letztes Einschreiben?",
+"Wann reicht eine E-Mail?"
 ],
 "antw": [
-"Ich finde, …",
-"Das stimmt zwar, aber …"
+"Wenn es wichtig ist, …",
+"Zum Beispiel …",
+"Eine E-Mail reicht, wenn …"
+]
+},
+{
+"q": "Bestellst du viel online? Was bedeutet das für die Umwelt?",
+"bsp": "Ja, fast jede Woche. <m>Mir ist klar, dass</m> das viel Verpackung bedeutet.",
+"folge": [
+"Was könntest du ändern?",
+"Was kaufst du nie online?"
+],
+"antw": [
+"Mir ist klar, dass …",
+"Ich könnte …",
+"Ich kaufe nie online …"
 ]
 }
 ],
@@ -12390,7 +12618,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Post",
+"aufgaben": [
+"Frag nach dem Preis für ein Einschreiben: „Was kostet ein Einschreiben mit Rückschein?“",
+"Erkläre jemandem, wie ein Nachsendeauftrag funktioniert.",
+"Verfolge ein Paket online und erklär uns die Status-Meldungen."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Wörter waren neu?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -12965,36 +13202,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie fair sind die Arbeitsbedingungen in der Paketbranche?",
+"q": "Sollten Behörden mehr digital statt per Brief arbeiten?",
+"bsp": "Ja. <m>Es kann nicht sein, dass</m> man 2026 noch Fristen per Post einhalten muss.",
 "folge": [
-"Was hast du beobachtet?",
-"Würdest du mehr für Versand zahlen?"
-],
-"antw": [
-"Mir ist bewusst, dass …",
-"Einerseits …, andererseits …"
-]
-},
-{
-"q": "Brauchen wir noch Postfilialen oder reicht alles digital?",
-"folge": [
-"Wer wäre betroffen?",
-"Was ginge verloren?"
+"Was spricht für Briefe?",
+"Wer wird dabei vergessen?"
 ],
 "antw": [
 "Es kann nicht sein, dass …",
-"Entscheidend ist …"
+"Dafür spricht, dass …",
+"Man darf nicht vergessen, dass …"
 ]
 },
 {
-"q": "Wie hat der Onlinehandel unseren Alltag verändert?",
+"q": "Haben Paketboten gute Arbeitsbedingungen? Was müsste sich ändern?",
+"bsp": "<m>Mir ist bewusst, dass</m> sie unter großem Zeitdruck stehen. Höhere Versandkosten wären fair.",
 "folge": [
-"Positiv?",
-"Negativ?"
+"Würdest du mehr zahlen?",
+"Wer trägt die Verantwortung?"
 ],
 "antw": [
-"Ich habe den Eindruck, dass …",
-"Zum einen …, zum anderen …"
+"Mir ist bewusst, dass …",
+"Es wäre fair, wenn …",
+"Verantwortlich sind …"
+]
+},
+{
+"q": "Wer haftet, wenn ein Paket beschädigt ankommt – Absender, Post oder Käufer?",
+"bsp": "<m>In der Regel</m> haftet der Versender gegenüber dem Kunden, er kann sich dann an die Post wenden.",
+"folge": [
+"Kennst du einen Fall?",
+"Wie beweist man den Schaden?"
+],
+"antw": [
+"In der Regel …",
+"Der Kunde sollte …",
+"Wichtig ist, dass …"
 ]
 }
 ],
@@ -13015,7 +13258,16 @@ window.SPRECHEN={
 "Deshalb …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Finde heraus, welche Versandart den sichersten Nachweis bietet – und erklär sie uns.",
+"Formuliere eine formelle Schadensmeldung (gern erfunden).",
+"Frag in der Filiale: „Kann ich davon ausgehen, dass der Brief morgen ankommt?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 }
 },
 "sp-bahn": {
@@ -13580,39 +13832,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie kommst du zur Arbeit oder zum Kurs?",
+"q": "Wohin fährst du gern mit dem Zug?",
+"bsp": "Ich fahre gern nach <m>Hamburg</m>. Die Fahrt dauert drei Stunden.",
 "folge": [
-"Wie lange dauert das?",
-"Was machst du unterwegs?"
+"Mit wem fährst du?",
+"Was machst du im Zug?"
 ],
 "antw": [
-"Ich fahre mit …",
-"Das dauert …",
-"Unterwegs …"
+"Ich fahre gern nach …",
+"Die Fahrt dauert …",
+"Im Zug …"
 ]
 },
 {
-"q": "Wie ist Bahnfahren in deinem Land?",
+"q": "Fährst du lieber Zug, Bus oder Auto? Warum?",
+"bsp": "Ich fahre lieber <m>Zug</m>, weil ich lesen kann.",
 "folge": [
-"Ist es billig oder teuer?",
-"Sind die Züge pünktlich?"
+"Was nervt dich am Zug?",
+"Hast du ein Deutschlandticket?"
 ],
 "antw": [
-"In meinem Land …",
-"Die Züge sind …",
-"In Deutschland …"
+"Ich fahre lieber …, weil …",
+"Mich nervt …",
+"Ich habe (kein) …"
 ]
 },
 {
-"q": "Wohin möchtest du mit dem Zug in Deutschland fahren?",
+"q": "Was war deine längste Verspätung mit der Bahn?",
+"bsp": "Einmal hatte mein Zug <m>zwei Stunden</m> Verspätung. Ich habe im Bahnhof gewartet.",
 "folge": [
-"Warum?",
-"Mit wem?"
+"Was hast du gemacht?",
+"Bist du pünktlich angekommen?"
 ],
 "antw": [
-"Ich möchte nach … fahren.",
-"Dort gibt es …",
-"Ich fahre mit …"
+"Einmal hatte mein Zug …",
+"Ich habe …",
+"Am Ende …"
 ]
 }
 ],
@@ -13635,7 +13890,16 @@ window.SPRECHEN={
 "die Bahncard"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission am Bahnhof",
+"aufgaben": [
+"Frag am Schalter oder Infopunkt: „Wann fährt der nächste Zug nach …?“",
+"Frag: „Von welchem Gleis fährt der Zug?“",
+"Hör eine Durchsage genau zu und erzähl uns, was gesagt wurde."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du verstanden?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -14190,36 +14454,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Bahn oder Auto – was ist für dich besser?",
+"q": "Ist das Deutschlandticket eine gute Idee? Warum (nicht)?",
+"bsp": "Ja, ich finde es super, weil ich <m>viel Geld spare</m>. Aber die Züge sind oft voll.",
 "folge": [
-"Warum?",
-"Was würde dich zur Bahn bringen?"
+"Hast du es?",
+"Was müsste besser werden?"
 ],
 "antw": [
-"Für mich ist … besser, weil …",
-"Das stimmt zwar, aber …"
+"Ich finde es …, weil …",
+"Ein Nachteil ist …",
+"Besser wäre …"
 ]
 },
 {
-"q": "Was hältst du vom Deutschlandticket?",
+"q": "Was stört dich im Zug am meisten – und sagst du etwas?",
+"bsp": "Mich stört, wenn jemand <m>laut telefoniert</m>. Manchmal sage ich höflich etwas.",
 "folge": [
-"Nutzt du es?",
-"Ist es zu teuer?"
+"Wie reagieren die Leute?",
+"Gibt es das in deinem Land auch?"
 ],
 "antw": [
-"Ich finde, …",
-"Ein wichtiger Vorteil ist, dass …"
+"Mich stört, wenn …",
+"Manchmal sage ich …",
+"Meistens …"
 ]
 },
 {
-"q": "Was war deine verrückteste Reise mit Bus oder Bahn?",
+"q": "Was machst du, wenn du wegen der Bahn einen Termin verpasst?",
+"bsp": "Ich <m>rufe sofort an</m> und erkläre die Situation. Später beantrage ich eine Entschädigung.",
 "folge": [
-"Was ist passiert?",
-"Würdest du es wieder machen?"
+"Hast du schon Geld zurückbekommen?",
+"Wie funktioniert das?"
 ],
 "antw": [
-"Einmal …",
-"Am Ende …"
+"Ich rufe sofort …",
+"Später …",
+"Ich habe (noch nie) …"
 ]
 }
 ],
@@ -14240,7 +14510,16 @@ window.SPRECHEN={
 "Dort …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission mit der Bahn",
+"aufgaben": [
+"Plan eine Reise in der Bahn-App auf Deutsch und erklär uns die Verbindung.",
+"Frag im Zug höflich: „Würde es Ihnen etwas ausmachen, …?“",
+"Finde heraus, wie man bei Verspätung eine Entschädigung beantragt."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -14783,36 +15062,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte der Staat viel mehr Geld in die Bahn investieren – auch auf Kosten von Straßen?",
+"q": "Sollte Bahnfahren kostenlos sein, damit weniger Leute Auto fahren?",
+"bsp": "<m>Man darf nicht außer Acht lassen, dass</m> die Bahn erst zuverlässiger werden muss – sonst steigt keiner um.",
 "folge": [
-"Was wären die Folgen?",
-"Wie ist das in deinem Land?"
+"Wer soll das bezahlen?",
+"Was würde sich ändern?"
 ],
 "antw": [
-"Ich halte es für entscheidend, dass …",
-"Man darf nicht außer Acht lassen, dass …"
+"Man darf nicht außer Acht lassen, dass …",
+"Unterm Strich …",
+"Voraussetzung wäre …"
 ]
 },
 {
-"q": "Sind Streiks bei der Bahn gerechtfertigt?",
+"q": "Warum ist die Bahn in Deutschland so oft verspätet?",
+"bsp": "<m>Das liegt nicht zuletzt daran, dass</m> jahrelang zu wenig in die Schienen investiert wurde.",
 "folge": [
-"Wann ja, wann nein?",
-"Wie gehst du damit um?"
-],
-"antw": [
-"Einerseits …, andererseits …",
-"Unterm Strich …"
-]
-},
-{
-"q": "Welche Rolle spielt Pünktlichkeit in deiner Kultur?",
-"folge": [
-"Hat Deutschland dich überrascht?",
-"Wie gehst du mit Verspätungen um?"
+"Wie ist es in deinem Land?",
+"Was müsste passieren?"
 ],
 "antw": [
 "Das liegt nicht zuletzt daran, dass …",
-"Mir ist aufgefallen, dass …"
+"Hinzu kommt …",
+"In meinem Land …"
+]
+},
+{
+"q": "Wie würdest du dich bei der Bahn beschweren – mündlich oder schriftlich? Warum?",
+"bsp": "Schriftlich, weil ich dann <m>einen Nachweis habe</m> und sachlicher formulieren kann.",
+"folge": [
+"Was gehört in eine gute Beschwerde?",
+"Bringt das etwas?"
+],
+"antw": [
+"Schriftlich, weil …",
+"In eine Beschwerde gehört …",
+"Ob das etwas bringt, …"
 ]
 }
 ],
@@ -14833,7 +15118,16 @@ window.SPRECHEN={
 "Deshalb …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies eine Nachricht über die Bahn und fass sie in drei Sätzen zusammen.",
+"Formuliere eine Beschwerde-Mail an die Bahn (gern erfunden).",
+"Frag am Servicepoint nach deinen Fahrgastrechten."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gelernt?"
+}
 }
 },
 "sp-flughafen": {
@@ -15403,37 +15697,41 @@ window.SPRECHEN={
 "fragen": [
 {
 "q": "Wohin bist du zuletzt geflogen?",
+"bsp": "Ich bin nach <m>Istanbul</m> geflogen. Der Flug hat drei Stunden gedauert.",
 "folge": [
-"Wie war der Flug?",
-"Was hast du dort gemacht?"
+"Mit wem?",
+"Wie war der Flug?"
 ],
 "antw": [
 "Ich bin nach … geflogen.",
-"Der Flug war …",
-"Dort habe ich …"
+"Der Flug hat … gedauert.",
+"Es war …"
 ]
 },
 {
-"q": "Was nimmst du immer ins Handgepäck?",
+"q": "Was packst du immer ins Handgepäck?",
+"bsp": "Ich packe immer mein <m>Handy</m>, ein Buch und eine Wasserflasche ein.",
 "folge": [
-"Warum?",
-"Was hast du schon mal vergessen?"
+"Was darf man nicht mitnehmen?",
+"Packst du viel?"
 ],
 "antw": [
-"Ich nehme immer … mit.",
-"Einmal habe ich … vergessen."
+"Ich packe immer … ein.",
+"Man darf nicht …",
+"Ich packe viel / wenig."
 ]
 },
 {
-"q": "Fliegst du gern oder fährst du lieber Zug?",
+"q": "Sitzt du im Flugzeug lieber am Fenster oder am Gang?",
+"bsp": "Ich sitze lieber <m>am Fenster</m>, weil ich gern rausschaue.",
 "folge": [
-"Warum?",
-"Was ist besser für die Umwelt?"
+"Schläfst du im Flugzeug?",
+"Hast du Flugangst?"
 ],
 "antw": [
-"Ich fliege lieber, weil …",
-"Ich fahre lieber …",
-"Für die Umwelt …"
+"Ich sitze lieber …, weil …",
+"Im Flugzeug …",
+"Ich habe (keine) Angst."
 ]
 }
 ],
@@ -15456,7 +15754,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission am Flughafen",
+"aufgaben": [
+"Check ein und frag: „Kann ich einen Fensterplatz haben?“",
+"Frag nach dem Weg: „Wo ist Gate 12?“",
+"Hör eine Durchsage genau zu und erzähl uns, was gesagt wurde."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du verstanden?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -15995,36 +16302,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was war dein größtes Reise-Chaos?",
+"q": "Was war dein schlimmstes Erlebnis am Flughafen?",
+"bsp": "Mein <m>Koffer ist nicht angekommen</m>. Ich musste zwei Tage warten.",
 "folge": [
-"Was ist passiert?",
-"Wie hast du es gelöst?"
+"Was hast du gemacht?",
+"Hast du Geld bekommen?"
 ],
 "antw": [
-"Einmal …",
+"Mein … ist nicht angekommen.",
+"Ich musste …",
 "Am Ende …"
 ]
 },
 {
-"q": "Lieber günstig fliegen mit wenig Komfort oder teurer mit mehr Service?",
+"q": "Billigflug oder bequemer Flug – was ist dir wichtiger?",
+"bsp": "Mir ist der <m>Preis</m> wichtiger. Für drei Stunden brauche ich keinen Luxus.",
 "folge": [
-"Warum?",
-"Was ist dir wichtig?"
+"Wann zahlst du mehr?",
+"Was ärgert dich bei Billigfliegern?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
-"Das stimmt zwar, aber …"
+"Mir ist … wichtiger.",
+"Mehr zahle ich, wenn …",
+"Mich ärgert …"
 ]
 },
 {
-"q": "Hast du Flugangst oder kennst du jemanden?",
+"q": "Was machst du, wenn dein Flug annulliert wird?",
+"bsp": "Ich gehe <m>sofort zum Schalter</m> und frage nach einem neuen Flug und einem Hotel.",
 "folge": [
-"Was hilft?",
-"Wie fühlst du dich beim Start?"
+"Kennst du deine Rechte?",
+"Bleibst du ruhig?"
 ],
 "antw": [
-"Ich finde, …",
-"Was hilft, ist …"
+"Ich gehe sofort …",
+"Ich frage nach …",
+"Ich habe Anspruch auf …"
 ]
 }
 ],
@@ -16045,7 +16358,16 @@ window.SPRECHEN={
 "Ich würde wieder …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission rund ums Fliegen",
+"aufgaben": [
+"Finde die Handgepäck-Regeln deiner Airline und erklär sie uns.",
+"Finde heraus: Wie viel Entschädigung gibt es bei 3 Stunden Verspätung?",
+"Frag beim Check-in: „Könnte ich einen Platz neben … bekommen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -16580,36 +16902,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte Fliegen teurer werden, um das Klima zu schützen?",
+"q": "Sollten Kurzstreckenflüge in Deutschland verboten werden?",
+"bsp": "<m>Abgesehen davon, dass</m> es dem Klima hilft: Mit dem Zug ist man von Stadtmitte zu Stadtmitte oft genauso schnell.",
 "folge": [
-"Wer wäre betroffen?",
-"Was wäre fair?"
+"Was spricht dagegen?",
+"Wie ist es in Frankreich?"
 ],
 "antw": [
-"Man muss differenzieren zwischen …",
-"Letztlich …"
+"Abgesehen davon, dass …",
+"Dagegen spricht …",
+"Ein Kompromiss wäre …"
 ]
 },
 {
-"q": "Wie haben Billigflüge das Reisen verändert?",
+"q": "Wie nachhaltig reist du – und wo machst du Ausnahmen?",
+"bsp": "Innerhalb Europas fahre ich Zug, aber <m>zu meiner Familie fliege ich</m> – das ist meine Ausnahme.",
 "folge": [
-"Positiv?",
-"Negativ?"
+"Hast du ein schlechtes Gewissen?",
+"Was sollte sich ändern?"
 ],
 "antw": [
-"Einerseits …, andererseits …",
-"Es wäre zu kurz gegriffen, …"
+"Innerhalb … fahre ich …",
+"Meine Ausnahme ist …",
+"Es sollte …"
 ]
 },
 {
-"q": "Kennst du deine Rechte als Reisender? Hast du sie schon genutzt?",
+"q": "Wie setzt du dich gegen eine Airline durch, die nicht zahlen will?",
+"bsp": "<m>Ich behalte mir vor</m>, ein Fluggastportal einzuschalten – und setze vorher eine klare Frist.",
 "folge": [
-"Was ist passiert?",
-"Hat es sich gelohnt?"
+"Lohnt sich das?",
+"Kennst du jemanden, der es geschafft hat?"
 ],
 "antw": [
-"Ich habe einmal …",
-"Abgesehen davon …"
+"Ich behalte mir vor, …",
+"Vorher …",
+"Es lohnt sich, wenn …"
 ]
 }
 ],
@@ -16630,7 +16958,16 @@ window.SPRECHEN={
 "Letztlich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies die EU-Fluggastrechte und erklär uns die wichtigsten drei Punkte.",
+"Formuliere eine Forderung an eine Airline (gern erfunden) mit Frist.",
+"Diskutiere mit jemandem auf Deutsch: Zug oder Flug für deine nächste Reise?"
+],
+"satz": "Erzähl uns nächstes Mal: Wie hast du entschieden?"
+}
 }
 },
 "sp-hotel": {
@@ -17206,38 +17543,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wo übernachtest du im Urlaub am liebsten?",
+"q": "Wo übernachtest du im Urlaub am liebsten: Hotel, Ferienwohnung oder bei Freunden?",
+"bsp": "Am liebsten in einer <m>Ferienwohnung</m>, weil ich selbst kochen kann.",
 "folge": [
-"Hotel, Ferienwohnung oder Camping?",
-"Warum?"
+"Was kostet das ungefähr?",
+"Wo warst du zuletzt?"
 ],
 "antw": [
-"Ich übernachte am liebsten …",
-"Das ist …",
-"Weil …"
+"Am liebsten in …, weil …",
+"Es kostet …",
+"Zuletzt war ich …"
 ]
 },
 {
-"q": "Was muss ein gutes Hotel haben?",
+"q": "Was brauchst du unbedingt im Hotelzimmer?",
+"bsp": "Ich brauche unbedingt <m>WLAN</m> und ein ruhiges Zimmer.",
 "folge": [
-"Was ist nicht wichtig?",
-"Was war besonders gut?"
+"Was ist dir egal?",
+"Frühstückst du im Hotel?"
 ],
 "antw": [
-"Ein gutes Hotel braucht …",
-"Für mich ist … wichtig."
+"Ich brauche unbedingt …",
+"Egal ist mir …",
+"Ich frühstücke (nicht) …"
 ]
 },
 {
-"q": "Beschreib das schönste Hotel, in dem du warst.",
+"q": "Was war das schönste Hotel in deinem Leben?",
+"bsp": "Das schönste Hotel war am <m>Meer</m>. Ich konnte vom Balkon das Wasser sehen.",
 "folge": [
-"Wo war es?",
-"Was war besonders?"
+"Wo war das?",
+"Würdest du wieder hinfahren?"
 ],
 "antw": [
-"Das Hotel war in …",
-"Es hatte …",
-"Besonders schön war …"
+"Das schönste Hotel war …",
+"Ich konnte …",
+"Ich würde …"
 ]
 }
 ],
@@ -17259,7 +17600,16 @@ window.SPRECHEN={
 "Jeden Morgen …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Hotel",
+"aufgaben": [
+"Ruf ein Hotel an (oder schreib) und frag: „Was kostet ein Zimmer für zwei Nächte?“",
+"Frag an der Rezeption: „Wann gibt es Frühstück?“",
+"Melde ein kleines Problem höflich: „In meinem Zimmer funktioniert … nicht.“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hat man dir geantwortet?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -17818,36 +18168,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Liest du Bewertungen, bevor du ein Hotel buchst?",
+"q": "Liest du Hotelbewertungen, bevor du buchst? Worauf achtest du?",
+"bsp": "Ja, ich achte auf <m>Sauberkeit</m> und Lage. Schlechte Bewertungen lese ich zuerst.",
 "folge": [
-"Vertraust du ihnen?",
-"Hast du schon selbst eine geschrieben?"
+"Schreibst du selbst Bewertungen?",
+"Glaubst du allen Bewertungen?"
 ],
 "antw": [
-"Ich finde, …",
-"Meiner Meinung nach …"
+"Ich achte auf …",
+"Zuerst lese ich …",
+"Ich glaube (nicht) …"
 ]
 },
 {
-"q": "Hotel oder Ferienwohnung – was ist besser?",
+"q": "Hattest du schon einmal ein Problem im Hotel? Was hast du gemacht?",
+"bsp": "Das Zimmer war <m>sehr laut</m>. Ich habe an der Rezeption nach einem anderen Zimmer gefragt.",
 "folge": [
-"Für Familien?",
-"Für Geschäftsreisen?"
+"Hat das geklappt?",
+"Wie waren die Mitarbeiter?"
 ],
 "antw": [
-"Ein Vorteil ist, dass …",
-"Das stimmt zwar, aber …"
-]
-},
-{
-"q": "Hast du dich schon mal im Hotel beschwert?",
-"folge": [
-"Was war das Problem?",
-"Hat es geholfen?"
-],
-"antw": [
-"Einmal …",
+"Das Zimmer war …",
+"Ich habe … gefragt.",
 "Am Ende …"
+]
+},
+{
+"q": "Hotel oder Airbnb – was ist besser für eine Stadt? Warum?",
+"bsp": "<m>Für Touristen</m> ist Airbnb oft praktischer, aber für die Stadt ist es schlecht, weil Wohnungen fehlen.",
+"folge": [
+"Wie ist es in deiner Stadt?",
+"Was nimmst du selbst?"
+],
+"antw": [
+"Für Touristen …",
+"Für die Stadt …",
+"Ich nehme …"
 ]
 }
 ],
@@ -17868,7 +18224,16 @@ window.SPRECHEN={
 "Ich würde mir wünschen …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Hotel",
+"aufgaben": [
+"Frag nach den Bedingungen: „Bis wann kann ich kostenlos stornieren?“",
+"Bitte um etwas: „Wäre ein Spätcheck-out möglich?“",
+"Schreib eine kurze Bewertung auf Deutsch über ein Hotel, in dem du warst."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du geschrieben?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -18411,36 +18776,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollten beliebte Städte die Zahl der Touristen begrenzen?",
+"q": "Sollten Städte Airbnb stärker regulieren?",
+"bsp": "<m>Einerseits</m> verdienen viele Menschen daran, <m>andererseits</m> fehlen dadurch bezahlbare Wohnungen.",
 "folge": [
-"Wie?",
-"Wer profitiert, wer verliert?"
+"Was wäre eine faire Regel?",
+"Wie ist es in deiner Stadt?"
 ],
 "antw": [
-"Das wirft die Frage auf, ob …",
-"Einerseits …"
+"Einerseits …, andererseits …",
+"Eine faire Regel wäre …",
+"Ich gehe davon aus, dass …"
 ]
 },
 {
-"q": "Wie wichtig ist dir Nachhaltigkeit beim Reisen?",
+"q": "Wie viel Geld würdest du bei einem schlechten Aufenthalt zurückverlangen?",
+"bsp": "<m>Angesichts</m> eines kaputten Bades halte ich <m>20 Prozent</m> für angemessen – nicht mehr.",
 "folge": [
-"Was tust du konkret?",
-"Ist das glaubwürdig?"
+"Wie verhandelst du?",
+"Was akzeptierst du nicht?"
 ],
 "antw": [
-"Es kommt maßgeblich darauf an, …",
-"Alles in allem …"
+"Angesichts … halte ich … für angemessen.",
+"Ich würde …",
+"Nicht akzeptabel ist …"
 ]
 },
 {
-"q": "Warum fehlen in Hotels und Gastronomie so viele Fachkräfte?",
+"q": "Was macht guten Service aus – im Hotel und allgemein?",
+"bsp": "<m>Entscheidend ist</m>, dass man ernst genommen wird und schnell eine Lösung bekommt.",
 "folge": [
-"Was könnte helfen?",
-"Wie ist es in deinem Land?"
+"Wo hast du guten Service erlebt?",
+"In welchem Land ist Service am besten?"
 ],
 "antw": [
-"Das liegt unter anderem daran, dass …",
-"Ich bitte zu bedenken, dass …"
+"Entscheidend ist, dass …",
+"Guten Service habe ich … erlebt.",
+"Im Vergleich zu …"
 ]
 }
 ],
@@ -18461,7 +18832,16 @@ window.SPRECHEN={
 "Lösungen …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Formuliere eine Beschwerde mit Forderung an ein Hotel (gern erfunden).",
+"Vergleich Hotel und Ferienwohnung für deine nächste Reise – mit Argumenten.",
+"Lies eine schlechte Hotelbewertung und schreib eine diplomatische Antwort des Hotels."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du geschrieben?"
+}
 }
 },
 "sp-arzt": {
@@ -19040,37 +19420,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was machst du, wenn du erkältet bist?",
+"q": "Wie oft gehst du zum Arzt – und warum?",
+"bsp": "Ich gehe <m>einmal im Jahr</m> zum Hausarzt, zum Check-up.",
 "folge": [
-"Tee? Medikamente? Arzt?",
-"Was hilft dir am besten?"
+"Hast du einen Hausarzt?",
+"Gehst du schnell zum Arzt?"
 ],
 "antw": [
-"Wenn ich erkältet bin, …",
-"Mir hilft …"
+"Ich gehe … zum Arzt.",
+"Ich habe (keinen) Hausarzt.",
+"Ich gehe nur, wenn …"
 ]
 },
 {
-"q": "Wie ist der Arztbesuch in deinem Land?",
+"q": "Was machst du, wenn du einen Termin brauchst?",
+"bsp": "Ich <m>rufe an</m> oder buche online. Manchmal warte ich zwei Wochen.",
 "folge": [
-"Was ist anders als in Deutschland?",
-"Was ist besser?"
+"Was ist schwierig am Telefon?",
+"Wie ist es in deinem Land?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …",
-"Anders ist, dass …"
+"Ich rufe an und sage: …",
+"Ich buche online.",
+"In meinem Land …"
 ]
 },
 {
-"q": "Was machst du, damit du gesund bleibst?",
+"q": "Was ist beim Arzt auf Deutsch für dich schwierig?",
+"bsp": "Schwierig sind die <m>Wörter für Schmerzen</m>. Ich verstehe die Ärztin oft nicht.",
 "folge": [
-"Sport? Essen? Schlaf?",
-"Was willst du ändern?"
+"Was machst du dann?",
+"Nimmst du jemanden mit?"
 ],
 "antw": [
-"Ich …",
-"Ich möchte mehr …"
+"Schwierig ist / sind …",
+"Dann sage ich: …",
+"Ich nehme … mit."
 ]
 }
 ],
@@ -19091,7 +19476,16 @@ window.SPRECHEN={
 "Ich musste …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Arzt",
+"aufgaben": [
+"Mach einen Termin am Telefon: „Ich möchte einen Termin machen.“",
+"Lerne fünf Wörter für Körperteile und Schmerzen auswendig.",
+"Frag beim nächsten Arztbesuch: „Können Sie das bitte langsamer sagen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gesagt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -19647,36 +20041,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was findest du am deutschen Gesundheitssystem gut, was schwierig?",
+"q": "Was hast du in Deutschland beim Arzt anders erlebt als in deinem Land?",
+"bsp": "In Deutschland muss man <m>lange auf einen Termin warten</m>. Bei uns geht man einfach hin.",
 "folge": [
-"Wartezeiten?",
-"Kosten?"
+"Was ist hier besser?",
+"Was ist schlechter?"
 ],
 "antw": [
-"Ein Vorteil ist, dass …",
-"Schwierig finde ich …"
+"In Deutschland …, bei uns …",
+"Besser ist hier …",
+"Schlechter …"
 ]
 },
 {
-"q": "Gehst du zu Vorsorgeuntersuchungen?",
+"q": "Was fragst du die Ärztin, wenn du ein neues Medikament bekommst?",
+"bsp": "Ich frage: „<m>Welche Nebenwirkungen kann das haben?</m>“ und wie lange ich es nehmen soll.",
 "folge": [
-"Warum (nicht)?",
-"Wie ist das in deinem Land?"
+"Liest du den Beipackzettel?",
+"Vertraust du deiner Ärztin?"
 ],
 "antw": [
-"Ich finde, …",
-"Meiner Meinung nach …"
+"Ich frage: …",
+"Ich lese …",
+"Ich vertraue …"
 ]
 },
 {
-"q": "Hausmittel oder Medikamente – was ist dir lieber?",
+"q": "Gehst du schnell zum Arzt oder wartest du lieber ab?",
+"bsp": "Ich <m>warte lieber ab</m>, außer ich habe Fieber. Dann gehe ich sofort.",
 "folge": [
-"Welche Hausmittel kennst du?",
-"Helfen sie wirklich?"
+"Warum?",
+"Was sagt deine Familie?"
 ],
 "antw": [
-"Bei uns macht man …",
-"Das stimmt zwar, aber …"
+"Ich warte lieber ab, außer …",
+"Ich gehe sofort, wenn …",
+"Meine Familie sagt …"
 ]
 }
 ],
@@ -19698,7 +20098,16 @@ window.SPRECHEN={
 "Vergiss nicht …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Arzt",
+"aufgaben": [
+"Beschreib einen Schmerz genau: stechend, dumpf, brennend – und auf einer Skala von 1 bis 10.",
+"Schreib dir drei Fragen für deinen nächsten Arzttermin auf Deutsch auf.",
+"Frag in der Praxis: „Muss ich dafür nüchtern sein?“"
+],
+"satz": "Erzähl uns nächstes Mal: Welche Fragen hast du gestellt?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -20245,36 +20654,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte es eine Einheitsversicherung für alle geben?",
+"q": "Sollten Patienten für jeden Arztbesuch eine kleine Gebühr zahlen?",
+"bsp": "<m>Ich sehe das kritisch</m>, weil dann Menschen mit wenig Geld zu spät zum Arzt gehen.",
 "folge": [
 "Was spricht dafür?",
-"Was dagegen?"
+"Wie ist es in deinem Land?"
 ],
 "antw": [
-"Es ist bedenklich, dass …",
-"Dem ist entgegenzuhalten, dass …"
+"Ich sehe das kritisch, weil …",
+"Dafür spricht …",
+"In meinem Land …"
 ]
 },
 {
-"q": "Würdest du dich per Video vom Arzt behandeln lassen?",
+"q": "Wie findest du einen guten Arzt – Bewertungen, Empfehlungen oder Zufall?",
+"bsp": "Vor allem durch <m>Empfehlungen von Freunden</m>. Online-Bewertungen vertraue ich weniger.",
 "folge": [
-"Wann ja, wann nein?",
-"Welche Risiken siehst du?"
+"Hast du einmal gewechselt?",
+"Was macht einen guten Arzt aus?"
 ],
 "antw": [
-"Es kommt darauf an, …",
-"Langfristig …"
+"Vor allem durch …",
+"Ein guter Arzt …",
+"Ich habe gewechselt, weil …"
 ]
 },
 {
-"q": "Wie viel Vertrauen hast du in Ärzte – und warum?",
+"q": "Wann würdest du eine Zweitmeinung einholen?",
+"bsp": "Bei <m>einer Operation</m> immer. <m>Bevor ich mich entscheide</m>, will ich alle Risiken verstehen.",
 "folge": [
-"Hat sich das verändert?",
-"Holst du Zweitmeinungen ein?"
+"Ist das unhöflich gegenüber dem Arzt?",
+"Wer zahlt die Zweitmeinung?"
 ],
 "antw": [
-"Inwiefern …",
-"Meiner Erfahrung nach …"
+"Bei … immer.",
+"Bevor ich mich entscheide, …",
+"Das ist (nicht) unhöflich, weil …"
 ]
 }
 ],
@@ -20295,7 +20710,16 @@ window.SPRECHEN={
 "Langfristig …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies einen Artikel über das deutsche Gesundheitssystem und fass ihn zusammen.",
+"Bereite ein Arztgespräch vor: drei kritische Fragen zu einer Behandlung.",
+"Erklär jemandem auf Deutsch den Unterschied zwischen gesetzlicher und privater Versicherung."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gelernt?"
+}
 }
 },
 "sp-amt": {
@@ -20870,37 +21294,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Welche Erfahrungen hast du mit Ämtern in Deutschland?",
+"q": "Welches Amt hast du in Deutschland schon besucht?",
+"bsp": "Ich war beim <m>Bürgeramt</m>. Ich habe mich angemeldet.",
 "folge": [
-"Was war gut?",
-"Was war schwierig?"
+"War es schwierig?",
+"Wie lange hast du gewartet?"
 ],
 "antw": [
-"Ich war schon beim …",
-"Gut war …",
-"Schwierig war …"
+"Ich war beim …",
+"Ich habe …",
+"Ich habe … gewartet."
 ]
 },
 {
-"q": "Wie ist das in deinem Land – geht viel online?",
+"q": "Was nimmst du zu einem Termin beim Amt mit?",
+"bsp": "Ich nehme meinen <m>Ausweis</m>, meinen Mietvertrag und alle Formulare mit.",
 "folge": [
-"Was ist anders?",
-"Was ist besser?"
+"Hast du schon etwas vergessen?",
+"Wer hilft dir mit Formularen?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …"
+"Ich nehme … mit.",
+"Einmal habe ich … vergessen.",
+"Mir hilft …"
 ]
 },
 {
-"q": "Was nimmst du zu einem Amtstermin mit?",
+"q": "Wie fühlst du dich vor einem Termin beim Amt – und warum?",
+"bsp": "Ich bin <m>nervös</m>, weil ich Angst habe, dass ich etwas nicht verstehe.",
 "folge": [
-"Warum?",
-"Was hast du schon mal vergessen?"
+"Was hilft dir?",
+"War es dann wirklich schlimm?"
 ],
 "antw": [
-"Ich nehme immer … mit.",
-"Einmal habe ich …"
+"Ich bin …, weil …",
+"Mir hilft …",
+"Am Ende war es …"
 ]
 }
 ],
@@ -20922,7 +21351,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Amt",
+"aufgaben": [
+"Lies ein Formular deiner Stadt und markiere drei Wörter, die du nicht kennst – bring sie mit.",
+"Frag am Infoschalter: „Welche Unterlagen brauche ich?“",
+"Übe laut: „Ich habe einen Termin um … Uhr.“"
+],
+"satz": "Erzähl uns nächstes Mal: Welche Wörter waren schwer?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -21469,36 +21907,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte in Deutschland mehr online gehen?",
+"q": "Was ist deine schlimmste oder lustigste Erfahrung mit einer Behörde?",
+"bsp": "Ich musste <m>dreimal</m> kommen, weil immer ein Dokument gefehlt hat.",
 "folge": [
-"Was würdest du gern digital machen?",
-"Gibt es Risiken?"
+"Was hast du daraus gelernt?",
+"Wer hat dir geholfen?"
 ],
 "antw": [
-"Ich finde, …",
-"Ein Vorteil wäre, dass …"
+"Ich musste …, weil …",
+"Gelernt habe ich …",
+"Geholfen hat …"
 ]
 },
 {
-"q": "Wie gehst du mit Bürokratie um?",
+"q": "Sollte man in Deutschland alles online beim Amt erledigen können?",
+"bsp": "Ja, das wäre viel <m>schneller</m>. Aber ältere Menschen brauchen auch einen Schalter.",
 "folge": [
-"Hast du Tricks?",
-"Was nervt dich?"
+"Was kann man schon online machen?",
+"Was ist ein Risiko?"
 ],
 "antw": [
-"Ich mache immer …",
-"Mich nervt, dass …"
+"Ja / Nein, weil …",
+"Aber …",
+"Ein Risiko ist …"
 ]
 },
 {
-"q": "Was hat dich an deutschen Behörden überrascht?",
+"q": "Was sagst du, wenn die Bearbeitung zu lange dauert?",
+"bsp": "Ich frage höflich: „<m>Gibt es eine Möglichkeit, das zu beschleunigen?</m>“",
 "folge": [
-"Positiv?",
-"Negativ?"
+"Hast du das schon gemacht?",
+"Hilft Freundlichkeit?"
 ],
 "antw": [
-"Überrascht hat mich, dass …",
-"Das stimmt zwar, aber …"
+"Ich frage höflich: …",
+"Ich habe …",
+"Freundlichkeit hilft, weil …"
 ]
 }
 ],
@@ -21519,7 +21963,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission beim Amt",
+"aufgaben": [
+"Finde auf der Website deiner Stadt heraus, wie man einen Termin bucht – und erklär es uns.",
+"Frag: „Wie lange dauert die Bearbeitung?“",
+"Lern drei Behörden-Wörter: Bescheid, Frist, Antrag – und bilde je einen Satz."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -22078,36 +22531,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Warum ist die deutsche Verwaltung so wenig digital?",
+"q": "Ist die deutsche Bürokratie fair – oder schreckt sie Zuwanderer ab?",
+"bsp": "<m>Meines Erachtens</m> ist sie fair, aber zu kompliziert. Viele geben auf, weil sie die Sprache nicht verstehen.",
 "folge": [
 "Was müsste sich ändern?",
-"Wie machen es andere Länder?"
-],
-"antw": [
-"Es ist bezeichnend, dass …",
-"Man sollte fairerweise einräumen …"
-]
-},
-{
-"q": "Sollte die Einbürgerung leichter oder schwerer sein?",
-"folge": [
-"Welche Rolle spielt die Sprache?",
-"Was macht Integration aus?"
+"Wie ist es in deinem Land?"
 ],
 "antw": [
 "Meines Erachtens …",
-"Unterm Strich …"
+"Viele …, weil …",
+"Ändern müsste sich …"
 ]
 },
 {
-"q": "Hast du schon mal gegen eine Entscheidung Widerspruch eingelegt?",
+"q": "Sollten Behörden Briefe in einfacher Sprache schreiben müssen?",
+"bsp": "Unbedingt. <m>Ich wäre sehr verbunden, wenn</m> man Bescheide ohne Wörterbuch verstehen könnte.",
 "folge": [
-"Wie lief es?",
-"Würdest du es wieder tun?"
+"Was ist das Problem mit Amtsdeutsch?",
+"Gibt es Gegenargumente?"
 ],
 "antw": [
-"Ich habe einmal …",
-"Im Nachhinein …"
+"Unbedingt, weil …",
+"Das Problem ist …",
+"Dagegen spricht …"
+]
+},
+{
+"q": "Wann lohnt sich ein Widerspruch gegen einen Bescheid?",
+"bsp": "<m>Wenn wichtige Unterlagen nicht berücksichtigt wurden</m>, lohnt er sich fast immer – die Frist ist entscheidend.",
+"folge": [
+"Hast du das schon gemacht?",
+"Wer kann helfen?"
+],
+"antw": [
+"Wenn …, lohnt es sich.",
+"Entscheidend ist …",
+"Helfen kann …"
 ]
 }
 ],
@@ -22128,7 +22587,16 @@ window.SPRECHEN={
 "Unterm Strich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Nimm einen echten Brief einer Behörde (ohne persönliche Daten) und übersetze ihn in einfaches Deutsch.",
+"Formuliere einen Widerspruch (gern erfunden) mit Begründung.",
+"Finde eine Beratungsstelle in deiner Stadt und erklär uns, was sie macht."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 }
 },
 "sp-wohnung": {
@@ -22695,37 +23163,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Beschreib deine Traumwohnung.",
+"q": "Wie wohnst du? Beschreib deine Wohnung in drei Sätzen.",
+"bsp": "Ich wohne in einer <m>Zweizimmerwohnung</m>. Sie ist klein, aber hell. Ich habe einen Balkon.",
 "folge": [
-"Wo liegt sie?",
-"Wie viele Zimmer?"
-],
-"antw": [
-"Meine Traumwohnung …",
-"Sie hat …",
-"Sie liegt …"
-]
-},
-{
-"q": "Wie hast du deine Wohnung gefunden?",
-"folge": [
-"War es schwierig?",
-"Wie lange hat es gedauert?"
-],
-"antw": [
-"Ich habe … gefunden.",
-"Es hat … gedauert."
-]
-},
-{
-"q": "Stadt oder Land – wo wohnst du lieber?",
-"folge": [
-"Warum?",
+"Was gefällt dir am besten?",
 "Was fehlt dir?"
 ],
 "antw": [
-"Ich wohne lieber …",
-"Weil …"
+"Ich wohne in …",
+"Sie ist …",
+"Ich habe (keinen) …"
+]
+},
+{
+"q": "Wie lange hast du nach deiner Wohnung gesucht?",
+"bsp": "Ich habe <m>drei Monate</m> gesucht. Ich habe 20 Wohnungen angeschaut.",
+"folge": [
+"Wie hast du sie gefunden?",
+"Was war schwierig?"
+],
+"antw": [
+"Ich habe … gesucht.",
+"Ich habe … angeschaut.",
+"Schwierig war …"
+]
+},
+{
+"q": "Was ist dir bei einer Wohnung am wichtigsten?",
+"bsp": "Am wichtigsten ist mir die <m>Lage</m>. Ich möchte nah an der Arbeit wohnen.",
+"folge": [
+"Und die Miete?",
+"Stadt oder Land?"
+],
+"antw": [
+"Am wichtigsten ist mir …",
+"Ich möchte …",
+"Die Miete …"
 ]
 }
 ],
@@ -22747,7 +23220,16 @@ window.SPRECHEN={
 "Ich suche …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Wohnungssuche",
+"aufgaben": [
+"Lies drei Wohnungsanzeigen und erklär uns die Abkürzungen (z. B. NK, KM, 2 ZKB).",
+"Schreib eine kurze Nachricht an einen Vermieter: „Ich interessiere mich für die Wohnung …“",
+"Übe die drei wichtigsten Fragen für eine Besichtigung laut."
+],
+"satz": "Erzähl uns nächstes Mal: Was bedeuten die Abkürzungen?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -23302,36 +23784,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Warum ist es in vielen Städten so schwer, eine Wohnung zu finden?",
+"q": "Warum ist es in deutschen Städten so schwer, eine Wohnung zu finden?",
+"bsp": "Weil es <m>zu wenige Wohnungen</m> gibt und viele Menschen in die Städte ziehen.",
 "folge": [
-"Was könnte helfen?",
-"Wie ist es in deiner Stadt?"
+"Wie ist es in deiner Stadt?",
+"Was hast du erlebt?"
 ],
 "antw": [
-"Das liegt daran, dass …",
-"Ich finde, …"
+"Weil …",
+"In meiner Stadt …",
+"Ich habe erlebt, dass …"
 ]
 },
 {
-"q": "Mieten oder kaufen – was ist besser?",
+"q": "Was würdest du bei einer Besichtigung sagen, um einen guten Eindruck zu machen?",
+"bsp": "Ich würde sagen, dass ich <m>ein sicheres Einkommen</m> habe und ruhig bin. Und ich bringe alle Unterlagen mit.",
 "folge": [
-"Was ist in deinem Land üblich?",
-"Was planst du?"
+"Was sollte man nicht sagen?",
+"Was ziehst du an?"
 ],
 "antw": [
-"Ein Vorteil von … ist, dass …",
-"Das stimmt zwar, aber …"
+"Ich würde sagen, dass …",
+"Ich bringe … mit.",
+"Man sollte nicht …"
 ]
 },
 {
-"q": "Was war deine verrückteste Wohnungsbesichtigung?",
+"q": "WG, allein oder mit Partner – wie wohnst du am liebsten?",
+"bsp": "Am liebsten <m>allein</m>, weil ich Ruhe brauche. Aber eine WG ist günstiger.",
 "folge": [
-"Was ist passiert?",
-"Hast du die Wohnung genommen?"
+"Hast du schon in einer WG gewohnt?",
+"Was ist ein Problem in WGs?"
 ],
 "antw": [
-"Einmal …",
-"Am Ende …"
+"Am liebsten …, weil …",
+"Aber …",
+"In einer WG …"
 ]
 }
 ],
@@ -23352,7 +23840,16 @@ window.SPRECHEN={
 "Außerdem …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Wohnungssuche",
+"aufgaben": [
+"Bereite eine kurze Selbstvorstellung für einen Vermieter vor (5 Sätze) und bring sie mit.",
+"Finde heraus, was „Kaution“ und „Ablöse“ bedeuten – und wie viel normal ist.",
+"Frag jemanden, wie hoch seine Nebenkosten sind."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -23915,36 +24412,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Ist Wohnen ein Menschenrecht – und was folgt daraus?",
+"q": "Sollte der Staat die Mieten stärker begrenzen?",
+"bsp": "<m>Ich schlage vor, dass</m> man vor allem neue Wohnungen baut – nur eine Grenze löst das Problem nicht.",
 "folge": [
-"Welche Rolle hat der Staat?",
-"Wie ist es in deinem Land?"
+"Was spricht für eine Mietpreisbremse?",
+"Wer verliert dabei?"
 ],
 "antw": [
-"Das eigentliche Problem liegt darin, dass …",
-"Es greift zu kurz, …"
+"Ich schlage vor, dass …",
+"Dafür spricht …",
+"Verlierer wären …"
 ]
 },
 {
-"q": "Ist Gentrifizierung nur negativ?",
+"q": "Kaufen oder mieten – was ist in Deutschland klüger?",
+"bsp": "<m>Unter diesen Umständen</m> – hohe Zinsen, hohe Preise – ist Mieten für viele klüger.",
 "folge": [
-"Wer profitiert?",
-"Wer verliert?"
+"Wie ist es in deinem Land?",
+"Was planst du selbst?"
 ],
 "antw": [
-"Einerseits …, andererseits …",
-"Unterm Strich …"
+"Unter diesen Umständen …",
+"In meinem Land …",
+"Ich selbst …"
 ]
 },
 {
-"q": "Funktioniert die Mietpreisbremse?",
+"q": "Wie verhandelst du mit einem Vermieter, der die Miete erhöhen will?",
+"bsp": "Ich nenne <m>Fakten aus dem Mietspiegel</m> und biete einen Kompromiss an.",
 "folge": [
-"Warum (nicht)?",
-"Was wäre besser?"
+"Was ist dein stärkstes Argument?",
+"Wann holst du Hilfe?"
 ],
 "antw": [
-"Solange …, wird sich nichts ändern.",
-"Meines Erachtens …"
+"Ich nenne …",
+"Im Gegenzug …",
+"Hilfe hole ich, wenn …"
 ]
 }
 ],
@@ -23965,7 +24468,16 @@ window.SPRECHEN={
 "Deshalb fordere ich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Schau im Mietspiegel deiner Stadt nach, was eine Wohnung wie deine kosten darf.",
+"Formuliere eine Antwort an einen Vermieter wegen einer Mieterhöhung (gern erfunden).",
+"Erklär uns, was ein Mieterverein macht."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 }
 },
 "sp-nachbar": {
@@ -24540,36 +25052,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie ist dein Kontakt zu den Nachbarn?",
+"q": "Kennst du deine Nachbarn? Was weißt du über sie?",
+"bsp": "Ich kenne <m>die Familie neben mir</m>. Sie haben zwei Kinder und einen Hund.",
 "folge": [
-"Kennst du ihre Namen?",
+"Sprichst du mit ihnen?",
 "Hilfst du ihnen manchmal?"
 ],
 "antw": [
 "Ich kenne …",
-"Wir …"
+"Sie haben …",
+"Wir sprechen (nicht) …"
 ]
 },
 {
-"q": "Wie ist das Leben mit Nachbarn in deinem Land?",
+"q": "Was macht einen guten Nachbarn aus?",
+"bsp": "Ein guter Nachbar ist <m>freundlich</m> und nimmt Pakete an.",
 "folge": [
-"Was ist anders als in Deutschland?",
-"Was gefällt dir besser?"
+"Bist du ein guter Nachbar?",
+"Was nervt dich?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …"
+"Ein guter Nachbar ist …",
+"Er / Sie …",
+"Mich nervt …"
 ]
 },
 {
-"q": "Was ist ein guter Nachbar für dich?",
+"q": "Ist es in deinem Haus laut oder ruhig?",
+"bsp": "Es ist meistens <m>ruhig</m>. Nur am Wochenende macht jemand laute Musik.",
 "folge": [
-"Was ist ein schlechter Nachbar?",
-"Bist du ein guter Nachbar?"
+"Hast du etwas gesagt?",
+"Wie ist es in deinem Land?"
 ],
 "antw": [
-"Ein guter Nachbar …",
-"Ich bin …"
+"Es ist meistens …",
+"Nur …",
+"Ich habe (nichts) gesagt."
 ]
 }
 ],
@@ -24590,7 +25108,16 @@ window.SPRECHEN={
 "Am Sonntag …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Haus",
+"aufgaben": [
+"Grüß deine Nachbarn diese Woche auf Deutsch und stell dich einmal vor.",
+"Lies die Hausordnung (falls es eine gibt) und bring eine Regel mit.",
+"Biete jemandem Hilfe an: „Soll ich Ihr Paket annehmen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Wie haben die Nachbarn reagiert?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -25153,36 +25680,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sind die deutschen Regeln für Ruhezeiten sinnvoll?",
+"q": "Hattest du schon einmal Streit mit Nachbarn? Worum ging es?",
+"bsp": "Ja, es ging um <m>Lärm</m>. Wir haben dann zusammen eine Lösung gefunden.",
 "folge": [
-"Wie ist es in deinem Land?",
-"Was würdest du ändern?"
+"Wie habt ihr das gelöst?",
+"Was würdest du heute anders machen?"
 ],
 "antw": [
-"Ich finde, …",
-"Ein Vorteil ist, dass …"
+"Es ging um …",
+"Wir haben …",
+"Heute würde ich …"
 ]
 },
 {
-"q": "Sollte man bei Problemen direkt mit dem Nachbarn sprechen oder einen Zettel schreiben?",
+"q": "Sprichst du ein Problem direkt an oder schreibst du lieber einen Zettel?",
+"bsp": "Ich spreche es lieber <m>direkt</m> an, weil ein Zettel oft unfreundlich wirkt.",
 "folge": [
-"Warum?",
-"Was hast du schon erlebt?"
+"Was ist besser in Deutschland?",
+"Wie ist es in deinem Land?"
 ],
 "antw": [
-"Meiner Meinung nach …",
-"Das stimmt zwar, aber …"
+"Ich spreche es lieber … an, weil …",
+"Ein Zettel …",
+"In meinem Land …"
 ]
 },
 {
-"q": "Wie kann man eine gute Hausgemeinschaft aufbauen?",
+"q": "Was ist in deutschen Häusern anders als in deinem Land?",
+"bsp": "Hier gibt es viele <m>Regeln</m>, zum Beispiel die Ruhezeit. Bei uns ist man lockerer.",
 "folge": [
-"Was hast du schon gemacht?",
-"Was wäre schön?"
+"Welche Regel findest du gut?",
+"Welche findest du übertrieben?"
 ],
 "antw": [
-"Man könnte …",
-"Wie wäre es, wenn …"
+"Hier gibt es …",
+"Bei uns …",
+"Gut / übertrieben finde ich …"
 ]
 }
 ],
@@ -25203,7 +25736,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Haus",
+"aufgaben": [
+"Schreib einen freundlichen Aushang für alle Nachbarn (z. B. Einladung zum Kaffee) und bring ihn mit.",
+"Finde heraus, wann in deinem Haus Ruhezeit ist.",
+"Übe einen Satz, mit dem du ein Problem freundlich ansprichst."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du geschrieben?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -25766,36 +26308,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wird Nachbarschaft in Großstädten unwichtiger?",
+"q": "Sollten Nachbarschaftsstreits zuerst vor einem Schlichter landen statt vor Gericht?",
+"bsp": "Ja. <m>Wenn ich Sie richtig verstehe</m>, geht es meistens um Kleinigkeiten – ein Gespräch ist effektiver.",
 "folge": [
-"Warum?",
-"Ist das schlimm?"
+"Wann ist Gericht nötig?",
+"Kennst du Mediation?"
 ],
 "antw": [
-"Es zeichnet sich ab, dass …",
-"Das lässt sich darauf zurückführen …"
+"Ja / Nein, weil …",
+"Meistens geht es um …",
+"Gericht ist nötig, wenn …"
 ]
 },
 {
-"q": "Wo endet Toleranz gegenüber Nachbarn?",
+"q": "Warum kennen sich Nachbarn in Großstädten oft nicht mehr?",
+"bsp": "<m>Das liegt daran, dass</m> viele nur kurz wohnen bleiben und wenig Zeit haben.",
 "folge": [
-"Kinderlärm? Hunde? Rauchen?",
-"Wer entscheidet das?"
+"Ist das schlimm?",
+"Was könnte helfen?"
 ],
 "antw": [
-"Meines Erachtens …",
-"Es kommt darauf an, …"
+"Das liegt daran, dass …",
+"Helfen könnte …",
+"Ich persönlich …"
 ]
 },
 {
-"q": "Sollte man bei Konflikten früh eine Mediation nutzen?",
+"q": "Wie bleibst du sachlich, wenn dir jemand etwas Falsches vorwirft?",
+"bsp": "Ich sage ruhig: „<m>Das entspricht nicht den Tatsachen</m>“, und frage, was genau passiert ist.",
 "folge": [
-"Was spricht dafür?",
-"Was dagegen?"
+"Fällt dir das leicht?",
+"Was hilft dir?"
 ],
 "antw": [
-"Einerseits …",
-"Unterm Strich …"
+"Ich sage ruhig: …",
+"Dann frage ich …",
+"Mir hilft …"
 ]
 }
 ],
@@ -25816,7 +26364,16 @@ window.SPRECHEN={
 "Lasst uns …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Organisiere (oder plane) ein kleines Treffen im Haus und schreib die Einladung auf Deutsch.",
+"Lies über Nachbarschafts-Apps (z. B. nebenan.de) und erklär uns, wie sie funktionieren.",
+"Übe einen Satz, mit dem du in einem Streit vermittelst."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du ausprobiert?"
+}
 }
 },
 "sp-handwerker": {
@@ -26390,36 +26947,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Kannst du selbst Dinge reparieren?",
-"folge": [
-"Was?",
-"Was nie?"
-],
-"antw": [
-"Ich kann …",
-"Ich kann nicht …"
-]
-},
-{
-"q": "Was war in deiner Wohnung schon mal kaputt?",
+"q": "Was ist in deiner Wohnung schon kaputtgegangen?",
+"bsp": "Bei mir war die <m>Heizung</m> kaputt. Es war im Winter sehr kalt.",
 "folge": [
 "Wer hat es repariert?",
 "Wie lange hat es gedauert?"
 ],
 "antw": [
 "Bei mir war … kaputt.",
-"Dann …"
+"… hat es repariert.",
+"Es hat … gedauert."
 ]
 },
 {
-"q": "Wie ist das in deinem Land – wer repariert in der Mietwohnung?",
+"q": "Reparierst du selbst etwas oder rufst du sofort jemanden an?",
+"bsp": "Kleine Sachen <m>repariere ich selbst</m>. Bei Strom oder Wasser rufe ich einen Handwerker.",
 "folge": [
-"Der Mieter oder der Vermieter?",
-"Ist es teuer?"
+"Was kannst du gut?",
+"Hast du Werkzeug?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland …"
+"Kleine Sachen …",
+"Bei … rufe ich …",
+"Ich kann gut …"
+]
+},
+{
+"q": "Wen rufst du an, wenn etwas kaputt ist: Vermieter oder Handwerker?",
+"bsp": "Ich rufe zuerst den <m>Vermieter</m> an. Er schickt dann einen Handwerker.",
+"folge": [
+"Reagiert er schnell?",
+"Wer bezahlt?"
+],
+"antw": [
+"Ich rufe zuerst … an.",
+"Er / Sie …",
+"Bezahlen muss …"
 ]
 }
 ],
@@ -26441,7 +27004,16 @@ window.SPRECHEN={
 "Es ist dringend, weil …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission zu Hause",
+"aufgaben": [
+"Lern fünf Wörter für Dinge in der Wohnung, die kaputtgehen können (Heizung, Wasserhahn …).",
+"Übe laut: „Bei mir ist … kaputt. Wann können Sie kommen?“",
+"Finde die Telefonnummer deiner Hausverwaltung und speichere sie."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Wörter hast du gelernt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -26988,36 +27560,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Reparieren oder neu kaufen – was machst du?",
+"q": "Wie beschreibst du einem Handwerker ein Problem genau?",
+"bsp": "Ich sage, <m>seit wann</m> es kaputt ist und <m>wann</m> das Problem auftritt – zum Beispiel nur morgens.",
 "folge": [
-"Warum?",
-"Was ist besser für die Umwelt?"
+"Machst du Fotos?",
+"Was ist schwer zu erklären?"
 ],
 "antw": [
-"Ich repariere lieber, weil …",
-"Es lohnt sich nicht, wenn …"
+"Ich sage, seit wann …",
+"Das Problem tritt auf, wenn …",
+"Schwer zu erklären ist …"
 ]
 },
 {
-"q": "Warum ist es so schwer, in Deutschland einen Handwerker zu finden?",
+"q": "Bist du mit Handwerkern in Deutschland zufrieden?",
+"bsp": "Meistens ja, aber man muss oft <m>lange auf einen Termin warten</m>.",
 "folge": [
-"Wie ist es in deinem Land?",
-"Was könnte helfen?"
+"Was war dein bestes Erlebnis?",
+"Was ärgert dich?"
 ],
 "antw": [
-"Das liegt daran, dass …",
-"In meinem Land …"
+"Meistens …, aber …",
+"Mein bestes Erlebnis …",
+"Mich ärgert …"
 ]
 },
 {
-"q": "Hast du schon mal etwas selbst repariert, obwohl du es nicht konntest?",
+"q": "Wer muss zahlen – Mieter oder Vermieter? Was weißt du darüber?",
+"bsp": "Kleine Reparaturen zahlt oft der <m>Mieter</m>, große der Vermieter. Das steht im Mietvertrag.",
 "folge": [
-"Was ist passiert?",
-"Würdest du es wieder tun?"
+"Was steht in deinem Vertrag?",
+"Gab es schon Streit?"
 ],
 "antw": [
-"Einmal habe ich …",
-"Am Ende …"
+"Kleine Reparaturen …",
+"Das steht …",
+"Bei mir …"
 ]
 }
 ],
@@ -27038,7 +27616,16 @@ window.SPRECHEN={
 "Ich habe schon versucht …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission zu Hause",
+"aufgaben": [
+"Schau in deinen Mietvertrag: Was steht zu Kleinreparaturen? Bring es mit.",
+"Schreib eine Mängelanzeige an deinen Vermieter (gern erfunden).",
+"Frag einen Handwerker: „Könnten Sie mir vorher einen Kostenvoranschlag machen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was steht in deinem Vertrag?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -27585,36 +28172,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Hat das Handwerk in deinem Land ein gutes Image?",
+"q": "Warum gibt es in Deutschland so wenige Handwerker – und was müsste sich ändern?",
+"bsp": "<m>Das liegt nicht zuletzt daran, dass</m> viele junge Leute lieber studieren. Handwerk müsste mehr Ansehen bekommen.",
 "folge": [
-"Warum (nicht)?",
+"Wie ist es in deinem Land?",
 "Würdest du ein Handwerk lernen?"
 ],
 "antw": [
-"Es ist paradox, dass …",
+"Das liegt nicht zuletzt daran, dass …",
+"Es müsste …",
 "In meinem Land …"
 ]
 },
 {
-"q": "Sollte es ein gesetzliches Recht auf Reparatur geben?",
+"q": "Sollten Eigentümer gezwungen werden, alte Heizungen zu ersetzen?",
+"bsp": "<m>Wirtschaftlich betrachtet</m> ist das für viele kaum bezahlbar – ohne Förderung geht es nicht.",
 "folge": [
-"Wer profitiert?",
-"Wer verliert?"
+"Was ist fair?",
+"Wer sollte zahlen?"
 ],
 "antw": [
 "Wirtschaftlich betrachtet …",
-"Auf lange Sicht …"
+"Fair wäre …",
+"Ohne …"
 ]
 },
 {
-"q": "Wie kann man junge Menschen für das Handwerk begeistern?",
+"q": "Wie gehst du vor, wenn eine Reparatur schlecht gemacht wurde?",
+"bsp": "Ich dokumentiere alles mit Fotos und <m>setze eine Frist</m> zur Nachbesserung.",
 "folge": [
-"Was müsste sich ändern?",
-"Welche Rolle spielt das Geld?"
+"Hast du so etwas erlebt?",
+"Wann holst du einen Anwalt?"
 ],
 "antw": [
-"Man müsste …",
-"Daraus folgt, dass …"
+"Ich dokumentiere …",
+"Ich setze …",
+"Einen Anwalt hole ich, wenn …"
 ]
 }
 ],
@@ -27635,7 +28228,16 @@ window.SPRECHEN={
 "Deshalb …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies über das Heizungsgesetz oder Förderungen und fass das Wichtigste zusammen.",
+"Formuliere eine Nachbesserungs-Aufforderung mit Frist (gern erfunden).",
+"Frag einen Handwerker oder Bekannten nach seinem Beruf – auf Deutsch."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du erfahren?"
+}
 }
 },
 "sp-buero": {
@@ -28210,36 +28812,41 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Beschreib deinen Arbeitstag.",
+"q": "Was arbeitest du – oder was möchtest du arbeiten?",
+"bsp": "Ich arbeite als <m>Verkäuferin</m> in einem Supermarkt. Später möchte ich im Büro arbeiten.",
 "folge": [
-"Wann fängst du an?",
-"Was machst du in der Pause?"
+"Was machst du dort genau?",
+"Was gefällt dir?"
 ],
 "antw": [
-"Ich fange um … an.",
-"Zuerst …",
+"Ich arbeite als …",
+"Ich möchte …",
+"Mir gefällt …"
+]
+},
+{
+"q": "Worüber sprichst du mit Kollegen in der Pause?",
+"bsp": "Wir sprechen über das <m>Wochenende</m>, über Essen und manchmal über den Chef.",
+"folge": [
+"Duzt ihr euch?",
+"Isst du mit Kollegen?"
+],
+"antw": [
+"Wir sprechen über …",
+"Wir duzen / siezen uns.",
 "In der Pause …"
 ]
 },
 {
-"q": "Wie ist das Arbeitsklima bei dir?",
+"q": "Wie sagst du deinem Chef, dass du krank bist?",
+"bsp": "Ich rufe morgens an: „<m>Ich bin heute leider krank.</m> Ich bringe die Krankmeldung.“",
 "folge": [
-"Wie sind die Kollegen?",
-"Duzt oder siezt ihr euch?"
+"Rufst du an oder schreibst du?",
+"Wie ist das in deinem Land?"
 ],
 "antw": [
-"Meine Kollegen sind …",
-"Wir …"
-]
-},
-{
-"q": "Was ist im Job in Deutschland anders als in deinem Land?",
-"folge": [
-"Pünktlichkeit?",
-"Hierarchie?"
-],
-"antw": [
-"In Deutschland …",
+"Ich rufe an und sage: …",
+"Ich schreibe …",
 "In meinem Land …"
 ]
 }
@@ -28263,7 +28870,16 @@ window.SPRECHEN={
 "Ich freue mich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Arbeit",
+"aufgaben": [
+"Frag eine Kollegin auf Deutsch: „Wie war dein Wochenende?“",
+"Bitte jemanden um Hilfe: „Kannst du mir kurz helfen?“",
+"Sag am Ende des Tages: „Schönen Feierabend!“"
+],
+"satz": "Erzähl uns nächstes Mal: Wie haben deine Kollegen reagiert?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -28822,36 +29438,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Homeoffice oder Büro – was ist besser?",
+"q": "Was ist in deutschen Büros anders als in deinem Land?",
+"bsp": "Hier ist man sehr <m>pünktlich</m> und die Meetings haben eine feste Tagesordnung.",
 "folge": [
-"Für dich?",
-"Für das Team?"
+"Was gefällt dir?",
+"Was ist schwierig?"
 ],
 "antw": [
-"Ein Vorteil ist, dass …",
-"Das stimmt zwar, aber …"
+"Hier ist man …",
+"Bei uns …",
+"Schwierig ist …"
 ]
 },
 {
-"q": "Wie sagst du bei der Arbeit Nein?",
+"q": "Wie sagst du Nein, wenn du zu viel Arbeit hast?",
+"bsp": "Ich sage: „<m>Das schaffe ich bis Freitag leider nicht, weil</m> …“ und frage, was wichtiger ist.",
 "folge": [
-"Fällt dir das schwer?",
-"Wie ist das in deiner Kultur?"
+"Fällt dir das leicht?",
+"Wie reagiert dein Chef?"
 ],
 "antw": [
-"Mir fällt es schwer, …",
-"In meiner Kultur …"
+"Ich sage: …",
+"Ich frage, …",
+"Mein Chef …"
 ]
 },
 {
-"q": "Was macht einen guten Chef aus?",
+"q": "Homeoffice oder Büro – was ist dir lieber?",
+"bsp": "Mir ist ein <m>Mix</m> lieber: zwei Tage zu Hause, drei Tage im Büro.",
 "folge": [
-"Was einen schlechten?",
-"Hattest du schon mal einen tollen Chef?"
+"Was ist der Vorteil?",
+"Was fehlt dir im Homeoffice?"
 ],
 "antw": [
-"Ein guter Chef …",
-"Meiner Meinung nach …"
+"Mir ist … lieber.",
+"Der Vorteil ist …",
+"Mir fehlt …"
 ]
 }
 ],
@@ -28872,7 +29494,16 @@ window.SPRECHEN={
 "Wäre es möglich …?"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Arbeit",
+"aufgaben": [
+"Sag in einem Meeting einmal: „Darf ich kurz etwas ergänzen?“",
+"Schreib eine höfliche Mail auf Deutsch, in der du eine Frist verschiebst.",
+"Gib einem Kollegen ein positives Feedback auf Deutsch."
+],
+"satz": "Erzähl uns nächstes Mal: Wie lief es?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -29439,36 +30070,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Ist die Vier-Tage-Woche die Zukunft?",
+"q": "Sollte die Vier-Tage-Woche in Deutschland Standard werden?",
+"bsp": "<m>Ich würde es begrüßen</m>, wenn Firmen es testen – aber nicht jede Branche kann das.",
 "folge": [
-"Für welche Berufe?",
-"Was sind die Risiken?"
+"Welche Branchen nicht?",
+"Würdest du weniger verdienen wollen?"
 ],
 "antw": [
-"Studien legen nahe, dass …",
-"Das mag für … gelten, aber …"
+"Ich würde es begrüßen, wenn …",
+"Nicht jede …",
+"Für mich …"
 ]
 },
 {
-"q": "Wie direkt darf Kritik im Job sein?",
+"q": "Wie gehst du mit einem Konflikt im Team um?",
+"bsp": "Ich spreche ihn <m>direkt und unter vier Augen</m> an – nie vor allen anderen.",
 "folge": [
-"Wie ist es in deiner Kultur?",
-"Was hast du in Deutschland erlebt?"
+"Hast du so etwas erlebt?",
+"Wann holst du die Chefin dazu?"
 ],
 "antw": [
-"Bei allem Respekt …",
-"Entscheidend ist letztlich …"
+"Ich spreche … an.",
+"Nie …",
+"Die Chefin hole ich, wenn …"
 ]
 },
 {
-"q": "Was ist dir wichtiger: Gehalt oder Wertschätzung?",
+"q": "Was macht eine gute Führungskraft aus?",
+"bsp": "<m>Entscheidend ist</m>, dass sie zuhört und klare Entscheidungen trifft.",
 "folge": [
-"Warum?",
-"Hat sich das mit der Zeit verändert?"
+"Hattest du einen guten Chef?",
+"Möchtest du selbst führen?"
 ],
 "antw": [
-"Ich gebe zu bedenken, dass …",
-"Letztlich …"
+"Entscheidend ist, dass …",
+"Mein bester Chef …",
+"Ich möchte (nicht) …"
 ]
 }
 ],
@@ -29489,7 +30126,16 @@ window.SPRECHEN={
 "Entscheidend ist letztlich …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission bei der Arbeit",
+"aufgaben": [
+"Moderiere einen Teil eines Meetings auf Deutsch oder bereite es vor.",
+"Fasse am Ende eines Gesprächs zusammen: „Wer übernimmt bis wann was?“",
+"Sprich etwas an, das dich stört – diplomatisch und klar."
+],
+"satz": "Erzähl uns nächstes Mal: Wie hast du es formuliert?"
+}
 }
 },
 "sp-pflege": {
@@ -30071,36 +30717,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was ist für dich ein schöner Tag im Job?",
+"q": "Kennst du jemanden, der in der Pflege arbeitet? Was macht er oder sie?",
+"bsp": "Meine <m>Schwester</m> ist Pflegerin. Sie hilft alten Menschen beim Waschen und Essen.",
 "folge": [
-"Was macht dich glücklich?",
-"Was ist schwer?"
+"Mag sie ihren Beruf?",
+"Wo arbeitet sie?"
 ],
 "antw": [
-"Ein schöner Tag ist, wenn …",
-"Schwer ist …"
+"Mein / Meine … ist …",
+"Er / Sie hilft …",
+"Er / Sie arbeitet …"
 ]
 },
 {
-"q": "Wie lebt man im Alter in deinem Land?",
+"q": "Wie sprichst du freundlich mit einem alten Menschen?",
+"bsp": "Ich spreche <m>langsam und deutlich</m> und frage: „Wie geht es Ihnen heute?“",
 "folge": [
-"Bei der Familie oder im Heim?",
-"Was ist in Deutschland anders?"
+"Was ist wichtig?",
+"Hast du Großeltern?"
+],
+"antw": [
+"Ich spreche …",
+"Ich frage: …",
+"Wichtig ist …"
+]
+},
+{
+"q": "Wer kümmert sich in deinem Land um alte Menschen – die Familie oder ein Heim?",
+"bsp": "In meinem Land kümmert sich meistens <m>die Familie</m>. Altenheime gibt es wenige.",
+"folge": [
+"Was findest du besser?",
+"Wie ist es in Deutschland?"
 ],
 "antw": [
 "In meinem Land …",
-"In Deutschland …"
-]
-},
-{
-"q": "Was brauchen alte Menschen, um glücklich zu sein?",
-"folge": [
-"Was ist am wichtigsten?",
-"Was kann man jeden Tag tun?"
-],
-"antw": [
-"Alte Menschen brauchen …",
-"Wichtig ist …"
+"In Deutschland …",
+"Ich finde … besser."
 ]
 }
 ],
@@ -30122,7 +30774,16 @@ window.SPRECHEN={
 "Bitte achtet auf …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lerne fünf freundliche Sätze für die Pflege auswendig (z. B. „Haben Sie gut geschlafen?“).",
+"Ruf einen älteren Menschen an (Oma, Nachbarin) und frag, wie es ihm geht.",
+"Erklär uns ein Wort aus der Pflege, das du neu gelernt hast."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Sätze hast du benutzt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -30682,35 +31343,41 @@ window.SPRECHEN={
 "fragen": [
 {
 "q": "Warum fehlen in Deutschland so viele Pflegekräfte?",
+"bsp": "Weil die Arbeit <m>sehr anstrengend</m> ist und viele finden, dass sie zu wenig verdient.",
 "folge": [
 "Was müsste sich ändern?",
-"Wie ist es in deinem Land?"
+"Würdest du in der Pflege arbeiten?"
 ],
 "antw": [
-"Das liegt daran, dass …",
-"Ich finde, …"
+"Weil …",
+"Es müsste …",
+"Ich würde (nicht) …"
 ]
 },
 {
-"q": "Wie geht man gut mit Menschen mit Demenz um?",
+"q": "Was machst du, wenn jemand etwas nicht will – zum Beispiel essen oder aufstehen?",
+"bsp": "Ich bleibe <m>ruhig</m> und biete eine Wahl an: „Möchten Sie lieber zuerst …?“",
 "folge": [
-"Was hilft?",
-"Was sollte man nicht tun?"
+"Was hilft noch?",
+"Wann holst du Hilfe?"
 ],
 "antw": [
-"Wichtig ist, dass …",
-"Man sollte nicht …"
+"Ich bleibe …",
+"Ich biete … an.",
+"Hilfe hole ich, wenn …"
 ]
 },
 {
-"q": "Würdest du deine Eltern in ein Pflegeheim geben?",
+"q": "Wie würdest du einer besorgten Tochter am Telefon antworten?",
+"bsp": "Ich würde sagen: „<m>Ich kann gut verstehen, dass Sie sich Sorgen machen.</m>“ und dann erzählen, wie der Tag war.",
 "folge": [
-"Warum (nicht)?",
-"Welche Alternativen gibt es?"
+"Was darf man am Telefon sagen?",
+"Was nicht?"
 ],
 "antw": [
-"Für mich …",
-"Das stimmt zwar, aber …"
+"Ich würde sagen: …",
+"Dann …",
+"Nicht sagen darf man …"
 ]
 }
 ],
@@ -30732,7 +31399,16 @@ window.SPRECHEN={
 "Deshalb …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Schreib eine kurze Übergabe (3 Sätze) über einen erfundenen Bewohner.",
+"Lies einen Artikel über Pflege in Deutschland und bring eine Zahl mit.",
+"Übe einen einfühlsamen Satz für schwierige Momente."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Zahl hat dich überrascht?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -31271,36 +31947,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Können Roboter in der Pflege helfen?",
+"q": "Sollten Pflegekräfte so viel verdienen wie Ärzte? Warum (nicht)?",
+"bsp": "<m>Ich halte es für dringend geboten</m>, die Gehälter deutlich zu erhöhen – auch wenn sie nicht gleich sein müssen.",
 "folge": [
-"Wo ja, wo nein?",
+"Wer soll das bezahlen?",
+"Was ist neben Geld wichtig?"
+],
+"antw": [
+"Ich halte es für geboten, dass …",
+"Neben Geld …",
+"Finanziert werden könnte das …"
+]
+},
+{
+"q": "Können Roboter oder KI in der Pflege helfen?",
+"bsp": "Bei der <m>Dokumentation</m> ja – aber Nähe und Gespräche kann keine Maschine ersetzen.",
+"folge": [
+"Wo siehst du Grenzen?",
 "Würdest du von einem Roboter gepflegt werden?"
 ],
 "antw": [
-"Es wäre ein Trugschluss zu glauben …",
-"Meines Erachtens …"
+"Bei … ja, aber …",
+"Eine Grenze ist …",
+"Ich persönlich …"
 ]
 },
 {
-"q": "Was bedeutet ein würdevolles Leben im Alter?",
+"q": "Wie überbringt man einer Familie eine schlechte Nachricht?",
+"bsp": "Man spricht <m>langsam</m>, lässt Pausen und fragt: „Was ist Ihnen jetzt am wichtigsten?“",
 "folge": [
-"Wer ist verantwortlich?",
-"Wie ist es in deiner Kultur?"
+"Was sollte man vermeiden?",
+"Wie bleibt man selbst stark?"
 ],
 "antw": [
-"Der Wille muss im Mittelpunkt stehen …",
-"In meiner Kultur …"
-]
-},
-{
-"q": "Sollte Deutschland mehr Pflegekräfte aus dem Ausland holen?",
-"folge": [
-"Welche Probleme gibt es?",
-"Was ist mit den Herkunftsländern?"
-],
-"antw": [
-"Die Politik ist gefordert …",
-"Einerseits …"
+"Man spricht …",
+"Vermeiden sollte man …",
+"Wichtig ist …"
 ]
 }
 ],
@@ -31321,7 +32003,16 @@ window.SPRECHEN={
 "Die Politik ist gefordert …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies über das Thema Pflegenotstand und fass zwei Argumente zusammen.",
+"Formuliere eine fachliche Beobachtung für eine Ärztin (gern erfunden).",
+"Diskutiere mit jemandem: Wer sollte alte Eltern pflegen – Familie oder Profis?"
+],
+"satz": "Erzähl uns nächstes Mal: Was habt ihr diskutiert?"
+}
 }
 },
 "sp-bewerbung": {
@@ -31904,37 +32595,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was ist dein Traumjob?",
+"q": "Was ist dein Traumjob – und warum?",
+"bsp": "Mein Traumjob ist <m>Köchin</m>, weil ich gern koche und mit Menschen arbeite.",
 "folge": [
-"Warum?",
-"Was brauchst du dafür?"
+"Was brauchst du dafür?",
+"Was machst du jetzt?"
 ],
 "antw": [
-"Mein Traumjob ist …",
-"Dafür brauche ich …"
+"Mein Traumjob ist …, weil …",
+"Dafür brauche ich …",
+"Jetzt …"
 ]
 },
 {
-"q": "Wie hast du deine Arbeit in Deutschland gefunden (oder wie suchst du)?",
+"q": "Was sind deine drei größten Stärken?",
+"bsp": "Ich bin <m>pünktlich</m>, <m>freundlich</m> und ich lerne schnell.",
 "folge": [
-"Was war schwierig?",
-"Was hat geholfen?"
-],
-"antw": [
-"Ich habe …",
-"Geholfen hat …"
-]
-},
-{
-"q": "Was sind deine Stärken?",
-"folge": [
-"Gib ein Beispiel.",
-"Was möchtest du noch lernen?"
+"Gib ein Beispiel!",
+"Was sagen Freunde über dich?"
 ],
 "antw": [
 "Ich bin …",
-"Zum Beispiel …",
-"Ich möchte …"
+"Ich kann gut …",
+"Zum Beispiel …"
+]
+},
+{
+"q": "Hattest du schon ein Vorstellungsgespräch in Deutschland? Wie war es?",
+"bsp": "Ja, ich war <m>sehr nervös</m>, aber die Chefin war nett. Ich habe die Stelle bekommen!",
+"folge": [
+"Was hat man dich gefragt?",
+"Was würdest du anders machen?"
+],
+"antw": [
+"Ja / Nein, …",
+"Man hat gefragt: …",
+"Ich würde …"
 ]
 }
 ],
@@ -31956,7 +32652,16 @@ window.SPRECHEN={
 "Ich habe gelernt …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission für die Bewerbung",
+"aufgaben": [
+"Übe deine Selbstvorstellung (drei Sätze) laut vor dem Spiegel.",
+"Lies eine Stellenanzeige und bring drei neue Wörter mit.",
+"Schreib auf: Warum möchtest du diese Arbeit? (2 Sätze)"
+],
+"satz": "Erzähl uns nächstes Mal deine Selbstvorstellung!"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -32519,36 +33224,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Welche Frage im Vorstellungsgespräch findest du am schwierigsten?",
+"q": "Was ist die schwierigste Frage in einem Vorstellungsgespräch – und wie antwortest du?",
+"bsp": "Die Frage nach <m>Schwächen</m>. Ich sage eine echte Schwäche und was ich dagegen tue.",
 "folge": [
-"Warum?",
-"Wie würdest du antworten?"
+"Was ist eine schlechte Antwort?",
+"Was fragst du selbst?"
 ],
 "antw": [
-"Am schwierigsten finde ich …",
-"Ich würde sagen …"
+"Die schwierigste Frage ist …",
+"Ich antworte …",
+"Ich frage …"
 ]
 },
 {
-"q": "Sollte man über Gehalt offen sprechen?",
+"q": "Was ist dir bei einer neuen Stelle wichtiger: Gehalt, Team oder Arbeitszeit?",
+"bsp": "Mir ist das <m>Team</m> am wichtigsten. Ein gutes Team ist mehr wert als 200 Euro mehr.",
 "folge": [
-"Mit Kollegen?",
-"Wie ist das in deinem Land?"
+"Würdest du für mehr Geld wechseln?",
+"Was ist ein No-Go?"
 ],
 "antw": [
-"Ich finde, …",
-"In meinem Land …"
+"Mir ist … am wichtigsten.",
+"Ich würde …",
+"Ein No-Go ist …"
 ]
 },
 {
-"q": "Wie lief die Anerkennung deines Abschlusses (oder von Bekannten)?",
+"q": "Wie erklärst du eine Lücke im Lebenslauf?",
+"bsp": "Ich sage ehrlich: <m>Die Lücke erklärt sich dadurch, dass</m> ich nach Deutschland gezogen bin und Deutsch gelernt habe.",
 "folge": [
-"Was war schwierig?",
-"Was würdest du anderen raten?"
+"Ist Ehrlichkeit immer gut?",
+"Was sagen Arbeitgeber?"
 ],
 "antw": [
-"Bei mir …",
-"Ich würde raten …"
+"Die Lücke erklärt sich dadurch, dass …",
+"In dieser Zeit habe ich …",
+"Ehrlich zu sein …"
 ]
 }
 ],
@@ -32569,7 +33280,16 @@ window.SPRECHEN={
 "Auf keinen Fall …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission für die Bewerbung",
+"aufgaben": [
+"Schreib eine Antwort auf die Frage „Was ist Ihre größte Schwäche?“ und bring sie mit.",
+"Erzähl ein Beispiel für eine Aufgabe, die du gut gelöst hast (STAR: Situation, Aufgabe, Handlung, Ergebnis).",
+"Finde heraus, was in deinem Beruf ein normales Gehalt ist."
+],
+"satz": "Erzähl uns nächstes Mal deine Antworten!"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -33120,36 +33840,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollten Bewerbungen ohne Foto und Namen sein?",
+"q": "Sollten Bewerbungen anonym sein – ohne Foto, Name und Alter?",
+"bsp": "<m>Ich halte das für sinnvoll</m>, weil es Diskriminierung verringert. Aber im Gespräch sieht man sich ja doch.",
 "folge": [
-"Was würde sich ändern?",
+"Was spricht dagegen?",
 "Wie ist es in deinem Land?"
 ],
 "antw": [
-"Es ist erwiesen, dass …",
-"Kritiker wenden ein …"
+"Ich halte das für …, weil …",
+"Dagegen spricht …",
+"In meinem Land …"
 ]
 },
 {
-"q": "Was ist wichtiger: Gehalt oder Sinn?",
+"q": "Wie verhandelst du dein Gehalt, ohne unbescheiden zu wirken?",
+"bsp": "Ich nenne eine <m>konkrete Zahl mit Begründung</m> – meine Erfahrung und den Marktwert.",
 "folge": [
-"Hat sich das bei dir verändert?",
-"Was raten Freunde?"
+"Nennst du zuerst die Zahl?",
+"Was machst du bei einem Nein?"
 ],
 "antw": [
-"Für mich ist neben dem Gehalt …",
-"Letzten Endes …"
+"Ich nenne …",
+"Angesichts meiner …",
+"Bei einem Nein …"
 ]
 },
 {
-"q": "Verändert der Fachkräftemangel die Machtverhältnisse zwischen Bewerbern und Firmen?",
+"q": "Was unterscheidet dich von anderen Bewerbern? Pitch dich in 30 Sekunden.",
+"bsp": "<m>Was mich unterscheidet, ist</m> meine Erfahrung in zwei Ländern – ich verstehe Kunden aus beiden Kulturen.",
 "folge": [
-"Woran merkt man das?",
-"Ist das gut?"
+"Was würde ein Chef fragen?",
+"Wie bleibst du überzeugend?"
 ],
 "antw": [
-"Ich konnte beobachten, dass …",
-"Unterm Strich …"
+"Was mich unterscheidet, ist …",
+"Ich konnte nachweislich …",
+"Ihrem Team würde …"
 ]
 }
 ],
@@ -33170,7 +33896,16 @@ window.SPRECHEN={
 "Letzten Endes …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission für die Bewerbung",
+"aufgaben": [
+"Nimm deinen 30-Sekunden-Pitch als Sprachnachricht auf und hör ihn dir an.",
+"Formuliere deine Gehaltsvorstellung mit zwei Argumenten.",
+"Lies eine Stellenanzeige für Führungskräfte und erklär uns die Anforderungen."
+],
+"satz": "Erzähl uns nächstes Mal deinen Pitch!"
+}
 }
 },
 "sp-telefon": {
@@ -33753,36 +34488,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Telefonierst du gern?",
+"q": "Mit wem telefonierst du auf Deutsch?",
+"bsp": "Ich telefoniere mit dem <m>Arzt</m>, mit der Schule und manchmal mit dem Vermieter.",
 "folge": [
-"Mit wem?",
-"Lieber Telefon oder Nachricht?"
+"Was ist am schwierigsten?",
+"Schreibst du lieber?"
 ],
 "antw": [
-"Ich telefoniere gern / nicht gern, weil …",
-"Lieber …"
+"Ich telefoniere mit …",
+"Am schwierigsten ist …",
+"Ich schreibe lieber …"
 ]
 },
 {
-"q": "Was ist am Telefon auf Deutsch schwierig?",
+"q": "Was sagst du, wenn du am Telefon nichts verstehst?",
+"bsp": "Ich sage: „<m>Können Sie das bitte wiederholen?</m> Langsamer, bitte.“",
 "folge": [
-"Was hilft dir?",
-"Hast du Tricks?"
+"Fällt dir das schwer?",
+"Was machst du sonst?"
 ],
 "antw": [
-"Schwierig ist …",
-"Mir hilft …"
+"Ich sage: …",
+"Manchmal …",
+"Ich frage nach …"
 ]
 },
 {
-"q": "Erzähl von einem lustigen oder peinlichen Telefongespräch.",
+"q": "Wie meldest du dich am Telefon?",
+"bsp": "Ich sage meinen <m>Namen</m>: „Hier ist Ana Silva, guten Tag.“",
 "folge": [
-"Was ist passiert?",
-"Wie hast du reagiert?"
+"Wie ist das in deinem Land?",
+"Was sagt man am Ende?"
 ],
 "antw": [
-"Einmal …",
-"Dann …"
+"Ich sage: …",
+"In meinem Land …",
+"Am Ende sagt man …"
 ]
 }
 ],
@@ -33803,7 +34544,16 @@ window.SPRECHEN={
 "Wichtig ist …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission am Telefon",
+"aufgaben": [
+"Ruf irgendwo auf Deutsch an (Arzt, Geschäft, Bibliothek) und stell eine Frage.",
+"Buchstabier deinen Namen auf Deutsch (A wie Anton …).",
+"Sag am Ende: „Vielen Dank, auf Wiederhören!“"
+],
+"satz": "Erzähl uns nächstes Mal: Wen hast du angerufen?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -34358,36 +35108,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was nervt dich an Kundenservice-Hotlines?",
+"q": "Telefonierst du lieber oder schreibst du lieber? Wann was?",
+"bsp": "Bei <m>dringenden Sachen</m> rufe ich an, sonst schreibe ich lieber eine Mail.",
 "folge": [
-"Warteschleife? Computerstimmen?",
-"Was wäre besser?"
+"Warum?",
+"Was ist am Telefon schwierig?"
 ],
 "antw": [
-"Mich nervt, dass …",
-"Besser wäre, wenn …"
+"Bei … rufe ich an.",
+"Sonst …",
+"Schwierig ist …"
 ]
 },
 {
-"q": "Telefon, E-Mail oder Chat – was ist im Beruf am besten?",
-"folge": [
-"Wofür was?",
-"Was benutzt du am meisten?"
-],
-"antw": [
-"Für … ist … besser, weil …",
-"Das stimmt zwar, aber …"
-]
-},
-{
-"q": "Wie bleibt man ruhig, wenn ein Kunde unfreundlich ist?",
+"q": "Wie bleibst du freundlich, wenn ein Kunde oder eine Hotline unfreundlich ist?",
+"bsp": "Ich bleibe ruhig und sage: „<m>Ich verstehe Ihren Ärger.</m>“ Dann suche ich eine Lösung.",
 "folge": [
 "Hast du das erlebt?",
-"Was hilft?"
+"Was hilft dir?"
 ],
 "antw": [
-"Ich versuche, …",
-"Wichtig ist …"
+"Ich bleibe ruhig und sage: …",
+"Dann …",
+"Mir hilft …"
+]
+},
+{
+"q": "Warum sind Telefonate in einer Fremdsprache so schwierig?",
+"bsp": "Weil man <m>kein Gesicht sieht</m> und keine Gesten hat. Und die Leute sprechen schnell.",
+"folge": [
+"Was hilft dir?",
+"Wird es mit der Zeit leichter?"
+],
+"antw": [
+"Weil …",
+"Mir hilft …",
+"Mit der Zeit …"
 ]
 }
 ],
@@ -34409,7 +35165,16 @@ window.SPRECHEN={
 "Am Ende …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission am Telefon",
+"aufgaben": [
+"Ruf eine Hotline an und klär eine Frage – fasse am Ende zusammen: „Ich fasse kurz zusammen: …“",
+"Hinterlass eine Nachricht auf einer Mailbox auf Deutsch.",
+"Frag am Telefon: „Passt es Ihnen gerade?“"
+],
+"satz": "Erzähl uns nächstes Mal: Wie lief das Gespräch?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -34972,36 +35737,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte es ein Recht darauf geben, mit einem Menschen zu sprechen?",
+"q": "Sollten Firmen einen echten Menschen statt Sprachcomputer am Telefon haben müssen?",
+"bsp": "Ja. <m>Ich kann die Verärgerung</m> vieler Kunden <m>vollkommen nachvollziehen</m>, wenn sie nur mit Maschinen sprechen.",
 "folge": [
-"Warum?",
-"Wann ist ein Chatbot besser?"
+"Wo sind Sprachcomputer sinnvoll?",
+"Würde das teurer?"
 ],
 "antw": [
-"Es steht außer Frage, dass …",
-"Allerdings …"
+"Ich kann … nachvollziehen.",
+"Sinnvoll ist …",
+"Das hätte zur Folge, dass …"
 ]
 },
 {
-"q": "Wie viel Erreichbarkeit darf ein Arbeitgeber verlangen?",
+"q": "Wie deeskalierst du ein schwieriges Telefonat?",
+"bsp": "Ich höre zu, <m>fasse zusammen</m> und biete konkrete nächste Schritte mit Uhrzeit an.",
 "folge": [
-"Abends? Am Wochenende?",
-"Wie ist es bei dir?"
+"Was ist dabei am schwersten?",
+"Wann gibst du ab?"
 ],
 "antw": [
-"Es bedarf einer Balance …",
-"Meines Erachtens …"
+"Ich höre zu und …",
+"Am schwersten ist …",
+"Ich gebe ab, wenn …"
 ]
 },
 {
-"q": "Was macht exzellenten Kundenservice aus?",
+"q": "Welche Sätze machen am Telefon einen professionellen Eindruck?",
+"bsp": "Zum Beispiel: „<m>Ich bespreche das intern und melde mich verbindlich bis</m> 14 Uhr.“",
 "folge": [
-"Ein positives Beispiel?",
-"Ein negatives?"
+"Welche Sätze wirken unprofessionell?",
+"Was sagst du nie?"
 ],
 "antw": [
-"Entscheidend ist …",
-"Ich habe erlebt, dass …"
+"Professionell wirkt …",
+"Unprofessionell ist …",
+"Ich sage nie …"
 ]
 }
 ],
@@ -35022,7 +35793,16 @@ window.SPRECHEN={
 "Es bedarf einer Balance …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission am Telefon",
+"aufgaben": [
+"Führe ein berufliches Telefonat auf Deutsch und notiere danach drei gute Sätze.",
+"Bereite ein schwieriges Gespräch vor: Was sagst du, wenn der Kunde droht?",
+"Übe eine verbindliche Zusage mit Uhrzeit."
+],
+"satz": "Erzähl uns nächstes Mal: Welche Sätze haben funktioniert?"
+}
 }
 },
 "sp-kita": {
@@ -35597,36 +36377,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie war der Kindergarten in deinem Land?",
+"q": "Hast du Kinder oder kleine Kinder in der Familie? Wie alt sind sie?",
+"bsp": "Ich habe <m>eine Tochter</m>. Sie ist vier Jahre alt und geht in die Kita.",
 "folge": [
-"Was hast du gern gemacht?",
-"Was ist anders als in Deutschland?"
+"Was macht sie gern?",
+"Wer bringt sie in die Kita?"
 ],
 "antw": [
-"In meinem Land …",
-"Ich habe gern …"
+"Ich habe …",
+"Er / Sie ist … Jahre alt.",
+"Er / Sie geht …"
 ]
 },
 {
-"q": "Was essen Kinder in deinem Land zum Frühstück?",
+"q": "Was hast du als Kind am liebsten gespielt?",
+"bsp": "Ich habe am liebsten <m>draußen</m> mit meinen Freunden Fußball gespielt.",
 "folge": [
-"Und in Deutschland?",
-"Was ist gesund?"
+"Was spielen Kinder heute?",
+"Wie war dein Kindergarten?"
 ],
 "antw": [
-"Bei uns essen Kinder …",
-"In Deutschland …"
+"Ich habe am liebsten …",
+"Heute spielen Kinder …",
+"Mein Kindergarten war …"
 ]
 },
 {
-"q": "Was sollen Kinder im Kindergarten lernen?",
+"q": "Was fragst du die Erzieherin, wenn du dein Kind abholst?",
+"bsp": "Ich frage: „<m>Wie war der Tag? Hat sie gut gegessen?</m>“",
 "folge": [
-"Spielen? Lesen? Freunde?",
-"Was ist am wichtigsten?"
+"Was erzählt sie meistens?",
+"Was fragst du dein Kind?"
 ],
 "antw": [
-"Ich finde, Kinder sollen …",
-"Am wichtigsten ist …"
+"Ich frage: …",
+"Sie erzählt …",
+"Mein Kind …"
 ]
 }
 ],
@@ -35648,7 +36434,16 @@ window.SPRECHEN={
 "Man braucht …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Sag morgens oder beim Abholen einen ganzen Satz auf Deutsch zur Erzieherin (oder übe ihn).",
+"Lern fünf Wörter aus der Kita (Turnbeutel, Elternabend, Wechselkleidung …).",
+"Frag dein Kind (oder ein Kind in der Familie) auf Deutsch, was es heute gemacht hat."
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gesagt?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -36207,36 +37002,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Wie viele Sprachen sollen Kinder lernen?",
+"q": "Was ist in der Kita in Deutschland anders als in deinem Land?",
+"bsp": "Hier sind die Kinder <m>bei jedem Wetter draußen</m>. Bei uns bleiben sie bei Regen drin.",
 "folge": [
-"Wann ist der beste Zeitpunkt?",
-"Welche Erfahrungen hast du?"
-],
-"antw": [
-"Ich finde, …",
-"Meiner Erfahrung nach …"
-]
-},
-{
-"q": "Was ist in deutschen Kitas anders als in deinem Land?",
-"folge": [
-"Mehr Freiheit? Mehr Lernen?",
-"Was gefällt dir?"
-],
-"antw": [
-"Mir ist aufgefallen, dass …",
-"Das stimmt zwar, aber …"
-]
-},
-{
-"q": "Wie viel sollen Erzieherinnen und Eltern zusammenarbeiten?",
-"folge": [
-"Was erwartest du?",
+"Was findest du gut?",
 "Was ist schwierig?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
+"Hier …, bei uns …",
+"Gut finde ich …",
 "Schwierig ist …"
+]
+},
+{
+"q": "Wie sprichst du eine Sorge bei der Erzieherin an?",
+"bsp": "Ich sage: „<m>Ich mache mir etwas Sorgen, weil</m> er morgens oft weint. Wie erleben Sie ihn?“",
+"folge": [
+"Wie reagiert sie?",
+"Was macht ihr dann zusammen?"
+],
+"antw": [
+"Ich sage: …",
+"Sie …",
+"Zusammen …"
+]
+},
+{
+"q": "Sollten Kinder in der Kita schon Englisch lernen?",
+"bsp": "Ja, <m>spielerisch</m> schon. Aber Deutsch ist für viele Kinder wichtiger.",
+"folge": [
+"Welche Sprache spricht ihr zu Hause?",
+"Wie lernen Kinder am besten?"
+],
+"antw": [
+"Ja / Nein, weil …",
+"Zu Hause sprechen wir …",
+"Kinder lernen am besten, wenn …"
 ]
 }
 ],
@@ -36258,7 +37059,16 @@ window.SPRECHEN={
 "Nach ein paar Tagen …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Bereite drei Fragen für das nächste Elterngespräch vor (oder für ein erfundenes).",
+"Lies einen Elternbrief der Kita und erklär uns das Wichtigste.",
+"Sag der Erzieherin etwas Positives: „Besonders gut finde ich …“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gefragt?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -36805,36 +37615,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollte der Kita-Besuch Pflicht sein?",
+"q": "Sollte die Kita für alle Kinder kostenlos und verpflichtend sein?",
+"bsp": "Kostenlos ja – <m>aus pädagogischer Sicht wäre es sinnvoll</m>, besonders für die Sprache. Verpflichtend sehe ich kritisch.",
 "folge": [
-"Ab welchem Alter?",
-"Wer profitiert?"
+"Was spricht für eine Pflicht?",
+"Wer entscheidet: Staat oder Eltern?"
 ],
 "antw": [
 "Aus pädagogischer Sicht …",
-"Man darf nicht vergessen …"
+"Kritisch sehe ich …",
+"Entscheiden sollten …"
 ]
 },
 {
-"q": "Warum ist der Erzieherberuf so wenig anerkannt?",
+"q": "Wie spricht man Eltern auf eine mögliche Entwicklungsverzögerung an?",
+"bsp": "Man betont: „<m>Das ist keine Kritik an Ihnen, sondern</m> eine Beobachtung“ – und bietet Unterstützung an.",
 "folge": [
-"Was müsste sich ändern?",
-"Wie ist es in deinem Land?"
+"Wie reagieren Eltern oft?",
+"Was darf man nicht sagen?"
 ],
 "antw": [
-"Es ist ein Armutszeugnis, dass …",
-"Langfristig …"
+"Man betont: …",
+"Eltern reagieren oft …",
+"Nicht sagen sollte man …"
 ]
 },
 {
-"q": "Ist Mehrsprachigkeit ein Vorteil oder eine Herausforderung?",
+"q": "Wer trägt mehr Verantwortung für die Erziehung: Eltern oder Kita?",
+"bsp": "<m>Das muss nicht zwangsläufig ein Gegensatz sein</m> – am besten arbeiten beide eng zusammen.",
 "folge": [
-"Für Kinder? Für Kitas?",
-"Was ist deine Erfahrung?"
+"Wie ist es in deinem Land?",
+"Was erwartest du von der Kita?"
 ],
 "antw": [
-"Das muss nicht zwangsläufig bedeuten …",
-"Unterm Strich …"
+"Das muss nicht zwangsläufig …",
+"Am besten …",
+"Ich erwarte …"
 ]
 }
 ],
@@ -36855,7 +37671,16 @@ window.SPRECHEN={
 "Langfristig …"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission",
+"aufgaben": [
+"Lies einen Artikel über Kita-Plätze oder Erziehermangel und fass ihn zusammen.",
+"Formuliere eine sensible Rückmeldung an Eltern (gern erfunden).",
+"Diskutiere mit jemandem: Was ist wichtiger in der Kita – Bildung oder freies Spielen?"
+],
+"satz": "Erzähl uns nächstes Mal: Zu welchem Ergebnis seid ihr gekommen?"
+}
 }
 }
 };
