@@ -72,18 +72,18 @@ window.SPRECHEN={
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
-"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommt ihr in der Apotheke sicher durch.",
+"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommst du in der Apotheke sicher durch.",
 "titelBild": "bilder/dialog/apotheke-rezept.jpg",
 "titelZuruf": "Was brauchen Sie?",
 "einstieg": {
 "bild": "bilder/wort/apotheke.jpg",
-"frage": "Wart ihr in Deutschland schon mal in der Apotheke?",
+"frage": "Warst du in Deutschland schon mal in der Apotheke?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr gekauft? War es leicht oder schwer?"
+"aufloesung": "Erzähl kurz: Was hast du gekauft? War es leicht oder schwer?"
 },
 "wortfeld": [
 {
@@ -677,18 +677,18 @@ window.SPRECHEN={
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
-"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommt ihr in der Apotheke sicher durch.",
+"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommst du in der Apotheke sicher durch.",
 "titelBild": "bilder/dialog/apotheke-rezept.jpg",
 "titelZuruf": "Was brauchen Sie?",
 "einstieg": {
 "bild": "bilder/wort/apotheke.jpg",
-"frage": "Wart ihr in Deutschland schon mal in der Apotheke?",
+"frage": "Warst du in Deutschland schon mal in der Apotheke?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr gekauft? War es leicht oder schwer?"
+"aufloesung": "Erzähl kurz: Was hast du gekauft? War es leicht oder schwer?"
 },
 "wortfeld": [
 {
@@ -1253,18 +1253,18 @@ window.SPRECHEN={
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
-"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommt ihr in der Apotheke sicher durch.",
+"intro": "Erkältet, Kopfschmerzen, ein Rezept vom Arzt? So kommst du in der Apotheke sicher durch.",
 "titelBild": "bilder/dialog/apotheke-rezept.jpg",
 "titelZuruf": "Was brauchen Sie?",
 "einstieg": {
 "bild": "bilder/wort/apotheke.jpg",
-"frage": "Wart ihr in Deutschland schon mal in der Apotheke?",
+"frage": "Warst du in Deutschland schon mal in der Apotheke?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr gekauft? War es leicht oder schwer?"
+"aufloesung": "Erzähl kurz: Was hast du gekauft? War es leicht oder schwer?"
 },
 "wortfeld": [
 {
@@ -1841,13 +1841,13 @@ window.SPRECHEN={
 "titelZuruf": "Wo finde ich …?",
 "einstieg": {
 "bild": "bilder/wort-ki/supermarkt.webp",
-"frage": "Wie oft geht ihr in den Supermarkt?",
+"frage": "Wie oft gehst du in den Supermarkt?",
 "o": [
 "Fast jeden Tag",
 "Einmal pro Woche",
 "Ich bestelle lieber online"
 ],
-"aufloesung": "Erzählt kurz: Welcher Supermarkt ist euer Lieblingssupermarkt – und warum?"
+"aufloesung": "Erzähl kurz: Welcher Supermarkt ist dein Lieblingssupermarkt – und warum?"
 },
 "wortfeld": [
 {
@@ -2441,13 +2441,13 @@ window.SPRECHEN={
 "titelZuruf": "Wo finde ich …?",
 "einstieg": {
 "bild": "bilder/wort-ki/supermarkt.webp",
-"frage": "Wie oft geht ihr in den Supermarkt?",
+"frage": "Wie oft gehst du in den Supermarkt?",
 "o": [
 "Fast jeden Tag",
 "Einmal pro Woche",
 "Ich bestelle lieber online"
 ],
-"aufloesung": "Erzählt kurz: Welcher Supermarkt ist euer Lieblingssupermarkt – und warum?"
+"aufloesung": "Erzähl kurz: Welcher Supermarkt ist dein Lieblingssupermarkt – und warum?"
 },
 "wortfeld": [
 {
@@ -3019,13 +3019,13 @@ window.SPRECHEN={
 "titelZuruf": "Wo finde ich …?",
 "einstieg": {
 "bild": "bilder/wort-ki/supermarkt.webp",
-"frage": "Wie oft geht ihr in den Supermarkt?",
+"frage": "Wie oft gehst du in den Supermarkt?",
 "o": [
 "Fast jeden Tag",
 "Einmal pro Woche",
 "Ich bestelle lieber online"
 ],
-"aufloesung": "Erzählt kurz: Welcher Supermarkt ist euer Lieblingssupermarkt – und warum?"
+"aufloesung": "Erzähl kurz: Welcher Supermarkt ist dein Lieblingssupermarkt – und warum?"
 },
 "wortfeld": [
 {
@@ -3605,13 +3605,13 @@ window.SPRECHEN={
 "titelZuruf": "Was darf es sein?",
 "einstieg": {
 "bild": "bilder/wort-ki/restaurant.webp",
-"frage": "Wie oft geht ihr essen?",
+"frage": "Wie oft gehst du essen?",
 "o": [
 "Jede Woche",
 "Ein- bis zweimal im Monat",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Welches Restaurant mögt ihr – und was bestellt ihr dort?"
+"aufloesung": "Erzähl kurz: Welches Restaurant magst du – und was bestellst du dort?"
 },
 "wortfeld": [
 {
@@ -4210,13 +4210,13 @@ window.SPRECHEN={
 "titelZuruf": "Was darf es sein?",
 "einstieg": {
 "bild": "bilder/wort-ki/restaurant.webp",
-"frage": "Wie oft geht ihr essen?",
+"frage": "Wie oft gehst du essen?",
 "o": [
 "Jede Woche",
 "Ein- bis zweimal im Monat",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Welches Restaurant mögt ihr – und was bestellt ihr dort?"
+"aufloesung": "Erzähl kurz: Welches Restaurant magst du – und was bestellst du dort?"
 },
 "wortfeld": [
 {
@@ -4638,7 +4638,7 @@ window.SPRECHEN={
 {
 "titel": "Fehler auf der Rechnung",
 "bild": "bilder/wort/rechnung.jpg",
-"a": "Auf der Rechnung stehen zwei Getränke, die ihr nicht bestellt habt.",
+"a": "Auf der Rechnung stehen zwei Getränke, die du nicht bestellt hast.",
 "b": "Du bist Kellnerin und prüfst die Rechnung.",
 "ziel": "Die Rechnung stimmt.",
 "hilfe": [
@@ -4776,13 +4776,13 @@ window.SPRECHEN={
 "titelZuruf": "Was darf es sein?",
 "einstieg": {
 "bild": "bilder/wort-ki/restaurant.webp",
-"frage": "Wie oft geht ihr essen?",
+"frage": "Wie oft gehst du essen?",
 "o": [
 "Jede Woche",
 "Ein- bis zweimal im Monat",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Welches Restaurant mögt ihr – und was bestellt ihr dort?"
+"aufloesung": "Erzähl kurz: Welches Restaurant magst du – und was bestellst du dort?"
 },
 "wortfeld": [
 {
@@ -5370,13 +5370,13 @@ window.SPRECHEN={
 "titelZuruf": "Wie hätten Sie es gern?",
 "einstieg": {
 "bild": "bilder/dialog/friseur.jpg",
-"frage": "Wart ihr in Deutschland schon beim Friseur?",
+"frage": "Warst du in Deutschland schon beim Friseur?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Wart ihr zufrieden? Was war schwer zu erklären?"
+"aufloesung": "Erzähl kurz: Warst du zufrieden? Was war schwer zu erklären?"
 },
 "wortfeld": [
 {
@@ -5969,13 +5969,13 @@ window.SPRECHEN={
 "titelZuruf": "Wie hätten Sie es gern?",
 "einstieg": {
 "bild": "bilder/dialog/friseur.jpg",
-"frage": "Wart ihr in Deutschland schon beim Friseur?",
+"frage": "Warst du in Deutschland schon beim Friseur?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Wart ihr zufrieden? Was war schwer zu erklären?"
+"aufloesung": "Erzähl kurz: Warst du zufrieden? Was war schwer zu erklären?"
 },
 "wortfeld": [
 {
@@ -6553,13 +6553,13 @@ window.SPRECHEN={
 "titelZuruf": "Wie hätten Sie es gern?",
 "einstieg": {
 "bild": "bilder/dialog/friseur.jpg",
-"frage": "Wart ihr in Deutschland schon beim Friseur?",
+"frage": "Warst du in Deutschland schon beim Friseur?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
 "Noch nie"
 ],
-"aufloesung": "Erzählt kurz: Wart ihr zufrieden? Was war schwer zu erklären?"
+"aufloesung": "Erzähl kurz: Warst du zufrieden? Was war schwer zu erklären?"
 },
 "wortfeld": [
 {
@@ -7138,12 +7138,12 @@ window.SPRECHEN={
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
-"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauscht ihr um und bekommt euer Recht – freundlich und klar.",
+"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauschst du um und bekommst dein Recht – freundlich und klar.",
 "titelBild": "bilder/dialog/reklamation-laden.jpg",
 "titelZuruf": "Das ist leider kaputt …",
 "einstieg": {
 "bild": "bilder/dialog/umtausch.jpg",
-"frage": "Habt ihr schon einmal etwas umgetauscht oder zurückgebracht?",
+"frage": "Hast du schon einmal etwas umgetauscht oder zurückgebracht?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
@@ -7743,12 +7743,12 @@ window.SPRECHEN={
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
-"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauscht ihr um und bekommt euer Recht – freundlich und klar.",
+"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauschst du um und bekommst dein Recht – freundlich und klar.",
 "titelBild": "bilder/dialog/reklamation-laden.jpg",
 "titelZuruf": "Das ist leider kaputt …",
 "einstieg": {
 "bild": "bilder/dialog/umtausch.jpg",
-"frage": "Habt ihr schon einmal etwas umgetauscht oder zurückgebracht?",
+"frage": "Hast du schon einmal etwas umgetauscht oder zurückgebracht?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
@@ -8304,12 +8304,12 @@ window.SPRECHEN={
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
-"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauscht ihr um und bekommt euer Recht – freundlich und klar.",
+"intro": "Etwas ist kaputt, passt nicht oder gefällt nicht? So tauschst du um und bekommst dein Recht – freundlich und klar.",
 "titelBild": "bilder/dialog/reklamation-laden.jpg",
 "titelZuruf": "Das ist leider kaputt …",
 "einstieg": {
 "bild": "bilder/dialog/umtausch.jpg",
-"frage": "Habt ihr schon einmal etwas umgetauscht oder zurückgebracht?",
+"frage": "Hast du schon einmal etwas umgetauscht oder zurückgebracht?",
 "o": [
 "Ja, schon oft",
 "Ja, einmal",
@@ -8899,7 +8899,7 @@ window.SPRECHEN={
 "titelZuruf": "Ein Konto, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/bank.webp",
-"frage": "Habt ihr in Deutschland ein Bankkonto eröffnet?",
+"frage": "Hast du in Deutschland ein Bankkonto eröffnet?",
 "o": [
 "Ja, in der Filiale",
 "Ja, online",
@@ -9496,7 +9496,7 @@ window.SPRECHEN={
 "titelZuruf": "Ein Konto, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/bank.webp",
-"frage": "Habt ihr in Deutschland ein Bankkonto eröffnet?",
+"frage": "Hast du in Deutschland ein Bankkonto eröffnet?",
 "o": [
 "Ja, in der Filiale",
 "Ja, online",
@@ -10068,7 +10068,7 @@ window.SPRECHEN={
 "titelZuruf": "Ein Konto, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/bank.webp",
-"frage": "Habt ihr in Deutschland ein Bankkonto eröffnet?",
+"frage": "Hast du in Deutschland ein Bankkonto eröffnet?",
 "o": [
 "Ja, in der Filiale",
 "Ja, online",
@@ -10666,13 +10666,13 @@ window.SPRECHEN={
 "titelZuruf": "Ein Paket, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/post.webp",
-"frage": "Wie oft geht ihr zur Post?",
+"frage": "Wie oft gehst du zur Post?",
 "o": [
 "Oft – ich schicke viele Pakete",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr zuletzt geschickt oder abgeholt?"
+"aufloesung": "Erzähl kurz: Was hast du zuletzt geschickt oder abgeholt?"
 },
 "wortfeld": [
 {
@@ -11270,13 +11270,13 @@ window.SPRECHEN={
 "titelZuruf": "Ein Paket, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/post.webp",
-"frage": "Wie oft geht ihr zur Post?",
+"frage": "Wie oft gehst du zur Post?",
 "o": [
 "Oft – ich schicke viele Pakete",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr zuletzt geschickt oder abgeholt?"
+"aufloesung": "Erzähl kurz: Was hast du zuletzt geschickt oder abgeholt?"
 },
 "wortfeld": [
 {
@@ -11842,13 +11842,13 @@ window.SPRECHEN={
 "titelZuruf": "Ein Paket, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/post.webp",
-"frage": "Wie oft geht ihr zur Post?",
+"frage": "Wie oft gehst du zur Post?",
 "o": [
 "Oft – ich schicke viele Pakete",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was habt ihr zuletzt geschickt oder abgeholt?"
+"aufloesung": "Erzähl kurz: Was hast du zuletzt geschickt oder abgeholt?"
 },
 "wortfeld": [
 {
@@ -12294,7 +12294,7 @@ window.SPRECHEN={
 "Wer haftet in diesem Fall?",
 "Im Rahmen der Haftung …"
 ],
-"c": "Du bist der Online-Händler und sagst, der Versand ist nicht euer Problem.",
+"c": "Du bist der Online-Händler und sagst, der Versand ist nicht dein Problem.",
 "wendung": "Das Paket wurde ohne Unterschrift an der Tür abgelegt."
 },
 {
@@ -12435,18 +12435,18 @@ window.SPRECHEN={
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
-"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommt ihr mit der Bahn ans Ziel.",
+"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommst du mit der Bahn ans Ziel.",
 "titelBild": "bilder/dialog/bahnhof.jpg",
 "titelZuruf": "Fährt der Zug pünktlich?",
 "einstieg": {
 "bild": "bilder/wort/bahnsteig.jpg",
-"frage": "Fahrt ihr oft mit der Bahn?",
+"frage": "Fährst du oft mit der Bahn?",
 "o": [
 "Jeden Tag",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was war eure beste oder schlimmste Zugfahrt?"
+"aufloesung": "Erzähl kurz: Was war deine beste oder schlimmste Zugfahrt?"
 },
 "wortfeld": [
 {
@@ -13024,18 +13024,18 @@ window.SPRECHEN={
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
-"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommt ihr mit der Bahn ans Ziel.",
+"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommst du mit der Bahn ans Ziel.",
 "titelBild": "bilder/dialog/bahnhof.jpg",
 "titelZuruf": "Fährt der Zug pünktlich?",
 "einstieg": {
 "bild": "bilder/wort/bahnsteig.jpg",
-"frage": "Fahrt ihr oft mit der Bahn?",
+"frage": "Fährst du oft mit der Bahn?",
 "o": [
 "Jeden Tag",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was war eure beste oder schlimmste Zugfahrt?"
+"aufloesung": "Erzähl kurz: Was war deine beste oder schlimmste Zugfahrt?"
 },
 "wortfeld": [
 {
@@ -13600,18 +13600,18 @@ window.SPRECHEN={
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
-"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommt ihr mit der Bahn ans Ziel.",
+"intro": "Ticket kaufen, umsteigen, Verspätung, Platz besetzt – so kommst du mit der Bahn ans Ziel.",
 "titelBild": "bilder/dialog/bahnhof.jpg",
 "titelZuruf": "Fährt der Zug pünktlich?",
 "einstieg": {
 "bild": "bilder/wort/bahnsteig.jpg",
-"frage": "Fahrt ihr oft mit der Bahn?",
+"frage": "Fährst du oft mit der Bahn?",
 "o": [
 "Jeden Tag",
 "Manchmal",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was war eure beste oder schlimmste Zugfahrt?"
+"aufloesung": "Erzähl kurz: Was war deine beste oder schlimmste Zugfahrt?"
 },
 "wortfeld": [
 {
@@ -14171,13 +14171,13 @@ window.SPRECHEN={
 "titelZuruf": "Gute Reise!",
 "einstieg": {
 "bild": "bilder/wort/flughafen.jpg",
-"frage": "Fliegt ihr gern?",
+"frage": "Fliegst du gern?",
 "o": [
 "Ja, sehr gern",
 "Es geht",
 "Nein, ich habe Angst"
 ],
-"aufloesung": "Erzählt kurz: Wohin seid ihr zuletzt geflogen?"
+"aufloesung": "Erzähl kurz: Wohin bist du zuletzt geflogen?"
 },
 "wortfeld": [
 {
@@ -14763,13 +14763,13 @@ window.SPRECHEN={
 "titelZuruf": "Gute Reise!",
 "einstieg": {
 "bild": "bilder/wort/flughafen.jpg",
-"frage": "Fliegt ihr gern?",
+"frage": "Fliegst du gern?",
 "o": [
 "Ja, sehr gern",
 "Es geht",
 "Nein, ich habe Angst"
 ],
-"aufloesung": "Erzählt kurz: Wohin seid ihr zuletzt geflogen?"
+"aufloesung": "Erzähl kurz: Wohin bist du zuletzt geflogen?"
 },
 "wortfeld": [
 {
@@ -15323,13 +15323,13 @@ window.SPRECHEN={
 "titelZuruf": "Gute Reise!",
 "einstieg": {
 "bild": "bilder/wort/flughafen.jpg",
-"frage": "Fliegt ihr gern?",
+"frage": "Fliegst du gern?",
 "o": [
 "Ja, sehr gern",
 "Es geht",
 "Nein, ich habe Angst"
 ],
-"aufloesung": "Erzählt kurz: Wohin seid ihr zuletzt geflogen?"
+"aufloesung": "Erzähl kurz: Wohin bist du zuletzt geflogen?"
 },
 "wortfeld": [
 {
@@ -15881,13 +15881,13 @@ window.SPRECHEN={
 "titelZuruf": "Willkommen im Hotel!",
 "einstieg": {
 "bild": "bilder/dialog/hotel-einchecken.jpg",
-"frage": "Was ist euch im Hotel am wichtigsten?",
+"frage": "Was ist dir im Hotel am wichtigsten?",
 "o": [
 "Ein gutes Bett",
 "Das Frühstück",
 "Der Preis"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer bestes oder schlimmstes Hotel?"
+"aufloesung": "Erzähl kurz: Wie war dein bestes oder schlimmstes Hotel?"
 },
 "wortfeld": [
 {
@@ -16479,13 +16479,13 @@ window.SPRECHEN={
 "titelZuruf": "Willkommen im Hotel!",
 "einstieg": {
 "bild": "bilder/dialog/hotel-einchecken.jpg",
-"frage": "Was ist euch im Hotel am wichtigsten?",
+"frage": "Was ist dir im Hotel am wichtigsten?",
 "o": [
 "Ein gutes Bett",
 "Das Frühstück",
 "Der Preis"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer bestes oder schlimmstes Hotel?"
+"aufloesung": "Erzähl kurz: Wie war dein bestes oder schlimmstes Hotel?"
 },
 "wortfeld": [
 {
@@ -17059,13 +17059,13 @@ window.SPRECHEN={
 "titelZuruf": "Willkommen im Hotel!",
 "einstieg": {
 "bild": "bilder/dialog/hotel-einchecken.jpg",
-"frage": "Was ist euch im Hotel am wichtigsten?",
+"frage": "Was ist dir im Hotel am wichtigsten?",
 "o": [
 "Ein gutes Bett",
 "Das Frühstück",
 "Der Preis"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer bestes oder schlimmstes Hotel?"
+"aufloesung": "Erzähl kurz: Wie war dein bestes oder schlimmstes Hotel?"
 },
 "wortfeld": [
 {
@@ -17620,18 +17620,18 @@ window.SPRECHEN={
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
-"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht euch die Ärztin und ihr sie.",
+"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht dich die Ärztin und du sie.",
 "titelBild": "bilder/wort/praxis.jpg",
 "titelZuruf": "Was fehlt Ihnen?",
 "einstieg": {
 "bild": "bilder/wort-ki/wartezimmer.webp",
-"frage": "Wie oft geht ihr zum Arzt?",
+"frage": "Wie oft gehst du zum Arzt?",
 "o": [
 "Oft",
 "Nur wenn es sein muss",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was ist für euch beim Arzt in Deutschland schwierig?"
+"aufloesung": "Erzähl kurz: Was ist für dich beim Arzt in Deutschland schwierig?"
 },
 "wortfeld": [
 {
@@ -18219,18 +18219,18 @@ window.SPRECHEN={
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
-"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht euch die Ärztin und ihr sie.",
+"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht dich die Ärztin und du sie.",
 "titelBild": "bilder/wort/praxis.jpg",
 "titelZuruf": "Was fehlt Ihnen?",
 "einstieg": {
 "bild": "bilder/wort-ki/wartezimmer.webp",
-"frage": "Wie oft geht ihr zum Arzt?",
+"frage": "Wie oft gehst du zum Arzt?",
 "o": [
 "Oft",
 "Nur wenn es sein muss",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was ist für euch beim Arzt in Deutschland schwierig?"
+"aufloesung": "Erzähl kurz: Was ist für dich beim Arzt in Deutschland schwierig?"
 },
 "wortfeld": [
 {
@@ -18797,18 +18797,18 @@ window.SPRECHEN={
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
-"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht euch die Ärztin und ihr sie.",
+"intro": "Termin machen, Beschwerden beschreiben, Fragen stellen – so versteht dich die Ärztin und du sie.",
 "titelBild": "bilder/wort/praxis.jpg",
 "titelZuruf": "Was fehlt Ihnen?",
 "einstieg": {
 "bild": "bilder/wort-ki/wartezimmer.webp",
-"frage": "Wie oft geht ihr zum Arzt?",
+"frage": "Wie oft gehst du zum Arzt?",
 "o": [
 "Oft",
 "Nur wenn es sein muss",
 "Fast nie"
 ],
-"aufloesung": "Erzählt kurz: Was ist für euch beim Arzt in Deutschland schwierig?"
+"aufloesung": "Erzähl kurz: Was ist für dich beim Arzt in Deutschland schwierig?"
 },
 "wortfeld": [
 {
@@ -19367,18 +19367,18 @@ window.SPRECHEN={
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
-"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schafft ihr den Behördentermin auf Deutsch.",
+"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schaffst du den Behördentermin auf Deutsch.",
 "titelBild": "bilder/dialog/anmeldung-buergeramt.jpg",
 "titelZuruf": "Die Nächste, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/wartenummer.webp",
-"frage": "Wie fühlt ihr euch vor einem Termin beim Amt?",
+"frage": "Wie fühlst du dich vor einem Termin beim Amt?",
 "o": [
 "Ganz ruhig",
 "Ein bisschen nervös",
 "Sehr gestresst"
 ],
-"aufloesung": "Erzählt kurz: Was war euer schwierigster Termin bei einer Behörde?"
+"aufloesung": "Erzähl kurz: Was war dein schwierigster Termin bei einer Behörde?"
 },
 "wortfeld": [
 {
@@ -19963,18 +19963,18 @@ window.SPRECHEN={
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
-"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schafft ihr den Behördentermin auf Deutsch.",
+"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schaffst du den Behördentermin auf Deutsch.",
 "titelBild": "bilder/dialog/anmeldung-buergeramt.jpg",
 "titelZuruf": "Die Nächste, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/wartenummer.webp",
-"frage": "Wie fühlt ihr euch vor einem Termin beim Amt?",
+"frage": "Wie fühlst du dich vor einem Termin beim Amt?",
 "o": [
 "Ganz ruhig",
 "Ein bisschen nervös",
 "Sehr gestresst"
 ],
-"aufloesung": "Erzählt kurz: Was war euer schwierigster Termin bei einer Behörde?"
+"aufloesung": "Erzähl kurz: Was war dein schwierigster Termin bei einer Behörde?"
 },
 "wortfeld": [
 {
@@ -20531,18 +20531,18 @@ window.SPRECHEN={
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
-"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schafft ihr den Behördentermin auf Deutsch.",
+"intro": "Anmelden, Formulare, Wartenummer, Unterlagen – so schaffst du den Behördentermin auf Deutsch.",
 "titelBild": "bilder/dialog/anmeldung-buergeramt.jpg",
 "titelZuruf": "Die Nächste, bitte!",
 "einstieg": {
 "bild": "bilder/wort-ki/wartenummer.webp",
-"frage": "Wie fühlt ihr euch vor einem Termin beim Amt?",
+"frage": "Wie fühlst du dich vor einem Termin beim Amt?",
 "o": [
 "Ganz ruhig",
 "Ein bisschen nervös",
 "Sehr gestresst"
 ],
-"aufloesung": "Erzählt kurz: Was war euer schwierigster Termin bei einer Behörde?"
+"aufloesung": "Erzähl kurz: Was war dein schwierigster Termin bei einer Behörde?"
 },
 "wortfeld": [
 {
@@ -21113,18 +21113,18 @@ window.SPRECHEN={
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
-"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommt ihr die Wohnung.",
+"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommst du die Wohnung.",
 "titelBild": "bilder/wort-ki/besichtigung.webp",
 "titelZuruf": "Herzlich willkommen – schauen Sie sich um!",
 "einstieg": {
 "bild": "bilder/dialog/wohnung.jpg",
-"frage": "Was ist euch bei einer Wohnung am wichtigsten?",
+"frage": "Was ist dir bei einer Wohnung am wichtigsten?",
 "o": [
 "Die Lage",
 "Der Preis",
 "Viel Platz"
 ],
-"aufloesung": "Erzählt kurz: Wie habt ihr eure jetzige Wohnung gefunden?"
+"aufloesung": "Erzähl kurz: Wie hast du deine jetzige Wohnung gefunden?"
 },
 "wortfeld": [
 {
@@ -21701,18 +21701,18 @@ window.SPRECHEN={
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
-"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommt ihr die Wohnung.",
+"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommst du die Wohnung.",
 "titelBild": "bilder/wort-ki/besichtigung.webp",
 "titelZuruf": "Herzlich willkommen – schauen Sie sich um!",
 "einstieg": {
 "bild": "bilder/dialog/wohnung.jpg",
-"frage": "Was ist euch bei einer Wohnung am wichtigsten?",
+"frage": "Was ist dir bei einer Wohnung am wichtigsten?",
 "o": [
 "Die Lage",
 "Der Preis",
 "Viel Platz"
 ],
-"aufloesung": "Erzählt kurz: Wie habt ihr eure jetzige Wohnung gefunden?"
+"aufloesung": "Erzähl kurz: Wie hast du deine jetzige Wohnung gefunden?"
 },
 "wortfeld": [
 {
@@ -22277,18 +22277,18 @@ window.SPRECHEN={
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
-"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommt ihr die Wohnung.",
+"intro": "Wohnung anschauen, nach Miete und Nebenkosten fragen, sich gut vorstellen – so bekommst du die Wohnung.",
 "titelBild": "bilder/wort-ki/besichtigung.webp",
 "titelZuruf": "Herzlich willkommen – schauen Sie sich um!",
 "einstieg": {
 "bild": "bilder/dialog/wohnung.jpg",
-"frage": "Was ist euch bei einer Wohnung am wichtigsten?",
+"frage": "Was ist dir bei einer Wohnung am wichtigsten?",
 "o": [
 "Die Lage",
 "Der Preis",
 "Viel Platz"
 ],
-"aufloesung": "Erzählt kurz: Wie habt ihr eure jetzige Wohnung gefunden?"
+"aufloesung": "Erzähl kurz: Wie hast du deine jetzige Wohnung gefunden?"
 },
 "wortfeld": [
 {
@@ -22863,18 +22863,18 @@ window.SPRECHEN={
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
-"intro": "Lärm, Müll, Treppenhaus – so sprecht ihr Probleme mit Nachbarn freundlich und klar an.",
+"intro": "Lärm, Müll, Treppenhaus – so sprichst du Probleme mit Nachbarn freundlich und klar an.",
 "titelBild": "bilder/dialog/nachbarn.jpg",
 "titelZuruf": "Entschuldigung, haben Sie kurz Zeit?",
 "einstieg": {
 "bild": "bilder/wort-ki/laerm.webp",
-"frage": "Wie gut kennt ihr eure Nachbarn?",
+"frage": "Wie gut kennst du deine Nachbarn?",
 "o": [
 "Sehr gut",
 "Nur vom Grüßen",
 "Gar nicht"
 ],
-"aufloesung": "Erzählt kurz: Hattet ihr schon mal Ärger mit Nachbarn?"
+"aufloesung": "Erzähl kurz: Hattest du schon mal Ärger mit Nachbarn?"
 },
 "wortfeld": [
 {
@@ -23457,18 +23457,18 @@ window.SPRECHEN={
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
-"intro": "Lärm, Müll, Treppenhaus – so sprecht ihr Probleme mit Nachbarn freundlich und klar an.",
+"intro": "Lärm, Müll, Treppenhaus – so sprichst du Probleme mit Nachbarn freundlich und klar an.",
 "titelBild": "bilder/dialog/nachbarn.jpg",
 "titelZuruf": "Entschuldigung, haben Sie kurz Zeit?",
 "einstieg": {
 "bild": "bilder/wort-ki/laerm.webp",
-"frage": "Wie gut kennt ihr eure Nachbarn?",
+"frage": "Wie gut kennst du deine Nachbarn?",
 "o": [
 "Sehr gut",
 "Nur vom Grüßen",
 "Gar nicht"
 ],
-"aufloesung": "Erzählt kurz: Hattet ihr schon mal Ärger mit Nachbarn?"
+"aufloesung": "Erzähl kurz: Hattest du schon mal Ärger mit Nachbarn?"
 },
 "wortfeld": [
 {
@@ -24041,18 +24041,18 @@ window.SPRECHEN={
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
-"intro": "Lärm, Müll, Treppenhaus – so sprecht ihr Probleme mit Nachbarn freundlich und klar an.",
+"intro": "Lärm, Müll, Treppenhaus – so sprichst du Probleme mit Nachbarn freundlich und klar an.",
 "titelBild": "bilder/dialog/nachbarn.jpg",
 "titelZuruf": "Entschuldigung, haben Sie kurz Zeit?",
 "einstieg": {
 "bild": "bilder/wort-ki/laerm.webp",
-"frage": "Wie gut kennt ihr eure Nachbarn?",
+"frage": "Wie gut kennst du deine Nachbarn?",
 "o": [
 "Sehr gut",
 "Nur vom Grüßen",
 "Gar nicht"
 ],
-"aufloesung": "Erzählt kurz: Hattet ihr schon mal Ärger mit Nachbarn?"
+"aufloesung": "Erzähl kurz: Hattest du schon mal Ärger mit Nachbarn?"
 },
 "wortfeld": [
 {
@@ -24627,18 +24627,18 @@ window.SPRECHEN={
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
-"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibt ihr Probleme in der Wohnung.",
+"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibst du Probleme in der Wohnung.",
 "titelBild": "bilder/wort-ki/handwerker.webp",
 "titelZuruf": "Wo ist das Problem?",
 "einstieg": {
 "bild": "bilder/dialog/heizung-kaputt.jpg",
-"frage": "Was macht ihr, wenn in der Wohnung etwas kaputt ist?",
+"frage": "Was machst du, wenn in der Wohnung etwas kaputt ist?",
 "o": [
 "Ich repariere es selbst",
 "Ich rufe den Vermieter an",
 "Ich warte erst mal"
 ],
-"aufloesung": "Erzählt kurz: Was war bei euch zuletzt kaputt?"
+"aufloesung": "Erzähl kurz: Was war bei dir zuletzt kaputt?"
 },
 "wortfeld": [
 {
@@ -25221,18 +25221,18 @@ window.SPRECHEN={
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
-"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibt ihr Probleme in der Wohnung.",
+"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibst du Probleme in der Wohnung.",
 "titelBild": "bilder/wort-ki/handwerker.webp",
 "titelZuruf": "Wo ist das Problem?",
 "einstieg": {
 "bild": "bilder/dialog/heizung-kaputt.jpg",
-"frage": "Was macht ihr, wenn in der Wohnung etwas kaputt ist?",
+"frage": "Was machst du, wenn in der Wohnung etwas kaputt ist?",
 "o": [
 "Ich repariere es selbst",
 "Ich rufe den Vermieter an",
 "Ich warte erst mal"
 ],
-"aufloesung": "Erzählt kurz: Was war bei euch zuletzt kaputt?"
+"aufloesung": "Erzähl kurz: Was war bei dir zuletzt kaputt?"
 },
 "wortfeld": [
 {
@@ -25789,18 +25789,18 @@ window.SPRECHEN={
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
-"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibt ihr Probleme in der Wohnung.",
+"intro": "Heizung kaputt, Wasserschaden, Termin mit dem Handwerker – so beschreibst du Probleme in der Wohnung.",
 "titelBild": "bilder/wort-ki/handwerker.webp",
 "titelZuruf": "Wo ist das Problem?",
 "einstieg": {
 "bild": "bilder/dialog/heizung-kaputt.jpg",
-"frage": "Was macht ihr, wenn in der Wohnung etwas kaputt ist?",
+"frage": "Was machst du, wenn in der Wohnung etwas kaputt ist?",
 "o": [
 "Ich repariere es selbst",
 "Ich rufe den Vermieter an",
 "Ich warte erst mal"
 ],
-"aufloesung": "Erzählt kurz: Was war bei euch zuletzt kaputt?"
+"aufloesung": "Erzähl kurz: Was war bei dir zuletzt kaputt?"
 },
 "wortfeld": [
 {
@@ -26364,13 +26364,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, alle zusammen!",
 "einstieg": {
 "bild": "bilder/dialog/meeting.jpg",
-"frage": "Was ist für euch auf Deutsch bei der Arbeit am schwierigsten?",
+"frage": "Was ist für dich auf Deutsch bei der Arbeit am schwierigsten?",
 "o": [
 "Meetings",
 "Telefonieren",
 "Small Talk"
 ],
-"aufloesung": "Erzählt kurz: Wo und als was arbeitet ihr?"
+"aufloesung": "Erzähl kurz: Wo und als was arbeitest du?"
 },
 "wortfeld": [
 {
@@ -26961,13 +26961,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, alle zusammen!",
 "einstieg": {
 "bild": "bilder/dialog/meeting.jpg",
-"frage": "Was ist für euch auf Deutsch bei der Arbeit am schwierigsten?",
+"frage": "Was ist für dich auf Deutsch bei der Arbeit am schwierigsten?",
 "o": [
 "Meetings",
 "Telefonieren",
 "Small Talk"
 ],
-"aufloesung": "Erzählt kurz: Wo und als was arbeitet ihr?"
+"aufloesung": "Erzähl kurz: Wo und als was arbeitest du?"
 },
 "wortfeld": [
 {
@@ -27541,13 +27541,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, alle zusammen!",
 "einstieg": {
 "bild": "bilder/dialog/meeting.jpg",
-"frage": "Was ist für euch auf Deutsch bei der Arbeit am schwierigsten?",
+"frage": "Was ist für dich auf Deutsch bei der Arbeit am schwierigsten?",
 "o": [
 "Meetings",
 "Telefonieren",
 "Small Talk"
 ],
-"aufloesung": "Erzählt kurz: Wo und als was arbeitet ihr?"
+"aufloesung": "Erzähl kurz: Wo und als was arbeitest du?"
 },
 "wortfeld": [
 {
@@ -28131,7 +28131,7 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, Frau Schulz! Wie geht es Ihnen heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/pflegekraft.webp",
-"frage": "Arbeitet ihr in der Pflege oder kennt ihr jemanden?",
+"frage": "Arbeitest du in der Pflege oder kennst du jemanden?",
 "o": [
 "Ja, ich arbeite in der Pflege",
 "Ich kenne jemanden",
@@ -28733,7 +28733,7 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, Frau Schulz! Wie geht es Ihnen heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/pflegekraft.webp",
-"frage": "Arbeitet ihr in der Pflege oder kennt ihr jemanden?",
+"frage": "Arbeitest du in der Pflege oder kennst du jemanden?",
 "o": [
 "Ja, ich arbeite in der Pflege",
 "Ich kenne jemanden",
@@ -29314,7 +29314,7 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen, Frau Schulz! Wie geht es Ihnen heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/pflegekraft.webp",
-"frage": "Arbeitet ihr in der Pflege oder kennt ihr jemanden?",
+"frage": "Arbeitest du in der Pflege oder kennst du jemanden?",
 "o": [
 "Ja, ich arbeite in der Pflege",
 "Ich kenne jemanden",
@@ -29871,18 +29871,18 @@ window.SPRECHEN={
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
-"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugt ihr im Vorstellungsgespräch.",
+"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugst du im Vorstellungsgespräch.",
 "titelBild": "bilder/wort/vorstellungsgespraech.jpg",
 "titelZuruf": "Erzählen Sie mal etwas über sich!",
 "einstieg": {
 "bild": "bilder/dialog/bewerbung.jpg",
-"frage": "Wie fühlt ihr euch vor einem Vorstellungsgespräch?",
+"frage": "Wie fühlst du dich vor einem Vorstellungsgespräch?",
 "o": [
 "Ganz entspannt",
 "Etwas nervös",
 "Sehr nervös"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer letztes Vorstellungsgespräch?"
+"aufloesung": "Erzähl kurz: Wie war dein letztes Vorstellungsgespräch?"
 },
 "wortfeld": [
 {
@@ -30475,18 +30475,18 @@ window.SPRECHEN={
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
-"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugt ihr im Vorstellungsgespräch.",
+"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugst du im Vorstellungsgespräch.",
 "titelBild": "bilder/wort/vorstellungsgespraech.jpg",
 "titelZuruf": "Erzählen Sie mal etwas über sich!",
 "einstieg": {
 "bild": "bilder/dialog/bewerbung.jpg",
-"frage": "Wie fühlt ihr euch vor einem Vorstellungsgespräch?",
+"frage": "Wie fühlst du dich vor einem Vorstellungsgespräch?",
 "o": [
 "Ganz entspannt",
 "Etwas nervös",
 "Sehr nervös"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer letztes Vorstellungsgespräch?"
+"aufloesung": "Erzähl kurz: Wie war dein letztes Vorstellungsgespräch?"
 },
 "wortfeld": [
 {
@@ -31059,18 +31059,18 @@ window.SPRECHEN={
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
-"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugt ihr im Vorstellungsgespräch.",
+"intro": "Sich vorstellen, Stärken nennen, Fragen beantworten und stellen – so überzeugst du im Vorstellungsgespräch.",
 "titelBild": "bilder/wort/vorstellungsgespraech.jpg",
 "titelZuruf": "Erzählen Sie mal etwas über sich!",
 "einstieg": {
 "bild": "bilder/dialog/bewerbung.jpg",
-"frage": "Wie fühlt ihr euch vor einem Vorstellungsgespräch?",
+"frage": "Wie fühlst du dich vor einem Vorstellungsgespräch?",
 "o": [
 "Ganz entspannt",
 "Etwas nervös",
 "Sehr nervös"
 ],
-"aufloesung": "Erzählt kurz: Wie war euer letztes Vorstellungsgespräch?"
+"aufloesung": "Erzähl kurz: Wie war dein letztes Vorstellungsgespräch?"
 },
 "wortfeld": [
 {
@@ -31638,7 +31638,7 @@ window.SPRECHEN={
 "titelZuruf": "Firma Weber, guten Tag!",
 "einstieg": {
 "bild": "bilder/dialog/telefon-melden.jpg",
-"frage": "Wie fühlt ihr euch beim Telefonieren auf Deutsch?",
+"frage": "Wie fühlst du dich beim Telefonieren auf Deutsch?",
 "o": [
 "Kein Problem",
 "Etwas unsicher",
@@ -32240,7 +32240,7 @@ window.SPRECHEN={
 "titelZuruf": "Firma Weber, guten Tag!",
 "einstieg": {
 "bild": "bilder/dialog/telefon-melden.jpg",
-"frage": "Wie fühlt ihr euch beim Telefonieren auf Deutsch?",
+"frage": "Wie fühlst du dich beim Telefonieren auf Deutsch?",
 "o": [
 "Kein Problem",
 "Etwas unsicher",
@@ -32817,7 +32817,7 @@ window.SPRECHEN={
 "titelZuruf": "Firma Weber, guten Tag!",
 "einstieg": {
 "bild": "bilder/dialog/telefon-melden.jpg",
-"frage": "Wie fühlt ihr euch beim Telefonieren auf Deutsch?",
+"frage": "Wie fühlst du dich beim Telefonieren auf Deutsch?",
 "o": [
 "Kein Problem",
 "Etwas unsicher",
@@ -33403,13 +33403,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen! Na, wie geht's heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/erzieherin.webp",
-"frage": "Was verbindet ihr mit dem Kindergarten?",
+"frage": "Was verbindest du mit dem Kindergarten?",
 "o": [
 "Meine Kinder gehen hin",
 "Ich arbeite dort",
 "Meine eigene Kindheit"
 ],
-"aufloesung": "Erzählt kurz: Wie war der Kindergarten in eurem Land?"
+"aufloesung": "Erzähl kurz: Wie war der Kindergarten in deinem Land?"
 },
 "wortfeld": [
 {
@@ -33998,13 +33998,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen! Na, wie geht's heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/erzieherin.webp",
-"frage": "Was verbindet ihr mit dem Kindergarten?",
+"frage": "Was verbindest du mit dem Kindergarten?",
 "o": [
 "Meine Kinder gehen hin",
 "Ich arbeite dort",
 "Meine eigene Kindheit"
 ],
-"aufloesung": "Erzählt kurz: Wie war der Kindergarten in eurem Land?"
+"aufloesung": "Erzähl kurz: Wie war der Kindergarten in deinem Land?"
 },
 "wortfeld": [
 {
@@ -34579,13 +34579,13 @@ window.SPRECHEN={
 "titelZuruf": "Guten Morgen! Na, wie geht's heute?",
 "einstieg": {
 "bild": "bilder/wort-ki/erzieherin.webp",
-"frage": "Was verbindet ihr mit dem Kindergarten?",
+"frage": "Was verbindest du mit dem Kindergarten?",
 "o": [
 "Meine Kinder gehen hin",
 "Ich arbeite dort",
 "Meine eigene Kindheit"
 ],
-"aufloesung": "Erzählt kurz: Wie war der Kindergarten in eurem Land?"
+"aufloesung": "Erzähl kurz: Wie war der Kindergarten in deinem Land?"
 },
 "wortfeld": [
 {

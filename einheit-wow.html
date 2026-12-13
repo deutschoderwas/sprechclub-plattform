@@ -787,7 +787,7 @@ body.direkt .to-themen{display:none!important}
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
 <script src="grammatik-themen.js?v=1"></script>
-<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=2"><\/script>');</script>
+<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=3"><\/script>');</script>
 </head>
 <body>
 <div class="scene"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -7050,7 +7050,7 @@ SL.push(()=>`<div class="slide">
   <p class="s-sub">${T.intro||''}</p>
   <div class="dow-hand titel-hand">Zu dritt oder zu viert – los geht's!</div></div>`);
 // So läuft es heute (statt „Wer macht was“ – Julia 27.11.)
-if(!T.ohneAblauf) SL.push(()=>{const sch=[];
+if(!T.ohneAblauf && T.bereich!=='Freies Sprechen') /* Freies Sprechen: ohne Ablauf-Folie (Julia 13.12.) */ SL.push(()=>{const sch=[];
   if(T.ablaufListe){ T.ablaufListe.filter(x=>!(BIB&&/Niveau/.test(x[0]))).forEach(x=>sch.push(x)); }
   else if(T.bloecke){ sch.push(['Einstieg','Zwei Sätze – oder einer? Und: Wofür brauche ich das?']); T.bloecke.forEach(b=>sch.push([b.titel,'Regel ansehen · üben · sofort fragen und antworten'])); if(T.spiel) sch.push(['Spiel','Wer oder was ist das? – Beschreiben und raten.']); sch.push(['Dialog & 90 Sekunden','Fragen, antworten, frei sprechen.']); sch.push(['Quiz','Wie fit seid ihr?']); }
   else {
