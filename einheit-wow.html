@@ -7466,7 +7466,11 @@ const WWOCHE={'2026-12-03':{ab:'verben-auf',bb:'verben-auf',bc:'verben-auf'},
  '2027-01-21':{ab:'falsche-freunde',bb:'falsche-freunde',bc:'falsche-freunde'},
  '2027-01-28':{ab:'aehnliche-woerter',bb:'aehnliche-woerter',bc:'aehnliche-woerter'}};
 const GBIB=BIBART==='wortschatz'?WBIB:GBIB_G, GWOCHE=BIBART==='wortschatz'?WWOCHE:GWOCHE_G;
-function bibWoche(k){ try{ const h=new Date(); const mo=new Date(h); mo.setHours(0,0,0,0); mo.setDate(mo.getDate()-((mo.getDay()+6)%7));
+function bibWoche(k){ /* 13.12.2026: Kommt die Präsi aus dem Stundenplan (?thema=…), zählt DAS Thema,
+     nicht die Kalenderwoche – sonst sieht man vor der Stunde noch das Thema der Vorwoche. */
+  try{ const tq=new URLSearchParams(location.search).get('thema');
+    if(tq){ for(const d in GWOCHE){ const e=GWOCHE[d]; if(Object.values(e).includes(tq)) return e[k]||tq; } if(bibFertig(tq,k)) return tq; } }catch(e){}
+  try{ const h=new Date(); const mo=new Date(h); mo.setHours(0,0,0,0); mo.setDate(mo.getDate()-((mo.getDay()+6)%7));
   const so=new Date(mo); so.setDate(so.getDate()+7);
   for(const d in GWOCHE){ const t=new Date(d+'T12:00:00'); if(t>=mo&&t<so) return GWOCHE[d][k]||null; } }catch(e){} return null; }
 function bibFertig(id,k){ return !!(EINHEITEN[id]&&EINHEITEN[id][k]); }

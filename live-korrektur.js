@@ -65,12 +65,21 @@
 
   function baue() {
     if (document.getElementById('lk-leiste')) return;
+    var st = document.createElement('style');
+    st.textContent = '#lk-mir{position:fixed;left:16px;bottom:96px;z-index:9998;display:flex;flex-direction:column;gap:8px;max-width:340px;pointer-events:none}'
+      + '.lk-mk{pointer-events:auto;position:relative;background:#fff;border:2px solid #14181B;border-left:6px solid #2E9E5B;border-radius:14px;box-shadow:4px 4px 0 #14181B;padding:10px 34px 10px 12px;font:15px/1.35 Inter,system-ui,sans-serif;color:#14181B;transition:opacity .5s,transform .5s}'
+      + '.lk-mk.weg{opacity:0;transform:translateY(8px)}'
+      + '.lk-mk-t{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2E9E5B;margin-bottom:4px}'
+      + '.lk-mk-s s{color:#C0392B}.lk-mk-s b{color:#1E7A45}.lk-mk-w{font-size:13px;color:#555;margin-top:4px}'
+      + '.lk-mk-x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:15px;cursor:pointer;color:#555}'
+      + '@media(max-width:700px){#lk-mir{left:8px;right:8px;bottom:120px;max-width:none}}';
+    document.head.appendChild(st);
     var l = document.createElement('div'); l.id = 'lk-leiste';
     l.innerHTML = '<div id="lk-kopf">🎧 Live-Korrektur <small id="lk-zahl"></small><button title="Leiste zu (Korrektur läuft weiter)" onclick="document.getElementById(\'lk-leiste\').classList.remove(\'on\')">✕</button></div>'
       + '<div id="lk-liste"><div class="lk-leer">Noch nichts. Sobald jemand einen Fehler macht, erscheint er hier – du entscheidest, was an die Tafel kommt.</div></div>';
     document.body.appendChild(l);
     var h = document.createElement('div'); h.id = 'lk-hinweis';
-    h.innerHTML = '<b>🎧 Live-Korrektur</b>Deine Lehrkraft hat die Live-Korrektur eingeschaltet. Wenn dein Mikro an ist, schreibt eine KI mit, was du sagst, und schlägt deiner Lehrkraft Korrekturen vor. Nur deine Lehrkraft sieht die Vorschläge. Bei uns wird nichts aufgenommen oder gespeichert.'
+    h.innerHTML = '<b>🎧 Live-Korrektur</b>Deine Lehrkraft hat die Live-Korrektur eingeschaltet. Wenn dein Mikro an ist, schreibt eine KI mit, was du sagst. Machst du einen Fehler, siehst du sofort eine kleine Korrektur – nur du und deine Lehrkraft sehen sie, die anderen nicht. Bei uns wird nichts aufgenommen oder gespeichert.'
       + '<div class="lk-knoepfe"><button onclick="window.LiveKorrektur.zustimmen(true)">Einverstanden</button><button class="x" onclick="window.LiveKorrektur.zustimmen(false)">Nein, danke</button></div>';
     document.body.appendChild(h);
     var p = document.createElement('div'); p.id = 'lk-punkt'; p.title = 'Live-Korrektur: hier tippen zum Ein-/Ausschalten für dich';
@@ -247,7 +256,24 @@
     (j.fehler || []).forEach(function (f) {
       sende('korr', { name: window._meName || 'Jemand', id: window._meId || '', grp: window._currentGroup || 0,
         falsch: f.falsch, richtig: f.richtig, warum: f.warum, art: f.art, satz: text.slice(0, 160) });
+      meineKorrektur(f);
     });
+  }
+
+  /* 13.12.2026 Julia: „Korrektur beim Schüler – automatisch“.
+     Der Schüler sieht seine eigene Korrektur sofort, nur bei sich. */
+  function meineKorrektur(f) {
+    if (lehrer() || !f || !f.richtig) return;
+    var box = document.getElementById('lk-mir');
+    if (!box) { box = document.createElement('div'); box.id = 'lk-mir'; document.body.appendChild(box); }
+    var k = document.createElement('div'); k.className = 'lk-mk';
+    k.innerHTML = '<button class="lk-mk-x" title="Schließen">✕</button><span class="lk-mk-t">Kleine Korrektur für dich</span>'
+      + '<div class="lk-mk-s"><s>' + esc(f.falsch) + '</s> → <b>' + esc(f.richtig) + '</b></div>'
+      + (f.warum ? '<div class="lk-mk-w">' + esc(f.warum) + '</div>' : '');
+    k.querySelector('.lk-mk-x').onclick = function () { k.remove(); };
+    box.appendChild(k);
+    while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(function () { k.classList.add('weg'); setTimeout(function () { k.remove(); }, 600); }, 15000);
   }
 
   /* ---------- Start ---------- */
@@ -261,6 +287,6 @@
     }, 500);
     setTimeout(function () { clearInterval(t); }, 60000);
   }
-  window.LiveKorrektur = { lehrerSchalter: lehrerSchalter, zustimmen: zustimmen, tafel: anDieTafel, weg: weg, _neueKarte: neueKarte, _pruefe: pruefe, _schalte: schalte };
+  window.LiveKorrektur = { lehrerSchalter: lehrerSchalter, zustimmen: zustimmen, tafel: anDieTafel, weg: weg, _neueKarte: neueKarte, _pruefe: pruefe, _schalte: schalte, _meine: meineKorrektur };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
