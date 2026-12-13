@@ -175,7 +175,8 @@
     WORTE = []; ZEILEN_EL = []; JETZT = -1; JETZT_Z = -1;
     /* Noch keine Mitschrift: Das Team sieht den Upload, alle anderen
        einen freundlichen Hinweis. */
-    if (j && j.ok && (j.fehlt || j.fehler) && j.team) {
+    /* 13.12.2026 Julia: „mach Video hochladen weg“ – kein Upload mehr, auch nicht fürs Team */
+    if (false && j && j.ok && (j.fehlt || j.fehler) && j.team) {
       m.innerHTML = '<div class="se-up"><b>Noch keine Live-Mitschrift für dieses Video</b>'
         + '<p>Nur fürs Team sichtbar: Lade die Video-Datei (oder nur den Ton) einmal hoch. Danach haben alle Lernenden die Live-Mitschrift – jedes Wort antippbar.</p>'
         + (j.fehler ? '<p class="se-upfehl">Letzter Versuch hat nicht geklappt: ' + E(j.fehler) + '</p>' : '')
