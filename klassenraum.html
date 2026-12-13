@@ -2612,8 +2612,8 @@
         const { data:prof } = await sb.from('profiles').select('is_teacher,is_admin,name').eq('id',user.id).maybeSingle();
         istLehrer = !!(prof && (prof.is_teacher||prof.is_admin));
         /* 06.12.2026: Die Spieleshow fragt, ob hier ein Lehrer sitzt (Lehrer sieht die Gruppe live, Schüler spielen jeder für sich) */
-        if(!window._rolleRelay){ window._rolleRelay=true; window.addEventListener('message', function(ev){ var d=ev.data; if(!d || d.type!=='dow-rolle-frage' || !ev.source) return; try{ ev.source.postMessage({ type:'dow-rolle', lehrer:!!istLehrer }, '*'); }catch(e){} }); }
-        try{ var ifrR=document.getElementById('lektion'); if(ifrR && ifrR.contentWindow) ifrR.contentWindow.postMessage({ type:'dow-rolle', lehrer:!!istLehrer }, '*'); }catch(e){}
+        if(!window._rolleRelay){ window._rolleRelay=true; window.addEventListener('message', function(ev){ var d=ev.data; if(!d || d.type!=='dow-rolle-frage' || !ev.source) return; try{ ev.source.postMessage({ type:'dow-rolle', lehrer:!!istLehrer, grp:(window._currentGroup||0) }, '*'); }catch(e){} }); }
+        try{ var ifrR=document.getElementById('lektion'); if(ifrR && ifrR.contentWindow) ifrR.contentWindow.postMessage({ type:'dow-rolle', lehrer:!!istLehrer, grp:(window._currentGroup||0) }, '*'); }catch(e){}
         window._meIsAdmin = !!(prof && prof.is_admin);
         window._meName = (prof && prof.name && String(prof.name).trim()) || 'Schüler:in';
       }

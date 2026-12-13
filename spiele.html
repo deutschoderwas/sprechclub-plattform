@@ -193,15 +193,19 @@ nav.unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top
 .zseite .aufloes{font-size:24px;margin-top:12px}
 .zseite{gap:10px}.zseite .karte3d{width:100%;max-width:290px;aspect-ratio:1/1.1}.zseite .reihe .btn{font-size:15px;padding:9px 12px}.zseite .kinhalt{gap:6px;padding:10px}.zaus{width:100%;aspect-ratio:16/10;border:2px solid var(--ink);border-radius:14px;background-repeat:no-repeat}
 @media(max-width:860px){.zgrid{grid-template-columns:1fr}.zseite .karte3d{max-width:280px}}
+
+/* 13.12.2026 Julia: Personen/Punkte nur in den Kleingruppen, nicht im Hauptraum */
+body.hauptraum .nurgruppe, body.hauptraum .punktleiste{display:none!important}
+body.hauptraum .tafel{display:flex!important;visibility:hidden}
 </style>
 </head>
 <body>
 <div class="flagge"><i></i><i></i><i></i><i></i></div>
 <header><div class="kopf">
   <div class="logo">deutsch<b>oderwas</b><small>Spielerisch lernen</small></div>
-  <div class="tafel" id="tafel"></div>
+  <div class="tafel nurgruppe" id="tafel"></div>
   <button class="nivpill" id="nivPill" onclick="zeige(0);sende({t:'folie',i:0})" title="Niveau ändern"></button>
-  <button class="ibtn" onclick="tafelZeigen()">Namen</button>
+  <button class="ibtn nurgruppe" onclick="tafelZeigen()">Namen</button>
 </div></header>
 <div id="ptafel">
   <div class="reihe" style="justify-content:space-between"><b style="font-family:var(--fh);font-size:18px">Namen &amp; Punkte</b><button class="btn klein" onclick="tafelZeigen()">Fertig</button></div>
@@ -1024,7 +1028,9 @@ function quizWahl(j){ const n=D.quiz.length, q=D.quiz[(((ST.q||0)%n)+n)%n]; cons
 function quizGeh(d){ ST.q=(ST.q||0)+d; merk(); sende({t:'quiz',q:ST.q}); quizZeig(); }
 function nivWahl(k,still2){ ST.niv=k; merk(); if(!still2){ sende({t:'niv',n:k}); toast((D.niveaus||{})[k]||k); ton(660,120); } zeige(ST.i,true); }
 /* ======================= EMPFANG (Gruppe) ======================= */
-window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-rolle'){ LEHRER=!!m.lehrer; return; } if(m&&m.type==='dow-gruppe-neu'){ if('lehrer' in m) LEHRER=!!m.lehrer; gruppeNeu(); return; } if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&!['pkt','auf','frage'].includes(m.d.t)) return; if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='auf'&&!['tabu','zoom'].includes(m.d.deck)) return; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
+function raumSetzen(grp){ document.body.classList.toggle('hauptraum', IFR && !(grp>0)); }
+if(IFR) raumSetzen(0);
+window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-rolle'){ LEHRER=!!m.lehrer; if('grp' in m) raumSetzen(m.grp); return; } if(m&&m.type==='dow-gruppe-neu'){ if('lehrer' in m) LEHRER=!!m.lehrer; raumSetzen(m.grp); gruppeNeu(); return; } if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&!['pkt','auf','frage'].includes(m.d.t)) return; if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='auf'&&!['tabu','zoom'].includes(m.d.deck)) return; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
   still(()=>{ try{
     if(d.t==='folie') zeige(d.i);
     else if(d.t==='zoom'){ ST.z=d.z; ST.zOffen=false; merk(); zoomZeig(); }
