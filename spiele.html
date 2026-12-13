@@ -178,6 +178,20 @@ table.rm{width:100%;border-collapse:collapse;font-size:15px}table.rm td{border-b
 .spieler .z{font-family:var(--fh);font-weight:700;font-size:20px;min-width:30px;text-align:center}
 nav.unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1.5px solid #E7DFCB;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:30}
 .fort{flex:1;display:flex;gap:4px}.fort i{flex:1;height:8px;border-radius:99px;background:#E7DFCB;border:1px solid #D2C7AC}.fort i.da{background:var(--tur);border-color:var(--tur-d)}.fort i.jetzt{background:var(--mark);border-color:var(--ink)}
+
+/* 13.12.2026 Julia: Zoom-Detektiv – großes Marktbild links, kleiner Ausschnitt + Wort rechts, Erklärung kleiner */
+.einzeiler{font-size:clamp(15px,1.7vw,18px)!important}
+.zgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(220px,1fr);gap:22px;align-items:start;margin-top:6px}
+.zszene{position:relative;width:100%;max-width:max(380px,calc((100vh - 300px) * 1.5));justify-self:end;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);cursor:zoom-in}
+.zszene img{width:100%;display:block}
+.zszene .marker{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:5px solid var(--rot);border-radius:50%;box-shadow:0 0 0 3px #fff;display:none}
+.zszene .marker.an{display:block;animation:puls 1.2s ease infinite}
+.zseite .zfrage{font-family:var(--fh);font-weight:700;font-size:18px;margin-bottom:8px;text-align:center}
+.zseite .zoom{max-width:320px;min-width:0;margin:0 auto}
+.zseite .zoom .lupe{font-size:13px;padding:2px 10px;left:8px;top:8px}
+.zseite .zoom.offen .lupe{display:block}
+.zseite .aufloes{font-size:24px;margin-top:12px}
+@media(max-width:860px){.zgrid{grid-template-columns:1fr}.zseite .zoom{max-width:260px}}
 </style>
 </head>
 <body>
@@ -886,9 +900,10 @@ folie(()=>`<div class="zwei"><div><div class="runde">Spielerisch lernen</div><di
 spiel('Zoom-Detektiv','Was ist das – und wo ist es? Wer es zuerst im ganzen Satz sagt, bekommt den Punkt.',
  ['Ihr seht nur einen kleinen Ausschnitt.','Wer zuerst sagt, was es ist und wo (es steht / liegt / hängt …), bekommt 1 Punkt.','Eine Person tippt auf „Auflösen“ – alle sehen dasselbe.'],
  D.zoomHilfe||'auf <b>dem</b> Tisch · <b>im</b> Regal · an <b>der</b> Wand · neben <b>der</b> Puppe · unter <b>dem</b> Tisch',
- ()=>`<div class="zoom" id="zoom"><span class="lupe" id="zNr"></span><i class="marker" id="zmark"></i></div><div class="aufloes" id="zLoes"></div>
-  <div class="reihe" style="justify-content:center;margin-top:18px"><button class="btn gold gross" onclick="zoomAuf()">Auflösen</button><button class="btn gross" onclick="zoomNext()">Nächstes Bild ›</button></div>${PUNKTLEISTE('Wer hat es zuerst gesagt?')}`,
- ()=>zoomZeig(),'zoom');
+ ()=>`<div class="zgrid"><div class="zszene" onclick="bildGross(D.szene)"><img src="${D.szene}" alt=""><i class="marker" id="zmark"></i></div>
+  <div class="zseite"><div class="zoom" id="zoom"><span class="lupe" id="zNr"></span></div><div class="aufloes" id="zLoes"></div>
+  <div class="reihe" style="justify-content:center;margin-top:14px"><button class="btn gold" onclick="zoomAuf()">Auflösen</button><button class="btn" onclick="zoomNext()">Nächstes Bild ›</button></div></div></div>${PUNKTLEISTE('Wer hat es zuerst gesagt?')}`,
+ ()=>zoomZeig());
 /* ---- 2 Ich sehe was ---- */
 spiel('Ich sehe was …','… was du nicht siehst! Beschreib, wo dein Ding im Bild ist – die anderen raten.',
  ['Eine Person zieht eine Karte – nur sie sieht das Wort.','Sie sagt nur, wo es ist: „Es liegt auf …“, „Es hängt an …“','Wer es errät, bekommt 1 Punkt und zieht als Nächstes.'],
@@ -964,9 +979,9 @@ function zoomZeig(){ const n=D.zoom.length, z=D.zoom[(ST.z||0)%n], el=$('zoom');
   if(!el.dataset.ar){ const im=new Image(); im.onload=()=>{ el.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight; el.dataset.ar=1; }; im.src=D.szene; }
   el.style.backgroundImage=`url('${D.szene}')`; el.style.backgroundSize=(N*100)+'%';
   const px=Math.min(100,Math.max(0,(z.x/100*N-.5)/(N-1)*100)), py=Math.min(100,Math.max(0,(z.y/100*N-.5)/(N-1)*100));
-  el.style.backgroundPosition=px+'% '+py+'%'; $('zmark').style.left=z.x+'%'; $('zmark').style.top=z.y+'%';
+  el.style.backgroundPosition=px+'% '+py+'%'; $('zmark').style.left=z.x+'%'; $('zmark').style.top=z.y+'%'; $('zmark').classList.remove('an');
   $('zNr').textContent='Bild '+(((ST.z||0)%n)+1)+' / '+n; if(ST.zOffen) zoomAuf(true); }
-function zoomAuf(still2){ if(!still2){ ST.zOffen=true; merk(); sende({t:'zoomAuf',z:ST.z||0}); } const z=D.zoom[(ST.z||0)%D.zoom.length], el=$('zoom'); if(!el) return; el.style.backgroundSize='100%'; el.style.backgroundPosition='0% 0%'; el.classList.add('offen');
+function zoomAuf(still2){ if(!still2){ ST.zOffen=true; merk(); sende({t:'zoomAuf',z:ST.z||0}); } const z=D.zoom[(ST.z||0)%D.zoom.length], el=$('zoom'); if(!el) return; el.classList.add('offen'); const mk=$('zmark'); if(mk) mk.classList.add('an'); /* 13.12.2026: Ausschnitt bleibt, Ort wird im großen Bild markiert */
   $('zLoes').innerHTML=`${esc(z.w)}<small>${esc(z.l)}</small>`; $('zLoes').classList.add('an'); if(!still2) ton(660,150); }
 function zoomNext(){ ST.z=(ST.z||0)+1; ST.zOffen=false; merk(); sende({t:'zoom',z:ST.z}); zoomZeig(); }
 const GEHEIM={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk'};
