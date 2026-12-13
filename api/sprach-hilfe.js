@@ -48,7 +48,14 @@ function kurz(x, n) { return String(x == null ? '' : x).trim().slice(0, n); }
 function json(t) {
   const s = t.indexOf('{'), e = t.lastIndexOf('}');
   if (s === -1 || e === -1) throw new Error('keine_json_antwort');
-  return JSON.parse(t.slice(s, e + 1));
+  const roh = t.slice(s, e + 1);
+  try { return JSON.parse(roh); }
+  catch (err) {
+    /* 13.12.2026: Die KI schreibt oft „Wort" – deutsches Anführungszeichen unten,
+       aber gerades " als Schluss. Das zerbricht das JSON. Hier reparieren. */
+    const heil = roh.replace(/„([^„“"\n]{0,300})"/g, '„$1“').replace(/“([^„“"\n]{0,300})"(?=[^,:}\]\s])/g, '“$1“');
+    return JSON.parse(heil);
+  }
 }
 
 function promptWort(wort, satz, sprache, niveau) {
