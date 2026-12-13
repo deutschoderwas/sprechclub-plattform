@@ -278,6 +278,8 @@ mark.m{background:linear-gradient(transparent 55%,rgba(255,206,0,.55) 55%);color
 .bub.B .wer{background:var(--gold);color:#17110A;}
 .bub.B mark.m{background:linear-gradient(transparent 55%,rgba(255,206,0,.45) 55%);}
 .bub .say{margin-left:auto;}
+.bub.C{align-self:center;background:var(--paper2);color:var(--ink);border:2px dashed var(--line);}
+.bub.C .wer{background:var(--red,#e4572e);color:#fff;}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
 .ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:var(--ff-h);font-weight:800;font-size:.95rem;border-radius:14px;padding:12px 18px;cursor:pointer;}
 .ghost:hover{background:rgba(255,255,255,.18);}
@@ -771,7 +773,7 @@ body.direkt .to-themen{display:none!important}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
-<script src="sprechen.js?v=1"></script>
+<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=2"><\/script>');</script>
 </head>
 <body>
 <div class="scene"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -7215,7 +7217,7 @@ if(T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfang / Ve
 if(T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dialogInit">
   <div class="s-h">💬 So klingt das</div>
   <p class="s-sub" style="margin-top:8px">${T.dialog.situation||''}</p>
-  ${sg('Zwei Personen lesen die Rollen <b>A</b> und <b>B</b>. Tippt „Nächste Zeile“.')}
+  ${T.dialog.zeilen.some(z=>z.wer==='C')?sg('Drei Personen lesen die Rollen <b>A</b>, <b>B</b> und <b>C</b>. Tippt „Nächste Zeile“.'):sg('Zwei Personen lesen die Rollen <b>A</b> und <b>B</b>. Tippt „Nächste Zeile“.')}
   <div class="chat" id="chat"></div>
   <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="dialogNext()">Nächste Zeile ›</button><button class="ghost" onclick="dialogAlle()">Alle zeigen</button></div></div>`); }
 
@@ -7240,7 +7242,7 @@ if(T.luecken && T.luecken.zeilen){ SL.push(()=>{const L=T.luecken; return `<div 
   <span class="zusatz-badge">🎯 Üben</span><div class="s-h" style="margin-top:4px">✍️ Was fehlt?</div>
   ${sg('Lest den Dialog zu zweit. Sagt das fehlende Wort – dann tippt auf die Lücke.')}
   ${L.woerter?`<div class="wbank">${L.woerter.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
-  <div class="chat">${L.zeilen.map((z,i)=>`<div class="bub ${z.wer==='B'?'B':'A'}"><span class="wer">${z.wer}</span><span>${String(z.t).replace('___',`<button class="gap" onclick="this.textContent=T.luecken.zeilen[${i}].loes;this.classList.add('zeig')">  ?  </button>`)}</span></div>`).join('')}</div></div>`;}); }
+  <div class="chat">${L.zeilen.map((z,i)=>`<div class="bub ${z.wer==='B'?'B':(z.wer==='C'?'C':'A')}"><span class="wer">${z.wer}</span><span>${String(z.t).replace('___',`<button class="gap" onclick="this.textContent=T.luecken.zeilen[${i}].loes;this.classList.add('zeig')">  ?  </button>`)}</span></div>`).join('')}</div></div>`;}); }
 
 if(T.luecken) anw('luecken');
 // (alt) Mission „neue Wörter“
@@ -7365,7 +7367,7 @@ function einstiegAns(i,btn){const e=T.einstieg;const opts=btn.parentNode.querySe
   opts.forEach((o,j)=>{if(j===e.r)o.classList.add('right');else if(j===i)o.classList.add('wrong');else o.classList.add('dim');});
   if(i===e.r)winPts(5);document.getElementById('ein-fb').classList.add('on');}
 // Dialog
-function bubble(z,extra){return `<div class="bub ${z.wer==='B'?'B':'A'}"><span class="wer">${z.wer}</span><span>${mk(z.t)}</span>${extra||''}</div>`;}
+function bubble(z,extra){return `<div class="bub ${z.wer==='B'?'B':(z.wer==='C'?'C':'A')}"><span class="wer">${z.wer}</span><span>${mk(z.t)}</span>${extra||''}</div>`;}
 function dialogInit(){ST.dz=ST.dz||0;dialogRender();}
 function dialogRender(){const c=document.getElementById('chat');if(!c)return;const Z=T.dialog.zeilen;
   c.innerHTML=Z.slice(0,ST.dz).map((z,i)=>bubble(z,`<button class="say" onclick="sag(T.dialog.zeilen[${i}].t)">🔊</button>`)).join('')||'<div class="sogehts" style="margin:0">Tippt „Nächste Zeile“ ›</div>';}
@@ -7579,13 +7581,13 @@ function bibThemen(k){
   document.body.classList.add('home'); bibMerk({view:'themen',niv:k});
   const w=bibWoche(k), wT=w&&GBIB[k].flatMap(b=>b[2]).find(t=>t[0]===w);
   const karte=(t,b)=>bibFertig(t[0],k)
-    ? `<div class="t-card${t[0]===w?' woche':''}" onclick="bibStart('${t[0]}')"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta">${t[0]===w?'<span class="woche-b">⭐ Thema der Woche</span>':''}<span class="go" style="margin-left:auto">Los ›</span></div></div>`
+    ? `<div class="t-card${t[0]===w?' woche':''}" onclick="bibStart('${t[0]}')"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta">${t[0]===w?'<span class="woche-b">⭐ ${BIBART==='sprechen'?'Vorschlag für heute':'Thema der Woche'}</span>':''}<span class="go" style="margin-left:auto">Los ›</span></div></div>`
     : `<div class="t-card soon"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta"><span class="soon-b" style="margin-left:auto">bald</span></div></div>`;
   stage.innerHTML=`<div class="slide on">
     <div style="text-align:center"><button class="back" onclick="bibNiveau()">‹ Niveau ändern</button>
       <div class="home-h" style="margin-top:10px">Welches Thema?</div>
       <p class="home-sub">Niveau <span class="lv2 ${k}" style="font-size:.95em">${NIV[k].label}</span> · Schritt 2 von 2 – tippt ein Thema an.</p></div>
-    ${wT&&bibFertig(w,k)?`<div class="woche-band" onclick="bibStart('${w}')"><span>⭐ Thema der Woche</span><b>${wT[1]}</b><span class="go">Los ›</span></div>`:''}
+    ${wT&&bibFertig(w,k)?`<div class="woche-band" onclick="bibStart('${w}')"><span>⭐ ${BIBART==='sprechen'?'Vorschlag für heute':'Thema der Woche'}</span><b>${wT[1]}</b><span class="go">Los ›</span></div>`:''}
     <div class="themen-wrap">${GBIB[k].map(b=>`<div class="bereich-h">${b[1]} ${b[0]}</div><div class="t-grid">${b[2].map(t=>karte(t,b)).join('')}</div>`).join('')}</div>
   </div>`;
   try{ stage.scrollTop=0; }catch(e){}
