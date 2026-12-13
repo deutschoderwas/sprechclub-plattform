@@ -786,6 +786,7 @@ body.direkt .to-themen{display:none!important}
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
+<script src="grammatik-themen.js?v=1"></script>
 <script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=2"><\/script>');</script>
 </head>
 <body>
@@ -837,8 +838,10 @@ const IC={
    ================================================================== */
 const EINHEITEN={};
 try{ Object.assign(EINHEITEN, window.DEBATTEN||{}, window.SPRECHEN||{}); }catch(e){}
+try{ const GN=window.GRAM_NEU||{}; for(const id in GN) for(const k in GN[id]) (EINHEITEN[id]=EINHEITEN[id]||{})[k]=GN[id][k]; }catch(e){} /* neue Grammatik-Themen (grammatik-themen.js) */
 /* Prüfungstraining als ZUSATZ in den Grammatik-Präsis (Julia 13.12.2026, Idee von Schülerin Daria) – Daten in pruefung.js */
-function pruefungMerge(){ try{ const P=window.PTRAIN||{}; for(const id in P) for(const k in P[id]) if(EINHEITEN[id]&&EINHEITEN[id][k]) EINHEITEN[id][k].pruefung=P[id][k]; }catch(e){} } /* Debatten-Bibliothek (debatten.js, 13.12.2026) */
+function pruefungMerge(){ try{ const P=window.PTRAIN||{}; for(const id in P) for(const k in P[id]) if(EINHEITEN[id]&&EINHEITEN[id][k]) EINHEITEN[id][k].pruefung=P[id][k];
+  const X=window.PTRAIN_EXTRA||{}; for(const id in X) for(const k in X[id]) if(EINHEITEN[id]&&EINHEITEN[id][k]) Object.assign(EINHEITEN[id][k],X[id][k]); }catch(e){} } /* Debatten-Bibliothek (debatten.js, 13.12.2026) */
 /* stufe('<id>', '<ab|bb|bc>', { ...Inhalte... });
    ab = 🟨 A2·B1 · bb = 🟦 B1·B2 · bc = 🟩 B2·C1
    Jedes Thema bekommt bis zu 3 Blöcke – einen pro Stufe. */
@@ -7360,9 +7363,9 @@ if(T.pruefung){ const P=T.pruefung, mk2=x=>String(x).replace(/<m>/g,'<mark class
   const pk=L=>`<div class="pf-pk">${(L||[]).map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
   SL.push(()=>`<div class="slide">
   <span class="zusatz-badge">🎓 Zusatz · Prüfungstraining</span>
-  <div class="s-h" style="margin-top:6px">Zusammen planen wie in der Prüfung</div>
+  <div class="s-h" style="margin-top:6px">${P.h||'Zusammen planen wie in der Prüfung'}</div>
   <div class="pf-format">${P.format}</div>
-  <p class="s-sub" style="margin-top:12px;max-width:860px">Auch ohne Prüfung super: Ihr lernt, spontan und strukturiert zu sprechen – Vorschläge machen, auf den Partner eingehen, gemeinsam eine Lösung finden. Und ihr benutzt dabei die Grammatik von heute.</p>
+  <p class="s-sub" style="margin-top:12px;max-width:860px">Auch ohne Prüfung super: Ihr lernt, spontan und strukturiert zu sprechen – ${P.ziel||'Vorschläge machen, auf den Partner eingehen, gemeinsam eine Lösung finden.'} Und ihr benutzt dabei die Grammatik von heute.</p>
   <div class="pf-ablauf"><span>① Aufgabe lesen</span><span>② Sätze ansehen</span><span>③ Runde 1 zu zweit</span><span>④ Feedback</span><span>⑤ Runde 2</span></div>
   <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="go(1)">Prüfungstraining starten ›</button><button class="ghost" onclick="show(SL.length-1)">Heute nicht – zum Ende</button></div></div>`);
   SL.push(()=>`<div class="slide">
@@ -7374,7 +7377,7 @@ if(T.pruefung){ const P=T.pruefung, mk2=x=>String(x).replace(/<m>/g,'<mark class
    <div>${foto(P.bild,'🎓')}</div></div></div>`);
   SL.push(()=>`<div class="slide">
   <span class="kicker">🎓 Diese Sätze helfen</span>
-  <div class="s-h">So plant ihr gemeinsam</div>
+  <div class="s-h">${P.h2||'So plant ihr gemeinsam'}</div>
   ${P.struktur?`<div class="pf-str"><div class="g-lab">Grammatik von heute: ${P.struktur.titel}</div><div class="g-satz">${P.struktur.bau.map(x=>Array.isArray(x)?`<span class="g-chip ${x[1]||''}">${x[0]}</span>`:`<span class="g-txt">${x}</span>`).join(' ')}</div>${(P.struktur.bsp||[]).map(b=>`<p class="pf-bsp">💬 ${mk2(b)}</p>`).join('')}</div>`:''}
   <div class="pf-rm">${P.redemittel.map(g=>`<div class="rm-box ${g.farbe||''}"><div class="lbl" style="font-family:var(--ff-h);font-weight:800;margin-bottom:4px">${g.funktion}</div>${g.items.map(i=>`<p>${String(i).replace(/<m>/g,'<b>').replace(/<\/m>/g,'</b>')}</p>`).join('')}</div>`).join('')}</div></div>`);
   SL.push(()=>`<div class="slide">
