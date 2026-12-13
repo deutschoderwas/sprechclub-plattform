@@ -807,7 +807,7 @@ Object.values(SPIELE).forEach(K=>{const T=K.tabu;if(!T)return;Object.values(T).f
 
 /* ======================= ENGINE ======================= */
 /* Themen-Plan Sonntag (Thema der Woche) – Reihenfolge wie im Stundenplan */
-const PLAN=[['2026-12-06','kaufhaus'],['2026-12-13','fitnessstudio'],['2026-12-20','schule'],['2026-12-27','weihnachtsmarkt'],['2027-01-03','badezimmer'],['2027-01-10','wohnzimmer'],['2027-01-17','buero'],['2027-01-24','kaufhaus'],['2027-01-31','fitnessstudio']];
+const PLAN=[['2026-12-06','kaufhaus'],['2026-12-13','weihnachtsmarkt'],['2026-12-20','schule'],['2026-12-27','badezimmer'],['2027-01-03','fitnessstudio'],['2027-01-10','wohnzimmer'],['2027-01-17','buero'],['2027-01-24','kaufhaus'],['2027-01-31','fitnessstudio']];
 const THEMA_NAME={kaufhaus:'Im Kaufhaus',fitnessstudio:'Im Fitnessstudio',schule:'In der Schule',weihnachtsmarkt:'Auf dem Weihnachtsmarkt',badezimmer:'Im Badezimmer',wohnzimmer:'Im Wohnzimmer',buero:'Im Büro'};
 const WOCHE=(()=>{ const h=new Date(); h.setHours(0,0,0,0); const n=PLAN.find(p=>new Date(p[0]+'T12:00:00')>=h)||PLAN[PLAN.length-1]; return {t:n[1],d:n[0]}; })();
 const Q=new URLSearchParams(location.search), TID0=Q.get('thema')||(SPIELE[WOCHE.t]?WOCHE.t:'kaufhaus'), TID=SPIELE[TID0]?TID0:'kaufhaus', D=SPIELE[TID];

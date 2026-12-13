@@ -365,6 +365,7 @@ footer{color:#5F6B76}
 <script src="sprechkarten-beispiele-2.js"></script>
 <script src="sprechkarten-beispiele-3.js"></script>
 <script src="sprechkarten-beispiele-4.js"></script>
+<script src="sprechkarten-alt-rollen.js?v=1"></script>
 <script src="sprechkarten-alt-bilder.js?v=1"></script>
 <script>
 /* Nur die Inhalte. Wird beim Bauen in die HTML-Datei eingesetzt.
@@ -1174,6 +1175,8 @@ schwierig: [
 /* ---------- Zustand ---------- */
 var niveau  = 'einfach';
 if (window.SK_NEU) for (var _k in SK_NEU.karten) KARTEN[_k] = SK_NEU.karten[_k];
+/* Rollenspiele, Debatten, Aufgaben fuer die aelteren Bereiche (sprechkarten-alt-rollen.js, 13.12.2026) */
+if (window.SK_ALT_ROLLEN) for (var _rb in SK_ALT_ROLLEN) for (var _rn in SK_ALT_ROLLEN[_rb]) for (var _ri in SK_ALT_ROLLEN[_rb][_rn]) if (KARTEN[_rb] && KARTEN[_rb][_rn]) KARTEN[_rb][_rn][+_ri] = SK_ALT_ROLLEN[_rb][_rn][_ri].slice();
 /* Fotos fuer die aelteren Bereiche (sprechkarten-alt-bilder.js, 13.12.2026) */
 if (window.SK_ALT_BILDER) for (var _b in SK_ALT_BILDER) for (var _n in SK_ALT_BILDER[_b]) (SK_ALT_BILDER[_b][_n] || []).forEach(function (p, i) {
   var c = KARTEN[_b] && KARTEN[_b][_n] && KARTEN[_b][_n][i]; if (c && p && !c[7]) c[7] = p; });

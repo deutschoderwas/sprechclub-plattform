@@ -514,10 +514,10 @@
     header .sh-btn, header .chat-btn{ position:static; box-shadow:0 2px 8px rgba(0,0,0,.12); flex:0 0 auto; }
     header .sh-btn{ padding:4px 14px 4px 4px; font-size:.85rem; }
     header .sh-btn img{ width:28px; height:28px; }
-    header .chat-btn{ padding:7px 14px; font-size:.85rem; margin-left:auto; }
+    header .chat-btn{ padding:5px 12px; font-size:.8rem; margin-left:8px; gap:5px; }
     body.btn-oben header .spacer{ flex:0 0 230px; }
     body.btn-oben .sh-panel{ left:22px; top:70px; bottom:auto; max-height:calc(100vh - 90px); }
-    body.btn-oben .chat-panel{ left:auto; right:22px; top:70px; bottom:auto; }
+    body.btn-oben .chat-panel{ left:22px; right:auto; top:70px; bottom:auto; width:300px; height:min(360px,50vh); }
   }
 </style>
 </head>
@@ -2872,7 +2872,7 @@
     function chatOpen(focus){ const p=document.getElementById('chatPanel'); if(!p)return; p.style.display='flex'; _chatUnread=0; chatBadgeUpd(); const m=document.getElementById('chatMsgs'); if(m)m.scrollTop=m.scrollHeight; if(focus){ const i=document.getElementById('chatInput'); if(i)i.focus(); } }
     function chatClose(){ const p=document.getElementById('chatPanel'); if(p)p.style.display='none'; }
     window._chatCh = sb.channel('chat-'+STUNDE)
-      .on('broadcast', { event:'msg' }, ({payload})=>{ if(payload && payload.text && payload.id!==window._meId){ chatAdd(payload.name, String(payload.text).slice(0,500), false); chatOpen(false); /* poppt bei jeder fremden Nachricht auf */ } })
+      .on('broadcast', { event:'msg' }, ({payload})=>{ if(payload && payload.text && payload.id!==window._meId){ chatAdd(payload.name, String(payload.text).slice(0,500), false); /* 13.12.2026 Julia: kein Aufpoppen mehr – nur Zähler am Chat-Knopf */ } })
       .subscribe();
     window.chatSend=function(){ const i=document.getElementById('chatInput'); if(!i)return; let t=(i.value||'').trim(); if(!t)return; t=t.slice(0,500); try{ if(window._chatCh) window._chatCh.send({ type:'broadcast', event:'msg', payload:{ id:window._meId, name:(window._meName||'Teilnehmer:in'), text:t } }); }catch(e){} chatAdd(window._meName||'Du', t, true); i.value=''; i.focus(); };
     window.toggleChat=function(){ if(chatPanelOffen()) chatClose(); else chatOpen(true); };
@@ -2881,7 +2881,7 @@
        Wer es nicht braucht, schließt es mit ✕ – dann bleibt es für diese Stunde zu. */
     try{
       const zuKey='dow_chat_zu_'+STUNDE;
-      if(window.matchMedia('(min-width:1025px)').matches && sessionStorage.getItem(zuKey)!=='1') chatOpen(false);
+      /* 13.12.2026 Julia: „Das große Chat-Fenster stört alle“ – öffnet nur noch per Klick auf den Chat-Knopf */
       const _cx=document.querySelector('#chatPanel .chat-x'); if(_cx) _cx.addEventListener('click', ()=>{ try{ sessionStorage.setItem(zuKey,'1'); }catch(e){} });
     }catch(e){}
     renderHands();

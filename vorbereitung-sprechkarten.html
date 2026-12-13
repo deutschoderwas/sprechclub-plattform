@@ -291,6 +291,7 @@ function checkSelect(el, correct){ el.className = el.value===correct ? 'correct'
 </script>
 <script src="sprechkarten-themen.js?v=2"></script>
 <script src="sprechkarten-alt-daten.js?v=2"></script>
+<script src="sprechkarten-alt-rollen.js?v=1"></script>
 <script src="sprechkarten-alt-bilder.js?v=1"></script>
 <script>
 /* Vorbereitung zeigt das Thema der Präsentation (?thema=<bereich>) */
@@ -303,6 +304,9 @@ function checkSelect(el, correct){ el.className = el.value===correct ? 'correct'
     if(!t) (alt.bereiche||[]).forEach(function(x){ if(x.id===id) t=x; });
     if(!k && alt.karten) k=alt.karten[id];
     if(!t || !k) return;
+    /* Fotos der aelteren Bereiche (sprechkarten-alt-bilder.js) */
+    var AB=!istNeu && window.SK_ALT_BILDER && window.SK_ALT_BILDER[id];
+    if(AB) for(var _n in AB) (AB[_n]||[]).forEach(function(p,i){ var c=k[_n]&&k[_n][i]; if(c&&p&&!c[7]) c[7]=p; });
     var box=document.getElementById('themaHeute'); box.classList.add('da');
     var tmp=document.createElement('div'); tmp.innerHTML=t.name; var name=tmp.textContent;
     document.getElementById('thName').innerHTML='Unser Thema: '+t.name;
