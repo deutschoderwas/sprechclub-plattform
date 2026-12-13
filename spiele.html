@@ -191,7 +191,8 @@ nav.unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top
 .zseite .zoom .lupe{font-size:13px;padding:2px 10px;left:8px;top:8px}
 .zseite .zoom.offen .lupe{display:block}
 .zseite .aufloes{font-size:24px;margin-top:12px}
-@media(max-width:860px){.zgrid{grid-template-columns:1fr}.zseite .zoom{max-width:260px}}
+.zseite{gap:10px}.zseite .karte3d{width:100%;max-width:290px;aspect-ratio:1/1.1}.zseite .reihe .btn{font-size:15px;padding:9px 12px}.zseite .kinhalt{gap:6px;padding:10px}.zaus{width:100%;aspect-ratio:16/10;border:2px solid var(--ink);border-radius:14px;background-repeat:no-repeat}
+@media(max-width:860px){.zgrid{grid-template-columns:1fr}.zseite .karte3d{max-width:280px}}
 </style>
 </head>
 <body>
@@ -897,13 +898,12 @@ folie(()=>`<div class="zwei"><div><div class="runde">Spielerisch lernen</div><di
   <div class="zuerst"><div style="background:#fff;padding:10px 10px 34px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg);position:relative"><img src="${D.szene}" alt="" style="width:100%;display:block"><span style="position:absolute;bottom:6px;left:12px;font-family:var(--hand);font-size:22px;color:var(--mut)">${esc(D.szeneText||'Heute im Laden …')}</span></div>
   <div class="reihe" style="margin-top:22px;justify-content:center">${F.filter(f=>f.nr).map(f=>`<span class="art" style="background:#fff">${f.nr} · ${esc(f.name)}</span>`).join('')}</div></div></div>`);
 /* ---- 1 Zoom-Detektiv ---- */
-spiel('Zoom-Detektiv','Was ist das – und wo ist es? Wer es zuerst im ganzen Satz sagt, bekommt den Punkt.',
- ['Ihr seht nur einen kleinen Ausschnitt.','Wer zuerst sagt, was es ist und wo (es steht / liegt / hängt …), bekommt 1 Punkt.','Eine Person tippt auf „Auflösen“ – alle sehen dasselbe.'],
+spiel('Zoom-Detektiv','Nur du siehst deinen Ausschnitt. Beschreib ihn – die anderen suchen ihn im großen Bild.',
+ ['Wer dran ist, tippt auf „Bild ziehen“ – nur diese Person sieht den Ausschnitt. Jeder bekommt andere Bilder.','Beschreib, was es ist und wo es im großen Bild ist – ohne das Wort zu sagen.','Wer es zuerst im ganzen Satz sagt, bekommt 1 Punkt. Dann tippst du auf „Auflösen“ – erst dann sehen alle den Kreis.'],
  D.zoomHilfe||'auf <b>dem</b> Tisch · <b>im</b> Regal · an <b>der</b> Wand · neben <b>der</b> Puppe · unter <b>dem</b> Tisch',
  ()=>`<div class="zgrid"><div class="zszene" onclick="bildGross(D.szene)"><img src="${D.szene}" alt=""><i class="marker" id="zmark"></i></div>
-  <div class="zseite"><div class="zoom" id="zoom"><span class="lupe" id="zNr"></span></div><div class="aufloes" id="zLoes"></div>
-  <div class="reihe" style="justify-content:center;margin-top:14px"><button class="btn gold" onclick="zoomAuf()">Auflösen</button><button class="btn" onclick="zoomNext()">Nächstes Bild ›</button></div></div></div>${PUNKTLEISTE('Wer hat es zuerst gesagt?')}`,
- ()=>zoomZeig());
+  <div class="zseite mitte">${karteHtml('zk','gold','Dein Ausschnitt')}<div class="reihe" style="justify-content:center"><button class="btn kzur" onclick="karteZurueck('zoom')">‹ Zurück</button><button class="btn gold" onclick="zoomZieh()">Bild ziehen</button><button class="btn rot" onclick="allenZeigen('zoom')">Auflösen</button></div></div></div>${PUNKTLEISTE('Wer hat es zuerst gesagt?')}`,
+ null);
 /* ---- 2 Ich sehe was ---- */
 spiel('Ich sehe was …','… was du nicht siehst! Beschreib, wo dein Ding im Bild ist – die anderen raten.',
  ['Eine Person zieht eine Karte – nur sie sieht das Wort.','Sie sagt nur, wo es ist: „Es liegt auf …“, „Es hängt an …“','Wer es errät, bekommt 1 Punkt und zieht als Nächstes.'],
@@ -984,7 +984,7 @@ function zoomZeig(){ const n=D.zoom.length, z=D.zoom[(ST.z||0)%n], el=$('zoom');
 function zoomAuf(still2){ if(!still2){ ST.zOffen=true; merk(); sende({t:'zoomAuf',z:ST.z||0}); } const z=D.zoom[(ST.z||0)%D.zoom.length], el=$('zoom'); if(!el) return; el.classList.add('offen'); const mk=$('zmark'); if(mk) mk.classList.add('an'); /* 13.12.2026: Ausschnitt bleibt, Ort wird im großen Bild markiert */
   $('zLoes').innerHTML=`${esc(z.w)}<small>${esc(z.l)}</small>`; $('zLoes').classList.add('an'); if(!still2) ton(660,150); }
 function zoomNext(){ ST.z=(ST.z||0)+1; ST.zOffen=false; merk(); sende({t:'zoom',z:ST.z}); zoomZeig(); }
-const GEHEIM={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk'};
+const GEHEIM={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk',zoom:'zk'};
 function geheimFremd(deck,k,niv){ const nv=niv||NIV(), x=D[deck]; ausDeck(deck+'-'+nv,k,(Array.isArray(x)?x:(x[nv]||[])).length); const id=GEHEIM[deck]; if($(id)) karteZu(id,'Eine Person hat eine Karte gezogen.<br>Hört gut zu und ratet!');
   if(deck==='tabu'&&$('tLos')){ ['tLos','tErr','tSkip'].forEach(b=>$(b).disabled=true); $('tLos').textContent='Ihr ratet!'; } }
 function sehenZieh(){ const l=L('sehen'), k=zieheIdx(DK('sehen'),l.length), w=l[k]; sende({t:'geheim',deck:'sehen',niv:NIV(),k:k}); karteAuf('sk',`<img src="${w.b}" alt=""><div class="wort">${esc(w.w)}</div>${ART(w.a)}<div class="klein">Sag nur, wo es ist!</div>`); }
@@ -1024,7 +1024,7 @@ function quizWahl(j){ const n=D.quiz.length, q=D.quiz[(((ST.q||0)%n)+n)%n]; cons
 function quizGeh(d){ ST.q=(ST.q||0)+d; merk(); sende({t:'quiz',q:ST.q}); quizZeig(); }
 function nivWahl(k,still2){ ST.niv=k; merk(); if(!still2){ sende({t:'niv',n:k}); toast((D.niveaus||{})[k]||k); ton(660,120); } zeige(ST.i,true); }
 /* ======================= EMPFANG (Gruppe) ======================= */
-window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-rolle'){ LEHRER=!!m.lehrer; return; } if(m&&m.type==='dow-gruppe-neu'){ if('lehrer' in m) LEHRER=!!m.lehrer; gruppeNeu(); return; } if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&!['pkt','auf','frage'].includes(m.d.t)) return; if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='auf'&&m.d.deck!=='tabu') return; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
+window.addEventListener('message',function(ev){ const m=ev.data; if(m&&m.type==='dow-rolle'){ LEHRER=!!m.lehrer; return; } if(m&&m.type==='dow-gruppe-neu'){ if('lehrer' in m) LEHRER=!!m.lehrer; gruppeNeu(); return; } if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&!['pkt','auf','frage'].includes(m.d.t)) return; if(!LEHRER&&m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='auf'&&!['tabu','zoom'].includes(m.d.deck)) return; if(m&&m.type==='dow-spiel-set'&&m.d&&m.d.t==='thema'){ themaWahl(m.d.ziel,true); return; } if(!m||m.type!=='dow-spiel-set'||!m.d||m.d.thema!==TID) return; const d=m.d;
   still(()=>{ try{
     if(d.t==='folie') zeige(d.i);
     else if(d.t==='zoom'){ ST.z=d.z; ST.zOffen=false; merk(); zoomZeig(); }
@@ -1067,16 +1067,17 @@ let FRAGT=false;
 
 /* ===== 06.12.2026: Zurück, Auflösen für alle, Gruppenwechsel (Julia nach der ersten Stunde) ===== */
 let AUFZEIT=0;
-const KARTE_ID={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk'};
+const KARTE_ID={sehen:'sk',tabu:'tk',rate:'rk',lotse:'lk',zoom:'zk'};
 function wortVon(deck,k,niv){ const x=D[deck]; const l=Array.isArray(x)?x:(x[niv||NIV()]||x.bb); return l[k]; }
 function karteInhalt(deck,w){
+  if(deck==='zoom') return `${zoomAusschnitt(w)}<div class="wort" style="font-size:clamp(18px,2.1vw,24px)">${esc(w.w)}</div><div class="klein">Beschreib es und sag, wo es ist – ohne das Wort!</div>`;
   if(deck==='sehen') return `<img src="${w.b}" alt=""><div class="wort">${esc(w.w)}</div>${ART(w.a)}<div class="klein">Sag nur, wo es ist!</div>`;
   if(deck==='tabu') return `${w.b?`<img class="kbild" src="${w.b}" alt="">`:''}${w.a?ART(w.a):'<span class="art">'+(/^[a-zäöü]/.test(w.w)&&!/(ig|lich)$/.test(w.w)?'Verb':'Adjektiv')+'</span>'}<div class="wort">${esc(w.w)}</div><ul class="verboten">${w.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
   if(deck==='rate') return `${w.b?`<img class="kbild" src="${w.b}" alt="">`:''}${ART(w.a)}<div class="wort">${esc(w.w)}</div><div class="klein">Antworte nur mit „Ja“, „Nein“ oder „Das weiß ich nicht“.</div>`;
   if(deck==='lotse') return `${w[3]?`<img class="kbild" src="${w[3]}" alt="">`:''}<div class="klein">Frag höflich:</div><div class="wort" style="font-size:clamp(20px,3.2vw,26px)">${esc(D.lotseFrage?D.lotseFrage[NIV()](w[0]):'„Entschuldigung, wo finde ich '+w[0]+'?“')}</div>`;
   return '';
 }
-function karteZeigen(deck,k){ const w=wortVon(deck,k); if(!w) return; sende({t:'geheim',deck:deck,niv:NIV(),k:k});
+function karteZeigen(deck,k){ const w=wortVon(deck,k); if(!w) return; sende({t:'geheim',deck:deck,niv:NIV(),k:k}); if(deck==='zoom'&&$('zmark')) $('zmark').classList.remove('an');
   if(deck==='lotse'){ LOTSE=w; document.querySelectorAll('.etage').forEach(e=>e.classList.remove('leucht')); }
   if(deck==='rate') frage(0);
   if(deck==='tabu') $('tWer')&&($('tWer').style.display='none');
@@ -1086,7 +1087,8 @@ function karteZurueck(deck){ const name=DK(deck), h=(ST.hist||{})[name]||[];
   const jetzt=h.pop(), vorher=h[h.length-1]; ST.decks[name]=[jetzt].concat(ST.decks[name]||[]); merk(); karteZeigen(deck,vorher); toast('Vorherige Karte'); }
 function aufdeckenZeig(deck,k,niv,zusatz){ const w=wortVon(deck,k,niv), id=KARTE_ID[deck]; if(!w||!$(id)) return; AUFZEIT=Date.now();
   let txt;
-  if(deck==='lotse') txt=`${w[3]?`<img class="kbild" src="${w[3]}" alt="">`:''}<div class="wort">${esc(w[2])}</div>`;
+  if(deck==='zoom'){ txt=`${zoomAusschnitt(w)}<div class="wort" style="font-size:clamp(18px,2.1vw,24px)">${esc(w.w)}</div><div class="klein">${esc(w.l)}</div>`; const mk=$('zmark'); if(mk){ mk.style.left=w.x+'%'; mk.style.top=w.y+'%'; mk.classList.remove('an'); void mk.offsetWidth; mk.classList.add('an'); } }
+  else if(deck==='lotse') txt=`${w[3]?`<img class="kbild" src="${w[3]}" alt="">`:''}<div class="wort">${esc(w[2])}</div>`;
   else { const bild=w.b?`<img class="kbild" src="${w.b}" alt="">`:''; txt=`${bild}${w.a?ART(w.a):''}<div class="wort">${esc(w.w)}</div>`; }
   karteAuf(id,`<div class="aufgedeckt-h">Das Wort war:</div>${txt}${zusatz?`<div class="klein">${esc(zusatz)}</div>`:''}`,null);
   if(deck==='tabu'&&$('tLos')){ $('tLos').disabled=false; $('tLos').textContent='Los!'; } }
@@ -1097,6 +1099,10 @@ function gruppeNeu(){ if(!LEHRER) return; const niv=ST.niv; Object.keys(TIMER).f
   ST={i:0,niv:niv,spieler:[{n:'Person 1',p:0},{n:'Person 2',p:0},{n:'Person 3',p:0}],decks:{}}; merk(); tafelRender(); zeige(0,true);
   FRAGT=true; setTimeout(()=>{ STILL=false; sende({t:'frage'}); },1200); setTimeout(()=>{ FRAGT=false; },6000); }
 function sehenZieh(){ const l=L('sehen'); karteZeigen('sehen',zieheIdx(DK('sehen'),l.length)); }
+/* 13.12.2026 Julia: Zoom-Detektiv – jeder zieht eigene Bilder, nur er sieht den Ausschnitt; Kreis erst nach „Auflösen“ */
+function zoomAusschnitt(z){ const N=5, px=Math.min(100,Math.max(0,(z.x/100*N-.5)/(N-1)*100)), py=Math.min(100,Math.max(0,(z.y/100*N-.5)/(N-1)*100));
+  return `<div class="zaus" style="background-image:url('${D.szene}');background-size:${N*100}% auto;background-position:${px}% ${py}%"></div>`; }
+function zoomZieh(){ karteZeigen('zoom',zieheIdx(DK('zoom'),D.zoom.length)); }
 function tabuWeiter(){ const l=L('tabu'); karteZeigen('tabu',zieheIdx(DK('tabu'),l.length)); }
 function rateZieh(){ const l=L('rate'); karteZeigen('rate',zieheIdx(DK('rate'),l.length)); }
 function lotseZieh(){ const l=L('lotse'); karteZeigen('lotse',zieheIdx(DK('lotse'),l.length)); }
