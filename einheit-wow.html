@@ -8940,5 +8940,43 @@ addEventListener('keydown',e=>{if(document.body.classList.contains('home'))retur
       startUnit(t); if(st&&st.gew&&st.niv===curNiv){ NIV_OK=true; buildSL(); buildDots(); } if(st&&st.cur>0) show(st.cur); return; } }catch(e){}
   homeNiveau(); })();
 </script>
+<!-- Wort antippen -> Bedeutung, Beispielsatz, auf Wunsch Übersetzung (wie bei Sehen/Lesen; Julia 13.12.2026) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="wortkarte.js?v=1"></script>
+<script>
+(function(){
+  try{ var C=window.SPRECHCLUB_CONFIG; if(!window.sb && window.supabase && C && C.SUPABASE_URL) window.sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}}); }catch(e){}
+  if(!window.sb || !window.WortKarte) return;
+  try{ var cs=document.createElement('style'); cs.textContent='.wk-merk{display:none}.slide .wk-w{border-radius:3px}'; document.head.appendChild(cs); }catch(e){}
+  var NICHT='button,a,input,textarea,select,[onclick],.opt,.gap,svg,script,style,.wk,.wk-w,.nw-k,.dots,#next,#prev,.badge-niv,.tmr,.kicker,.zusatz-badge,.ml,.lbl,.nr';
+  var RE=/([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß'’\-]*)/g;
+  function wickeln(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue||!/[A-Za-zÄÖÜäöüß]{2}/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var el=n.parentElement; if(!el||el.closest(NICHT)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; }});
+    var liste=[]; while(w.nextNode()) liste.push(w.currentNode);
+    liste.forEach(function(n){
+      var f=document.createDocumentFragment(), t=n.nodeValue, last=0; RE.lastIndex=0; var m;
+      while((m=RE.exec(t))){ if(m.index>last) f.appendChild(document.createTextNode(t.slice(last,m.index)));
+        if(m[0].length<2){ f.appendChild(document.createTextNode(m[0])); }
+        else { var sp=document.createElement('w-k'); sp.className='wk-w'; sp.textContent=m[0]; f.appendChild(sp); }
+        last=m.index+m[0].length; }
+      if(last<t.length) f.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(f,n); });
+  }
+  var an=false, warte=null;
+  function lauf(){ var st=document.getElementById('stage'); if(!st) return; var sl=st.querySelector('.slide.on')||st; obs.disconnect(); try{ wickeln(sl); }catch(e){} obs.observe(st,{childList:true,subtree:true,characterData:true}); }
+  var obs=new MutationObserver(function(){ if(!an) return; clearTimeout(warte); warte=setTimeout(lauf,120); });
+  window.sb.auth.getSession().then(function(r){
+    var ses=r&&r.data&&r.data.session; if(!ses) return;           /* nur angemeldet: Erklärung braucht das Konto */
+    an=true; var st=document.getElementById('stage'); if(st){ obs.observe(st,{childList:true,subtree:true,characterData:true}); lauf(); }
+    var l=null; try{ l=localStorage.getItem('dow_l1'); }catch(e){}
+    if(!l) window.sb.from('profiles').select('native_language').eq('id',ses.user.id).maybeSingle().then(function(p){
+      var v=p&&p.data&&p.data.native_language; if(v && /^[a-z]{2,3}$/.test(v)) window.DOW_L1=v; });
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
