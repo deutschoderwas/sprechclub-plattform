@@ -365,6 +365,7 @@ footer{color:#5F6B76}
 <script src="sprechkarten-beispiele-2.js"></script>
 <script src="sprechkarten-beispiele-3.js"></script>
 <script src="sprechkarten-beispiele-4.js"></script>
+<script src="sprechkarten-alt-bilder.js?v=1"></script>
 <script>
 /* Nur die Inhalte. Wird beim Bauen in die HTML-Datei eingesetzt.
    Jede Karte: [ Satz, Woerter die helfen, Zeichen-Schluessel aus Z ] */
@@ -1173,6 +1174,9 @@ schwierig: [
 /* ---------- Zustand ---------- */
 var niveau  = 'einfach';
 if (window.SK_NEU) for (var _k in SK_NEU.karten) KARTEN[_k] = SK_NEU.karten[_k];
+/* Fotos fuer die aelteren Bereiche (sprechkarten-alt-bilder.js, 13.12.2026) */
+if (window.SK_ALT_BILDER) for (var _b in SK_ALT_BILDER) for (var _n in SK_ALT_BILDER[_b]) (SK_ALT_BILDER[_b][_n] || []).forEach(function (p, i) {
+  var c = KARTEN[_b] && KARTEN[_b][_n] && KARTEN[_b][_n][i]; if (c && p && !c[7]) c[7] = p; });
 var bereich = BEREICHE[0].id;
 var stapel  = {};          /* "bereich|niveau" -> {folge:[...], weg:{}} */
 var offen   = null;        /* gerade gezeigte Karte: {i, pos} */
