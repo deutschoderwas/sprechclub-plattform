@@ -278,6 +278,18 @@ mark.m{background:linear-gradient(transparent 55%,rgba(255,206,0,.55) 55%);color
 .bub.B .wer{background:var(--gold);color:#17110A;}
 .bub.B mark.m{background:linear-gradient(transparent 55%,rgba(255,206,0,.45) 55%);}
 .bub .say{margin-left:auto;}
+.pf-ablauf{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pf-ablauf span{background:var(--paper2);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.95rem}
+.pf-format{display:inline-block;background:var(--ink,#14181B);color:#fff;border-radius:10px;padding:4px 12px;font-weight:800;font-size:.85rem;margin-top:6px}
+.pf-auf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;max-width:1100px}
+.pf-sit{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:700;line-height:1.45}
+.pf-pk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.pf-pk div{background:var(--paper2);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;box-shadow:3px 3px 0 var(--line)}.pf-pk b{font-size:1.4rem;margin-right:6px}
+.pf-kal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pf-kal>div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px}.pf-kal h4{margin:0 0 4px;font-family:var(--ff-h)}.pf-kal p{margin:2px 0;font-size:.92rem}
+.pf-rm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1100px;margin-top:10px}.pf-rm .rm-box p{margin:4px 0;font-weight:700}
+.pf-str{background:var(--paper2);border:2px solid var(--line);border-radius:16px;padding:12px 16px;max-width:1100px;box-shadow:4px 4px 0 var(--line)}.pf-str .pf-bsp{margin:6px 0 0;font-weight:700}
+.pf-check{display:flex;flex-direction:column;gap:8px;max-width:820px;margin-top:10px}.pf-check button{text-align:left;font:inherit;font-weight:700;background:var(--paper2);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}.pf-check button.an{background:#DFF3E4}.pf-check button.an::before{content:"✅ "}
+.pf-fehler{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:820px;margin-top:12px}.pf-fehler div{border-radius:12px;padding:8px 12px;font-weight:700}.pf-fehler .f{background:#FDECEA;text-decoration:line-through;text-decoration-color:#D42A21}.pf-fehler .r{background:#DFF3E4}
+@media(max-width:900px){.pf-auf,.pf-rm,.pf-kal,.pf-fehler{grid-template-columns:1fr}}
+
 .bub.C{align-self:center;background:var(--paper2);color:var(--ink);border:2px dashed var(--line);}
 .bub.C .wer{background:var(--red,#e4572e);color:#fff;}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
@@ -773,6 +785,7 @@ body.direkt .to-themen{display:none!important}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
+<script src="pruefungstraining.js?v=1"></script>
 <script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=2"><\/script>');</script>
 </head>
 <body>
@@ -823,7 +836,9 @@ const IC={
    Code außerhalb dieses Bereichs bitte nicht ändern.
    ================================================================== */
 const EINHEITEN={};
-try{ Object.assign(EINHEITEN, window.DEBATTEN||{}, window.SPRECHEN||{}); }catch(e){} /* Debatten-Bibliothek (debatten.js, 13.12.2026) */
+try{ Object.assign(EINHEITEN, window.DEBATTEN||{}, window.SPRECHEN||{}); }catch(e){}
+/* Prüfungstraining als ZUSATZ in den Grammatik-Präsis (Julia 13.12.2026, Idee von Schülerin Daria) – Daten in pruefung.js */
+function pruefungMerge(){ try{ const P=window.PTRAIN||{}; for(const id in P) for(const k in P[id]) if(EINHEITEN[id]&&EINHEITEN[id][k]) EINHEITEN[id][k].pruefung=P[id][k]; }catch(e){} } /* Debatten-Bibliothek (debatten.js, 13.12.2026) */
 /* stufe('<id>', '<ab|bb|bc>', { ...Inhalte... });
    ab = 🟨 A2·B1 · bb = 🟦 B1·B2 · bc = 🟩 B2·C1
    Jedes Thema bekommt bis zu 3 Blöcke – einen pro Stufe. */
@@ -7022,7 +7037,7 @@ function anwUhr(btn,sek){if(btn.dataset.l)return;btn.dataset.l=1;let t=sek;const
   const iv=setInterval(()=>{t--;sp.textContent=t;btn.style.setProperty('--p',(1-t/sek)*360+'deg');if(t<=0){clearInterval(iv);sm.textContent='Zeit!';winPts(3);}},1000);}
 function anwWuerfel(id,btn){const fs=[...document.querySelectorAll('#'+id+' .anw-f2')];if(!fs.length)return;let n=0;btn.classList.add('rollt');
   const iv=setInterval(()=>{fs.forEach(f=>f.classList.remove('an'));const i=Math.floor(Math.random()*fs.length);fs[i].classList.add('an');btn.textContent=i+1;if(++n>9){clearInterval(iv);btn.classList.remove('rollt');document.querySelectorAll('#'+id+'-d .ad-one').forEach(d=>d.hidden=(+d.dataset.i!==i));}},110);}
-function buildSL(){ ANW_N=0; SL=[]; for(const k in ST) delete ST[k];
+function buildSL(){ pruefungMerge(); ANW_N=0; SL=[]; for(const k in ST) delete ST[k];
 // Titel
 SL.push(()=>`<div class="slide">
   <span class="kicker">${T.bereich}</span>
@@ -7340,6 +7355,47 @@ else if(T.merk && (T.redemittel||T.bloecke)){ SL.push(()=>`<div class="slide" st
   <div class="merk"><span class="ml">💡 Merke</span><div class="mt">${T.merk}</div></div>
   ${T.tipp?`<div class="tipp"><div class="ic">💡</div><div class="t">${T.tipp}</div></div>`:''}</div>`); }
 
+// ZUSATZ: Prüfungstraining (Partneraufgabe wie Goethe / telc / DTZ)
+if(T.pruefung){ const P=T.pruefung, mk2=x=>String(x).replace(/<m>/g,'<mark class="m">').replace(/<\/m>/g,'</mark>');
+  const pk=L=>`<div class="pf-pk">${(L||[]).map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+  SL.push(()=>`<div class="slide">
+  <span class="zusatz-badge">🎓 Zusatz · Prüfungstraining</span>
+  <div class="s-h" style="margin-top:6px">Zusammen planen wie in der Prüfung</div>
+  <div class="pf-format">${P.format}</div>
+  <p class="s-sub" style="margin-top:12px;max-width:860px">Auch ohne Prüfung super: Ihr lernt, spontan und strukturiert zu sprechen – Vorschläge machen, auf den Partner eingehen, gemeinsam eine Lösung finden. Und ihr benutzt dabei die Grammatik von heute.</p>
+  <div class="pf-ablauf"><span>① Aufgabe lesen</span><span>② Sätze ansehen</span><span>③ Runde 1 zu zweit</span><span>④ Feedback</span><span>⑤ Runde 2</span></div>
+  <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="go(1)">Prüfungstraining starten ›</button><button class="ghost" onclick="show(SL.length-1)">Heute nicht – zum Ende</button></div></div>`);
+  SL.push(()=>`<div class="slide">
+  <span class="kicker">🎓 Die Aufgabe</span>
+  <div class="s-h">${P.titel}</div>
+  <div class="pf-auf"><div><div class="task-card" style="max-width:none"><div class="pf-sit">${mk2(P.situation)}</div>${pk(P.punkte)}
+   ${P.kalender?`<div class="pf-kal"><div><h4>📅 Person A</h4>${P.kalender.a.map(x=>`<p>${x}</p>`).join('')}</div><div><h4>📅 Person B</h4>${P.kalender.b.map(x=>`<p>${x}</p>`).join('')}</div></div>`:''}</div>
+   ${sg(`Lest die Aufgabe zusammen. Ihr habt in der Prüfung etwa <b>${P.zeit||3} Minuten</b>. Sprecht über <b>alle Punkte</b>.`)}</div>
+   <div>${foto(P.bild,'🎓')}</div></div></div>`);
+  SL.push(()=>`<div class="slide">
+  <span class="kicker">🎓 Diese Sätze helfen</span>
+  <div class="s-h">So plant ihr gemeinsam</div>
+  ${P.struktur?`<div class="pf-str"><div class="g-lab">Grammatik von heute: ${P.struktur.titel}</div><div class="g-satz">${P.struktur.bau.map(x=>Array.isArray(x)?`<span class="g-chip ${x[1]||''}">${x[0]}</span>`:`<span class="g-txt">${x}</span>`).join(' ')}</div>${(P.struktur.bsp||[]).map(b=>`<p class="pf-bsp">💬 ${mk2(b)}</p>`).join('')}</div>`:''}
+  <div class="pf-rm">${P.redemittel.map(g=>`<div class="rm-box ${g.farbe||''}"><div class="lbl" style="font-family:var(--ff-h);font-weight:800;margin-bottom:4px">${g.funktion}</div>${g.items.map(i=>`<p>${String(i).replace(/<m>/g,'<b>').replace(/<\/m>/g,'</b>')}</p>`).join('')}</div>`).join('')}</div></div>`);
+  SL.push(()=>`<div class="slide">
+  <span class="kicker">🎓 Runde 1</span>
+  <div class="s-h">Jetzt ihr – zu zweit</div>
+  ${sg(`Immer zwei Personen planen zusammen, die anderen hören zu und machen Notizen. <b>Person A</b> beginnt. Macht Vorschläge, reagiert aufeinander und findet am Ende <b>eine gemeinsame Lösung</b>.`)}
+  <div class="task-card" style="margin-top:12px"><div class="pf-sit">${mk2(P.situation)}</div>${pk(P.punkte)}</div>
+  <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="pfTimer(this,${(P.zeit||3)*60})">▶ Start · ${P.zeit||3} Minuten</button></div></div>`);
+  SL.push(()=>`<div class="slide">
+  <span class="kicker">🎓 Feedback</span>
+  <div class="s-h">Wie war es?</div>
+  ${sg('Die Zuhörer geben Feedback: Tippt an, was geklappt hat. Dann sagt jede Person <b>2 Dinge, die gut waren</b>, und <b>1 Sache für Runde 2</b>.')}
+  <div class="pf-check">${(P.kriterien||[]).map(k=>`<button onclick="this.classList.toggle('an')">${k}</button>`).join('')}</div>
+  ${(P.fehler||[]).length?`<div class="g-lab" style="margin-top:14px">Typische Fehler – so ist es richtig</div><div class="pf-fehler">${P.fehler.map(f=>`<div class="f">${f[0]}</div><div class="r">${f[1]}</div>`).join('')}</div>`:''}</div>`);
+  if(P.runde2) SL.push(()=>`<div class="slide">
+  <span class="kicker">🎓 Runde 2</span>
+  <div class="s-h">Noch einmal – mit neuer Situation</div>
+  ${sg('Tauscht die Rollen: Jetzt beginnt <b>Person B</b>. Benutzt die Grammatik von heute <b>mindestens 3-mal</b> und den Tipp aus dem Feedback.')}
+  <div class="pf-auf"><div class="task-card" style="max-width:none"><div class="pf-sit">${mk2(P.runde2.situation)}</div>${pk(P.runde2.punkte)}</div><div>${foto(P.runde2.bild||P.bild,'🎓')}</div></div>
+  <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="pfTimer(this,${(P.zeit||3)*60})">▶ Start · ${P.zeit||3} Minuten</button></div></div>`);
+}
 // Abschluss
 SL.push(()=>`<div class="slide" style="text-align:center">
   <div style="font-size:4rem">🎉</div>
@@ -7414,6 +7470,8 @@ function rpBsp(i){const c=document.getElementById('rp-bsp');if(!c)return;c.inner
 function rpWende(i,btn){const d=document.createElement('div');d.className='rp-wende';d.innerHTML='<b>⚡ Überraschung:</b> '+T.rollen[i].wendung;btn.closest('.btnrow').after(d);btn.remove();}
 function rpFertig(i,btn){if(ST.rpg[i])return;ST.rpg[i]=1;winPts(15,btn);}
 // 90-Sekunden-Challenge
+function pfTimer(btn,sek){if(btn.dataset.lauf)return;btn.dataset.lauf=1;let s=sek;btn.classList.add('run');const f=()=>btn.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');f();
+  const iv=setInterval(()=>{s--;f();if(s<=0||!document.body.contains(btn)){clearInterval(iv);if(document.body.contains(btn)){btn.classList.remove('run');btn.classList.add('fertig');btn.textContent='🎉 Zeit! +15';winPts(15);}}},1000);}
 function chStart(btn){if(btn.dataset.lauf)return;btn.dataset.lauf=1;let s=90;btn.classList.add('run');btn.textContent='⏱ 1:30';
   const iv=setInterval(()=>{s--;btn.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
     if(s<=0||!document.body.contains(btn)){clearInterval(iv);if(document.body.contains(btn)){btn.classList.remove('run');btn.classList.add('fertig');btn.textContent='🎉 +10';winPts(10);}}},1000);}
@@ -7501,31 +7559,37 @@ const BIBART=(function(){ const b=(new URLSearchParams(location.search).get('bib
 const BIB=!!BIBART, BIBNAME=BIBART==='wortschatz'?'Wortschatz':BIBART==='debatte'?'Debatten':BIBART==='sprechen'?'Freies Sprechen':'Grammatik', BIBKEY=BIBART==='wortschatz'?'ew-bib-ws':BIBART==='debatte'?'ew-bib-deb':BIBART==='sprechen'?'ew-bib-spr':'ew-bib';
 const GBIB_G={
  ab:[
-  ['Zeiten & Verben','⏪',[['perfekt','Perfekt mit haben und sein'],['praeteritum-basis','Präteritum: war, hatte, konnte'],['modalverben','Modalverben'],['trennbare-verben','Trennbare Verben'],['reflexive-verben','Reflexive Verben']]],
-  ['Fälle & Präpositionen','🎯',[['akk-dat','Akkusativ und Dativ'],['wechselpraepositionen','Wechselpräpositionen: wo? wohin?']]],
-  ['Adjektive','🎨',[['komparativ','Komparativ & Superlativ'],['adjektivendungen-1','Adjektivendungen: Grundlagen']]],
+  ['Zeiten & Verben','⏪',[['perfekt','Perfekt: vom Wochenende erzählen (haben / sein)'],['praeteritum-basis','Präteritum: war, hatte, konnte'],['modalverben','Modalverben: Regeln, Wünsche und Pläne'],['trennbare-verben','Trennbare Verben'],['reflexive-verben','Reflexive Verben']]],
+  ['Fälle & Präpositionen','🎯',[['akk-dat','Akkusativ und Dativ'],['wechselpraepositionen','Wechselpräpositionen: Wo ist es? Wohin kommt es?']]],
+  ['Adjektive','🎨',[['komparativ','Komparativ & Superlativ: vergleichen und entscheiden'],['adjektivendungen-1','Adjektivendungen: Dinge und Menschen beschreiben']]],
   ['Sätze verbinden','🔗',[['konnektoren-1','Konnektoren 1: und, aber, denn, weil'],['konnektoren-2','Konnektoren 2: dass, wenn, deshalb, trotzdem'],['relativsaetze','Relativsätze'],['indirekte-fragen','Indirekte Fragen']]],
-  ['Höflich & genau','🙏',[['konjunktiv2','Konjunktiv II: würde, könnte, hätte gern'],['passiv','Passiv Präsens']]]
+  ['Höflich & genau','🙏',[['konjunktiv2','Konjunktiv II: höflich bitten (würde, könnte, hätte gern)'],['passiv','Passiv Präsens: Abläufe beschreiben']]]
  ],
  bb:[
-  ['Zeiten','⏪',[['praeteritum-plusquam','Präteritum & Plusquamperfekt'],['futur','Futur I'],['temporalsaetze','als, wenn, bevor, nachdem, während']]],
-  ['Sätze verbinden','🔗',[['konnektoren','Konnektoren: obwohl, damit, nachdem …'],['zweiteilige','Zweiteilige Konjunktionen'],['je-desto','Vergleiche: je … desto, als / wie'],['relativsaetze','Relativsätze']]],
-  ['Verben','⚙️',[['infinitiv-zu','Infinitiv mit zu'],['verben-praeposition','Verben mit Präposition: darauf, worauf'],['passiv','Passiv: Präteritum & mit Modalverb'],['konjunktiv2','Konjunktiv II: Wünsche & wenn …']]],
-  ['Fälle & Adjektive','🎨',[['genitiv','Genitiv: wegen, trotz, während'],['adjektivendungen','Adjektivendungen komplett'],['n-deklination','n-Deklination'],['partizip-adjektiv','Partizip als Adjektiv']]],
+  ['Zeiten','⏪',[['praeteritum-plusquam','Präteritum & Plusquamperfekt'],['futur','Futur I'],['temporalsaetze','als, wenn, bevor, nachdem: Erlebnisse der Reihe nach erzählen']]],
+  ['Sätze verbinden','🔗',[['konnektoren','Konnektoren: obwohl, damit, nachdem …'],['zweiteilige','Zweiteilige Konjunktionen'],['je-desto','je … desto, als / wie: Optionen vergleichen'],['relativsaetze','Relativsätze']]],
+  ['Verben','⚙️',[['infinitiv-zu','Infinitiv mit zu: Pläne und Meinungen ausdrücken'],['verben-praeposition','Verben mit Präposition: worauf, darauf – nachfragen und reagieren'],['passiv','Passiv: Präteritum & mit Modalverb – planen und berichten'],['konjunktiv2','Konjunktiv II: Wünsche, Träume und wenn …']]],
+  ['Fälle & Adjektive','🎨',[['genitiv','Genitiv: wegen, trotz, während'],['adjektivendungen','Adjektivendungen komplett: genau beschreiben'],['n-deklination','n-Deklination'],['partizip-adjektiv','Partizip als Adjektiv']]],
   ['Natürlich sprechen','💬',[['modalpartikeln','Modalpartikeln: doch, mal, ja, eben']]]
  ],
  bc:[
-  ['Konjunktiv','💭',[['konjunktiv2-verg','Konjunktiv II Vergangenheit & als ob'],['konjunktiv1','Konjunktiv I & indirekte Rede']]],
-  ['Passiv & Stil','📑',[['passiv-ersatz','Passiv-Ersatz: lässt sich, ist zu, -bar'],['zustandspassiv','Zustandspassiv'],['partizipialattribute','Partizipialattribute'],['nominalstil','Nominalstil'],['nomen-verb','Nomen-Verb-Verbindungen'],['praep-genitiv','Präpositionen mit Genitiv']]],
+  ['Konjunktiv','💭',[['konjunktiv2-verg','Konjunktiv II Vergangenheit: hätte, wäre, als ob'],['konjunktiv1','Konjunktiv I: wiedergeben, was andere sagen']]],
+  ['Passiv & Stil','📑',[['passiv-ersatz','Passiv-Ersatz: lässt sich, ist zu, -bar – sachlich formulieren'],['zustandspassiv','Zustandspassiv'],['partizipialattribute','Partizipialattribute: dicht und genau formulieren'],['nominalstil','Nominalstil'],['nomen-verb','Nomen-Verb-Verbindungen: formell und präzise'],['praep-genitiv','Präpositionen mit Genitiv']]],
   ['Sätze verbinden','🔗',[['konnektoren-1','Konnektoren 1: sodass, indem, folglich'],['konnektoren-2','Konnektoren 2: zwar … aber, wohingegen, falls'],['relativsaetze','Relativsätze']]],
-  ['Bedeutung & Nuancen','🕵️',[['modalverben-subjektiv','Subjektive Modalverben: soll, dürfte'],['futur2','Vermutungen mit Futur II'],['modalpartikeln','Modalpartikeln für Fortgeschrittene'],['infinitivsaetze','Infinitivsätze für Fortgeschrittene'],['vergleiche','Vergleiche: weitaus, umso, im Vergleich zu']]]
+  ['Bedeutung & Nuancen','🕵️',[['modalverben-subjektiv','Subjektive Modalverben: Gerüchte und Vermutungen (soll, dürfte)'],['futur2','Vermutungen mit Futur II'],['modalpartikeln','Modalpartikeln für Fortgeschrittene'],['infinitivsaetze','Infinitivsätze für Fortgeschrittene'],['vergleiche','Vergleiche: weitaus, umso, im Vergleich zu – abwägen']]]
  ]
 };
 /* Thema der Woche (Datum = Unterrichtstag, gilt Mo–So dieser Woche) */
 const GWOCHE_G={'2026-12-01':{ab:'relativsaetze',bb:'relativsaetze',bc:'relativsaetze'},
  '2026-12-08':{ab:'konnektoren-1',bb:'konnektoren',bc:'konnektoren-1'},
  '2026-12-15':{ab:'passiv',bb:'passiv',bc:'passiv-ersatz'},
- '2026-12-22':{ab:'komparativ',bb:'je-desto',bc:'vergleiche'}};
+ '2026-12-22':{ab:'komparativ',bb:'je-desto',bc:'vergleiche'},
+ /* Plan ab 29.12. (Julia 13.12.: jedes Niveau eigenes Thema + Prüfungstraining als Zusatz) */
+ '2026-12-29':{ab:'perfekt',bb:'verben-praeposition',bc:'nomen-verb'},
+ '2027-01-05':{ab:'modalverben',bb:'temporalsaetze',bc:'konjunktiv1'},
+ '2027-01-12':{ab:'wechselpraepositionen',bb:'infinitiv-zu',bc:'modalverben-subjektiv'},
+ '2027-01-19':{ab:'adjektivendungen-1',bb:'adjektivendungen',bc:'partizipialattribute'},
+ '2027-01-26':{ab:'konjunktiv2',bb:'konjunktiv2',bc:'konjunktiv2-verg'}};
 /* ===================== WORTSCHATZ-BIBLIOTHEK (Julia 03.12.2026) =====================
    Aufruf: einheit-wow.html?bib=wortschatz → Niveau → Thema. Gleiche Themen für alle Niveaus,
    jedes Thema hat eigene Wörter pro Niveau. Sonntag (Spielerisch lernen) gehört NICHT hierher. */
@@ -7581,7 +7645,7 @@ function bibThemen(k){
   document.body.classList.add('home'); bibMerk({view:'themen',niv:k});
   const w=bibWoche(k), wT=w&&GBIB[k].flatMap(b=>b[2]).find(t=>t[0]===w);
   const karte=(t,b)=>bibFertig(t[0],k)
-    ? `<div class="t-card${t[0]===w?' woche':''}" onclick="bibStart('${t[0]}')"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta">${t[0]===w?'<span class="woche-b">⭐ '+(BIBART==='sprechen'?'Vorschlag für heute':'Thema der Woche')+'</span>':''}<span class="go" style="margin-left:auto">Los ›</span></div></div>`
+    ? `<div class="t-card${t[0]===w?' woche':''}" onclick="bibStart('${t[0]}')"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta">${t[0]===w?'<span class="woche-b">⭐ '+(BIBART==='sprechen'?'Vorschlag für heute':'Thema der Woche')+'</span>':''}${t[0]!==w&&((window.PTRAIN||{})[t[0]]||{})[k]?'<span class="woche-b" style="background:#E3EEF1">+ Prüfungstraining</span>':''}<span class="go" style="margin-left:auto">Los ›</span></div></div>`
     : `<div class="t-card soon"><div class="em">${b[1]}</div><div class="tt">${t[1]}</div><div class="meta"><span class="soon-b" style="margin-left:auto">bald</span></div></div>`;
   stage.innerHTML=`<div class="slide on">
     <div style="text-align:center"><button class="back" onclick="bibNiveau()">‹ Niveau ändern</button>
