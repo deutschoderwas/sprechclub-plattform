@@ -782,12 +782,22 @@ body.direkt .to-themen{display:none!important}
 .rolle2.drei{grid-template-columns:1fr 1fr 1fr}.rk.c{border-left-color:#7A4BB5!important}
 .rp-wende{margin-top:10px;background:#FFF3C4;border:2px dashed var(--ink);border-radius:14px;padding:10px 14px;font-weight:700}
 @media(max-width:900px){.wf-grid{grid-template-columns:repeat(2,1fr)}.rolle2.drei{grid-template-columns:1fr}}
+.lu-bank{display:flex;flex-wrap:wrap;gap:10px}.lu-bank .lu-w{font:inherit;font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);background:#FFF3C4;border:2.5px solid var(--ink,#14181B);border-radius:50px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink,#14181B)}
+.lu-bank .lu-w.sel{background:var(--gold,#FFCE00);transform:translateY(-3px)}.lu-bank .lu-w.weg{opacity:.3;box-shadow:none;cursor:default;text-decoration:line-through}
+.lu-bank.wink{animation:luwink .5s}@keyframes luwink{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gap.falsch{background:#FDECEA!important;color:#D42A21!important;border-color:#D42A21!important}
+.fr-bsp{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink,#14181B);border-radius:16px;padding:12px 18px;font-size:clamp(1.05rem,1.8vw,1.45rem);font-weight:600;font-style:italic;box-shadow:4px 4px 0 var(--ink,#14181B)}
+.fr-bl{display:block;font:800 .72rem/1 var(--ff-h,sans-serif);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#0E6D85;margin-bottom:6px}
+.mi-liste{display:grid;gap:12px;margin-top:10px;max-width:980px}
+.mi-a{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:600;background:#fff;border:2.5px solid var(--ink,#14181B);border-radius:16px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink,#14181B);cursor:pointer}
+.mi-c{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold,#FFCE00);border:2.5px solid var(--ink,#14181B);font-weight:800}
+.mi-a.ok{background:#E6F6EA}.mi-a.ok .mi-c{background:#2E7D43;color:#fff;font-size:0}.mi-a.ok .mi-c::after{content:'✓';font-size:1.2rem}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
 <script src="grammatik-themen.js?v=1"></script>
-<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=3"><\/script>');</script>
+<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=4"><\/script>');</script>
 </head>
 <body>
 <div class="scene"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -7237,7 +7247,7 @@ if(T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dial
   <p class="s-sub" style="margin-top:8px">${T.dialog.situation||''}</p>
   ${T.dialog.zeilen.some(z=>z.wer==='C')?sg('Drei Personen lesen die Rollen <b>A</b>, <b>B</b> und <b>C</b>. Tippt „Nächste Zeile“.'):sg('Zwei Personen lesen die Rollen <b>A</b> und <b>B</b>. Tippt „Nächste Zeile“.')}
   <div class="chat" id="chat"></div>
-  <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="dialogNext()">Nächste Zeile ›</button><button class="ghost" onclick="dialogAlle()">Alle zeigen</button></div></div>`); }
+  <div class="btnrow"><button class="done-btn" style="margin-top:0" onclick="dialogNext()">Nächste Zeile ›</button><button class="ghost" id="dlg-alle" onclick="dialogAlle()">Alle zeigen</button></div></div>`); }
 
 if(T.dialog) anw('dialog');
 // 6 „Was sagst du hier?“
@@ -7256,12 +7266,15 @@ if(T.puzzle && T.puzzle.length){ SL.push(()=>`<div class="slide" data-init="pzIn
 
 if(T.puzzle) anw('puzzle');
 // 8 Lückendialog
-if(T.luecken && T.luecken.zeilen){ SL.push(()=>{const L=T.luecken; return `<div class="slide">
+if(T.luecken && T.luecken.zeilen){ SL.push(()=>{const L=T.luecken; ST.luSel=null;
+  /* Julia 13.12.: Wörter gemischt, Schüler ordnen selbst zu (nicht in Reihenfolge aufdecken) */
+  const W=(L.woerter&&L.woerter.length?L.woerter.slice():L.zeilen.filter(z=>z.loes).map(z=>z.loes)).map((w,i)=>[w,Math.random(),i]).sort((x,y)=>x[1]-y[1]);
+  let g=0; return `<div class="slide">
   <span class="zusatz-badge">🎯 Üben</span><div class="s-h" style="margin-top:4px">✍️ Was fehlt?</div>
-  ${sg('Lest den Dialog zu zweit. Sagt das fehlende Wort – dann tippt auf die Lücke.')}
-  ${L.woerter?`<div class="wbank">${L.woerter.map(w=>`<span>${w}</span>`).join('')}</div>`:''}
-  <div class="chat">${L.zeilen.map((z,i)=>`<div class="bub ${z.wer==='B'?'B':(z.wer==='C'?'C':'A')}"><span class="wer">${z.wer}</span><span>${String(z.t).replace('___',`<button class="gap" onclick="this.textContent=T.luecken.zeilen[${i}].loes;this.classList.add('zeig')">  ?  </button>`)}</span></div>`).join('')}</div></div>`;}); }
-
+  ${sg('Lest den Dialog zu zweit. Tippt zuerst ein <b>Wort</b> an – dann die passende <b>Lücke</b>. Passt es nicht, probiert ein anderes Wort.')}
+  <div class="wbank lu-bank">${W.map(w=>`<button class="lu-w" onclick="luWahl(this)">${w[0]}</button>`).join('')}</div>
+  <div class="chat">${L.zeilen.map((z,i)=>`<div class="bub ${z.wer==='B'?'B':(z.wer==='C'?'C':'A')}"><span class="wer">${z.wer}</span><span>${String(z.t).replace('___',`<button class="gap" data-i="${i}" onclick="luLuecke(this)">  ?  </button>`)}</span></div>`).join('')}</div>
+  <div class="btnrow"><button class="ghost" onclick="luLoesung(this)">Lösung zeigen</button></div></div>`;}); }
 if(T.luecken) anw('luecken');
 // (alt) Mission „neue Wörter“
 if(T.mission && T.vokabeln){ SL.push(()=>`<div class="slide">
@@ -7280,6 +7293,7 @@ if(T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpIn
 (T.fragen||[]).forEach((fr,i)=>SL.push(()=>`<div class="slide">
   <span class="kicker">💬 Redet zusammen · Frage ${i+1}</span>
   <div class="frage-q" style="margin-top:18px"><span class="qn">${i+1}</span>${fr.q}</div>
+  ${fr.bsp?`<div class="fr-bsp"><span class="fr-bl">Zum Beispiel</span>„${mk(fr.bsp)}“</div>`:''}
   <div class="fcols">
     <div class="fbox folge"><div class="lbl">❓ Fragt auch noch</div><ul>${(fr.folge||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div class="fbox antw"><div class="lbl">💚 So kannst du antworten</div><ul>${(fr.antw||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -7353,6 +7367,11 @@ if(T.merkVisual){ SL.push(()=>{const m=T.merkVisual; return `<div class="slide">
    <div class="dow-hand" style="font-size:1.3rem">${m.spruch}</div></div></div>
   <div class="mv-karten">${m.karten.map(k=>`<div class="mv-k"><div class="mv-t">${k.t}</div><div class="mv-f">${k.formen}</div><div class="mv-b">${k.bsp}</div></div>`).join('')}</div>
   ${T.tipp?`<div class="tipp" style="margin-top:12px"><div class="ic">💡</div><div class="t">${T.tipp}</div></div>`:''}</div>`;}); }
+else if(T.mission){ /* Freies Sprechen (Julia 13.12.): statt „Merke“ eine Mission fürs echte Leben */ SL.push(()=>{const M=T.mission; return `<div class="slide">
+  <span class="kicker">🎯 Deine Mission</span><div class="s-h">${M.titel}</div>
+  <p class="s-sub">Probier es diese Woche im echten Leben aus. Tipp an, was du geschafft hast!</p>
+  <div class="mi-liste">${M.aufgaben.map((x,i)=>`<button class="mi-a" onclick="this.classList.toggle('ok')"><span class="mi-c">${i+1}</span><span>${mk(x)}</span></button>`).join('')}</div>
+  <div class="dow-hand" style="font-size:1.5rem;margin-top:14px">${M.satz}</div></div>`;}); }
 else if(T.merk && (T.redemittel||T.bloecke)){ SL.push(()=>`<div class="slide" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
   <span class="kicker">💡 Das Wichtigste</span>
   <div class="merk"><span class="ml">💡 Merke</span><div class="mt">${T.merk}</div></div>
@@ -7430,8 +7449,18 @@ function bubble(z,extra){return `<div class="bub ${z.wer==='B'?'B':(z.wer==='C'?
 function dialogInit(){ST.dz=ST.dz||0;dialogRender();}
 function dialogRender(){const c=document.getElementById('chat');if(!c)return;const Z=T.dialog.zeilen;
   c.innerHTML=Z.slice(0,ST.dz).map((z,i)=>bubble(z,`<button class="say" onclick="sag(T.dialog.zeilen[${i}].t)">🔊</button>`)).join('')||'<div class="sogehts" style="margin:0">Tippt „Nächste Zeile“ ›</div>';}
-function dialogNext(){if(ST.dz<T.dialog.zeilen.length){ST.dz++;dialogRender();}}
-function dialogAlle(){ST.dz=T.dialog.zeilen.length;dialogRender();}
+function dialogNext(){if(ST.dz<T.dialog.zeilen.length){ST.dz++;dialogRender();} const b=document.getElementById('dlg-alle'); if(b) b.textContent=ST.dz>=T.dialog.zeilen.length?'↺ Zurücksetzen':'Alle zeigen';}
+function dialogAlle(){ /* Julia 13.12.: rückgängig machen können */ const b=document.getElementById('dlg-alle'); const voll=ST.dz>=T.dialog.zeilen.length;
+  ST.dz=voll?0:T.dialog.zeilen.length; dialogRender(); if(b) b.textContent=voll?'Alle zeigen':'↺ Zurücksetzen';}
+// Lückendialog (Zuordnen)
+function luWahl(b){ if(b.classList.contains('weg')) return; document.querySelectorAll('.lu-w').forEach(x=>x.classList.toggle('sel',x===b&&!b.classList.contains('sel'))); ST.luSel=document.querySelector('.lu-w.sel'); }
+function luLuecke(g){ if(g.classList.contains('zeig')) return; const w=ST.luSel; if(!w){ document.querySelector('.lu-bank').classList.remove('wink'); void document.querySelector('.lu-bank').offsetWidth; document.querySelector('.lu-bank').classList.add('wink'); return; }
+  const loes=T.luecken.zeilen[+g.dataset.i].loes;
+  if(w.textContent.trim()===String(loes).trim()){ g.textContent=loes; g.classList.add('zeig'); w.classList.remove('sel'); w.classList.add('weg'); ST.luSel=null; if(typeof winPts==='function') winPts(1); }
+  else { g.textContent=w.textContent; g.classList.add('falsch'); setTimeout(()=>{g.textContent='  ?  ';g.classList.remove('falsch');},900); } }
+function luLoesung(btn){ const sl=btn.closest('.slide'); const alle=[...sl.querySelectorAll('.gap')]; const fertig=alle.every(g=>g.classList.contains('zeig'));
+  if(fertig&&btn.dataset.voll){ alle.forEach(g=>{g.textContent='  ?  ';g.classList.remove('zeig')}); sl.querySelectorAll('.lu-w').forEach(w=>w.classList.remove('weg','sel')); ST.luSel=null; btn.textContent='Lösung zeigen'; delete btn.dataset.voll; return; }
+  alle.forEach(g=>{g.textContent=T.luecken.zeilen[+g.dataset.i].loes;g.classList.add('zeig')}); sl.querySelectorAll('.lu-w').forEach(w=>w.classList.add('weg')); btn.textContent='↺ Nochmal'; btn.dataset.voll=1; }
 // Was sagst du hier?
 function wsInit(){ST.wi=ST.wi||0;wsRender();}
 function wsRender(){const el=document.getElementById('ws');if(!el)return;const W=T.wassagen,i=ST.wi,w=W[i];

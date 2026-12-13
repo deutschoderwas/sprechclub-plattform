@@ -62,13 +62,42 @@ window.SPRECHEN={
 "einstieg": [],
 "dach": [],
 "quiz": [],
+"wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person sagt ein Problem („Mir tut … weh“), die nächste fragt nach („Seit wann?“)."
+{
+"f": "Was kaufst du in der Apotheke, wenn du erkältet bist?",
+"bsp": "<m>Ich hätte gern etwas gegen</m> Husten und Halsschmerzen.",
+"folge": [
+"Hilft das bei dir?",
+"Was machst du noch, wenn du krank bist?"
+],
+"achtung": "etwas <m>gegen</m> + Beschwerde: gegen Kopfschmerzen, gegen Husten.",
+"bild": "bilder/wort/apotheke.jpg"
+},
+{
+"f": "Was sagst du in der Apotheke, wenn dir der Hals wehtut?",
+"bsp": "<m>Mir tut der Hals weh.</m> <m>Haben Sie etwas gegen</m> Halsschmerzen?",
+"folge": [
+"Seit wann?",
+"Hast du auch Fieber?"
+],
+"achtung": "<m>Mir</m> tut … weh – nicht „Ich tut“.",
+"bild": "bilder/wort/erkaeltung.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Herr Ali hat jetzt Kopfschmerzen und Fieber. Was ändert sich?"
+{
+"f": "Herr Ali hat jetzt Kopfschmerzen und Fieber. Was sagt er in der Apotheke?",
+"bsp": "<m>Ich habe Fieber</m> und Kopfschmerzen – <m>seit zwei Tagen</m>.",
+"folge": [
+"Was fragt die Apothekerin?",
+"Was ist dein Tipp für Herrn Ali?"
 ],
-"wassagen": []
+"achtung": "Seit + Zeit: <m>seit</m> zwei Tagen, <m>seit</m> gestern.",
+"bild": "bilder/dialog/apotheke-rezept.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
@@ -667,13 +696,42 @@ window.SPRECHEN={
 "einstieg": [],
 "dach": [],
 "quiz": [],
+"wassagen": [],
 "redemittel": [
-"Eine Person beschreibt Beschwerden genau, die nächste gibt einen Rat mit „Ich würde Ihnen empfehlen, …“."
+{
+"f": "Was würdest du einer Freundin mit Schlafproblemen empfehlen?",
+"bsp": "<m>Ich würde dir empfehlen</m>, abends kein Handy mehr zu benutzen.",
+"folge": [
+"Hast du selbst manchmal Schlafprobleme?",
+"Was hilft dir am besten?"
+],
+"achtung": "empfehlen + <m>zu</m> + Infinitiv am Ende.",
+"bild": "bilder/wort/apotheke.jpg"
+},
+{
+"f": "Du bekommst ein neues Medikament. Was fragst du in der Apotheke?",
+"bsp": "<m>Gibt es dazu Nebenwirkungen?</m> <m>Kann ich das zusammen mit</m> Ibuprofen <m>nehmen?</m>",
+"folge": [
+"Was fragst du noch?",
+"Liest du den Beipackzettel?"
+],
+"achtung": "Ja/Nein-Frage: Verb zuerst – <m>Gibt</m> es …? <m>Kann</m> ich …?",
+"bild": "bilder/wort-ki/dosis.webp"
+}
 ],
 "dialog": [
-"Spielt den Dialog weiter: Nach zwei Wochen kommt Frau Novak zurück – es ist nicht besser."
+{
+"f": "Was würdest du Frau Novak raten, wenn es nach zwei Wochen nicht besser ist?",
+"bsp": "<m>Ich würde</m> an Ihrer Stelle zum Arzt gehen, <m>weil</m> es schon so lange dauert.",
+"folge": [
+"Warum nicht noch warten?",
+"Gehst du schnell zum Arzt?"
 ],
-"wassagen": []
+"achtung": "weil → Verb ans Ende: …, weil es so lange <m>dauert</m>.",
+"bild": "bilder/dialog/apotheke-rezept.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
@@ -1243,13 +1301,42 @@ window.SPRECHEN={
 "einstieg": [],
 "dach": [],
 "quiz": [],
+"wassagen": [],
 "redemittel": [
-"Eine Person äußert eine Bedenke, die nächste reagiert als Fachkraft mit einem Satz von der Folie."
+{
+"f": "Nimmst du lieber Generika oder Originalpräparate – und warum?",
+"bsp": "<m>Mich würde interessieren, ob</m> Generika wirklich gleich wirken. Meistens nehme ich aber das günstigere.",
+"folge": [
+"Worauf achtest du beim Kauf?",
+"Vertraust du der Beratung in der Apotheke?"
+],
+"achtung": "indirekte Frage: <m>ob</m> … Verb am Ende.",
+"bild": "bilder/wort/apotheke.jpg"
+},
+{
+"f": "Was sagst du, wenn dir die Beratung in der Apotheke zu schnell geht?",
+"bsp": "<m>Mir ist aufgefallen, dass</m> ich noch nicht alles verstanden habe. <m>Wäre es nicht sinnvoller</m>, das kurz aufzuschreiben?",
+"folge": [
+"Wie reagiert die Apothekerin?",
+"Fragst du im Alltag oft nach?"
+],
+"achtung": "höflich kritisieren: <m>Wäre es nicht sinnvoller</m>, … zu …?",
+"bild": "bilder/wort-ki/notdienst.webp"
+}
 ],
 "dialog": [
-"Spielt den Dialog weiter: Der Kunde möchte trotzdem das Original – warum?"
+{
+"f": "Der Kunde möchte trotzdem das Original. Kannst du ihn verstehen?",
+"bsp": "Ja, <m>ich habe Bedenken, was</m> neue Mittel <m>betrifft</m>, deshalb würde ich auch beim Original bleiben.",
+"folge": [
+"Welche Rolle spielt der Preis?",
+"Wem vertraust du mehr: Arzt oder Apotheke?"
 ],
-"wassagen": []
+"achtung": "<m>was … betrifft</m> = in Bezug auf …",
+"bild": "bilder/dialog/apotheke-rezept.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Apotheke",
 "emoji": "💊",
@@ -1828,11 +1915,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person fragt „Wo finde ich …?“, die nächste antwortet mit „Im Gang …“."
+{
+"f": "Was kaufst du im Supermarkt immer?",
+"bsp": "Ich kaufe immer Brot, Milch und Obst. <m>Ich hätte gern</m> auch frischen Käse.",
+"folge": [
+"Was kaufst du nie?",
+"In welchem Supermarkt kaufst du ein?"
+],
+"achtung": "Ich <m>hätte gern</m> … = höflich.",
+"bild": "bilder/wort-ki/supermarkt.webp"
+},
+{
+"f": "Du findest den Reis nicht. Was fragst du?",
+"bsp": "<m>Entschuldigung, wo finde ich</m> den Reis? – <m>In welchem Gang</m> ist das?",
+"folge": [
+"Was antwortet der Mitarbeiter?",
+"Fragst du oft im Laden?"
+],
+"achtung": "Wo <m>finde</m> ich …? – Verb auf Platz 2.",
+"bild": "bilder/wort-ki/regal.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Maria sucht jetzt etwas anderes und bezahlt bar."
-]
+{
+"f": "Wie bezahlst du im Supermarkt: mit Karte oder bar?",
+"bsp": "Meistens mit Karte. An der Kasse frage ich: <m>Kann ich mit Karte bezahlen?</m>",
+"folge": [
+"Nimmst du eine Tüte?",
+"Brauchst du den Bon?"
+],
+"achtung": "<m>mit</m> Karte, <m>bar</m> (ohne mit).",
+"bild": "bilder/dialog/supermarkt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Supermarkt",
 "emoji": "🛒",
@@ -2312,39 +2428,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Was kaufst du jede Woche?",
+"q": "Was kaufst du jede Woche im Supermarkt? Nenne drei Sachen.",
+"bsp": "Jede Woche kaufe ich <m>Brot</m>, <m>Milch</m> und <m>Äpfel</m>.",
 "folge": [
 "Was kaufst du nie?",
-"Machst du eine Einkaufsliste?"
+"Schreibst du eine Einkaufsliste?"
 ],
 "antw": [
 "Jede Woche kaufe ich …",
-"Ich mache (keine) Einkaufsliste, weil …",
-"Ich kaufe nie …"
+"Ich kaufe nie …",
+"Ich schreibe (keine) Liste."
 ]
 },
 {
-"q": "Wie ist ein Supermarkt in deinem Land?",
+"q": "Was gibt es in deinem Land im Supermarkt – aber nicht in Deutschland?",
+"bsp": "In meinem Land gibt es <m>frische Mangos</m>. In Deutschland finde ich sie nicht.",
 "folge": [
-"Was ist anders als in Deutschland?",
-"Was vermisst du hier?"
+"Was vermisst du am meisten?",
+"Wo kaufst du das hier?"
 ],
 "antw": [
-"In meinem Land …",
-"In Deutschland gibt es kein …",
+"In meinem Land gibt es …",
+"Hier finde ich kein / keine …",
 "Ich vermisse …"
 ]
 },
 {
-"q": "Wo kaufst du lieber ein: Supermarkt, Markt oder online?",
+"q": "Wo kaufst du lieber ein: im Supermarkt, auf dem Markt oder online? Warum?",
+"bsp": "Ich kaufe lieber <m>auf dem Markt</m> ein, weil das Obst frischer ist.",
 "folge": [
-"Warum?",
-"Was ist dir wichtig: Preis oder Qualität?"
+"Ist der Markt teurer?",
+"Wann gehst du einkaufen?"
 ],
 "antw": [
-"Ich kaufe lieber …, weil …",
-"Mir ist wichtig, dass …",
-"Am Wochenende …"
+"Ich kaufe lieber … ein, weil …",
+"Am Samstag gehe ich …",
+"Online ist praktisch, aber …"
 ]
 }
 ],
@@ -2367,7 +2486,16 @@ window.SPRECHEN={
 "an der Kasse"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Supermarkt",
+"aufgaben": [
+"Frag eine Mitarbeiterin nach einem Produkt: „Entschuldigung, wo finde ich …?“",
+"Kauf etwas an der Käse- oder Wursttheke: „Ich hätte gern 200 Gramm …“",
+"Sag an der Kasse: „Nein, danke, ich brauche keine Tüte.“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du gefragt – und was hat man geantwortet?"
+}
 },
 "bb": {
 "bereich": "Freies Sprechen",
@@ -2428,11 +2556,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person sagt ein Problem („Mir ist aufgefallen, dass …“), die nächste reagiert als Mitarbeiter."
+{
+"f": "Worauf achtest du beim Einkaufen: Preis, Bio oder Region?",
+"bsp": "Mir ist Region wichtig. Ich frage oft: <m>Wissen Sie, ob</m> die Eier aus der Region sind?",
+"folge": [
+"Kaufst du Sonderangebote?",
+"Was ist dir zu teuer?"
+],
+"achtung": "<m>Wissen Sie, ob</m> … – Verb am Ende.",
+"bild": "bilder/wort-ki/supermarkt.webp"
+},
+{
+"f": "Was sagst du, wenn der Preis an der Kasse höher ist als im Regal?",
+"bsp": "<m>Mir ist aufgefallen, dass</m> der Preis nicht stimmt. Im Regal steht 1,99 Euro. <m>Da muss ein Fehler sein.</m>",
+"folge": [
+"Was macht die Kassiererin?",
+"Ist dir das schon passiert?"
+],
+"achtung": "<m>dass</m> → Verb ans Ende: …, dass der Preis nicht <m>stimmt</m>.",
+"bild": "bilder/wort-ki/milch.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Herr Klein bezahlt und der Preis stimmt nicht."
-]
+{
+"f": "Was hättest du an Herrn Kleins Stelle gemacht?",
+"bsp": "<m>Ich hätte</m> auch nachgefragt – das Geld ist ja mein Geld.",
+"folge": [
+"Sagst du immer etwas?",
+"Wann sagst du lieber nichts?"
+],
+"achtung": "hätte + Partizip: Ich <m>hätte</m> nachgefragt.",
+"bild": "bilder/dialog/supermarkt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Supermarkt",
 "emoji": "🛒",
@@ -2893,36 +3050,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Worauf achtest du beim Einkaufen?",
+"q": "Worauf achtest du beim Einkaufen am meisten: Preis, Bio oder Region? Warum?",
+"bsp": "Ich achte vor allem auf <m>den Preis</m>, weil alles teurer geworden ist. Aber Eier kaufe ich immer bio.",
 "folge": [
-"Preis, Bio, regional?",
-"Liest du die Etiketten?"
+"Was kaufst du immer im Angebot?",
+"Wofür gibst du gern mehr Geld aus?"
 ],
 "antw": [
-"Mir ist wichtig, dass …",
-"Ich achte vor allem auf …"
+"Ich achte vor allem auf …, weil …",
+"Bei … ist mir … wichtig.",
+"Dafür gebe ich gern mehr aus."
 ]
 },
 {
-"q": "Was hat dich an deutschen Supermärkten überrascht?",
+"q": "Welche Fehler oder Probleme hattest du schon im Supermarkt?",
+"bsp": "Einmal war <m>der Preis an der Kasse höher</m> als im Regal. Ich habe gesagt: „Da muss ein Fehler sein.“",
 "folge": [
-"Sonntags zu, Pfand, Tüten …?",
-"Was findest du gut?"
+"Was hast du dann gemacht?",
+"Sagst du immer etwas?"
 ],
 "antw": [
-"Mich hat überrascht, dass …",
-"Gut finde ich, dass …"
+"Einmal war … / Einmal hatte ich …",
+"Ich habe gesagt: …",
+"Am Ende …"
 ]
 },
 {
-"q": "Wie könnte man beim Einkaufen Geld oder Müll sparen?",
+"q": "Selbstbedienungskasse oder normale Kasse – was findest du besser?",
+"bsp": "Ich finde die <m>Selbstbedienungskasse</m> besser, weil es schneller geht. Aber manchmal funktioniert der Scanner nicht.",
 "folge": [
-"Was machst du schon?",
-"Was möchtest du ausprobieren?"
+"Was ist das Problem dabei?",
+"Werden Kassierer bald überflüssig?"
 ],
 "antw": [
-"Man könnte …",
-"Ich habe angefangen, …"
+"Ich finde … besser, weil …",
+"Ein Nachteil ist, dass …",
+"Manchmal …"
 ]
 }
 ],
@@ -2945,7 +3108,16 @@ window.SPRECHEN={
 "schnell"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Supermarkt",
+"aufgaben": [
+"Frag nach einer Variante: „Haben Sie das auch ohne Laktose / in Bio-Qualität?“",
+"Frag nach dem Angebot: „Bis wann gilt das Angebot?“",
+"Lass dir an der Theke etwas empfehlen: „Was würden Sie mir empfehlen?“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du Neues erfahren?"
+}
 },
 "bc": {
 "bereich": "Freies Sprechen",
@@ -3006,11 +3178,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person kritisiert etwas sachlich, die nächste reagiert als Mitarbeiter mit Empathie und einer Lösung."
+{
+"f": "Was ärgert dich im Supermarkt am meisten?",
+"bsp": "<m>Ich finde es bedenklich, dass</m> so viel Plastik verwendet wird.",
+"folge": [
+"Was sollte sich ändern?",
+"Kaufst du deshalb anders ein?"
+],
+"achtung": "<m>dass</m>-Satz: Verb am Ende.",
+"bild": "bilder/wort-ki/supermarkt.webp"
+},
+{
+"f": "Du entdeckst eine Mogelpackung. Was sagst du dem Kundenservice?",
+"bsp": "<m>Es ist nicht nachvollziehbar, warum</m> weniger drin ist, aber der Preis gleich bleibt.",
+"folge": [
+"Was erwartest du als Lösung?",
+"Würdest du die Marke boykottieren?"
+],
+"achtung": "<m>warum</m> → Verb am Ende: … gleich <m>bleibt</m>.",
+"bild": "bilder/wort-ki/sonderangebot.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Kundin möchte statt des Gutscheins ihr Geld zurück."
-]
+{
+"f": "Gutschein oder Geld zurück – was ist dir lieber, und warum?",
+"bsp": "<m>Ich würde mir wünschen, dass</m> ich das Geld zurückbekomme, weil ich nicht wieder dort einkaufen will.",
+"folge": [
+"Wann ist ein Gutschein okay?",
+"Wie verhandelst du?"
+],
+"achtung": "<m>Ich würde mir wünschen, dass</m> … = höflich, aber klar.",
+"bild": "bilder/dialog/supermarkt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Supermarkt",
 "emoji": "🛒",
@@ -3479,36 +3680,42 @@ window.SPRECHEN={
 ],
 "fragen": [
 {
-"q": "Sollten Supermärkte gesetzlich verpflichtet werden, Lebensmittel zu spenden?",
+"q": "Sollten Supermärkte Lebensmittel, die sie nicht verkaufen, verschenken müssen?",
+"bsp": "Ja, <m>ich finde es bedenklich, dass</m> so viel weggeworfen wird. Ein Gesetz wie in Frankreich wäre sinnvoll.",
 "folge": [
-"Wie ist das in anderen Ländern?",
-"Welche Probleme gäbe es?"
+"Was spricht dagegen?",
+"Was machst du selbst gegen Verschwendung?"
 ],
 "antw": [
+"Ich finde es bedenklich, dass …",
 "Einerseits …, andererseits …",
-"Ich würde mir wünschen, dass …"
+"Sinnvoll wäre, wenn …"
 ]
 },
 {
-"q": "Wie haben die Preiserhöhungen dein Einkaufsverhalten verändert?",
+"q": "Wie haben die steigenden Preise dein Einkaufen verändert? Nenne ein konkretes Beispiel.",
+"bsp": "Ich kaufe jetzt öfter <m>Eigenmarken</m> und plane die Woche genauer. Kaffee kaufe ich nur noch im Angebot.",
 "folge": [
-"Kaufst du anders ein als früher?",
-"Worauf verzichtest du?"
+"Worauf verzichtest du?",
+"Wo sparst du nicht?"
 ],
 "antw": [
-"Seitdem …",
-"Mir ist aufgefallen, dass …"
+"Seit die Preise gestiegen sind, …",
+"Inzwischen kaufe ich …",
+"Darauf verzichte ich nicht: …"
 ]
 },
 {
-"q": "Ist eine Eigenmarke wirklich genauso gut wie das Markenprodukt?",
+"q": "Mogelpackung: Gleicher Preis, aber weniger Inhalt – ist das Betrug oder normales Marketing?",
+"bsp": "<m>Es ist nicht nachvollziehbar, warum</m> man das nicht deutlich auf die Packung schreibt. Für mich ist das versteckter Betrug.",
 "folge": [
-"Was sind deine Erfahrungen?",
-"Wovon hängt das ab?"
+"Hast du so etwas schon bemerkt?",
+"Was sollte der Staat tun?"
 ],
 "antw": [
-"Es kommt darauf an, ob …",
-"Meiner Erfahrung nach …"
+"Es ist nicht nachvollziehbar, warum …",
+"Für mich ist das …",
+"Man müsste …"
 ]
 }
 ],
@@ -3529,7 +3736,16 @@ window.SPRECHEN={
 "Was meinen Sie dazu?"
 ]
 }
-]
+],
+"mission": {
+"titel": "Deine Mission im Supermarkt",
+"aufgaben": [
+"Frag nach der Herkunft: „Können Sie mir sagen, woher das Fleisch kommt?“",
+"Vergleich bei einem Produkt den Grundpreis (Preis pro Kilo) von Marke und Eigenmarke.",
+"Sprich eine Kritik höflich an: „Mir ist aufgefallen, dass …“"
+],
+"satz": "Erzähl uns nächstes Mal: Was hast du herausgefunden?"
+}
 }
 },
 "sp-restaurant": {
@@ -3592,11 +3808,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person ist Kellner, alle anderen bestellen nacheinander – jeder mit einem anderen Satz von der Folie."
+{
+"f": "Was bestellst du im Restaurant am liebsten?",
+"bsp": "<m>Ich nehme</m> meistens Pasta. <m>Für mich bitte</m> ein Wasser.",
+"folge": [
+"Was trinkst du gern dazu?",
+"Was isst du nie?"
+],
+"achtung": "<m>Ich nehme</m> den / die / das …",
+"bild": "bilder/wort-ki/restaurant.webp"
+},
+{
+"f": "Du bist allergisch gegen Nüsse. Was sagst du dem Kellner?",
+"bsp": "<m>Ich bin allergisch gegen</m> Nüsse. <m>Ist da</m> etwas <m>drin</m>?",
+"folge": [
+"Was sagt der Kellner?",
+"Musst du beim Essen auf etwas achten?"
+],
+"achtung": "allergisch <m>gegen</m> + Akkusativ.",
+"bild": "bilder/dialog/restaurant.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Tom ist allergisch gegen Nüsse."
-]
+{
+"f": "Wohin gehst du essen, wenn du etwas feiern möchtest?",
+"bsp": "Ich gehe gern zum Italiener. <m>Haben Sie einen Tisch für</m> vier Personen?",
+"folge": [
+"Reservierst du vorher?",
+"Sitzt du lieber drinnen oder draußen?"
+],
+"achtung": "einen Tisch <m>für</m> + Zahl + Personen.",
+"bild": "bilder/dialog/restaurant.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Restaurant",
 "emoji": "🍽️",
@@ -4197,11 +4442,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person reklamiert etwas höflich, die nächste reagiert als Kellner mit einer Lösung."
+{
+"f": "Was machst du, wenn dir ein Gericht nicht schmeckt?",
+"bsp": "Ich sage es höflich: <m>Entschuldigung, ich glaube, hier</m> fehlt Salz.",
+"folge": [
+"Schickst du Essen zurück?",
+"Gibst du dann trotzdem Trinkgeld?"
+],
+"achtung": "höflich einleiten: <m>Entschuldigung, ich glaube, …</m>",
+"bild": "bilder/wort-ki/restaurant.webp"
+},
+{
+"f": "Du möchtest etwas ändern lassen. Wie fragst du?",
+"bsp": "<m>Könnte ich statt</m> Pommes <m>Salat bekommen?</m>",
+"folge": [
+"Kostet das extra?",
+"Was änderst du oft beim Bestellen?"
+],
+"achtung": "<m>statt</m> + Nomen: statt Pommes, statt Reis.",
+"bild": "bilder/wort-ki/reservierung.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Der Geburtstagskuchen kommt – aber mit Nüssen!"
-]
+{
+"f": "Was würdest du machen, wenn der Kuchen auf einer Feier plötzlich Nüsse hat?",
+"bsp": "<m>Ich würde</m> sofort den Kellner holen und fragen, ob es einen anderen Nachtisch gibt.",
+"folge": [
+"Wer ist verantwortlich?",
+"Was sollte das Restaurant tun?"
+],
+"achtung": "würde + Infinitiv am Ende.",
+"bild": "bilder/dialog/restaurant.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Restaurant",
 "emoji": "🍽️",
@@ -4763,11 +5037,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschwert sich diplomatisch, die nächste antwortet als Gastgeber mit einem Satz von der Folie."
+{
+"f": "Was war dein schlechtestes Restauranterlebnis?",
+"bsp": "<m>Wir waren insgesamt enttäuscht, weil</m> wir eine Stunde auf das Essen gewartet haben.",
+"folge": [
+"Hast du dich beschwert?",
+"Bist du wieder hingegangen?"
+],
+"achtung": "weil → Verb ans Ende.",
+"bild": "bilder/wort-ki/restaurant.webp"
+},
+{
+"f": "Du planst eine Firmenfeier. Was fragst du das Restaurant?",
+"bsp": "<m>Welche Konditionen bieten Sie für Gruppen?</m> <m>Wäre es denkbar</m>, ein eigenes Menü zusammenzustellen?",
+"folge": [
+"Was ist dir am wichtigsten?",
+"Wie viel Budget hättest du?"
+],
+"achtung": "<m>Wäre es denkbar</m>, … zu … = sehr höflich.",
+"bild": "bilder/wort-ki/reservierung.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Kundin will statt des Nachtischs einen Rabatt."
-]
+{
+"f": "Rabatt oder Nachtisch aufs Haus – was findest du fairer nach einem misslungenen Abend?",
+"bsp": "<m>Ich erwarte, dass</m> man uns einen Teil der Rechnung erlässt – ein Nachtisch allein reicht nicht.",
+"folge": [
+"Was wäre für dich fair?",
+"Schreibst du danach eine Bewertung?"
+],
+"achtung": "<m>Ich erwarte, dass</m> … – klar, aber nicht unhöflich.",
+"bild": "bilder/dialog/restaurant.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Restaurant",
 "emoji": "🍽️",
@@ -5357,11 +5660,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person ist Friseur und fragt „Ist das so gut?“, die anderen antworten mit einem Wunsch."
+{
+"f": "Wie oft gehst du zum Friseur?",
+"bsp": "Ich gehe alle zwei Monate. Ich sage immer: <m>Nur die Spitzen schneiden, bitte.</m>",
+"folge": [
+"Wie viel kostet es bei dir?",
+"Schneidest du selbst?"
+],
+"achtung": "alle + Zeit: <m>alle</m> zwei Monate.",
+"bild": "bilder/dialog/friseur.jpg"
+},
+{
+"f": "Du willst einen Termin beim Friseur. Was sagst du am Telefon?",
+"bsp": "<m>Ich möchte einen Termin machen.</m> <m>Haben Sie morgen Zeit?</m>",
+"folge": [
+"Welche Uhrzeit passt dir?",
+"Was machst du, wenn es keinen Termin gibt?"
+],
+"achtung": "<m>Geht es auch um</m> 10 Uhr? – Uhrzeit mit um.",
+"bild": "bilder/wort/termin.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Sara möchte jetzt eine neue Farbe."
-]
+{
+"f": "Möchtest du einmal eine ganz neue Haarfarbe? Welche?",
+"bsp": "Ja, vielleicht Rot! Beim Friseur sage ich: <m>So wie auf dem Foto.</m>",
+"folge": [
+"Was sagt deine Familie dazu?",
+"Hast du schon mal etwas Verrücktes probiert?"
+],
+"achtung": "So <m>wie</m> auf dem Foto = gleich.",
+"bild": "bilder/dialog/friseur.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Friseur",
 "emoji": "💇",
@@ -5956,11 +6288,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschreibt einen Frisurwunsch genau, die nächste fragt nach wie ein Friseur."
+{
+"f": "Wie wichtig ist dir deine Frisur?",
+"bsp": "Sehr wichtig. <m>Ich hätte gern</m> mehr Volumen, aber meine Haare sind sehr dünn.",
+"folge": [
+"Wie lange brauchst du morgens?",
+"Was würdest du gern ändern?"
+],
+"achtung": "Konjunktiv II für Wünsche: Ich <m>hätte gern</m> …",
+"bild": "bilder/dialog/friseur.jpg"
+},
+{
+"f": "Du musst deinen Friseurtermin verschieben. Was sagst du?",
+"bsp": "<m>Ich müsste meinen Termin leider verschieben.</m> <m>Hätten Sie nächste Woche noch etwas frei?</m>",
+"folge": [
+"Warum verschiebst du?",
+"Sagst du rechtzeitig ab?"
+],
+"achtung": "<m>müsste</m>, <m>hätten</m> = höflich.",
+"bild": "bilder/dialog/friseur.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Herr Brandt kommt nach einer Woche zurück – die Haare stehen ab."
-]
+{
+"f": "Was machst du, wenn dir die neue Frisur nicht gefällt?",
+"bsp": "Ich gehe zurück und sage: <m>Könnten Sie an der Seite noch etwas wegnehmen?</m>",
+"folge": [
+"Traust du dich, das zu sagen?",
+"Was hat Herr Brandt falsch gemacht?"
+],
+"achtung": "<m>Könnten Sie</m> … + Infinitiv am Ende?",
+"bild": "bilder/dialog/friseur.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Friseur",
 "emoji": "💇",
@@ -6540,11 +6901,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person äußert diplomatisch Unzufriedenheit, die nächste reagiert als Fachkraft."
+{
+"f": "Beschreib deine Traumfrisur.",
+"bsp": "<m>Mir schwebt etwas vor, das</m> modern, aber pflegeleicht ist. <m>Entscheidend ist für mich, dass</m> ich morgens schnell fertig bin.",
+"folge": [
+"Würdest du dafür viel bezahlen?",
+"Wer berät dich?"
+],
+"achtung": "<m>Mir schwebt … vor</m> = ich stelle mir vor.",
+"bild": "bilder/dialog/friseur.jpg"
+},
+{
+"f": "Die Farbe ist ganz anders als besprochen. Was sagst du?",
+"bsp": "<m>Ich muss gestehen, dass ich nicht ganz zufrieden bin.</m> <m>Das entspricht leider nicht dem, was wir besprochen hatten.</m>",
+"folge": [
+"Was verlangst du?",
+"Wie bleibst du höflich?"
+],
+"achtung": "erst Gefühl, dann Fakt – ruhig bleiben.",
+"bild": "bilder/dialog/friseur.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Kundin will das Geld zurück statt einer Nachbesserung."
-]
+{
+"f": "Nachbesserung oder Geld zurück – was würdest du verlangen?",
+"bsp": "<m>Wie könnten wir das korrigieren?</m> Ich würde zuerst eine Nachbesserung probieren, weil ich die Friseurin mag.",
+"folge": [
+"Wann willst du das Geld zurück?",
+"Gehst du danach noch hin?"
+],
+"achtung": "Lösung als Frage: <m>Wie könnten wir …?</m>",
+"bild": "bilder/dialog/friseur.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Friseur",
 "emoji": "💇",
@@ -7130,11 +7520,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person sagt ein Problem mit einem Produkt, die nächste fragt nach dem Kassenbon und bietet eine Lösung."
+{
+"f": "Was hast du schon einmal zurückgebracht?",
+"bsp": "Ich habe eine Jacke zurückgebracht. <m>Das passt nicht.</m> <m>Ich möchte das umtauschen.</m>",
+"folge": [
+"Hat es gut geklappt?",
+"Bewahrst du Kassenbons auf?"
+],
+"achtung": "<m>umtauschen</m> – trennbar: Ich <m>tausche</m> das <m>um</m>.",
+"bild": "bilder/dialog/umtausch.jpg"
+},
+{
+"f": "Dein neuer Wasserkocher ist kaputt. Was sagst du im Geschäft?",
+"bsp": "<m>Ich habe das hier gekauft – gestern.</m> <m>Das funktioniert nicht.</m> <m>Hier ist der Kassenbon.</m>",
+"folge": [
+"Was willst du: neu oder Geld zurück?",
+"Was sagt der Verkäufer?"
+],
+"achtung": "kurze, klare Sätze reichen.",
+"bild": "bilder/dialog/umtausch.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Ahmed hat keinen Kassenbon."
-]
+{
+"f": "Was machst du, wenn du keinen Kassenbon mehr hast?",
+"bsp": "<m>Ich habe den Bon leider nicht mehr.</m> Aber <m>ich habe mit Karte bezahlt</m>.",
+"folge": [
+"Wie kann man das noch beweisen?",
+"Wirfst du Bons weg?"
+],
+"achtung": "<m>leider</m> = höflich, wenn etwas fehlt.",
+"bild": "bilder/dialog/reklamation-laden.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
@@ -7735,11 +8154,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person reklamiert etwas, die nächste bietet als Verkäufer eine Lösung, die dritte verhandelt."
+{
+"f": "Welches Gerät ist bei dir schon schnell kaputtgegangen?",
+"bsp": "Mein Mixer. <m>Schon nach zwei Wochen ist</m> der Motor <m>kaputtgegangen</m>.",
+"folge": [
+"Was hast du gemacht?",
+"Kaufst du jetzt teurere Geräte?"
+],
+"achtung": "Perfekt mit <m>ist</m>: ist kaputtgegangen.",
+"bild": "bilder/dialog/umtausch.jpg"
+},
+{
+"f": "Der Verkäufer bietet dir nur einen Gutschein an. Was sagst du?",
+"bsp": "<m>Ich hätte lieber mein Geld zurück als einen Gutschein.</m> <m>Das fällt doch unter die Gewährleistung, oder?</m>",
+"folge": [
+"Was ist ein guter Kompromiss?",
+"Kennst du deine Rechte?"
+],
+"achtung": "lieber … <m>als</m> …",
+"bild": "bilder/wort-ki/umtausch.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Auch das neue Gerät ist nach einer Woche kaputt."
-]
+{
+"f": "Auch das neue Gerät ist kaputt. Was würdest du jetzt machen?",
+"bsp": "<m>Wäre es möglich</m>, das Gerät gegen ein anderes Modell zu tauschen? Sonst möchte ich mein Geld zurück.",
+"folge": [
+"Würdest du dort noch einmal kaufen?",
+"Schreibst du eine Bewertung?"
+],
+"achtung": "<m>Wäre es möglich</m>, … zu …?",
+"bild": "bilder/dialog/reklamation-laden.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
@@ -8296,11 +8744,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person tritt bestimmt auf, die nächste reagiert als Händler mit Kulanz – einigt euch."
+{
+"f": "Wie gehst du vor, wenn ein Händler eine Reklamation ablehnt?",
+"bsp": "<m>Ich setze Ihnen eine Frist bis</m> Freitag. <m>Andernfalls sehe ich mich gezwungen</m>, die Verbraucherzentrale einzuschalten.",
+"folge": [
+"Hast du so etwas schon erlebt?",
+"Ab wann wird es dir zu stressig?"
+],
+"achtung": "Frist + Konsequenz – sachlich, nicht drohend.",
+"bild": "bilder/dialog/umtausch.jpg"
+},
+{
+"f": "Der Händler sagt, du hast das Gerät selbst beschädigt. Was antwortest du?",
+"bsp": "<m>Da der Mangel bereits bei Übergabe bestand</m>, sehe ich das anders. <m>Es ist für mich nicht ersichtlich, weshalb</m> ich zahlen soll.",
+"folge": [
+"Wie beweist du das?",
+"Bleibst du ruhig?"
+],
+"achtung": "<m>Da</m> … Verb am Ende, dann Hauptsatz.",
+"bild": "bilder/wort-ki/defekt.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Der Händler will das neue Gerät nur gegen Aufpreis geben."
-]
+{
+"f": "Neues Gerät nur gegen Aufpreis – würdest du das akzeptieren?",
+"bsp": "Nein. <m>Ich mache hiermit von meinem Recht auf</m> Ersatz <m>Gebrauch</m> – ohne Aufpreis.",
+"folge": [
+"Wann würdest du nachgeben?",
+"Lohnt sich der Streit?"
+],
+"achtung": "formell: <m>von meinem Recht auf … Gebrauch machen</m>.",
+"bild": "bilder/dialog/reklamation-laden.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Reklamation im Geschäft",
 "emoji": "🧾",
@@ -8886,11 +9363,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person sagt ein Bankproblem, die nächste reagiert als Bankmitarbeiter."
+{
+"f": "Bei welcher Bank bist du – und bist du zufrieden?",
+"bsp": "Ich bin bei einer Online-Bank. <m>Das Konto kostet</m> nichts im Monat.",
+"folge": [
+"Gehst du manchmal in die Filiale?",
+"Zahlst du oft bar?"
+],
+"achtung": "<m>Was kostet</m> das Konto <m>im Monat</m>?",
+"bild": "bilder/wort-ki/bank.webp"
+},
+{
+"f": "Du hast deine Bankkarte verloren. Was sagst du bei der Bank?",
+"bsp": "<m>Ich habe meine Karte verloren.</m> <m>Können Sie die Karte sperren?</m>",
+"folge": [
+"Was machst du dann?",
+"Wie lange dauert eine neue Karte?"
+],
+"achtung": "<m>verloren</m> – Perfekt mit haben.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Jana hat ihren Ausweis vergessen."
-]
+{
+"f": "Was braucht man in Deutschland, um ein Konto zu eröffnen?",
+"bsp": "Man braucht einen Ausweis und eine Adresse. <m>Was brauche ich dafür?</m> – das fragt man am besten zuerst.",
+"folge": [
+"War es für dich leicht?",
+"Was war schwierig?"
+],
+"achtung": "<m>dafür</m> = für das Konto.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Bei der Bank",
 "emoji": "🏦",
@@ -9483,11 +9989,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person meldet ein Problem, die nächste erklärt als Bankberater die nächsten Schritte."
+{
+"f": "Wofür hast du einen Dauerauftrag – oder wofür würdest du einen einrichten?",
+"bsp": "Für die Miete. <m>Ich würde gern einen Dauerauftrag einrichten</m> – dann vergesse ich nichts.",
+"folge": [
+"Was zahlst du noch automatisch?",
+"Kontrollierst du dein Konto oft?"
+],
+"achtung": "einrichten – trennbar: ich <m>richte</m> … <m>ein</m>.",
+"bild": "bilder/wort-ki/bank.webp"
+},
+{
+"f": "Du siehst eine Abbuchung, die du nicht kennst. Was sagst du der Bank?",
+"bsp": "<m>Mir ist eine Abbuchung aufgefallen, die ich nicht kenne.</m> Wie kann ich das Geld zurückholen?",
+"folge": [
+"Was machst du als Erstes?",
+"Ist dir das schon passiert?"
+],
+"achtung": "Relativsatz: …, <m>die</m> ich nicht <m>kenne</m>.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Herr Popescu bekommt eine SMS „Ihre Karte ist gesperrt, klicken Sie hier“."
-]
+{
+"f": "Du bekommst eine SMS: „Ihre Karte ist gesperrt, klicken Sie hier“. Was machst du?",
+"bsp": "Ich klicke nicht! Ich rufe meine Bank an und frage: <m>Ist das wirklich von Ihnen?</m>",
+"folge": [
+"Woran erkennst du Betrug?",
+"Kennst du jemanden, dem das passiert ist?"
+],
+"achtung": "niemals PIN oder Passwort weitergeben – auch auf Deutsch klar Nein sagen.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Bei der Bank",
 "emoji": "🏦",
@@ -10055,11 +10590,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person stellt als Kunde eine kritische Frage, die nächste antwortet als Berater transparent."
+{
+"f": "Wie legst du dein Geld an – oder würdest du es anlegen?",
+"bsp": "Ich spare lieber vorsichtig. <m>Wie hoch ist das Risiko, dass</m> ich Geld verliere? Das frage ich immer zuerst.",
+"folge": [
+"Vertraust du Bankberatern?",
+"Wo informierst du dich?"
+],
+"achtung": "<m>dass</m>-Satz: Verb am Ende.",
+"bild": "bilder/wort-ki/bank.webp"
+},
+{
+"f": "Ein Berater will, dass du heute unterschreibst. Was sagst du?",
+"bsp": "<m>Ich möchte mich zunächst unabhängig informieren.</m> <m>Ich habe nicht vor, heute etwas zu unterschreiben.</m>",
+"folge": [
+"Wie reagiert der Berater?",
+"Fällt dir Nein-Sagen leicht?"
+],
+"achtung": "vorhaben + <m>zu</m> + Infinitiv.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Am nächsten Tag ruft der Berater an und macht ein neues Angebot."
-]
+{
+"f": "Am nächsten Tag ruft der Berater wieder an. Wie bleibst du freundlich, aber klar?",
+"bsp": "Danke für Ihren Anruf. <m>Das entspricht nicht meinem Anlageziel.</m> Ich melde mich, wenn ich Interesse habe.",
+"folge": [
+"Wann wird es aufdringlich?",
+"Würdest du die Bank wechseln?"
+],
+"achtung": "Danke + klare Absage + Abschluss.",
+"bild": "bilder/dialog/konto-eroeffnen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Bei der Bank",
 "emoji": "🏦",
@@ -10653,11 +11217,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person ist am Schalter, die anderen schicken nacheinander etwas in ein anderes Land."
+{
+"f": "Was schickst du mit der Post – und wohin?",
+"bsp": "<m>Ich möchte</m> ein Paket <m>nach</m> Spanien <m>schicken</m>. Meine Schwester wohnt dort.",
+"folge": [
+"Wie viel kostet das?",
+"Schreibst du noch Briefe?"
+],
+"achtung": "<m>nach</m> + Land: nach Spanien, nach Polen.",
+"bild": "bilder/wort-ki/post.webp"
+},
+{
+"f": "Du willst ein Paket abholen, aber es ist für deinen Nachbarn. Was sagst du?",
+"bsp": "<m>Ich hole das für meinen Nachbarn ab.</m> <m>Hier ist die Karte und mein Ausweis.</m>",
+"folge": [
+"Braucht man eine Vollmacht?",
+"Holst du oft Pakete für andere?"
+],
+"achtung": "abholen – trennbar: ich <m>hole</m> … <m>ab</m>.",
+"bild": "bilder/wort-ki/paket.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Nikos holt jetzt ein Paket ab."
-]
+{
+"f": "Was dauert bei der Post am längsten?",
+"bsp": "Die Schlange! Ich frage dann: <m>Wie lange dauert das</m> nach Griechenland?",
+"folge": [
+"Wann gehst du am liebsten zur Post?",
+"Benutzt du Packstationen?"
+],
+"achtung": "Wie lange <m>dauert</m> das? – Verb auf Platz 2.",
+"bild": "bilder/dialog/post.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf der Post",
 "emoji": "📮",
@@ -11257,11 +11850,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person meldet ein Problem mit einer Sendung, die nächste reagiert als Postmitarbeiter."
+{
+"f": "Was hast du schon einmal per Einschreiben geschickt – und warum?",
+"bsp": "Meine Kündigung. <m>Ich möchte die Kündigung per Einschreiben verschicken</m>, damit ich einen Nachweis habe.",
+"folge": [
+"Was schickst du noch so?",
+"Wann ist ein Einschreiben wichtig?"
+],
+"achtung": "<m>damit</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/post.webp"
+},
+{
+"f": "Laut Sendungsverfolgung ist dein Paket da – aber es ist nicht da. Was sagst du?",
+"bsp": "<m>Laut Sendungsverfolgung wurde das Paket zugestellt</m>, aber ich habe es nicht bekommen.",
+"folge": [
+"Wo suchst du zuerst?",
+"Wen fragst du?"
+],
+"achtung": "Passiv Präteritum: <m>wurde</m> zugestellt.",
+"bild": "bilder/wort-ki/sendungsnummer.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Nach zwei Wochen ist der Laptop wieder da – aber kaputt."
-]
+{
+"f": "Dein Laptop kommt nach zwei Wochen – aber kaputt. Was machst du?",
+"bsp": "Ich mache Fotos und frage: <m>Wie kann ich den Schaden melden?</m>",
+"folge": [
+"Wer muss zahlen?",
+"Verschickst du teure Sachen versichert?"
+],
+"achtung": "Fotos zuerst – dann melden.",
+"bild": "bilder/dialog/post.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf der Post",
 "emoji": "📮",
@@ -11829,11 +12451,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person kritisiert das System sachlich, die nächste reagiert als Mitarbeiter formell."
+{
+"f": "Vertraust du der Post bei wichtigen Fristen?",
+"bsp": "Nicht ganz. <m>Es ist zwingend erforderlich, dass</m> der Brief rechtzeitig ankommt – deshalb nehme ich ein Einschreiben.",
+"folge": [
+"Was machst du bei ganz wichtigen Dingen?",
+"Hattest du schon Probleme?"
+],
+"achtung": "<m>dass</m>-Satz: Verb am Ende.",
+"bild": "bilder/wort-ki/post.webp"
+},
+{
+"f": "Dein Paket kommt beschädigt an. Was sagst du in der Filiale?",
+"bsp": "<m>Ich möchte einen Schaden geltend machen.</m> <m>Die Verpackung war offensichtlich</m> beschädigt.",
+"folge": [
+"Wer haftet?",
+"Was verlangst du?"
+],
+"achtung": "formell: <m>einen Schaden geltend machen</m>.",
+"bild": "bilder/wort-ki/einschreiben.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Das Amt bestätigt den Eingang – aber einen Tag zu spät."
-]
+{
+"f": "Das Amt bestätigt den Eingang einen Tag zu spät. Wer ist schuld – und was tust du?",
+"bsp": "<m>Es kann nicht sein, dass</m> ich dafür bestraft werde. Ich habe den Einlieferungsbeleg und lege Widerspruch ein.",
+"folge": [
+"Würdest du so weit gehen?",
+"Was lernst du daraus?"
+],
+"achtung": "<m>Es kann nicht sein, dass</m> … = starke Kritik.",
+"bild": "bilder/dialog/post.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf der Post",
 "emoji": "📮",
@@ -12427,11 +13078,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person arbeitet am Schalter, die anderen kaufen nacheinander Fahrkarten in verschiedene Städte."
+{
+"f": "Wohin bist du zuletzt mit dem Zug gefahren?",
+"bsp": "Nach Hamburg. Ich habe gesagt: <m>Eine Fahrkarte nach Hamburg, bitte. Hin und zurück.</m>",
+"folge": [
+"Wie lange hat die Fahrt gedauert?",
+"Fährst du lieber Zug oder Auto?"
+],
+"achtung": "Perfekt mit <m>sein</m>: Ich <m>bin</m> gefahren.",
+"bild": "bilder/wort/bahnsteig.jpg"
+},
+{
+"f": "Jemand sitzt auf deinem reservierten Platz. Was sagst du?",
+"bsp": "Entschuldigung, <m>das ist mein Platz. Ich habe reserviert.</m>",
+"folge": [
+"Was machst du, wenn die Person nicht aufsteht?",
+"Reservierst du immer?"
+],
+"achtung": "freundlich starten: <m>Entschuldigung</m>, …",
+"bild": "bilder/wort-ki/fahrkarte.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Lina fährt jetzt nach Wien."
-]
+{
+"f": "Du weißt nicht, ob du umsteigen musst. Wen fragst du und wie?",
+"bsp": "Ich frage den Schaffner: <m>Muss ich umsteigen?</m> <m>Von welchem Gleis fährt</m> der Zug?",
+"folge": [
+"Benutzt du die Bahn-App?",
+"Hast du dich schon mal verfahren?"
+],
+"achtung": "umsteigen – Modalverb + Infinitiv am Ende.",
+"bild": "bilder/dialog/bahnhof.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
@@ -13016,11 +13696,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person bittet jemanden im Zug höflich um etwas, die nächste reagiert."
+{
+"f": "Was war deine schlimmste Verspätung mit der Bahn?",
+"bsp": "<m>Wegen der Verspätung habe ich</m> meinen Anschlusszug <m>verpasst</m> – zwei Stunden Warten!",
+"folge": [
+"Was hast du dann gemacht?",
+"Hast du Geld zurückbekommen?"
+],
+"achtung": "<m>wegen</m> + Genitiv: wegen der Verspätung.",
+"bild": "bilder/wort/bahnsteig.jpg"
+},
+{
+"f": "Jemand telefoniert sehr laut im Ruhebereich. Was sagst du?",
+"bsp": "<m>Würde es Ihnen etwas ausmachen, leiser zu telefonieren?</m> Das ist der Ruhebereich.",
+"folge": [
+"Wie reagiert die Person?",
+"Was nervt dich im Zug am meisten?"
+],
+"achtung": "<m>Würde es Ihnen etwas ausmachen</m>, … zu …? = sehr höflich.",
+"bild": "bilder/dialog/c1-zug-faellt-aus.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Auch der nächste ICE fällt aus."
-]
+{
+"f": "Auch der nächste ICE fällt aus. Was würdest du machen?",
+"bsp": "<m>Gibt es eine Alternative, falls</m> auch der nächste Zug ausfällt? Sonst nehme ich einen Fernbus.",
+"folge": [
+"Würdest du ein Taxi nehmen?",
+"Wer zahlt das?"
+],
+"achtung": "<m>falls</m> → Verb am Ende.",
+"bild": "bilder/dialog/bahnhof.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
@@ -13592,11 +14301,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschwert sich formell, die nächste deeskaliert als Bahnmitarbeiter."
+{
+"f": "Sollte die Bahn bei Verspätungen mehr Entschädigung zahlen?",
+"bsp": "Ja. <m>Man darf nicht außer Acht lassen, dass</m> viele Menschen deshalb zu spät zur Arbeit kommen.",
+"folge": [
+"Was würde sich ändern?",
+"Was müsste die Bahn zuerst verbessern?"
+],
+"achtung": "<m>dass</m> → Verb ans Ende.",
+"bild": "bilder/wort/bahnsteig.jpg"
+},
+{
+"f": "Du beschwerst dich am Servicepoint. Wie beginnst du?",
+"bsp": "<m>Ich möchte mich ausdrücklich über</m> die fehlenden Informationen <m>beschweren</m>. <m>Es ist inakzeptabel, dass</m> niemand Bescheid sagt.",
+"folge": [
+"Was erwartest du?",
+"Wie bleibst du sachlich?"
+],
+"achtung": "sich beschweren <m>über</m> + Akkusativ.",
+"bild": "bilder/dialog/c1-zug-faellt-aus.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Pendlerin schreibt danach eine E-Mail an die Bahn – formuliert sie gemeinsam."
-]
+{
+"f": "Wie würdest du die Beschwerde-E-Mail an die Bahn beginnen?",
+"bsp": "Sehr geehrte Damen und Herren, <m>ich möchte mich ausdrücklich über</m> die Fahrt am 12. Mai <m>beschweren</m>. <m>Ich erwarte eine angemessene Entschädigung.</m>",
+"folge": [
+"Was gehört noch hinein?",
+"Wie beendest du die E-Mail?"
+],
+"achtung": "formeller Brief: Anrede, Anliegen, Forderung, Gruß.",
+"bild": "bilder/dialog/bahnhof.jpg"
+}
+],
+"luecken": []
 },
 "titel": "In der Bahn",
 "emoji": "🚆",
@@ -14158,11 +14896,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Spielt ganz kurz: Eine Person arbeitet am Check-in, die anderen checken nacheinander ein."
+{
+"f": "Wohin möchtest du als Nächstes fliegen?",
+"bsp": "Ich möchte nach Portugal fliegen. Beim Check-in sage ich: <m>Kann ich einen Fensterplatz haben?</m>",
+"folge": [
+"Sitzt du lieber am Fenster oder am Gang?",
+"Fliegst du gern?"
+],
+"achtung": "Ich möchte … <m>fliegen</m> – Infinitiv am Ende.",
+"bild": "bilder/wort/flughafen.jpg"
+},
+{
+"f": "Dein Koffer ist vielleicht zu schwer. Was fragst du?",
+"bsp": "<m>Ist der Koffer zu schwer?</m> <m>Darf ich das</m> ins Handgepäck <m>mitnehmen</m>?",
+"folge": [
+"Was kostet Übergepäck?",
+"Packst du viel ein?"
+],
+"achtung": "Ja/Nein-Frage: Verb zuerst.",
+"bild": "bilder/wort/bordkarte.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber der Koffer ist zu schwer."
-]
+{
+"f": "Dein Flug hat Verspätung. Was fragst du?",
+"bsp": "<m>Mein Flug hat Verspätung.</m> <m>Wann ist das Boarding?</m> Bekomme ich einen Gutschein für Essen?",
+"folge": [
+"Was machst du beim Warten?",
+"Wie lange hast du schon gewartet?"
+],
+"achtung": "<m>Wann</m> ist …? – Fragewort + Verb.",
+"bild": "bilder/wort/flughafen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Am Flughafen",
 "emoji": "✈️",
@@ -14750,11 +15517,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person hat ein Problem am Flughafen, die nächste reagiert als Mitarbeiter, die dritte drängelt höflich."
+{
+"f": "Was nervt dich am Fliegen am meisten?",
+"bsp": "Die Regeln fürs Handgepäck. Ich frage immer: <m>Wie viel Handgepäck darf ich mitnehmen?</m>",
+"folge": [
+"Was nimmst du immer mit?",
+"Fliegst du lieber billig oder bequem?"
+],
+"achtung": "Modalverb + Infinitiv am Ende.",
+"bild": "bilder/wort/flughafen.jpg"
+},
+{
+"f": "Dein Flug wurde annulliert. Was sagst du am Schalter?",
+"bsp": "<m>Mein Flug wurde annulliert. Wie geht es jetzt weiter?</m> <m>Habe ich Anspruch auf eine Entschädigung?</m>",
+"folge": [
+"Was willst du: Hotel oder neuen Flug?",
+"Kennst du deine Rechte?"
+],
+"achtung": "Anspruch <m>auf</m> + Akkusativ.",
+"bild": "bilder/dialog/c1-flug-annulliert-gutschein.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Am nächsten Morgen ist auch der neue Flug verspätet."
-]
+{
+"f": "Am nächsten Morgen ist auch der neue Flug verspätet. Was würdest du tun?",
+"bsp": "<m>Ich habe meinen Anschlussflug verpasst, weil</m> der erste Flug ausgefallen ist. Ich würde nach einem Zug fragen.",
+"folge": [
+"Würdest du dich beschweren?",
+"Wie bleibst du ruhig?"
+],
+"achtung": "weil → Verb ans Ende.",
+"bild": "bilder/wort/flughafen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Am Flughafen",
 "emoji": "✈️",
@@ -15310,11 +16106,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person fordert ihre Rechte ein, die nächste antwortet formell als Airline."
+{
+"f": "Sollte Fliegen teurer werden – zum Beispiel wegen des Klimas?",
+"bsp": "<m>Abgesehen davon</m>, dass es teuer wäre: Ich finde, Kurzstrecken sollte man mit dem Zug fahren.",
+"folge": [
+"Wann ist Fliegen okay?",
+"Wie oft fliegst du?"
+],
+"achtung": "<m>Abgesehen davon, dass</m> … = außerdem.",
+"bild": "bilder/wort/flughafen.jpg"
+},
+{
+"f": "Die Airline bietet nur einen Gutschein an. Was sagst du?",
+"bsp": "<m>Einen Gutschein lehne ich ab – ich bestehe auf</m> der Erstattung. <m>Gemäß der EU-Fluggastrechte steht mir</m> eine Entschädigung <m>zu</m>.",
+"folge": [
+"Wie reagiert die Airline?",
+"Wann würdest du einen Gutschein nehmen?"
+],
+"achtung": "bestehen <m>auf</m> + Dativ.",
+"bild": "bilder/dialog/c1-flug-annulliert-gutschein.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Airline antwortet nach 6 Wochen mit einer Ablehnung – was nun?"
-]
+{
+"f": "Die Airline lehnt nach sechs Wochen ab. Was jetzt?",
+"bsp": "<m>Von außergewöhnlichen Umständen kann keine Rede sein, da</m> das Wetter gut war. <m>Ich behalte mir vor</m>, ein Fluggastportal einzuschalten.",
+"folge": [
+"Lohnt sich der Aufwand?",
+"Kennst du solche Portale?"
+],
+"achtung": "<m>da</m> → Verb am Ende.",
+"bild": "bilder/wort/flughafen.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Am Flughafen",
 "emoji": "✈️",
@@ -15868,11 +16693,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person ist an der Rezeption, die anderen kommen nacheinander mit einem Problem."
+{
+"f": "Was ist für dich in einem Hotel wichtig?",
+"bsp": "Ein ruhiges Zimmer und WLAN. Ich frage immer: <m>Gibt es hier WLAN?</m>",
+"folge": [
+"Frühstückst du im Hotel?",
+"Wie viel zahlst du pro Nacht?"
+],
+"achtung": "<m>Gibt es</m> + Akkusativ.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+},
+{
+"f": "Die Dusche in deinem Zimmer funktioniert nicht. Was sagst du an der Rezeption?",
+"bsp": "<m>In meinem Zimmer funktioniert die Dusche nicht.</m> <m>Kann ich ein anderes Zimmer haben?</m>",
+"folge": [
+"Was bietet die Rezeption an?",
+"Ist dir so etwas schon passiert?"
+],
+"achtung": "<m>In meinem Zimmer</m> – Dativ.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Herr Kaya hat keine Reservierung."
-]
+{
+"f": "Du kommst ohne Reservierung im Hotel an. Was fragst du?",
+"bsp": "<m>Ich möchte ein Zimmer für zwei Nächte.</m> <m>Was kostet das Zimmer pro Nacht?</m>",
+"folge": [
+"Buchst du lieber online?",
+"Wo übernachtest du am liebsten?"
+],
+"achtung": "für + Akkusativ: <m>für</m> zwei Nächte.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Hotel",
 "emoji": "🏨",
@@ -16466,11 +17320,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschwert sich höflich, die nächste reagiert als Rezeption mit einem Angebot."
+{
+"f": "Was war dein schönstes Hotel – und warum?",
+"bsp": "Ein kleines Hotel am Meer. <m>Das Frühstück war im Preis inbegriffen</m> und das Zimmer hatte einen Balkon.",
+"folge": [
+"Würdest du wieder hinfahren?",
+"Was ist dir wichtiger: Lage oder Zimmer?"
+],
+"achtung": "<m>im Preis inbegriffen</m> = schon bezahlt.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+},
+{
+"f": "Das Zimmer ist ganz anders als auf der Website. Was sagst du?",
+"bsp": "<m>Leider muss ich mich über</m> das Zimmer <m>beschweren</m>. <m>Das entspricht nicht dem, was auf der Website steht.</m>",
+"folge": [
+"Was verlangst du?",
+"Liest du vorher Bewertungen?"
+],
+"achtung": "sich beschweren <m>über</m> + Akkusativ.",
+"bild": "bilder/wort-ki/rezeption.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Am nächsten Tag ist auch das neue Zimmer nicht in Ordnung."
-]
+{
+"f": "Du möchtest länger im Zimmer bleiben. Wie fragst du?",
+"bsp": "<m>Wäre ein Spätcheck-out möglich?</m> Mein Zug fährt erst um 16 Uhr.",
+"folge": [
+"Was kostet das?",
+"Was machst du sonst mit deinem Gepäck?"
+],
+"achtung": "<m>Wäre</m> … <m>möglich</m>? = höflich.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Hotel",
 "emoji": "🏨",
@@ -17046,11 +17929,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person macht Mängel geltend, die nächste antwortet diplomatisch als Hotel."
+{
+"f": "Glaubst du Hotelbewertungen im Internet?",
+"bsp": "Nur teilweise. <m>Einerseits</m> helfen sie, <m>andererseits</m> sind viele gekauft.",
+"folge": [
+"Schreibst du selbst Bewertungen?",
+"Worauf achtest du?"
+],
+"achtung": "<m>Einerseits</m> …, <m>andererseits</m> … – Verb direkt danach.",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+},
+{
+"f": "Nach einem schlechten Aufenthalt willst du Geld zurück. Wie argumentierst du?",
+"bsp": "<m>Angesichts dieser Mängel halte ich eine Preisminderung für angemessen.</m> <m>Ich gehe davon aus, dass</m> Sie mir entgegenkommen.",
+"folge": [
+"Wie viel Prozent findest du fair?",
+"Was machst du, wenn das Hotel Nein sagt?"
+],
+"achtung": "<m>angesichts</m> + Genitiv.",
+"bild": "bilder/wort-ki/zimmerkarte.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Das Hotel lehnt die 30 Prozent ab – verhandelt weiter."
-]
+{
+"f": "Das Hotel lehnt 30 Prozent ab. Wie verhandelst du weiter?",
+"bsp": "<m>Ich bitte um Verständnis</m>, aber 10 Prozent sind zu wenig. Wie wäre es mit 20 Prozent und einem Gutschein?",
+"folge": [
+"Wo ist deine Grenze?",
+"Verhandelst du gern?"
+],
+"achtung": "Kompromiss vorschlagen: <m>Wie wäre es mit</m> …?",
+"bild": "bilder/dialog/hotel-einchecken.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Hotel",
 "emoji": "🏨",
@@ -17612,11 +18524,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Jede Person nennt eine Beschwerde, die nächste fragt ‚Seit wann?‘ und gibt einen Tipp."
+{
+"f": "Was machst du, wenn du krank bist?",
+"bsp": "Ich rufe beim Arzt an: <m>Ich möchte einen Termin machen.</m> <m>Haben Sie heute noch einen Termin frei?</m>",
+"folge": [
+"Gehst du schnell zum Arzt?",
+"Was machst du zu Hause?"
+],
+"achtung": "<m>einen</m> Termin – Akkusativ.",
+"bild": "bilder/wort-ki/wartezimmer.webp"
+},
+{
+"f": "Dir tut der Rücken weh. Was sagst du beim Arzt?",
+"bsp": "<m>Mir tut der Rücken weh.</m> <m>Seit drei Tagen.</m>",
+"folge": [
+"Was fragt die Ärztin?",
+"Was hilft bei Rückenschmerzen?"
+],
+"achtung": "<m>Mir</m> tut … weh – Dativ.",
+"bild": "bilder/dialog/telefon-praxis.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Herr Popescu hat Rückenschmerzen."
-]
+{
+"f": "Brauchst du eine Krankschreibung? Wie fragst du?",
+"bsp": "<m>Brauche ich eine Krankschreibung?</m> Ich kann heute nicht arbeiten.",
+"folge": [
+"Für wie viele Tage?",
+"Wem gibst du die Krankschreibung?"
+],
+"achtung": "Ja/Nein-Frage: Verb zuerst.",
+"bild": "bilder/wort/praxis.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
@@ -18211,11 +19152,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschreibt Schmerzen genau, die nächste stellt als Ärztin zwei Fragen und gibt einen Rat."
+{
+"f": "Wie erklärst du einem Arzt genau, wo und wie es wehtut?",
+"bsp": "<m>Die Schmerzen sind stechend.</m> <m>Es wird schlimmer, wenn</m> ich lange sitze.",
+"folge": [
+"Wie stark ist es von 1 bis 10?",
+"Seit wann hast du das?"
+],
+"achtung": "<m>wenn</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/wartezimmer.webp"
+},
+{
+"f": "Du bekommst ein neues Medikament. Was fragst du die Ärztin?",
+"bsp": "<m>Welche Nebenwirkungen kann das Medikament haben?</m> <m>Was passiert, wenn es nicht besser wird?</m>",
+"folge": [
+"Was fragst du noch?",
+"Liest du Beipackzettel?"
+],
+"achtung": "W-Frage: Fragewort + Verb.",
+"bild": "bilder/wort/arzt.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Das Röntgenbild zeigt nichts – was jetzt?"
-]
+{
+"f": "Das Röntgenbild zeigt nichts – aber die Schmerzen bleiben. Was würdest du machen?",
+"bsp": "Ich würde fragen: <m>Was passiert, wenn es nicht besser wird?</m> und vielleicht zu einem Facharzt gehen.",
+"folge": [
+"Vertraust du deiner Ärztin?",
+"Würdest du Physiotherapie probieren?"
+],
+"achtung": "würde + Infinitiv am Ende.",
+"bild": "bilder/wort/praxis.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
@@ -18789,11 +19759,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person stellt als Patient eine kritische Frage, die nächste klärt als Ärztin auf."
+{
+"f": "Würdest du vor einer Operation eine Zweitmeinung einholen?",
+"bsp": "Ja. <m>Bevor ich mich entscheide, würde ich gern eine Zweitmeinung einholen.</m>",
+"folge": [
+"Warum?",
+"Wie reagieren Ärzte darauf?"
+],
+"achtung": "<m>Bevor</m> … Verb am Ende, dann Verb zuerst.",
+"bild": "bilder/wort-ki/wartezimmer.webp"
+},
+{
+"f": "Die Ärztin empfiehlt eine teure Zusatzuntersuchung. Was fragst du?",
+"bsp": "<m>Ist diese Untersuchung medizinisch notwendig oder</m> eher optional? <m>Was würden Sie an meiner Stelle tun?</m>",
+"folge": [
+"Zahlst du so etwas selbst?",
+"Wann lohnt es sich?"
+],
+"achtung": "kritisch, aber respektvoll fragen.",
+"bild": "bilder/wort/arzt.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Zweitmeinung widerspricht der ersten Ärztin."
-]
+{
+"f": "Die Zweitmeinung widerspricht der ersten Ärztin. Wie entscheidest du?",
+"bsp": "<m>Ich möchte genau verstehen, welche Risiken</m> die Operation <m>mit sich bringt</m>, bevor ich entscheide.",
+"folge": [
+"Wem glaubst du mehr?",
+"Wer hilft dir bei der Entscheidung?"
+],
+"achtung": "<m>welche</m> … Verb am Ende (indirekte Frage).",
+"bild": "bilder/wort/praxis.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Beim Arzt",
 "emoji": "🩺",
@@ -19359,11 +20358,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person arbeitet im Amt, die anderen kommen nacheinander mit einem Anliegen."
+{
+"f": "Wie oft warst du schon auf einem Amt in Deutschland?",
+"bsp": "Schon oft! Ich sage immer: <m>Ich habe einen Termin um 10 Uhr.</m>",
+"folge": [
+"Was war leicht?",
+"Was war schwer?"
+],
+"achtung": "Termin <m>um</m> + Uhrzeit.",
+"bild": "bilder/wort-ki/wartenummer.webp"
+},
+{
+"f": "Du verstehst ein Formular nicht. Was sagst du?",
+"bsp": "<m>Was muss ich hier eintragen?</m> <m>Können Sie mir beim Formular helfen?</m>",
+"folge": [
+"Wer hilft dir sonst?",
+"Was ist schwierig an Formularen?"
+],
+"achtung": "helfen <m>bei</m> + Dativ.",
+"bild": "bilder/dialog/anmeldung-buergeramt.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Frau Osei hat die Wohnungsgeberbestätigung vergessen."
-]
+{
+"f": "Du hast ein Dokument vergessen. Was sagst du?",
+"bsp": "<m>Ich habe die Bescheinigung leider nicht dabei.</m> Kann ich sie morgen bringen?",
+"folge": [
+"Was sagt die Beamtin?",
+"Ist dir das schon passiert?"
+],
+"achtung": "<m>leider</m> = es tut mir leid.",
+"bild": "bilder/dialog/anmeldung-buergeramt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
@@ -19955,11 +20983,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person hat ein Problem im Amt, die nächste reagiert als Beamtin, die dritte findet eine Lösung."
+{
+"f": "Was nervt dich am meisten an der deutschen Bürokratie?",
+"bsp": "Die Wartezeit. Ich frage immer: <m>Wie lange dauert die Bearbeitung?</m>",
+"folge": [
+"Was funktioniert gut?",
+"Wie ist es in deinem Land?"
+],
+"achtung": "die Bearbeitung – Nomen mit -ung sind feminin.",
+"bild": "bilder/wort-ki/wartenummer.webp"
+},
+{
+"f": "Deine Frist läuft bald ab. Was sagst du im Amt?",
+"bsp": "<m>Die Frist läuft bald ab – gibt es eine Möglichkeit, das zu beschleunigen?</m>",
+"folge": [
+"Was antwortet die Beamtin?",
+"Was machst du, wenn es nicht klappt?"
+],
+"achtung": "<m>eine Möglichkeit</m>, … <m>zu</m> + Infinitiv.",
+"bild": "bilder/dialog/aufenthaltstitel-verlaengern.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Fiktionsbescheinigung wird am Flughafen nicht akzeptiert."
-]
+{
+"f": "Die Fiktionsbescheinigung wird nicht akzeptiert. Was würdest du tun?",
+"bsp": "<m>Könnten Sie mir bitte erklären</m>, warum das Dokument nicht gilt? Ich rufe dann das Amt an.",
+"folge": [
+"Wen fragst du um Hilfe?",
+"Wie bleibst du ruhig?"
+],
+"achtung": "<m>warum</m> → Verb am Ende.",
+"bild": "bilder/dialog/anmeldung-buergeramt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
@@ -20523,11 +21580,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person argumentiert formell gegen einen Bescheid, die nächste antwortet als Behörde."
+{
+"f": "Hast du schon einmal Widerspruch gegen eine Entscheidung eingelegt?",
+"bsp": "Ja. <m>Ich möchte gegen den Bescheid Widerspruch einlegen</m>, weil wichtige Unterlagen nicht berücksichtigt wurden.",
+"folge": [
+"Hat es geklappt?",
+"Wer hat dir geholfen?"
+],
+"achtung": "Widerspruch <m>gegen</m> + Akkusativ.",
+"bild": "bilder/wort-ki/wartenummer.webp"
+},
+{
+"f": "Dein Antrag wurde abgelehnt. Wie argumentierst du?",
+"bsp": "<m>Meines Erachtens wurde nicht berücksichtigt, dass</m> ich ein festes Einkommen habe.",
+"folge": [
+"Welche Belege bringst du?",
+"Bleibst du formell?"
+],
+"achtung": "Passiv: <m>wurde</m> berücksichtigt.",
+"bild": "bilder/wort-ki/antrag.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Nach drei Monaten gibt es immer noch keine Antwort."
-]
+{
+"f": "Nach drei Monaten gibt es keine Antwort. Was machst du?",
+"bsp": "<m>Ich wäre Ihnen sehr verbunden, wenn</m> Sie mir den Stand mitteilen könnten. Sonst frage ich eine Beratungsstelle.",
+"folge": [
+"Wie lange würdest du warten?",
+"Schreibst du lieber oder rufst du an?"
+],
+"achtung": "<m>Ich wäre Ihnen sehr verbunden</m> = sehr höflich, formell.",
+"bild": "bilder/dialog/anmeldung-buergeramt.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Auf dem Bürgeramt",
 "emoji": "🏛️",
@@ -21105,11 +22191,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person ist Vermieter, die anderen fragen nacheinander je eine Frage zur Wohnung."
+{
+"f": "Wie wohnst du gerade?",
+"bsp": "Ich wohne in einer Zweizimmerwohnung. Bei der Besichtigung habe ich gefragt: <m>Wie hoch ist die Miete?</m>",
+"folge": [
+"Was gefällt dir an deiner Wohnung?",
+"Was fehlt dir?"
+],
+"achtung": "<m>Wie</m> groß / hoch …? – Fragewort zuerst.",
+"bild": "bilder/dialog/wohnung.jpg"
+},
+{
+"f": "Du besichtigst eine Wohnung. Welche drei Fragen stellst du?",
+"bsp": "<m>Sind die Nebenkosten inklusive?</m> <m>Gibt es einen Keller?</m> <m>Ab wann ist die Wohnung frei?</m>",
+"folge": [
+"Was ist dir am wichtigsten?",
+"Was fragst du nicht?"
+],
+"achtung": "Ja/Nein-Fragen: Verb zuerst.",
+"bild": "bilder/wort-ki/besichtigung.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Familie Ali hat einen Hund."
-]
+{
+"f": "Du hast einen Hund. Was fragst du den Vermieter?",
+"bsp": "<m>Darf man Haustiere haben?</m> Mein Hund ist klein und ruhig.",
+"folge": [
+"Was sagt der Vermieter?",
+"Hast du ein Haustier?"
+],
+"achtung": "<m>Darf man</m> … + Infinitiv?",
+"bild": "bilder/wort-ki/besichtigung.webp"
+}
+],
+"luecken": []
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
@@ -21693,11 +22808,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht als Mieter einen Mangel an, die nächste reagiert als Vermieter."
+{
+"f": "Wie hast du deine Wohnung gefunden?",
+"bsp": "Über eine Freundin. <m>Ich habe ein sicheres Einkommen, da</m> ich fest angestellt bin – das hat geholfen.",
+"folge": [
+"Wie lange hast du gesucht?",
+"Was war am schwierigsten?"
+],
+"achtung": "<m>da</m> → Verb am Ende.",
+"bild": "bilder/dialog/wohnung.jpg"
+},
+{
+"f": "Bei der Besichtigung ist das Fenster kaputt. Was sagst du?",
+"bsp": "<m>Mir ist aufgefallen, dass</m> das Fenster nicht richtig schließt. <m>Wird das vor dem Einzug noch</m> repariert?",
+"folge": [
+"Was sagt der Vermieter?",
+"Würdest du trotzdem einziehen?"
+],
+"achtung": "Passiv: <m>wird</m> repariert.",
+"bild": "bilder/wort-ki/besichtigung.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Zwei Wochen später kommt eine Absage – fragt nach dem Grund."
-]
+{
+"f": "Du bekommst eine Absage. Fragst du nach dem Grund? Wie?",
+"bsp": "Ja. Darf ich fragen, warum Sie sich für jemand anderen entschieden haben?",
+"folge": [
+"Ist das unhöflich?",
+"Was lernst du daraus?"
+],
+"achtung": "<m>warum</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/besichtigung.webp"
+}
+],
+"luecken": []
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
@@ -22269,11 +23413,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person argumentiert als Mieterin mit Fakten, die nächste als Vermieter, die dritte schlägt einen Kompromiss vor."
+{
+"f": "Sind die Mieten in deiner Stadt fair?",
+"bsp": "Nein. <m>Laut Mietspiegel liegt die ortsübliche Vergleichsmiete bei</m> 12 Euro – viele zahlen viel mehr.",
+"folge": [
+"Was sollte die Politik tun?",
+"Würdest du umziehen?"
+],
+"achtung": "<m>laut</m> + Dativ / Nomen.",
+"bild": "bilder/dialog/wohnung.jpg"
+},
+{
+"f": "Dein Vermieter will die Miete stark erhöhen. Was schlägst du vor?",
+"bsp": "<m>Ich schlage vor, dass wir uns auf</m> 5 Prozent <m>einigen</m>. <m>Im Gegenzug wäre ich bereit</m>, länger zu bleiben.",
+"folge": [
+"Wo ist deine Grenze?",
+"Kennst du deine Rechte?"
+],
+"achtung": "sich einigen <m>auf</m> + Akkusativ.",
+"bild": "bilder/dialog/c1-mieterhoehung-verhandeln.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Vermieterin schickt eine Eigenbedarfskündigung."
-]
+{
+"f": "Die Vermieterin kündigt wegen Eigenbedarf. Was würdest du tun?",
+"bsp": "<m>Ich behalte mir vor, mich an den Mieterverein zu wenden.</m> Zuerst prüfe ich, ob die Kündigung korrekt ist.",
+"folge": [
+"Wer könnte dir helfen?",
+"Wie viel Zeit hättest du?"
+],
+"achtung": "<m>ob</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/besichtigung.webp"
+}
+],
+"luecken": []
 },
 "titel": "Die Wohnungsbesichtigung",
 "emoji": "🔑",
@@ -22855,11 +24028,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht freundlich ein Problem an, die nächste reagiert und sagt zu."
+{
+"f": "Wie gut kennst du deine Nachbarn?",
+"bsp": "Ich kenne nur die Nachbarin unter mir. Ich sage immer Hallo im Treppenhaus.",
+"folge": [
+"Hilfst du deinen Nachbarn?",
+"Was nervt dich manchmal?"
+],
+"achtung": "unter / neben + <m>mir</m> – Dativ.",
+"bild": "bilder/wort-ki/laerm.webp"
+},
+{
+"f": "Die Musik deines Nachbarn ist abends zu laut. Was sagst du?",
+"bsp": "<m>Entschuldigung, haben Sie kurz Zeit?</m> <m>Die Musik ist abends sehr laut.</m> <m>Können Sie bitte leiser sein?</m>",
+"folge": [
+"Was antwortet der Nachbar?",
+"Wann würdest du das sagen?"
+],
+"achtung": "freundlich starten, dann Bitte.",
+"bild": "bilder/wort-ki/laerm.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber die Nachbarin ist gar nicht einverstanden."
-]
+{
+"f": "Die Nachbarin ist nicht einverstanden. Was machst du dann?",
+"bsp": "Ich bleibe freundlich: <m>In der Hausordnung steht, dass</m> ab 22 Uhr Ruhe ist.",
+"folge": [
+"Würdest du den Vermieter fragen?",
+"Wie lange wartest du?"
+],
+"achtung": "<m>dass</m> → Verb am Ende.",
+"bild": "bilder/dialog/nachbarn.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
@@ -23449,11 +24651,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht ein Problem diplomatisch an, die nächste reagiert, die dritte schlägt einen Kompromiss vor."
+{
+"f": "Was stört dich manchmal im Haus – Lärm, Müll, Treppenhaus?",
+"bsp": "Der Müll. <m>Ich möchte keinen Streit, aber</m> die Mülltonnen sind immer zu voll.",
+"folge": [
+"Hast du etwas gesagt?",
+"Wie ist es in deinem Land?"
+],
+"achtung": "<m>aber</m> – Verb auf Platz 2.",
+"bild": "bilder/wort-ki/laerm.webp"
+},
+{
+"f": "Wie schlägst du einem Nachbarn einen Kompromiss vor?",
+"bsp": "<m>Wie wäre es, wenn</m> die Kinder bis 20 Uhr im Hof spielen? <m>Ich wäre auch bereit</m>, …",
+"folge": [
+"Was ist ein fairer Kompromiss?",
+"Wer muss nachgeben?"
+],
+"achtung": "<m>Wie wäre es, wenn</m> … Verb am Ende?",
+"bild": "bilder/dialog/wasserschaden-melden.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Eine Woche später ist es wieder laut."
-]
+{
+"f": "Eine Woche später ist es wieder laut. Was machst du jetzt?",
+"bsp": "Ich spreche noch einmal mit ihnen: <m>Könnten wir uns darauf einigen, dass</m> …? Wenn es nicht klappt, schreibe ich der Hausverwaltung.",
+"folge": [
+"Wie oft würdest du reden?",
+"Ab wann wird es ein Streit?"
+],
+"achtung": "sich einigen <m>darauf, dass</m> …",
+"bild": "bilder/dialog/nachbarn.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
@@ -24033,11 +25264,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person wirft etwas vor, die nächste weist es zurück, die dritte vermittelt."
+{
+"f": "Was hilft am meisten, wenn ein Streit eskaliert?",
+"bsp": "Zuhören. <m>Wenn ich Sie richtig verstehe, geht es Ihnen um</m> mehr Ruhe am Abend.",
+"folge": [
+"Hast du so einen Streit erlebt?",
+"Wer sollte vermitteln?"
+],
+"achtung": "zusammenfassen statt angreifen.",
+"bild": "bilder/wort-ki/laerm.webp"
+},
+{
+"f": "Dein Nachbar wirft dir etwas Falsches vor. Wie reagierst du?",
+"bsp": "<m>Diesen Vorwurf muss ich entschieden zurückweisen.</m> <m>Ich bitte Sie, sachlich zu bleiben.</m>",
+"folge": [
+"Wie bleibst du ruhig?",
+"Was sagst du danach?"
+],
+"achtung": "klar, aber ohne Beleidigung.",
+"bild": "bilder/wort-ki/nachbarin.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Der Nachbar im anderen Haus will nicht reden."
-]
+{
+"f": "Der Nachbar will nicht reden. Was würdest du jetzt tun?",
+"bsp": "<m>Lassen Sie uns versuchen, die Perspektive des anderen nachzuvollziehen</m> – ich würde eine Mediation vorschlagen.",
+"folge": [
+"Kennst du Mediation?",
+"Wann würdest du aufgeben?"
+],
+"achtung": "<m>Lassen Sie uns</m> … = Vorschlag, formell.",
+"bild": "bilder/dialog/nachbarn.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Ärger mit dem Nachbarn",
 "emoji": "🏘️",
@@ -24619,11 +25879,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Jede Person nennt etwas Kaputtes, die nächste fragt ‚Seit wann?‘ und macht einen Termin."
+{
+"f": "Was war in deiner Wohnung zuletzt kaputt?",
+"bsp": "<m>Bei mir ist</m> die Heizung <m>kaputt</m>. Es war sehr kalt!",
+"folge": [
+"Wer hat es repariert?",
+"Wie lange hat es gedauert?"
+],
+"achtung": "<m>Bei mir</m> – Dativ.",
+"bild": "bilder/dialog/heizung-kaputt.jpg"
+},
+{
+"f": "Du rufst einen Handwerker an. Was sagst du?",
+"bsp": "<m>Das Wasser läuft nicht ab.</m> <m>Wann können Sie kommen?</m> <m>Ich bin ab 16 Uhr zu Hause.</m>",
+"folge": [
+"Was fragt der Handwerker?",
+"Was kostet das ungefähr?"
+],
+"achtung": "ablaufen – trennbar: läuft … <m>ab</m>.",
+"bild": "bilder/dialog/heizung-kaputt.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber jetzt ist die Waschmaschine kaputt."
-]
+{
+"f": "Jetzt ist die Waschmaschine kaputt. Was machst du?",
+"bsp": "Ich rufe an und sage: <m>Seit gestern funktioniert</m> die Waschmaschine <m>nicht</m>.",
+"folge": [
+"Reparierst du selbst etwas?",
+"Wer zahlt die Reparatur?"
+],
+"achtung": "<m>Seit</m> gestern – Verb auf Platz 2.",
+"bild": "bilder/wort-ki/handwerker.webp"
+}
+],
+"luecken": []
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
@@ -25213,11 +26502,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person beschreibt ein Problem genau, die nächste fragt als Handwerker nach, die dritte klärt die Kosten."
+{
+"f": "Was hast du schon einmal selbst repariert?",
+"bsp": "Den Wasserhahn. <m>Ich habe schon versucht</m>, die Heizung zu entlüften – aber das hat nicht geklappt.",
+"folge": [
+"Hast du Werkzeug?",
+"Was machst du nie selbst?"
+],
+"achtung": "versuchen + <m>zu</m> + Infinitiv.",
+"bild": "bilder/dialog/heizung-kaputt.jpg"
+},
+{
+"f": "Bevor der Handwerker kommt: Was fragst du wegen der Kosten?",
+"bsp": "<m>Könnten Sie mir vorher einen Kostenvoranschlag machen?</m> <m>Ist die Anfahrt im Preis enthalten?</m>",
+"folge": [
+"Wer zahlt: du oder der Vermieter?",
+"Ist dir das zu teuer?"
+],
+"achtung": "<m>Könnten Sie</m> … = höflich.",
+"bild": "bilder/wort-ki/reparatur.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Am nächsten Tag tropft es wieder."
-]
+{
+"f": "Am nächsten Tag tropft es wieder. Was sagst du dem Handwerker?",
+"bsp": "<m>Es sieht so aus, als ob</m> die Reparatur nicht geklappt hat. Bitte kommen Sie noch einmal – kostenlos.",
+"folge": [
+"Musst du noch einmal zahlen?",
+"Wie bleibst du freundlich?"
+],
+"achtung": "<m>als ob</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/handwerker.webp"
+}
+],
+"luecken": []
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
@@ -25781,11 +27099,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person macht einen Anspruch geltend, die nächste antwortet als Handwerksbetrieb."
+{
+"f": "Lohnt es sich heute noch, eine alte Heizung zu reparieren?",
+"bsp": "<m>Wirtschaftlich betrachtet</m> ist eine neue Wärmepumpe langfristig günstiger – aber sie kostet erst einmal viel.",
+"folge": [
+"Was würdest du machen?",
+"Wer sollte das bezahlen?"
+],
+"achtung": "<m>Wirtschaftlich betrachtet</m> + Verb auf Platz 2.",
+"bild": "bilder/dialog/heizung-kaputt.jpg"
+},
+{
+"f": "Die Arbeit ist schlecht gemacht. Was sagst du der Firma?",
+"bsp": "<m>Die Arbeit wurde nicht fachgerecht ausgeführt.</m> <m>Ich mache hiermit von meinem Recht auf Nachbesserung Gebrauch.</m>",
+"folge": [
+"Welche Frist setzt du?",
+"Was, wenn die Firma ablehnt?"
+],
+"achtung": "Passiv Präteritum: <m>wurde</m> ausgeführt.",
+"bild": "bilder/dialog/b2-handwerker-dreck.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Firma ist inzwischen insolvent."
-]
+{
+"f": "Die Firma ist inzwischen insolvent. Was würdest du tun?",
+"bsp": "<m>Ich würde</m> mich beraten lassen – vielleicht zahlt eine Versicherung.",
+"folge": [
+"Wer könnte helfen?",
+"Was lernst du daraus?"
+],
+"achtung": "sich beraten <m>lassen</m>.",
+"bild": "bilder/wort-ki/handwerker.webp"
+}
+],
+"luecken": []
 },
 "titel": "Der Handwerker kommt",
 "emoji": "🔧",
@@ -26351,11 +27698,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Jede Person fragt die nächste: ‚Wie war dein Wochenende?‘ und bittet um eine kleine Hilfe."
+{
+"f": "Wie war dein Wochenende?",
+"bsp": "<m>Mein Wochenende war</m> schön. Ich war mit Freunden im Park.",
+"folge": [
+"Und deins?",
+"Was machst du nächstes Wochenende?"
+],
+"achtung": "Perfekt / Präteritum: ich <m>war</m> …",
+"bild": "bilder/dialog/meeting.jpg"
+},
+{
+"f": "Der Drucker funktioniert nicht. Wen fragst du und wie?",
+"bsp": "Ich frage eine Kollegin: <m>Kannst du mir kurz helfen?</m> <m>Wie funktioniert der Drucker?</m>",
+"folge": [
+"Duzt ihr euch im Büro?",
+"Wen fragst du sonst?"
+],
+"achtung": "Kollegen oft <m>du</m>, Chef oft <m>Sie</m>.",
+"bild": "bilder/dialog/neue-kollegin-zeigen.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Amira braucht Urlaub schon nächste Woche."
-]
+{
+"f": "Du brauchst schon nächste Woche Urlaub. Wie fragst du deinen Chef?",
+"bsp": "<m>Haben Sie kurz Zeit?</m> <m>Ich möchte gern</m> nächste Woche <m>Urlaub nehmen</m>.",
+"folge": [
+"Was sagt der Chef?",
+"Wann fragst du normalerweise?"
+],
+"achtung": "Chef: <m>Sie</m>.",
+"bild": "bilder/wort-ki/buero.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Büro",
 "emoji": "💼",
@@ -26948,11 +28324,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person bekommt eine Aufgabe, die nächste sagt höflich Nein, die dritte bietet Hilfe an."
+{
+"f": "Wie sagst du im Meeting deine Meinung, wenn du anderer Meinung bist?",
+"bsp": "<m>Darf ich kurz etwas ergänzen?</m> <m>Ich sehe das etwas anders, weil</m> der Termin zu knapp ist.",
+"folge": [
+"Fällt dir das leicht?",
+"Wie ist das in deinem Land?"
+],
+"achtung": "weil → Verb am Ende.",
+"bild": "bilder/dialog/meeting.jpg"
+},
+{
+"f": "Du hast zu viele Aufgaben. Wie sagst du höflich Nein?",
+"bsp": "<m>Das schaffe ich bis Freitag leider nicht, weil</m> ich noch das Projekt habe. <m>Was hat gerade Priorität?</m>",
+"folge": [
+"Sagst du oft Nein?",
+"Wer entscheidet die Priorität?"
+],
+"achtung": "erst Grund, dann Frage.",
+"bild": "bilder/wort-ki/besprechung.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Am Freitag ist die Präsentation nicht fertig."
-]
+{
+"f": "Am Freitag ist die Präsentation nicht fertig. Was sagst du?",
+"bsp": "Es tut mir leid. Ich brauche noch einen Tag. <m>Könnte</m> ich sie am Montag schicken?",
+"folge": [
+"Wie reagiert die Chefin?",
+"Wie planst du das nächste Mal?"
+],
+"achtung": "<m>Könnte</m> ich … = höflich bitten.",
+"bild": "bilder/wort-ki/buero.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Büro",
 "emoji": "💼",
@@ -27528,11 +28933,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht einen Konflikt an, die nächste reagiert, die dritte moderiert."
+{
+"f": "Wie gehst du mit Lästereien im Team um?",
+"bsp": "<m>Ich würde es begrüßen, wenn du so etwas künftig direkt mit mir besprichst.</m>",
+"folge": [
+"Sprichst du Konflikte direkt an?",
+"Wann holst du die Chefin dazu?"
+],
+"achtung": "<m>wenn</m> → Verb am Ende.",
+"bild": "bilder/dialog/meeting.jpg"
+},
+{
+"f": "Ein Meeting dreht sich im Kreis. Was sagst du?",
+"bsp": "<m>Lassen Sie uns zunächst festhalten, worin wir uns einig sind.</m> <m>Wer übernimmt bis wann</m> was?",
+"folge": [
+"Moderierst du gern?",
+"Was macht ein gutes Meeting aus?"
+],
+"achtung": "zusammenfassen + Verantwortung klären.",
+"bild": "bilder/dialog/c1-kollege-laestert.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Der Kollege lästert eine Woche später wieder."
-]
+{
+"f": "Der Kollege lästert eine Woche später wieder. Was jetzt?",
+"bsp": "<m>Ich möchte etwas ansprechen, das mich schon länger beschäftigt.</m> Jetzt würde ich auch die Teamleitung einbeziehen.",
+"folge": [
+"War das richtig?",
+"Was wäre deine Grenze?"
+],
+"achtung": "Relativsatz: <m>das</m> mich … <m>beschäftigt</m>.",
+"bild": "bilder/wort-ki/buero.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Büro",
 "emoji": "💼",
@@ -28118,11 +29552,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person begrüßt einen Bewohner, die nächste antwortet, die dritte macht danach eine Übergabe."
+{
+"f": "Wie begrüßt du morgens eine ältere Person freundlich?",
+"bsp": "<m>Guten Morgen, Frau Schulz! Wie geht es Ihnen heute?</m> <m>Haben Sie gut geschlafen?</m>",
+"folge": [
+"Was fragst du noch?",
+"Wie zeigst du, dass du dir Zeit nimmst?"
+],
+"achtung": "ältere Menschen: <m>Sie</m>.",
+"bild": "bilder/wort-ki/pflegekraft.webp"
+},
+{
+"f": "Du hilfst jemandem beim Aufstehen. Was sagst du?",
+"bsp": "<m>Ich helfe Ihnen jetzt beim Aufstehen.</m> <m>Sagen Sie bitte, wenn es wehtut.</m>",
+"folge": [
+"Was ist dabei wichtig?",
+"Hast du schon jemandem geholfen?"
+],
+"achtung": "helfen + <m>Dativ</m>: Ihnen.",
+"bild": "bilder/wort-ki/grundpflege.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Frau Schulz hat heute Geburtstag."
-]
+{
+"f": "Frau Schulz hat heute Geburtstag. Was sagst du ihr?",
+"bsp": "Alles Gute zum Geburtstag, Frau Schulz! <m>Wie geht es Ihnen heute?</m>",
+"folge": [
+"Wie feiert man im Heim?",
+"Was schenkst du?"
+],
+"achtung": "<m>zum</m> Geburtstag – zu + dem.",
+"bild": "bilder/beruf/pflege.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Pflegeheim",
 "emoji": "🧓",
@@ -28720,11 +30183,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spielt eine Bewohnerin, die etwas nicht will, die nächste reagiert einfühlsam."
+{
+"f": "Was ist in der Pflege am schwierigsten – was meinst du?",
+"bsp": "Geduld. <m>Ich verstehe, dass Sie keine Lust haben</m> – das muss man oft sagen.",
+"folge": [
+"Kennst du jemanden in der Pflege?",
+"Was ist schön an dem Beruf?"
+],
+"achtung": "<m>dass</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/pflegekraft.webp"
+},
+{
+"f": "Ein Bewohner will seine Tabletten nicht nehmen. Was sagst du?",
+"bsp": "<m>Möchten Sie lieber zuerst frühstücken?</m> <m>Wir machen das ganz in Ruhe.</m>",
+"folge": [
+"Was machst du, wenn er Nein sagt?",
+"Wen informierst du?"
+],
+"achtung": "Wahl anbieten: <m>Möchten Sie lieber</m> …?",
+"bild": "bilder/dialog/bewohnerin-verweigert.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Tochter ruft am Abend noch einmal an."
-]
+{
+"f": "Die Tochter ruft besorgt an. Was sagst du ihr?",
+"bsp": "<m>Ich kann gut verstehen, dass Sie sich Sorgen machen.</m> Ihr Vater hat heute gut gegessen.",
+"folge": [
+"Was darfst du am Telefon sagen?",
+"Wie beruhigst du sie?"
+],
+"achtung": "sich Sorgen machen – <m>Sie</m> machen <m>sich</m> …",
+"bild": "bilder/beruf/pflege.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Pflegeheim",
 "emoji": "🧓",
@@ -29301,11 +30793,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person berichtet eine fachliche Beobachtung, die nächste reagiert als Ärztin, die dritte bringt die Sicht der Familie ein."
+{
+"f": "Sollten Pflegekräfte mehr mitentscheiden dürfen – zum Beispiel bei Medikamenten?",
+"bsp": "Ja. <m>Ich habe in den letzten Tagen beobachtet, dass</m> Pflegekräfte Veränderungen oft zuerst merken.",
+"folge": [
+"Was spricht dagegen?",
+"Wie ist das in deinem Land?"
+],
+"achtung": "<m>dass</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/pflegekraft.webp"
+},
+{
+"f": "Du musst einer Familie eine schlechte Nachricht sagen. Wie beginnst du?",
+"bsp": "<m>Ich muss Ihnen leider mitteilen, dass</m> sich der Zustand verschlechtert hat. <m>Nehmen Sie sich ruhig Zeit.</m>",
+"folge": [
+"Was ist dabei wichtig?",
+"Wie reagierst du auf Tränen?"
+],
+"achtung": "langsam sprechen, Pausen lassen.",
+"bild": "bilder/dialog/c1-pflege-arzt-ueberzeugen.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Eine Woche später gibt es keine Besserung."
-]
+{
+"f": "Nach einer Woche gibt es keine Besserung. Was schlägst du der Ärztin vor?",
+"bsp": "<m>Aus pflegerischer Sicht halte ich es für dringend geboten</m>, die Dosis noch einmal zu prüfen.",
+"folge": [
+"Wie überzeugst du sie?",
+"Was dokumentierst du?"
+],
+"achtung": "für geboten halten + <m>zu</m> + Infinitiv.",
+"bild": "bilder/beruf/pflege.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Im Pflegeheim",
 "emoji": "🧓",
@@ -29863,11 +31384,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Jede Person stellt sich in drei Sätzen vor, die nächste stellt eine Frage dazu."
+{
+"f": "Stell dich in drei Sätzen vor – wie im Vorstellungsgespräch.",
+"bsp": "<m>Mein Name ist</m> Ana <m>und ich komme aus</m> Brasilien. <m>Ich lebe seit</m> zwei Jahren <m>in Deutschland.</m>",
+"folge": [
+"Was arbeitest du?",
+"Was kannst du gut?"
+],
+"achtung": "<m>seit</m> + Dativ: seit zwei Jahren.",
+"bild": "bilder/dialog/bewerbung.jpg"
+},
+{
+"f": "Was sind deine Stärken?",
+"bsp": "<m>Ich bin zuverlässig und pünktlich.</m> <m>Ich kann gut im Team arbeiten.</m>",
+"folge": [
+"Gib ein Beispiel!",
+"Was ist eine Schwäche?"
+],
+"achtung": "Modalverb + Infinitiv am Ende.",
+"bild": "bilder/wort/vorstellungsgespraech.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Ana bewirbt sich in einem Hotel."
-]
+{
+"f": "Warum möchtest du diese Arbeit? (Hotel, Supermarkt, Büro …)",
+"bsp": "<m>Ich interessiere mich für die Stelle, weil</m> ich gern mit Menschen arbeite.",
+"folge": [
+"Was ist dein Traumjob?",
+"Was ist dir bei der Arbeit wichtig?"
+],
+"achtung": "sich interessieren <m>für</m> + Akkusativ.",
+"bild": "bilder/wort/vorstellungsgespraech.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
@@ -30467,11 +32017,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person stellt eine schwierige Frage, die nächste antwortet mit einem Redemittel."
+{
+"f": "Erzähl von einer Aufgabe, für die du verantwortlich warst.",
+"bsp": "<m>In meiner letzten Position war ich für</m> die Kasse <m>verantwortlich</m>. <m>Dabei habe ich gelernt</m>, ruhig zu bleiben.",
+"folge": [
+"Was war schwierig?",
+"Was hast du gut gemacht?"
+],
+"achtung": "verantwortlich <m>für</m> + Akkusativ.",
+"bild": "bilder/dialog/bewerbung.jpg"
+},
+{
+"f": "Im Gespräch fragt man dich nach deiner Schwäche. Was sagst du?",
+"bsp": "<m>Eine meiner Schwächen ist</m> Ungeduld, <m>aber ich arbeite daran, indem</m> ich mir mehr Pausen plane.",
+"folge": [
+"Ist das eine gute Antwort?",
+"Was sagst du lieber nicht?"
+],
+"achtung": "<m>indem</m> → Verb am Ende.",
+"bild": "bilder/wort/lebenslauf.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Eine Woche später kommt der Anruf – mit einem Angebot, aber einem befristeten Vertrag."
-]
+{
+"f": "Du bekommst ein Angebot – aber nur befristet. Würdest du annehmen?",
+"bsp": "Vielleicht. <m>Mich reizt an dieser Stelle</m> das Team, aber ich frage, ob eine Verlängerung möglich ist.",
+"folge": [
+"Wann würdest du Nein sagen?",
+"Was ist dir wichtiger: Sicherheit oder Interesse?"
+],
+"achtung": "<m>ob</m> → Verb am Ende.",
+"bild": "bilder/wort/vorstellungsgespraech.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
@@ -31051,11 +32630,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person pitcht sich in drei Sätzen, die nächste stellt eine kritische Frage, die dritte verhandelt."
+{
+"f": "Was unterscheidet dich von anderen Bewerbern?",
+"bsp": "<m>Was mich von anderen Bewerbern unterscheidet, ist</m> meine internationale Erfahrung.",
+"folge": [
+"Gib ein konkretes Beispiel!",
+"Wie bleibst du dabei bescheiden?"
+],
+"achtung": "<m>Was</m> mich …, <m>ist</m> … – Spaltsatz.",
+"bild": "bilder/dialog/bewerbung.jpg"
+},
+{
+"f": "Wie verhandelst du dein Gehalt?",
+"bsp": "<m>Angesichts meiner Qualifikation halte ich eine Vergütung im Bereich von</m> 55.000 Euro <m>für angemessen</m>.",
+"folge": [
+"Was machst du bei einem niedrigeren Angebot?",
+"Was ist dir außer Geld wichtig?"
+],
+"achtung": "für angemessen <m>halten</m>.",
+"bild": "bilder/dialog/c1-gehalt-und-luecke.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Nach der Probezeit kommt das Gespräch über das neue Gehalt."
-]
+{
+"f": "Nach der Probezeit: Wie sprichst du ein neues Gehalt an?",
+"bsp": "<m>Ich konnte nachweislich</m> Kosten senken. <m>Wäre es denkbar</m>, mein Gehalt jetzt anzupassen?",
+"folge": [
+"Wann ist der richtige Moment?",
+"Welche Argumente hast du?"
+],
+"achtung": "Erfolg + Bitte: erst Fakten, dann Frage.",
+"bild": "bilder/wort/vorstellungsgespraech.jpg"
+}
+],
+"luecken": []
 },
 "titel": "Das Vorstellungsgespräch",
 "emoji": "🤝",
@@ -31625,11 +33233,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person nimmt den Anruf an, die nächste ruft an, die dritte prüft die Nachricht."
+{
+"f": "Wie fühlst du dich, wenn du auf Deutsch telefonierst?",
+"bsp": "Ein bisschen nervös. Ich sage oft: <m>Wie ist Ihr Name, bitte?</m> Können Sie das buchstabieren?",
+"folge": [
+"Was ist am schwierigsten?",
+"Mit wem telefonierst du auf Deutsch?"
+],
+"achtung": "buchstabieren: A wie Anton …",
+"bild": "bilder/dialog/telefon-melden.jpg"
+},
+{
+"f": "Frau Berger ist nicht da. Was sagst du am Telefon?",
+"bsp": "<m>Frau Berger ist leider nicht da.</m> <m>Kann ich etwas ausrichten?</m>",
+"folge": [
+"Was notierst du?",
+"Was sagst du zum Schluss?"
+],
+"achtung": "ausrichten – trennbar.",
+"bild": "bilder/dialog/telefon-melden.jpg"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Herr Schröder ist sehr ungeduldig."
-]
+{
+"f": "Der Anrufer ist sehr ungeduldig. Was sagst du?",
+"bsp": "<m>Einen Moment, bitte.</m> <m>Ich wiederhole:</m> Ihre Nummer ist 0171 …",
+"folge": [
+"Wie bleibst du ruhig?",
+"Was nervt dich am Telefon?"
+],
+"achtung": "ruhig wiederholen = Sicherheit.",
+"bild": "bilder/bereich/sp-anruf.webp"
+}
+],
+"luecken": []
 },
 "titel": "Am Telefon mit Kunden",
 "emoji": "📞",
@@ -32227,11 +33864,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person ruft mit einem Problem an, die nächste hilft, die dritte fasst zusammen."
+{
+"f": "Rufst du lieber an oder schreibst du lieber eine Mail – und warum?",
+"bsp": "Ich schreibe lieber, weil ich dann Zeit habe. Aber am Telefon frage ich: <m>Passt es Ihnen gerade?</m>",
+"folge": [
+"Wann ist Telefonieren besser?",
+"Was ist bei Mails schwierig?"
+],
+"achtung": "<m>Ihnen</m> passt es – Dativ.",
+"bild": "bilder/dialog/telefon-melden.jpg"
+},
+{
+"f": "Ein Kunde ruft verärgert an. Was sagst du zuerst?",
+"bsp": "<m>Das tut mir leid, dass</m> die Lieferung nicht angekommen ist. <m>Ich verstehe Ihren Ärger.</m>",
+"folge": [
+"Was bietest du an?",
+"Wie beendest du das Gespräch?"
+],
+"achtung": "erst Verständnis, dann Lösung.",
+"bild": "bilder/dialog/telefon-melden.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Der Express-Versand kommt auch nicht an."
-]
+{
+"f": "Auch der Express-Versand kommt nicht an. Was schlägst du vor?",
+"bsp": "<m>Ich schlage Ihnen Folgendes vor:</m> Sie bekommen Ihr Geld zurück und die Ware kostenlos.",
+"folge": [
+"Ist das fair?",
+"Was würdest du als Kunde wollen?"
+],
+"achtung": "<m>Folgendes</m> + Doppelpunkt.",
+"bild": "bilder/bereich/sp-anruf.webp"
+}
+],
+"luecken": []
 },
 "titel": "Am Telefon mit Kunden",
 "emoji": "📞",
@@ -32804,11 +34470,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person droht als Kunde, die nächste deeskaliert, die dritte macht ein Angebot."
+{
+"f": "Wie bleibst du ruhig, wenn jemand am Telefon laut wird?",
+"bsp": "<m>Ich kann Ihre Verärgerung vollkommen nachvollziehen.</m> <m>Lassen Sie mich zunächst klarstellen, dass</m> wir eine Lösung finden.",
+"folge": [
+"Was hilft dir?",
+"Wann legst du auf?"
+],
+"achtung": "<m>dass</m> → Verb am Ende.",
+"bild": "bilder/dialog/telefon-melden.jpg"
+},
+{
+"f": "Ein Großkunde droht mit Kündigung. Was bietest du an?",
+"bsp": "<m>Um Ihnen entgegenzukommen, könnten wir</m> die nächste Lieferung kostenlos machen. <m>Was müsste passieren, damit</m> Sie bleiben?",
+"folge": [
+"Wo ist deine Grenze?",
+"Wer muss zustimmen?"
+],
+"achtung": "<m>um … zu</m> + Infinitiv.",
+"bild": "bilder/dialog/c1-grosskunde-droht.jpg"
+}
 ],
 "dialog": [
-"Spielt weiter: Am nächsten Morgen um 10 Uhr ist die Ware nicht da."
-]
+{
+"f": "Die Ware ist am nächsten Morgen nicht da. Was sagst du jetzt?",
+"bsp": "<m>Ich sichere Ihnen persönlich zu, dass</m> ich mich darum kümmere. <m>Ich melde mich verbindlich bis</m> 12 Uhr.",
+"folge": [
+"Was tust du intern?",
+"Wie rettest du das Vertrauen?"
+],
+"achtung": "verbindlich = mit klarer Uhrzeit.",
+"bild": "bilder/bereich/sp-anruf.webp"
+}
+],
+"luecken": []
 },
 "titel": "Am Telefon mit Kunden",
 "emoji": "📞",
@@ -33390,11 +35085,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person ist Erzieherin, die anderen holen nacheinander ihr Kind ab und fragen nach dem Tag."
+{
+"f": "Was sagst du morgens der Erzieherin, wenn du dein Kind bringst?",
+"bsp": "<m>Guten Morgen! Lina hat heute schlecht geschlafen.</m> <m>Heute holt mein Mann sie ab.</m>",
+"folge": [
+"Was ist noch wichtig zu sagen?",
+"Wer bringt bei euch die Kinder?"
+],
+"achtung": "abholen – trennbar: holt … <m>ab</m>.",
+"bild": "bilder/wort-ki/erzieherin.webp"
+},
+{
+"f": "Du holst dein Kind ab. Was fragst du die Erzieherin?",
+"bsp": "<m>Wie war der Tag?</m> <m>Hat sie gut gegessen?</m> <m>Hat sie geschlafen?</m>",
+"folge": [
+"Was erzählt die Erzieherin?",
+"Was fragst du dein Kind?"
+],
+"achtung": "Perfekt: <m>hat</m> … gegessen.",
+"bild": "bilder/wort-ki/abholen.webp"
+}
 ],
 "dialog": [
-"Lest den Dialog noch einmal – aber Lina hatte heute Bauchschmerzen."
-]
+{
+"f": "Dein Kind hatte heute Bauchschmerzen. Was fragst du?",
+"bsp": "<m>Was können wir zu Hause machen?</m> Soll ich morgen zum Arzt gehen?",
+"folge": [
+"Bleibt das Kind morgen zu Hause?",
+"Wen rufst du an?"
+],
+"achtung": "<m>Soll</m> ich …? = Frage nach Rat.",
+"bild": "bilder/wort-ki/kita.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Kindergarten",
 "emoji": "🧸",
@@ -33985,11 +35709,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht als Elternteil eine Sorge an, die nächste reagiert als Erzieherin."
+{
+"f": "Wie war der Kindergarten in deinem Land – anders als hier?",
+"bsp": "Ganz anders. <m>Uns ist aufgefallen, dass</m> die Kinder hier viel draußen spielen.",
+"folge": [
+"Was findest du besser?",
+"Was vermisst du?"
+],
+"achtung": "<m>dass</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/erzieherin.webp"
+},
+{
+"f": "Du machst dir Sorgen um dein Kind. Wie sprichst du die Erzieherin an?",
+"bsp": "<m>Ich mache mir etwas Sorgen, weil</m> er morgens oft weint. <m>Wie erleben Sie ihn in der Gruppe?</m>",
+"folge": [
+"Was antwortet die Erzieherin?",
+"Was könnt ihr zusammen tun?"
+],
+"achtung": "weil → Verb am Ende.",
+"bild": "bilder/wort-ki/elterngespraech.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Drei Monate später – was hat sich verändert?"
-]
+{
+"f": "Drei Monate später: Was würdest du im Elterngespräch fragen?",
+"bsp": "<m>Was können wir zu Hause tun, damit</m> er sicherer wird? Und: Hat sich etwas verändert?",
+"folge": [
+"Was wäre ein gutes Zeichen?",
+"Wie oft sollte es Gespräche geben?"
+],
+"achtung": "<m>damit</m> → Verb am Ende.",
+"bild": "bilder/wort-ki/kita.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Kindergarten",
 "emoji": "🧸",
@@ -34566,11 +36319,40 @@ window.SPRECHEN={
 "quiz": [],
 "wassagen": [],
 "redemittel": [
-"Eine Person spricht als Erzieherin etwas Sensibles an, die nächste reagiert als Elternteil."
+{
+"f": "Wie spricht man mit Eltern über etwas Sensibles?",
+"bsp": "<m>Das ist keine Kritik an Ihnen, sondern</m> eine Beobachtung. <m>Wie sehen Sie das?</m>",
+"folge": [
+"Was darf man nicht sagen?",
+"Wie reagieren Eltern oft?"
+],
+"achtung": "<m>nicht …, sondern …</m> – Gegensatz.",
+"bild": "bilder/wort-ki/erzieherin.webp"
+},
+{
+"f": "Die Erzieherin empfiehlt eine Förderung. Was sagst du als Vater oder Mutter?",
+"bsp": "<m>Das muss nicht zwangsläufig bedeuten, dass</m> etwas nicht stimmt – aber ich möchte es verstehen.",
+"folge": [
+"Welche Fragen stellst du?",
+"Wem vertraust du?"
+],
+"achtung": "<m>zwangsläufig</m> = automatisch, sicher.",
+"bild": "bilder/wort-ki/elterngespraech.webp"
+}
 ],
 "dialog": [
-"Spielt weiter: Die Kinderärztin sieht keinen Handlungsbedarf."
-]
+{
+"f": "Die Kinderärztin sieht keinen Handlungsbedarf. Was würdest du jetzt tun?",
+"bsp": "<m>Ich hätte mir gewünscht</m>, dass wir uns alle zusammensetzen. Ich würde noch einmal mit der Kita sprechen.",
+"folge": [
+"Wem glaubst du mehr?",
+"Was ist für das Kind am besten?"
+],
+"achtung": "Konjunktiv II Vergangenheit: <m>hätte</m> … gewünscht.",
+"bild": "bilder/wort-ki/kita.webp"
+}
+],
+"luecken": []
 },
 "titel": "Im Kindergarten",
 "emoji": "🧸",
