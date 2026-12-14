@@ -52,7 +52,7 @@ function mailHtml(vorname, f, link) {
     grund: 'Du bekommst diese Mail, weil du dir ein Freebie auf deutschoderwas-club.de geholt hast.',
     inhalt: kicker('Dein Geschenk', FARBE.rot) + titel(`Hier ist dein *Geschenk*, ${vorname || 'du'}`)
       + karte(etikett('Gratis') + `<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:8px 0 2px">${mEsc(name)}</div><div style="color:${FARBE.grau}">PDF zum Ausdrucken</div>`, FARBE.goldDunkel, FARBE.creme)
-      + knopf('PDF öffnen', link)
+      + knopf(/\.html(\?|#|$)/.test(f.datei || '') ? 'Freebie öffnen & üben' : 'PDF öffnen', link)
       + zuruf('Unser Tipp: Sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
       + absatz('Druck es aus und leg es neben dich. Was du laut sagst, bleibt im Kopf.')
       + absatz('Noch mehr Spickzettel findest du in der <a href="https://www.deutschoderwas-club.de/freebies.html" style="color:#0E6D85;font-weight:700">Freebie-Bibliothek</a>.')

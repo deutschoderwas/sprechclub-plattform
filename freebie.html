@@ -229,6 +229,13 @@ a.laden{display:block;text-align:center;margin-top:16px;font-weight:700;font-siz
         if (!a || !a.ok || !a.datei) throw new Error('nein');
         DATEI = a.datei;
         el('laden').href = DATEI;
+        /* Julius 14.12.: interaktive Freebies (.html) oeffnen statt als Datei laden */
+        if (/\.html(\?|#|$)/.test(DATEI)) {
+          el('laden').removeAttribute('download');
+          el('laden').target = '_blank';
+          el('laden').rel = 'noopener';
+          el('laden').textContent = 'Jetzt öffnen & üben';
+        }
         el('fertigText').textContent = a.gemailt
           ? 'Wir haben es dir auch per E-Mail geschickt.'
           : 'Lad es dir gleich hier herunter.';
