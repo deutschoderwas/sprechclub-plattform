@@ -42,8 +42,16 @@
        nachlesbar ist statt nur im Gefuehl der Schuelerin. */
     modus: 'live',   // live (ElevenLabs) oder frei (Browser-Stimme)
     grund: '',       // warum die Leitung zuging
-    wachhund: null   // beendet das Warten nach 25 Sekunden
+    wachhund: null,  // beendet das Warten nach 25 Sekunden
+    /* 14.12.2026 (Julia: "robuster machen, beim Wegklicken beenden,
+       beim Zurueckkommen das letzte Gespraech zeigen"): */
+    versuch: 0,      // Nummer des aktuellen Starts; alte Antworten zaehlen nicht mehr
+    tok: '',         // letzter Zugangsschluessel, fuer das Abmelden beim Schliessen
+    versteckt: null, // Uhr: Tab zu lange im Hintergrund -> auflegen
+    hinweis: '',     // Text, der im Zustand "aus" statt des Standardtexts steht
+    selbst: false    // true = wir haben aufgelegt (nicht die Leitung)
   };
+  var VERSTECKT_MS = 60000;   // so lange darf der Tab versteckt sein
 
   function el(id) { return document.getElementById(id); }
   function E(s) {
@@ -80,7 +88,9 @@
     try {
       if (window.sb && window.sb.auth) {
         return window.sb.auth.getSession().then(function (r) {
-          return (r && r.data && r.data.session && r.data.session.access_token) || '';
+          var t = (r && r.data && r.data.session && r.data.session.access_token) || '';
+          if (t) G.tok = t;
+          return t;
         });
       }
     } catch (e) {}
@@ -94,7 +104,11 @@
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
         body: JSON.stringify(koerper || {})
       }).then(function (r) {
-        return r.json().then(function (j) { return { status: r.status, j: j }; });
+        /* Eine HTML-Fehlerseite (Zeitueberschreitung beim Server) ist
+           kein JSON. Frueher wurde daraus ein unverstaendlicher
+           Syntaxfehler, jetzt ein normaler Fehlerstatus. */
+        return r.json().catch(function () { return {}; })
+          .then(function (j) { return { status: r.status, j: j || {} }; });
       });
     });
   }
@@ -107,7 +121,84 @@
     stil();
     v.innerHTML = geruest();
     zeichnen();
+    /* Kommt man zurueck, steht das letzte Gespraech wieder da –
+       aber Amanda faengt nicht von selbst an. Weiter geht es erst
+       mit einem Druck auf "Sprechen". */
+    if (!G.mitschrift.length && !laeuftEtwas()) letztesHolen();
   };
+
+  function laeuftEtwas() {
+    return !!(G.lauf || G.zustand === 'verbindet' || F.laeuft);
+  }
+
+  /* ---------- Das letzte Gespraech wiederfinden ----------
+     Zwei Quellen: das Geraet (sofort da, auch wenn der letzte Satz
+     beim Schliessen nicht mehr in die Datenbank kam) und
+     amanda_mitschrift (geraeteuebergreifend). Die neuere gewinnt. */
+  function lsSchluessel() {
+    var id = '';
+    try { id = (window.user && window.user.id) || ''; } catch (e) {}
+    return 'dow_am_letztes_' + (id || 'ich');
+  }
+  function lokalMerken() {
+    try {
+      var fertige = G.mitschrift.filter(function (z) { return !z.laeuft; }).slice(-80)
+        .map(function (z) { return { wer: z.wer, text: z.text }; });
+      if (!fertige.length) return;
+      localStorage.setItem(lsSchluessel(), JSON.stringify({ t: Date.now(), zeilen: fertige }));
+    } catch (e) {}
+  }
+  function lokalHolen() {
+    try {
+      var o = JSON.parse(localStorage.getItem(lsSchluessel()) || 'null');
+      if (o && o.zeilen && o.zeilen.length) return o;
+    } catch (e) {}
+    return null;
+  }
+  /* Aus den Zeilen der Datenbank den letzten Block "gesprochen". */
+  function letzterBlock(zeilen) {
+    var sp = (zeilen || []).filter(function (z) { return z && z.art === 'sprechen' && z.text; });
+    if (!sp.length) return null;
+    var ende = sp[sp.length - 1], block = [ende];
+    for (var i = sp.length - 2; i >= 0; i--) {
+      var z = sp[i], spaeter = block[0];
+      var gleich = (ende.gespraech != null && ende.gespraech !== '')
+        ? String(z.gespraech) === String(ende.gespraech)
+        : (new Date(spaeter.erstellt) - new Date(z.erstellt)) < 30 * 60 * 1000 && !z.gespraech;
+      if (!gleich) break;
+      block.unshift(z);
+    }
+    return {
+      t: new Date(ende.erstellt).getTime() || 0,
+      zeilen: block.slice(-80).map(function (z) { return { wer: z.wer === 'amanda' ? 'am' : 'du', text: z.text }; })
+    };
+  }
+  function zeigeAltes(o) {
+    if (!o || !o.zeilen || !o.zeilen.length) return;
+    if (laeuftEtwas() || G.mitschrift.length) return;   // inzwischen geht etwas Neues los
+    /* alt: so wissen die Zeichner, dass diese Saetze schon gezaehlt
+       und geprueft sind – nichts wird doppelt gerechnet. */
+    G.mitschrift = o.zeilen.map(function (z) { return { wer: z.wer, text: z.text, alt: true }; });
+    G.hatte = true;
+    G.hinweis = 'Hier steht euer letztes Gespräch. Drück auf „Sprechen“, wenn du weiterreden willst.';
+    zeichnen();
+  }
+  function letztesHolen() {
+    var lokal = lokalHolen();
+    if (lokal) zeigeAltes(lokal);
+    if (!window.AmandaMitschrift || !window.AmandaMitschrift.laden) return;
+    var versuch = G.versuch;
+    try {
+      window.AmandaMitschrift.laden({ grenze: 300 }).then(function (zeilen) {
+        if (versuch !== G.versuch || laeuftEtwas()) return;
+        var db = letzterBlock(zeilen);
+        if (!db) return;
+        if (lokal && lokal.t >= db.t - 5000) return;    // das Geraet ist so neu wie die Datenbank
+        G.mitschrift = [];
+        zeigeAltes(db);
+      }, function () {});
+    } catch (e) {}
+  }
 
   function geruest() {
     /* 08.12.2026: im neuen Design zeichnet amanda-neu.js die Ansicht */
@@ -242,7 +333,7 @@
 
   function zeichnen() {
     var z = el('asZustand'), k = el('asBuehne'), b = el('asKnoepfe');
-    if (z) z.textContent = TEXTE[G.zustand] || '';
+    if (z) z.textContent = (G.zustand === 'aus' && G.hinweis) ? G.hinweis : (TEXTE[G.zustand] || '');
     if (k) k.className = (window.AMNEU ? 'an-ansicht ' : 'as-buehne ') + G.zustand;
     poseSetzen();
     archivAn();
@@ -262,8 +353,10 @@
     } else if (G.modus === 'frei') {
       b.innerHTML = '<button class="as-auf" onclick="amFreiEnde()">Auflegen</button>';
     } else if (G.zustand === 'verbindet') {
+      /* Haengt das Verbinden, muss man nicht 25 Sekunden warten. */
       b.innerHTML = '<button class="as-los" disabled>'
-        + '<span class="as-mik" aria-hidden="true">\uD83C\uDF99\uFE0F</span>Verbinde …</button>';
+        + '<span class="as-mik" aria-hidden="true">\uD83C\uDF99\uFE0F</span>Verbinde …</button>'
+        + '<button class="as-neben" onclick="amStimmeEnde()">Abbrechen</button>';
     } else {
       b.innerHTML = ''
         + '<button class="as-neben' + (G.stumm ? ' an' : '') + '" onclick="amStimmeStumm()">'
@@ -309,6 +402,7 @@
     G.mitschrift.push({ wer: wer, text: text });
     if (G.mitschrift.length > 80) G.mitschrift.shift();
     mitschriftZeichnen();
+    lokalMerken();
     /* Und ab in die Mitschrift, die das Gespraech ueberlebt. */
     if (window.AmandaMitschrift) {
       try {
@@ -321,11 +415,18 @@
   function uhrAn() {
     uhrAus();
     G.uhr = setInterval(function () {
-      var u = el('asUhr'); if (!u) return;
+      /* Frueher stand die Pruefung der Restminuten HINTER "kein
+         Uhr-Feld da? dann Schluss" – war die Ansicht weg, lief das
+         Gespraech ueber die Grenze hinaus. */
+      if (!G.lauf) { uhrAus(); return; }
       var gelaufen = (Date.now() - G.start) / 1000;
       var uebrig = G.rest - gelaufen;
+      if (uebrig <= 0) { window.amStimmeEnde(true); return; }
+      /* Sicherheitsnetz: die Ansicht ist nicht mehr zu sehen, ohne
+         dass die Adresse sich geaendert hat. */
+      if (!imBlick()) { verlassen(); return; }
+      var u = el('asUhr'); if (!u) return;
       u.textContent = mmss(gelaufen) + (uebrig < 300 ? ' · noch ' + mmss(uebrig) + ' diesen Monat' : '');
-      if (uebrig <= 0) window.amStimmeEnde(true);
     }, 1000);
   }
   function uhrAus() { if (G.uhr) { clearInterval(G.uhr); G.uhr = null; } }

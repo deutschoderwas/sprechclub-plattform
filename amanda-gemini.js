@@ -137,15 +137,40 @@
   }
 
   /* ---------- Anfangen ---------- */
+  /* 14.12.2026 (Julia: "Amanda robuster machen"):
+     - Früher blieb G.laeuft nach einem verweigerten Mikrofon auf true.
+       Jeder weitere Klick "verband" dann sofort – mit nichts. Jetzt
+       wird bei jedem Fehlschlag vollständig aufgeräumt.
+     - Läuft noch eine alte Leitung, wird sie zuerst geschlossen statt
+       so zu tun, als wäre der neue Start schon fertig.
+     - Jede Leitung kennt ihre eigene Nummer. Meldet sich eine alte
+       Leitung verspätet mit "zu", erreicht das das neue Gespräch nicht
+       mehr (vorher konnte ein schneller Neustart dadurch sofort wieder
+       abbrechen). */
+  var nummer = 0;
+
   function start(karte, aufHand) {
-    if (G.laeuft) return Promise.resolve();
+    if (G.laeuft || G.draht || G.mikro) ende();
+    var meine = ++nummer;
     G.aufHand = aufHand || null;
     G.laeuft = true;
     G.naechste = 0;
 
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      G.laeuft = false; G.aufHand = null;
+      var f = new Error('kein_mikrofon_zugriff'); f.name = 'NotSupportedError';
+      return Promise.reject(f);
+    }
+
     return navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
     }).then(function (strom) {
+      /* Wurde inzwischen aufgelegt oder neu gestartet? Dann das
+         Mikrofon sofort wieder freigeben. */
+      if (meine !== nummer || !G.laeuft) {
+        try { strom.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        throw new Error('abgebrochen');
+      }
       G.mikro = strom;
 
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -159,10 +184,13 @@
       return new Promise(function (fertig, schief) {
         var d = new WebSocket(WS + '?access_token=' + encodeURIComponent(karte.ticket));
         G.draht = d;
+        G.schief = schief;               // damit ende() ein halbes Verbinden beenden kann
         var offen = false;
 
         d.onopen = function () {
+          if (meine !== nummer) return;
           offen = true;
+          G.schief = null;
           /* Nur das Modell: alles andere steht in der Karte und darf
              hier nicht noch einmal gesetzt werden. */
           d.send(JSON.stringify({ setup: { model: 'models/' + (karte.modell || '') } }));
@@ -178,16 +206,28 @@
         };
 
         d.onerror = function () {
-          if (!offen) schief(new Error('verbindung'));
+          if (!offen) { schief(new Error('verbindung')); }
         };
 
         d.onclose = function (ev) {
+          if (meine !== nummer || G.draht !== d) return;   // alte Leitung
           var grund = (ev && (ev.reason || ev.code)) || '';
-          G.laeuft = false;
-          melden('zu', String(grund));
-          aufraeumen();
+          if (!offen) {
+            /* Zu, bevor sie offen war: das ist ein Fehlschlag beim
+               Verbinden, kein Gesprächsende. */
+            aufraeumen();
+            schief(new Error('verbindung' + (grund ? ': ' + grund : '')));
+            return;
+          }
+          var hand = G.aufHand;
+          aufraeumen();                    // schreibt die letzten Sätze noch fertig
+          G.aufHand = null;
+          if (hand) { try { hand('zu', String(grund)); } catch (e) {} }
         };
       });
+    }).catch(function (e) {
+      if (meine === nummer) { aufraeumen(); G.aufHand = null; }
+      throw e;
     });
   }
 
@@ -265,10 +305,18 @@
     G.laeuft = false; G.stumm = false;
   }
 
+  /* Auflegen von unserer Seite: die letzten Sätze noch an die
+     Oberfläche geben, dann die Leitung kappen – OHNE dass sie sich
+     danach noch einmal mit "zu" meldet. */
   function ende() {
+    nummer++;
     G.laeuft = false;
-    try { G.draht && G.draht.close(); } catch (e) {}
+    if (G.schief) { var s = G.schief; G.schief = null; try { s(new Error('abgebrochen')); } catch (e) {} }
+    var d = G.draht;
+    if (d) { try { d.onclose = null; d.onmessage = null; d.onerror = null; } catch (e) {} }
+    try { d && d.close(); } catch (e) {}
     aufraeumen();
+    G.aufHand = null;
   }
 
   function stumm(an) {
