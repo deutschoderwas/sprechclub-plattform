@@ -51,6 +51,13 @@ export default async function handler(req, res) {
     } catch (err) { ran[e] = String((err && err.message) || err); }
   }
 
+  /* Julia 14.12.2026: Hausaufgaben automatisch korrigieren – Sicherheitsnetz für Abgaben der letzten
+     2 Tage ohne Korrektur. Läuft als eigener Aufruf; wir warten höchstens 15 s, damit der Rest nicht wartet. */
+  try {
+    const r = await fetch(base + '/api/ha-nachholen?tage=2&max=8', { headers: { 'x-intern': process.env.CRON_SECRET || '' }, signal: AbortSignal.timeout(15000) });
+    ran['ha-nachholen'] = r.status;
+  } catch (err) { ran['ha-nachholen'] = 'läuft weiter'; }
+
   /* Julias 5-Minuten-Podcast: vier neue Folgen (A2, B1, B2, C1).
 
      Julia, 9.11.2026: "bitte Podcast regelmäßig A2-C1 jeden

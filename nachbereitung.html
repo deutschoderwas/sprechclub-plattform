@@ -306,7 +306,7 @@ function abgabeSchueler(){
   <div id="m-text" class="mpane"><textarea id="haAbgabe" placeholder="Hier schreiben …">${esc(ab&&ab.text||'')}</textarea></div>
   <div id="m-rec" class="mpane" style="display:none"><div class="rec" id="recBox"></div></div>
   <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="haSend" onclick="einreichen()">📤 ${eingereicht?'Abgabe aktualisieren':'Einreichen'}</button><span id="haOk" class="status"></span></div>
-  ${eingereicht?`<p class="ok" style="font-weight:700;margin-top:8px">✓ Eingereicht am ${esc(wann)} – du kannst sie noch ändern.</p>`:'<p class="klein" style="margin-top:8px">Deine Lehrerin sieht deine Abgabe und schickt dir eine Korrektur zurück.</p>'}
+  ${eingereicht?`<p class="ok" style="font-weight:700;margin-top:8px">✓ Eingereicht am ${esc(wann)} – du kannst sie noch ändern.</p>`:'<p class="klein" style="margin-top:8px">Nach dem Einreichen bekommst du deine Korrektur in wenigen Minuten – hier und per E-Mail.</p>'}
   <div id="eigeneAufnahme"></div>`;
   if(ab && ab.korrektur && ab.korrektur.trim()) h+=`<div class="aufgabe" style="background:var(--dow-gruen-soft,#E6F6EA);margin-top:14px"><b>✅ Deine Korrektur</b><div style="font-weight:500;margin-top:6px;line-height:1.7">${sanitizeNotes(ab.korrektur)}</div></div>`;
   return h;
@@ -358,7 +358,7 @@ async function einreichen(){
     const { error } = await sb.from('hausaufgaben_abgaben').upsert(zeile, { onConflict:'class_id,user_id' });
     if(error) throw error;
     ST.abgabe=Object.assign({}, ST.abgabe||{}, zeile);
-    ok.className='status ok'; ok.textContent='✓ Eingereicht! Danke 🎉'; btn.textContent='📤 Abgabe aktualisieren';
+    ok.className='status ok'; ok.textContent='✓ Eingereicht! Deine Korrektur kommt in wenigen Minuten per E-Mail.'; btn.textContent='📤 Abgabe aktualisieren';
     try{ const s=await sb.auth.getSession(); const tok=s&&s.data&&s.data.session&&s.data.session.access_token; if(tok) fetch('/api/notify-hausaufgabe',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({class_id:id})}).catch(()=>{}); }catch(e){}
     if(pfad) zeigEigeneAufnahme();
   }catch(e){ ok.className='status warn'; ok.textContent='Konnte nicht speichern – bitte nochmal versuchen.'; }
