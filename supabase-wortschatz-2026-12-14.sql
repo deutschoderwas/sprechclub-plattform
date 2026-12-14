@@ -195,3 +195,36 @@ select public._ws_eintragen(user_id, body, 'aktiv', 'community')
   from public.community_messages where coalesce(kind,'text') = 'text' and deleted_at is null;
 select public._ws_eintragen(sender_id, body, 'aktiv', 'nachricht')
   from public.direct_messages where coalesce(kind,'text') = 'text' and deleted_at is null;
+
+-- ============================================================
+-- Nachtrag 14.12.2026 (Migration wortschatz_zuhoeren_live)
+-- Julia: „LIVE gezählt, sobald man spricht oder passiv zuhört"
+-- ============================================================
+create or replace function public._ws_tr_mitschrift() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.wer = 'du' and coalesce(new.art,'') in ('sprechen','chat','unterricht') then
+    perform public._ws_eintragen(new.user_id, new.text, 'aktiv', 'amanda-' || new.art);
+  elsif new.wer = 'amanda' and coalesce(new.art,'') in ('sprechen','chat','unterricht') then
+    perform public._ws_eintragen(new.user_id, new.text, 'passiv', 'amanda-hoeren');
+  elsif coalesce(new.art,'') = 'tafel' then
+    perform public._ws_eintragen(new.user_id, new.text, 'passiv', 'tafel');
+  end if;
+  return new;
+exception when others then return new;
+end $$;
+
+-- Realtime für den Live-Zähler auf der Startseite
+alter publication supabase_realtime add table public.wortschatz;
+
+-- Nachgetragen: Amanda-Antworten und Tafel als passiv (~17.700 Zeilen)
+insert into public.wortschatz(user_id, wort, art, quelle, anzahl, zuerst_am, zuletzt_am)
+select m.user_id, w.wort, 'passiv',
+       case when m.art='tafel' then 'tafel' else 'amanda-hoeren' end,
+       count(*), min(m.erstellt), max(m.erstellt)
+from public.amanda_mitschrift m
+cross join lateral public._ws_woerter(m.text) as w(wort)
+where m.user_id is not null
+  and ((m.wer='amanda' and m.art in ('sprechen','chat','unterricht')) or m.art='tafel')
+group by 1,2,4
+on conflict (user_id, art, wort) do nothing;

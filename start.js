@@ -721,6 +721,8 @@
           ? '<span class="hs-stufe">' + ikon('target','z-s') + 'Dein Niveau: ' + E(stufe) + '</span>'
           : '<button class="hs-stufe druck" onclick="go(\'fortschritt\')">' + ikon('target','z-s')
             + 'Niveau eintragen</button>')
+      /* 14.12.2026: Wortschatz zählt live mit (wort-zaehler.js) */
+      + '<div id="wzLive"></div>'
       + '</header>';
   }
 
@@ -759,6 +761,7 @@
     }catch(e){ console.error('Klicks:', e); }
     try{ hsRingeFuellen(); }catch(e){ console.error('Fertigkeiten:', e); }
     try{ stromLaden(); }catch(e){ console.error('Chat:', e); }
+    try{ if(window.DowWortZaehler) window.DowWortZaehler.einhaengen(); }catch(e){}
   }
 
 
@@ -795,6 +798,7 @@
     }catch(e){ console.error('Klicks:', e); }
     try{ hsRingeFuellen(); }catch(e){ console.error('Fertigkeiten:', e); }
     try{ stromLaden(); }catch(e){ console.error('Chat:', e); }
+    try{ if(window.DowWortZaehler) window.DowWortZaehler.einhaengen(); }catch(e){}
   }
   var CSS_PC = ''
     + '.hs-pc{max-width:1180px;margin:0 auto}'

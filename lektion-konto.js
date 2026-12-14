@@ -46,6 +46,9 @@
 /* 09.12.2026: Julias Stimme statt Gerätestimme auf allen Lektionsseiten (stimme-ueberall.js) */
 (function () { try { var me = document.currentScript, b = me && me.src ? me.src.replace(/[^\/]*$/, '') : '/';
   if (!window.__dowStimmeUeberall && !document.querySelector('script[src*="stimme-ueberall.js"]')) { var s = document.createElement('script'); s.src = b + 'stimme-ueberall.js?v=1'; document.head.appendChild(s); } } catch (e) {} })();
+/* 14.12.2026: was vorgelesen wird, zählt als passiv gehört (wort-zaehler.js) */
+(function () { try { var me = document.currentScript, b = me && me.src ? me.src.replace(/[^\/]*$/, '') : '/';
+  if (!window.DowWortZaehler && !document.querySelector('script[src*="wort-zaehler.js"]')) { var s = document.createElement('script'); s.src = b + 'wort-zaehler.js?v=1'; document.head.appendChild(s); } } catch (e) {} })();
 
 (function () {
   'use strict';
@@ -159,6 +162,8 @@
            Lektion als abgemeldet sehen und alle aussperren. */
         { auth: { persistSession: true, autoRefreshToken: true } });
     } catch (e) { return; }
+    /* 14.12.2026: wort-zaehler.js braucht den Client unter window.sb */
+    if (!window.sb) { try { window.sb = sb; } catch (e) {} }
 
     sb.auth.getSession().then(function (r) {
       var sitzung = r && r.data && r.data.session;
