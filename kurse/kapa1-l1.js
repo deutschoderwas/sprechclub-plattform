@@ -115,7 +115,7 @@ window.LEKTION = {
   /* ---------- Schritt 4: Die Grammatik ---------- */
   grammatik: {
     title: 'Das Verb sein · ich, du, Sie · W-Fragen',
-    video: '',            // MP4-URL „Julia erklärt"
+    video: '',            // MP4-URL „Julia erklärt" (Test-Render liegt in Videos Remotion/sprechclub-video/out)
     video_titel: 'Julia erklärt: sein, du oder Sie – und wie man fragt',
     video_skript: [
       '[Julia-Avatar, Tafel rechts. Freundlich, mittleres Tempo.]',
