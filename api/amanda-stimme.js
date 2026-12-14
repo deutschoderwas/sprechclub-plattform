@@ -38,6 +38,7 @@
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
 import { hatVollzugang, ZUGANG_SPALTEN } from './_zugang.js';
+import { bauplan, ersterSatz, vorherText, agentAuffrischen, STAND } from './_amanda-agent.js';
 
 const SUPA    = process.env.SUPABASE_URL;
 const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -128,7 +129,14 @@ function geminiAnweisung(v) {
       + (v.niveau ? ' (Niveau ' + v.niveau + ')' : '') + '.',
     v.muttersprache ? 'Ihre Muttersprache ist ' + v.muttersprache + '.' : '',
     v.thema ? 'Sie moechte gerade ueber "' + v.thema + '" sprechen.' : '',
+    v.vorher ? 'So endete euer letztes Gespraech (nur zur Orientierung): ' + v.vorher : '',
     'Sprich Deutsch, langsam und deutlich, in kurzen Saetzen.',
+    /* Julia, 15.12.2026: "Sie muss genau zuhoeren, was der Schueler sagt." */
+    'ZUHOEREN ist das Wichtigste: Antworte immer auf genau das, was sie gerade gesagt hat.',
+    'Greif ein konkretes Detail aus ihrem Satz auf und frag genau dazu nach. Kein vorbereitetes',
+    'Programm, kein Themenwechsel, solange sie noch erzaehlt. Hat sie etwas gefragt, beantworte',
+    'zuerst diese Frage. Klingt ein Satz abgebrochen oder seltsam, rate nicht, sondern frag kurz nach.',
+    'Macht sie eine Denkpause, warte. Benutz nicht immer dieselben Floskeln.',
     'Bleib kurz: ein bis drei Saetze, dann eine Rueckfrage, damit das Gespraech weitergeht.',
     'Stellt sie eine echte Frage zu Grammatik oder Wortschatz, antworte als Lehrerin:',
     'erst die Antwort in einem Satz, dann die Regel einfach, dann zwei Beispiele.',
@@ -192,6 +200,7 @@ export default async function handler(req, res) {
       gemini_modell: GEMINI_MODEL,
       elevenlabs:  !!KEY,
       eleven_agent: !!AGENT_ENV,
+      amanda_stand: STAND,
     });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -306,7 +315,47 @@ export default async function handler(req, res) {
     niveau:        prof?.stufe || prof?.level || 'B1',
     muttersprache: SPRACHEN[l1v] || '',
     thema:         String(req.body?.thema || '').slice(0, 80),
+    vorher:        '',
+    erster_satz:   '',
   };
+
+  /* 15.12.2026: Der erste Satz wechselt und passt zur Lage. Dafuer:
+     wie viele Gespraeche es schon gab (reihum statt immer derselbe)
+     und wie das letzte endete (damit Amanda anknuepfen kann). */
+  let anzahl = 0;
+  try {
+    const { count } = await admin.from('amanda_gespraeche')
+      .select('id', { count: 'exact', head: true }).eq('user_id', uid);
+    anzahl = Number(count || 0);
+  } catch (e) {}
+  try {
+    const { data: alt } = await admin.from('amanda_mitschrift')
+      .select('wer, text, gespraech, erstellt')
+      .eq('user_id', uid).eq('art', 'sprechen')
+      .gte('erstellt', new Date(Date.now() - 14 * 864e5).toISOString())
+      .order('erstellt', { ascending: false }).limit(12);
+    if (alt && alt.length) {
+      const g = alt[0].gespraech;
+      const block = alt.filter(z => String(z.gespraech) === String(g)).reverse();
+      variablen.vorher = vorherText(block);
+    }
+  } catch (e) {}
+  variablen.erster_satz = ersterSatz({
+    name: variablen.name, niveau: variablen.niveau, thema: variablen.thema,
+    thema_anzeige: String(req.body?.thema_anzeige || '').slice(0, 160),
+  }, { anzahl, vorher: variablen.vorher });
+
+  /* Steht beim Agenten noch eine alte Anweisung (oder der feste erste
+     Satz), wird er jetzt einmal aufgefrischt. Klappt das nicht, laeuft
+     das Gespraech trotzdem. */
+  if (!willGemini) {
+    try {
+      await agentAuffrischen(admin, AGENT, KEY, bauplan(
+        process.env.ELEVEN_VOICE_JULIA || process.env.ELEVEN_VOICE_F || '',
+        process.env.ELEVEN_AGENT_LLM || 'claude-sonnet-4-5',
+        process.env.ELEVEN_AGENT_TTS || 'eleven_flash_v2_5'));
+    } catch (e) { /* das Gespraech geht vor */ }
+  }
 
   let karte;
   try {

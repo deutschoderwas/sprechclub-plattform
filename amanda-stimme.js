@@ -515,7 +515,8 @@
       .then(function () {
         nochAktuell();
         /* Das Thema kommt aus der Sprech-Zentrale (Diskutieren, 9.11.2026) */
-        return ruf({ quelle: 'sprechen', thema: String(window.AM_THEMA || '').slice(0, 80), anbieter: weg });
+        return ruf({ quelle: 'sprechen', thema: String(window.AM_THEMA || '').slice(0, 80),
+                     thema_anzeige: String(window.AM_THEMA_ANZEIGE || '').slice(0, 160), anbieter: weg });
       })
       .then(function (a) {
         /* Hat der Server schon eine Zeile angelegt, sie aber niemand
@@ -536,13 +537,14 @@
         G.rest = (typeof a.j.rest_sekunden === 'number') ? a.j.rest_sekunden : 3600;
         if (G.rest <= 0) throw new Error('monat:60');
 
+        /* Alle Variablen, die der Server schickt – auch erster_satz
+           (wechselnde Begruessung) und vorher (letztes Gespraech,
+           15.12.2026). Fehlt eine, nimmt ElevenLabs den Platzhalter. */
+        var dv = {}, kv = karte.variablen || {};
+        Object.keys(kv).forEach(function (k) { dv[k] = String(kv[k] == null ? '' : kv[k]); });
+        if (!dv.niveau) dv.niveau = 'B1';
         var o = {
-          dynamicVariables: {
-            name:          karte.variablen.name || '',
-            niveau:        karte.variablen.niveau || 'B1',
-            muttersprache: karte.variablen.muttersprache || '',
-            thema:         karte.variablen.thema || ''
-          },
+          dynamicVariables: dv,
           onConnect:    function () {
             if (mein !== G.versuch) return;
             if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }

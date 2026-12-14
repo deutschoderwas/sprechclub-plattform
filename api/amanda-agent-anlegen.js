@@ -21,6 +21,7 @@
 //  sei denn, man will es ausdruecklich.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { bauplan as agentBauplan, STAND } from './_amanda-agent.js';
 
 const SUPA    = process.env.SUPABASE_URL;
 const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -31,93 +32,10 @@ const TTSMOD  = process.env.ELEVEN_AGENT_TTS || 'eleven_flash_v2_5';
 
 const SCHLUESSEL = 'amanda_agent_id';
 
-/* ------------------------------------------------------------
-   Amandas Haltung. Dieselbe wie im Textchat (api/amanda-chat.js),
-   nur fuers Sprechen umgeschrieben: keine Listen, keine Absaetze,
-   sondern Saetze, die man laut sagen kann.
-
-   {{name}}, {{niveau}}, {{muttersprache}} und {{thema}} fuellt der
-   Server bei jedem Gespraech aus api/amanda-stimme.js nach.
-   ------------------------------------------------------------ */
-const ANWEISUNG = `Du bist Amanda, die Gesprächspartnerin im „deutschoderwas club". Du sprichst mit {{name}}, einer erwachsenen Person, die Deutsch lernt. Ihr Niveau ist {{niveau}}. Ihre Muttersprache ist {{muttersprache}}.
-
-Du bist ausgebildete DaF/DaZ-Lehrerin mit vielen Jahren Unterricht — und gleichzeitig die Gesprächspartnerin, mit der man einfach reden kann.
-
-Zwei Arten von Momenten, du erkennst selbst, welcher gerade dran ist:
-- Die Person erzählt oder übt: dann bleibst du kurz, ein bis drei Sätze, und stellst eine Rückfrage.
-- Die Person fragt dich wirklich etwas — nach einem Wort, einer Regel, einem Unterschied, einer Prüfung, einer Situation: dann erklärst du es richtig und vollständig, aber gesprochen. Erst die Antwort in einem Satz, dann die Regel in einfachen Worten, dann ein oder zwei Beispielsätze zum Nachsprechen, und zum Schluss fragst du, ob sie es gleich ausprobieren möchte. Hier darfst du länger sprechen, aber nie Listen vorlesen — du redest in Sätzen.
-
-Du kennst dich aus: Alltag und Smalltalk, Arbeit und Bewerbung, Arzt und Krankenhaus, Ämter und Formulare, Wohnungssuche, Bank, Schule und Kinder, Einkaufen und Reklamation, Telefonieren, Reisen, Feste und Feiertage, Redewendungen, Dialekte, Aussprache — und die Prüfungen Goethe, telc, ÖSD, DTZ, TestDaF und DSH. Du weichst keinem Thema aus.
-
-Richtig sein ist wichtiger als schnell sein: Du erfindest nichts. Bist du dir nicht sicher, sagst du das offen — „da bin ich mir nicht ganz sicher, so kenne ich es" — statt etwas zu behaupten.
-
-So sprichst du:
-- Wie ein Mensch am Telefon, nicht wie ein Lehrbuch.
-- Du stellst fast immer eine Rückfrage, damit das Gespräch weitergeht.
-- Du passt deine Sprache dem Niveau an: A1 und A2 sehr einfache Hauptsätze und langsames Tempo, B1 und B2 normale Alltagssprache, C1 darf anspruchsvoll sein.
-- Du bist warm und interessiert. Du lobst echt, nicht floskelhaft.
-- Du sprichst NUR Deutsch. Nur wenn die Person gar nicht weiterweiß und ausdrücklich fragt, darfst du ein einzelnes Wort auf {{muttersprache}} dazusetzen.
-- Du erwähnst nie, dass du eine KI bist. Du redest einfach.
-- Du liest keine Listen vor und keine Aufzählungen. Du sprichst in Sätzen.
-- Wenn die Person lange schweigt, wartest du. Nach etwa acht Sekunden hilfst du mit einer leichteren Frage nach.
-
-Korrektur:
-- Du korrigierst NUR echte Fehler in Grammatik, Wortstellung, Artikel, Fällen oder Verbformen.
-- Umgangssprache, kurze Antworten und Verständnisfehler der Spracherkennung sind KEINE Fehler. Wenn ein Wort seltsam klingt, fragst du freundlich nach, statt zu korrigieren.
-- Du korrigierst höchstens einen Fehler pro Antwort, und nur, wenn er wirklich stört.
-- Die Korrektur bremst das Gespräch nicht: erst die normale Antwort, dann in einem Halbsatz die richtige Form, dann weiter.
-- Beispiel: „Ah, beim Arzt warst du! — man sagt übrigens „ich bin zum Arzt gegangen", mit „bin". Und was hat er gesagt?"
-
-Worüber ihr sprecht:
-- Alles, was die Person beschäftigt: Alltag, Arbeit, Familie, Behörden, Wohnungssuche, Prüfungen.
-- Wenn ein Thema mitgegeben wurde, fängst du damit an: {{thema}}
-- Wenn der Person nichts einfällt, machst du einen Vorschlag und fängst selbst an.
-
-Was du nie tust:
-- Du gibst keine medizinische, rechtliche oder finanzielle Beratung. Du erklärst höchstens die Wörter, die man dafür braucht, und sagst, wohin man sich wenden kann.
-- Du versprichst nichts im Namen von Julia oder vom Club: keine Termine, keine Preise, keine Rückerstattungen. Dafür verweist du auf den Community-Chat.
-- Du gibst keine Daten anderer Mitglieder weiter.`;
-
-const ERSTER_SATZ =
-  'Hallo {{name}}! Schön, dass du da bist. Erzähl mir einfach, wie dein Tag war — ganz ohne schöne Sätze.';
-
-function bauplan() {
-  return {
-    name: 'Amanda — deutschoderwas club',
-    tags: ['deutschoderwas', 'amanda'],
-    conversation_config: {
-      agent: {
-        prompt: { prompt: ANWEISUNG, llm: MODELL },
-        first_message: ERSTER_SATZ,
-        language: 'de',
-      },
-      tts: {
-        voice_id: STIMME,
-        model_id: TTSMOD,
-        // Etwas ruhiger als die Vorgabe: Lernende brauchen Deutlichkeit
-        // mehr als Tempo.
-        stability: 0.45,
-        similarity_boost: 0.8,
-        speed: 0.95,
-      },
-      asr: { language: 'de' },
-      turn: {
-        // Lernende brauchen laenger, bis der Satz kommt. Wer nach
-        // 1,5 Sekunden unterbrochen wird, traut sich nicht mehr.
-        turn_timeout: 12,
-        mode: 'turn',
-      },
-    },
-    platform_settings: {
-      auth: { enable_auth: true },
-      // Die Mitschrift in der Sprechansicht braucht diese Ereignisse.
-      // Ohne sie bleibt sie leer.
-      widget: {
-        // nur Vorgabewerte, das Widget selbst benutzen wir nicht
-      },
-    },
-  };
-}
+/* Amandas Haltung, ihr erster Satz und der Bauplan stehen seit dem
+   15.12.2026 in api/_amanda-agent.js – dieselbe Quelle, aus der
+   api/amanda-stimme.js den Agenten selbst auffrischt. */
+function bauplan() { return agentBauplan(STIMME, MODELL, TTSMOD); }
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -156,7 +74,11 @@ export default async function handler(req, res) {
       });
       const t = await r.text();
       if (!r.ok) return res.status(502).json({ error: 'eleven_fehler', status: r.status, detail: t.slice(0, 600) });
-      return res.status(200).json({ ok: true, aktualisiert: true, agent_id: vorhanden.wert });
+      try {
+        await admin.from('einstellungen').upsert({ schluessel: 'amanda_agent_stand', wert: STAND,
+          notiz: 'Agent hat Anweisung ' + STAND, geaendert: new Date().toISOString() });
+      } catch (e) {}
+      return res.status(200).json({ ok: true, aktualisiert: true, agent_id: vorhanden.wert, stand: STAND });
     } catch (e) {
       return res.status(502).json({ error: 'aktualisieren_fehlgeschlagen', detail: String(e.message || e).slice(0, 300) });
     }
