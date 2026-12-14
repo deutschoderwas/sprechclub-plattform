@@ -100,6 +100,27 @@ export const BIBLIOTHEK = {
   listen: [30, 10],
 };
 
+/* Julia, 14.12.2026: festes Codewort „ÜBEN“ für alle Quiz-Freebies.
+   Link: deutschoderwas-club.de/f/ueben – Eintragen schaltet die ganze
+   Bibliothek frei (neueste oben, mit NEU). Listen wie Bibliothek. */
+export const UEBEN = {
+  augen:  'Dein Freebie zum Quiz',
+  titel:  'Üben, üben, üben!',
+  zeile2: 'Alle Spickzettel zu unseren Quizzen –',
+  stark:  'gratis für dich.',
+  zitat:  '',
+  unter:  'Trag dich ein – dann öffnet sich die Freebie-Bibliothek. Das neueste Freebie steht ganz oben.',
+  punkte: [
+    'Merkkarten, Beispielsätze und Übungen zum Klicken',
+    'Jede Woche neue Freebies zu den Quiz-Themen',
+    'Alle Freebies an einem Ort – auch die älteren',
+  ],
+  bild:   '/freebies/deutschoderwas_praepositionen-orte-1.jpg',
+  datei:  '/freebie-bibliothek?frei=1',
+  knopf:  'Gratis freischalten',
+  listen: [30, 10],
+};
+
 /* Wird ein Schlüssel benutzt, den es hier nicht gibt, zeigt die Seite
    das hier. Besser eine freundliche Seite als eine leere. */
 export const UNBEKANNT = {

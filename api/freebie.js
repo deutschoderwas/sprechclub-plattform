@@ -22,7 +22,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { LISTE_WEBSEITE } from './_brevo.js';
-import { FREEBIES, UNBEKANNT, BIBLIOTHEK, freebieVon } from './_freebies.js';
+import { FREEBIES, UNBEKANNT, BIBLIOTHEK, UEBEN, freebieVon } from './_freebies.js';
 
 import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, liste, gruss, esc as mEsc, FARBE } from './_mail-design.js';
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -82,8 +82,9 @@ export default async function handler(req, res) {
 
   const schluessel = String((req.query && req.query.f) || (req.body && req.body.f) || '')
     .trim().toLowerCase().slice(0, 60);
-  const istBib = schluessel === 'bibliothek';
-  const f = istBib ? BIBLIOTHEK : freebieVon(schluessel);
+  /* Julia 14.12.: festes Codewort UEBEN -> /f/ueben = Bibliothek freischalten (neueste Freebies oben, mit NEU). */
+  const istBib = schluessel === 'bibliothek' || schluessel === 'ueben';
+  const f = schluessel === 'ueben' ? UEBEN : (istBib ? BIBLIOTHEK : freebieVon(schluessel));
 
   /* ---------- Die Seite holt ihre Texte ---------- */
   if (req.method === 'GET') {
