@@ -376,22 +376,44 @@
   function wortschatz(){
     if(!document.getElementById('mbWsStil')){
       var st = document.createElement('style'); st.id = 'mbWsStil';
+      /* Im selben Stil wie Kopf und Zahlenband: feine Linie, weiss,
+         Space Grotesk für die Zahlen. Keine bunten Kacheln. */
       st.textContent =
-        '.mb-ws{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}' +
-        '.mb-ws>div{background:#fff;border:1.5px solid #14181B;border-radius:18px;box-shadow:3px 3px 0 #14181B;padding:14px 16px}' +
-        '.mb-ws .a{border-top:7px solid #1F5FBF}.mb-ws .p{border-top:7px solid #F2B705}' +
-        '.mb-ws .v{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:34px;line-height:1.05;color:#14181B}' +
-        '.mb-ws .l{font-weight:800;font-size:14px;margin-top:2px;color:#14181B}' +
-        '.mb-ws .e{font-size:12.5px;color:#5F6B76;line-height:1.35;margin-top:4px}' +
-        '@media(max-width:520px){.mb-ws .v{font-size:28px}}';
+        '.mb-ws{background:#fff;border:1px solid var(--linie);border-radius:20px;padding:20px 24px 18px}' +
+        '.mb-ws .kopfz{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}' +
+        '.mb-ws h2{margin:0;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}' +
+        '.mb-ws .kopfz span{font-size:12.5px;color:var(--leise)}' +
+        '.mb-ws .paar{display:grid;grid-template-columns:1fr 1fr}' +
+        '.mb-ws .seite{padding:2px 0;min-width:0}' +
+        '.mb-ws .seite + .seite{border-left:1px solid var(--linie);padding-left:24px}' +
+        '.mb-ws .lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}' +
+        '.mb-ws .pkt{width:8px;height:8px;border-radius:50%;flex:0 0 auto}' +
+        '.mb-ws .a .pkt{background:var(--tint)}.mb-ws .p .pkt{background:#9FD3E0}' +
+        '.mb-ws .v{font-family:"Space Grotesk",system-ui,sans-serif;font-size:40px;font-weight:700;letter-spacing:-.02em;' +
+          'color:var(--ink);line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}' +
+        '.mb-ws .e{font-size:13px;color:var(--leise);line-height:1.45;margin-top:4px;max-width:44ch}' +
+        '.mb-ws .balken{height:6px;border-radius:999px;background:#E3F3F7;overflow:hidden;margin-top:18px}' +
+        '.mb-ws .balken i{display:block;height:100%;width:0;background:var(--tint);border-radius:999px;transition:width .6s ease}' +
+        '.mb-ws .anteil{font-size:12.5px;color:var(--leise);margin-top:8px;min-height:1em}' +
+        '.mb-ws .anteil b{color:var(--ink)}' +
+        '@media(max-width:560px){.mb-ws{padding:18px 16px 16px}.mb-ws .v{font-size:32px}' +
+          '.mb-ws .seite + .seite{padding-left:16px}.mb-ws .e{font-size:12.5px}}';
       document.head.appendChild(st);
     }
-    return '<div class="mb-ws" id="mbWortschatz">'
-      + '<div class="a"><div class="v" id="mbWsAktiv">…</div><div class="l">' + T('mb_wsaktiv','🗣️ Aktive Wörter') + '</div>'
-      + '<div class="e">' + T('mb_wsaktiv_e','Selbst gesagt oder geschrieben – mit Amanda, im Live-Unterricht, in Texten und im Chat.') + '</div></div>'
-      + '<div class="p"><div class="v" id="mbWsPassiv">…</div><div class="l">' + T('mb_wspassiv','📖 Passive Wörter') + '</div>'
-      + '<div class="e">' + T('mb_wspassiv_e','Wörter, die du kennst – gelernt, nachgeschlagen oder schon benutzt.') + '</div></div>'
-      + '</div>';
+    return '<section class="mb-ws" id="mbWortschatz" aria-label="Dein Wortschatz">'
+      + '<div class="kopfz"><h2>' + T('mb_wstitel','Dein Wortschatz') + '</h2>'
+      +   '<span>' + T('mb_wsunter','Jedes Wort zählt einmal · Füllwörter zählen nicht') + '</span></div>'
+      + '<div class="paar">'
+      +   '<div class="seite a"><div class="lab"><span class="pkt"></span>' + T('mb_wsaktiv','Aktiv') + '</div>'
+      +     '<div class="v" id="mbWsAktiv">–</div>'
+      +     '<div class="e">' + T('mb_wsaktiv_e','Selbst gesagt oder geschrieben: im Live-Unterricht, mit Amanda, in Texten und im Chat.') + '</div></div>'
+      +   '<div class="seite p"><div class="lab"><span class="pkt"></span>' + T('mb_wspassiv','Passiv') + '</div>'
+      +     '<div class="v" id="mbWsPassiv">–</div>'
+      +     '<div class="e">' + T('mb_wspassiv_e','Wörter, die du kennst: gelernt, nachgeschlagen oder schon benutzt.') + '</div></div>'
+      + '</div>'
+      + '<div class="balken" aria-hidden="true"><i id="mbWsBalken"></i></div>'
+      + '<div class="anteil" id="mbWsAnteil"></div>'
+      + '</section>';
   }
   function wortschatzLaden(){
     var c = window.sb;
@@ -399,9 +421,19 @@
     c.rpc('wortschatz_zahlen').then(function(r){
       var z = r && r.data && (Array.isArray(r.data) ? r.data[0] : r.data);
       var a = document.getElementById('mbWsAktiv'), p = document.getElementById('mbWsPassiv');
+      var b = document.getElementById('mbWsBalken'), t = document.getElementById('mbWsAnteil');
       function zahl(n){ return Number(n||0).toLocaleString('de-DE'); }
-      if(a) a.textContent = z ? zahl(z.aktiv) : '–';
-      if(p) p.textContent = z ? zahl(z.passiv) : '–';
+      if(!z) return;
+      var na = Number(z.aktiv||0), np = Number(z.passiv||0);
+      if(a) a.textContent = zahl(na);
+      if(p) p.textContent = zahl(np);
+      /* Passiv enthält die aktiven Wörter schon — der Anteil sagt,
+         wie viel vom bekannten Wortschatz man selbst benutzt. */
+      var proz = np > 0 ? Math.min(100, Math.round(na / np * 100)) : 0;
+      if(b) b.style.width = proz + '%';
+      if(t) t.innerHTML = np > 0
+        ? 'Du benutzt <b>' + proz + ' %</b> der Wörter, die du kennst, selbst.'
+        : 'Sobald du sprichst, schreibst oder Wörter lernst, wächst dein Wortschatz hier.';
     }, function(){});
   }
   window.mbWortschatzLaden = wortschatzLaden;
