@@ -349,6 +349,21 @@ h2 .ic{color:var(--acc-d)}
 
 /* Am Handy gibt es kein Hover: Knoepfe immer sichtbar und gross genug fuer den Finger. */
 @media(max-width:700px){.icb,.tonb{width:42px;height:42px}.turn .sp,.w .sp{width:40px;height:40px;opacity:1}.mk-satz .sp{width:38px;height:38px}.ad-m .sp{width:34px;height:34px}}
+/* ---------- Kapitel-Modus (neuer Kurs, 14.12.2026) ---------- */
+.kv{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 18px;background:#14181B}
+.kv video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.kv-leer{background:linear-gradient(135deg,#FFF8E0,#FDEBC8);color:var(--ink);padding:22px 20px;display:flex;gap:16px;align-items:center}
+.kv-leer .kv-ic{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px}
+.kv-leer b{display:block;font-size:16px}.kv-leer span{font-size:13.5px;color:var(--ink3)}
+.kv-skript{margin:-8px 0 18px}.kv-skript summary{cursor:pointer;font-size:13.5px;color:var(--ink3);padding:6px 0}
+.kv-skript p{font-size:14px;line-height:1.55;margin:6px 0}.kv-skript p.rg{color:var(--ink3);font-style:italic}
+.kp-schritt{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.vs-text{white-space:pre-line;background:#FFFDF3;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.6;margin-top:10px}
+.sw-ta{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:15.5px;line-height:1.5;resize:vertical;box-sizing:border-box}
+.sw-pk{list-style:none;padding:0;margin:10px 0 14px}.sw-pk li{padding:6px 0;font-size:14.5px}.sw-pk li i{color:var(--ink3);font-style:normal}
+.sw-erg{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#FFFDF3;font-size:14.5px;line-height:1.55}
+.sw-erg .pz{font-size:22px;font-weight:900;margin-bottom:6px}.sw-erg .kor{background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;border:1px dashed var(--line)}
+.tst-erg{font-size:44px;font-weight:900;margin:8px 0}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 </head>
@@ -780,6 +795,7 @@ function boot(d){
   document.title=D.meta.titel+' – deutschoderwas club';
   document.getElementById('hKurs').textContent=D.meta.kurs+' · Lektion '+D.meta.nr;
   document.getElementById('hTitel').textContent=D.meta.titel;
+  if(D.meta&&D.meta.kapitel){ kapitelBoot(); return; }
   steps=[{id:'intro',ic:'target',nm:'Überblick'}];
   if(D.dialog) steps.push({id:'dialog',ic:'headset',nm:'Dialog'});
   if(D.vokabeln&&D.vokabeln.length) steps.push({id:'words',ic:'cards',nm:'Wortschatz'});
@@ -800,6 +816,153 @@ function boot(d){
   if(TEIL){ for(var ti=0;ti<steps.length;ti++){ if(steps[ti].id===TEIL){ cur=ti; break; } } }
   draw();
 }
+
+/* ---------- Kapitel-Modus ----------
+   Julia, 14.12.2026: „ein richtiger Kurs, strukturiert, mit Videos".
+   Jedes Kapitel hat dieselben 7 Schritte: Szene, Wörter, Verstehen,
+   Grammatik, Sprechen, Schreiben, Kapiteltest (Kursplan_A1-C2_NEU). */
+var KAP={grpN:{},grpName:{szene:'1 Szene · Fragen',woerter:'2 Wörter · Üben',verstehen:'3 Verstehen · Fragen',gram:'4 Grammatik · Üben',test:'7 Kapiteltest'}};
+function kapitelBoot(){
+  D.dialog=D.szene&&D.szene.dialog;
+  D.uebungen=[];
+  function dazu(liste,grp){ (liste||[]).forEach(function(u){ u.grp=grp; D.uebungen.push(u); }); }
+  dazu(D.szene&&D.szene.fragen,'szene');
+  var extra=[]; try{ extra=extraUebungen(D); }catch(e){}
+  dazu(extra,'woerter');
+  dazu(D.verstehen&&D.verstehen.fragen,'verstehen');
+  dazu(D.grammatik&&D.grammatik.uebungen,'gram');
+  dazu(D.test,'test');
+  total=D.uebungen.length;
+  D.uebungen.forEach(function(u){ st.push({done:false,fails:0}); KAP.grpN[u.grp]=(KAP.grpN[u.grp]||0)+1; });
+  function ex(grp){ D.uebungen.forEach(function(u,i){ if(u.grp===grp) steps.push({id:'ex',ic:grp==='test'?'flag':'puzzle',nm:KAP.grpName[grp],ex:i,grp:grp}); }); }
+  steps=[{id:'intro',ic:'target',nm:'Überblick'}];
+  steps.push({id:'szene',ic:'film',nm:'1 Szene'}); ex('szene');
+  steps.push({id:'words',ic:'cards',nm:'2 Wörter'}); ex('woerter');
+  if(D.verstehen){ steps.push({id:'verstehen',ic:'headset',nm:'3 Verstehen'}); ex('verstehen'); }
+  steps.push({id:'gram',ic:'grammar',nm:'4 Grammatik'}); ex('gram');
+  if(D.zusammenfassung) steps.push({id:'recap',ic:'bookmark',nm:'Merkblatt'});
+  if(D.sprechen) steps.push({id:'speak',ic:'mic',nm:'5 Sprechen'});
+  if(D.schreiben) steps.push({id:'schreiben',ic:'chat',nm:'6 Schreiben'});
+  if(D.test&&D.test.length){ steps.push({id:'testintro',ic:'flag',nm:'7 Kapiteltest'}); ex('test'); }
+  steps.push({id:'fin',ic:'flag',nm:'Abschluss'});
+  document.getElementById('hKurs').textContent=D.meta.kurs+' · Kapitel '+D.meta.nr;
+  document.getElementById('foot').style.display='';
+  document.getElementById('bPrev').innerHTML=I('arrowL',17)+'<span>Zurück</span>';
+  document.getElementById('bPrev').onclick=function(){ if(cur>0){cur--;draw();} };
+  document.getElementById('bNext').onclick=function(){ if(cur<steps.length-1){cur++;draw();} };
+  draw();
+}
+function vVideo(url,titel,skript){
+  var h;
+  if(url) h='<div class="kv"><video controls playsinline preload="metadata" src="'+esc(url)+'"></video></div>';
+  else h='<div class="kv"><div class="kv-leer"><span class="kv-ic">🎬</span><div><b>'+esc(titel||'Video')+'</b><span>Das Video wird gerade produziert. Bis dahin: lies das Skript oder lass es dir vorlesen.</span></div></div></div>';
+  if(skript&&skript.length){
+    var gespr=skript.filter(function(z){ return z.charAt(0)!=='['; });
+    h+='<details class="kv-skript"'+(url?'':' open')+'><summary>Skript '+(url?'zum Mitlesen':'')+'</summary>'
+      +skript.map(function(z){ return '<p'+(z.charAt(0)==='['?' class="rg"':'')+'>'+esc(z)+'</p>'; }).join('')
+      +(url?'':'<button class="btn btn-s" style="margin-top:8px" onclick="__kvVorlesen(this)">'+I('speaker',16)+'<span>Vorlesen</span></button>')
+      +'</details>';
+    KAP.vorlesen=gespr;
+  }
+  return h;
+}
+window.__kvVorlesen=function(b){
+  var z=(KAP.vorlesen||[]).slice(), i=0;
+  (function nx(){ if(i>=z.length) return; var t=z[i++]; var m=t.match(/^([A-ZÄÖÜ ]{3,}):\s*(.*)$/); speak(m?m[2]:t,null,function(){ setTimeout(nx,250); }, m?m[1].charAt(0):''); })();
+};
+function vSzene(){
+  var S=D.szene||{};
+  return '<div class="card"><div class="kp-schritt">Schritt 1 von 7</div><h2>'+I('play',19)+esc(S.titel||'Die Szene')+'</h2>'
+    +'<p class="sub">Schau dir die Szene an. Danach hörst und liest du den Dialog und beantwortest drei Fragen.</p>'
+    +vVideo(S.video,'Rollenspiel: '+(S.titel||''),S.video_skript)+'</div>'+vDlg();
+}
+function vVerstehen(){
+  var V=D.verstehen, h='<div class="card"><div class="kp-schritt">Schritt 3 von 7</div><h2>'+I('headset',19)+'Verstehen</h2><p class="sub">Erst hören, dann lesen. Danach kommen Fragen.</p>';
+  if(V.hoeren){
+    KAP.hoer=V.hoeren.lines;
+    h+='<div class="rlabel" style="margin-top:6px">'+I('headset',15)+esc(V.hoeren.titel)+'</div><p class="sub" style="margin-top:2px">'+esc(V.hoeren.hinweis||'')+'</p>'
+      +'<div class="playbar"><button class="playbtn" id="vhb" onclick="__vhAlle()">'+I('play',17)+'</button><span class="pl">Anhören (ohne mitlesen!)</span></div>'
+      +'<details class="kv-skript"><summary>Text zum Mitlesen</summary>'+V.hoeren.lines.map(function(l){ return '<p><b>'+esc(l.sp)+':</b> '+esc(l.txt)+'</p>'; }).join('')+'</details>';
+  }
+  if(V.lesen) h+='<div class="rlabel" style="margin-top:18px">'+I('book',15)+esc(V.lesen.titel)+'</div><div class="vs-text">'+esc(V.lesen.text)+'</div>';
+  return h+'</div>';
+}
+window.__vhAlle=function(){ var z=KAP.hoer||[], i=0; (function nx(){ if(i>=z.length) return; var l=z[i++]; speak(l.txt,null,function(){ setTimeout(nx,400); }, l.sp.charAt(0)); })(); };
+function vGramKap(){
+  var G=D.grammatik;
+  return '<div class="card"><div class="kp-schritt">Schritt 4 von 7</div><h2>'+I('grammar',19)+'Julia erklärt</h2>'
+    +vVideo(G.video,G.video_titel||'Julia erklärt',G.video_skript)+'</div>'+vGram();
+}
+function vSchreiben(){
+  var W=D.schreiben;
+  var pk=(W.punkte||[]).map(function(p){ return '<li>✅ <b>'+esc(p.was)+'</b> <i>– '+esc(p.hinweis||'')+'</i></li>'; }).join('');
+  return '<div class="card"><div class="kp-schritt">Schritt 6 von 7</div><h2>'+I('chat',19)+'Schreiben</h2>'
+    +'<div class="task">'+esc(W.situation)+'</div><div class="rlabel" style="margin-top:14px">Das muss drinstehen</div><ul class="sw-pk">'+pk+'</ul>'
+    +'<textarea class="sw-ta" id="swTa" placeholder="Hallo zusammen! …" oninput="__swZaehl()">'+esc(KAP.swText||'')+'</textarea>'
+    +'<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn btn-p" id="swBtn" onclick="__swAbgeben()">Korrigieren lassen</button><span id="swN" class="sub" style="margin:0"></span></div>'
+    +'<div id="swErg">'+(KAP.swErg||'')+'</div></div>';
+}
+function woerterZahl(t){ return (String(t||'').trim().match(/\S+/g)||[]).length; }
+window.__swZaehl=function(){ var t=document.getElementById('swTa').value; KAP.swText=t; document.getElementById('swN').textContent=woerterZahl(t)+' Wörter'; };
+function swToken(){
+  try{ if(window.sbToken) return window.sbToken(); }catch(e){}
+  try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)){ var j=JSON.parse(localStorage.getItem(k)); var t=j&&(j.access_token||(j.currentSession&&j.currentSession.access_token)); if(t) return t; } } }catch(e){}
+  return null;
+}
+function swMuster(extra){
+  var W=D.schreiben;
+  return '<div class="sw-erg">'+(extra||'')+'<b>So könnte es aussehen:</b><div class="kor">'+esc(W.muster||'')+'</div>'
+    +'<b>Check selbst:</b> Steht alles drin? '+(W.punkte||[]).map(function(p){ return esc(p.was); }).join(' · ')+' – und eine Begrüßung am Anfang und ein Gruß am Ende?</div>';
+}
+window.__swAbgeben=function(){
+  var W=D.schreiben, t=(document.getElementById('swTa').value||'').trim(), out=document.getElementById('swErg');
+  if(woerterZahl(t)<8){ out.innerHTML='<div class="sw-erg">Schreib noch ein bisschen mehr – mindestens zwei, drei Sätze.</div>'; return; }
+  var tok=swToken(), btn=document.getElementById('swBtn');
+  if(!tok){ KAP.swErg=swMuster(); out.innerHTML=KAP.swErg; return; }
+  btn.disabled=true; btn.textContent='Amanda liest …';
+  fetch('/api/ai-schreiben',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+    body:JSON.stringify({text:t,situation:W.situation,punkte:W.punkte,sorte:W.sorte||'Nachricht',level:D.meta.niveau||'A1'})})
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(j){
+    btn.disabled=false; btn.textContent='Nochmal korrigieren';
+    if(!j||!j.punkte){ KAP.swErg=swMuster(); out.innerHTML=KAP.swErg; return; }
+    var sum=j.punkte.reduce(function(a,p){ return a+(+p.wert||0); },0)+((j.gestaltung&&+j.gestaltung.wert)||0);
+    var h='<div class="sw-erg"><div class="pz">'+sum+' / 10 Punkte</div>'
+      +(j.lob?'<p>👏 '+esc(j.lob)+'</p>':'')
+      +j.punkte.map(function(p){ var w=(W.punkte||[])[p.nr-1]; return '<p>'+(p.wert>=3?'✅':p.wert>0?'🟡':'❌')+' <b>'+esc(w?w.was:('Punkt '+p.nr))+':</b> '+esc(p.warum||'')+'</p>'; }).join('')
+      +(j.korrigiert&&j.korrigiert!==t?'<b>Korrigiert:</b><div class="kor">'+esc(j.korrigiert)+'</div>':'<p>✨ Keine Fehler gefunden.</p>')
+      +(j.sprache?'<p><b>Sprache:</b> '+esc(j.sprache)+'</p>':'')+(j.tipp?'<p><b>Tipp:</b> '+esc(j.tipp)+'</p>':'')+'</div>';
+    KAP.swErg=h; out.innerHTML=h;
+  }).catch(function(){ btn.disabled=false; btn.textContent='Korrigieren lassen'; KAP.swErg=swMuster(); out.innerHTML=KAP.swErg; });
+};
+function vTestIntro(){
+  return '<div class="card"><div class="kp-schritt">Schritt 7 von 7</div><h2>'+I('flag',19)+'Kapiteltest</h2>'
+    +'<p class="lead">'+KAP.grpN.test+' Aufgaben aus dem ganzen Kapitel. Ab <b>70 %</b> beim ersten Versuch hast du das Kapitel geschafft.</p>'
+    +'<p class="sub">Kein Stress: Wenn es noch nicht reicht, zeigen wir dir genau, was du wiederholen solltest.</p></div>';
+}
+function testStand(){
+  var n=0,ok=0,fehl={};
+  D.uebungen.forEach(function(u,i){ if(u.grp!=='test') return; n++; if(st[i].done&&st[i].fails===0) ok++; });
+  return {n:n,ok:ok,pz:n?Math.round(ok/n*100):0};
+}
+function vFinKap(){
+  var t=testStand(), ja=t.pz>=70;
+  return '<div class="card fin"><div class="mark">'+I(ja?'check':'spark',34)+'</div>'
+    +'<h1>'+(ja?'Kapitel geschafft!':'Fast geschafft')+'</h1>'
+    +'<div class="tst-erg">'+t.pz+' %</div><p class="lead" style="max-width:420px;margin:0 auto">'
+    +(ja?'Stark! Du kannst dich jetzt auf Deutsch vorstellen. Weiter mit Kapitel '+(D.meta.nr+1)+'.'
+        :'Schau dir das Merkblatt und die Grammatik noch einmal an und mach den Test dann nochmal. Du schaffst das.')+'</p>'
+    +'<div class="kpis"><div class="kpi"><div class="v">'+t.ok+'/'+t.n+'</div><div class="l">Test beim 1. Versuch</div></div>'
+    +'<div class="kpi"><div class="v">'+(D.vokabeln?D.vokabeln.length:0)+'</div><div class="l">neue Wörter</div></div></div>'
+    +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+    +'<a class="btn btn-s" style="text-decoration:none" href="konto.html#'+VON+'">'+VON_TEXT+'</a>'
+    +(ja?'':'<button class="btn btn-p" onclick="__testNochmal()">Test nochmal</button>')+'</div></div>';
+}
+window.__testNochmal=function(){
+  var erster=-1;
+  steps.forEach(function(s,k){ if(s.id==='ex'&&s.grp==='test'){ st[s.ex]={done:false,fails:0}; if(erster<0) erster=k; } });
+  cur=Math.max(0,erster-1); draw();
+};
 function ring(){
   var pct=Math.round(cur/(steps.length-1)*100), r=16, c=2*Math.PI*r, off=c*(1-pct/100);
   document.getElementById('ring').innerHTML='<svg width="38" height="38"><circle cx="19" cy="19" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="3"/>'
@@ -808,15 +971,17 @@ function ring(){
 function rail(){
   var d=st.filter(function(x){return x.done;}).length, seen={};
   var h=steps.map(function(s,i){
-    if(s.id==='ex'){ if(seen.ex) return ''; seen.ex=1; }
-    var lb=s.id==='ex'?('Übungen '+d+'/'+total):s.nm;
-    var on=(cur===i)||(s.id==='ex'&&steps[cur]&&steps[cur].id==='ex');
+    var gk='ex'+(s.grp||'');
+    if(s.id==='ex'){ if(seen[gk]) return ''; seen[gk]=1; }
+    var gd=0; if(s.grp){ D.uebungen.forEach(function(u,k){ if(u.grp===s.grp&&st[k].done) gd++; }); }
+    var lb=s.id==='ex'?(s.grp?(s.nm+' '+gd+'/'+KAP.grpN[s.grp]):('Übungen '+d+'/'+total)):s.nm;
+    var on=(cur===i)||(s.id==='ex'&&steps[cur]&&steps[cur].id==='ex'&&steps[cur].grp===s.grp);
     /* Die Leiste sah aus wie Reiter, liess sich aber nicht antippen.
        Jetzt springt jeder Eintrag zu seinem Teil. Bei den Uebungen
        landet man bei der ersten, die noch offen ist. Der Abschluss
        bleibt gesperrt, bis man wirklich dort ist. */
     var ziel=i;
-    if(s.id==='ex'){ for(var k=0;k<steps.length;k++){ if(steps[k].id==='ex'&&!st[steps[k].ex].done){ ziel=k; break; } } }
+    if(s.id==='ex'){ for(var k=0;k<steps.length;k++){ if(steps[k].id==='ex'&&steps[k].grp===s.grp&&!st[steps[k].ex].done){ ziel=k; break; } } }
     var zu=(s.id==='fin'&&cur!==i);
     return '<button type="button" class="sd '+(on?'on':(i<cur?'ok':''))+'"'+(zu?' disabled':' data-ziel="'+ziel+'"')+(on?' aria-current="step"':'')+'>'+I(s.ic,15)+lb+'</button>';
   }).join('');
@@ -833,9 +998,12 @@ function draw(){
   try{ speechSynthesis.cancel(); }catch(e){}
   var s=steps[cur], el=document.getElementById('stage');
   ring(); rail();
+  var KM=D.meta&&D.meta.kapitel;
   el.innerHTML = s.id==='intro'?vIntro() : s.id==='dialog'?vDlg() : s.id==='words'?vWords()
-    : s.id==='gram'?vGram() : s.id==='ex'?vEx(s.ex) : s.id==='recap'?vRecap()
-    : s.id==='speak'?vSpeak() : (saveDone(),setTimeout(jubeln,260),vFin());
+    : s.id==='szene'?vSzene() : s.id==='verstehen'?vVerstehen() : s.id==='schreiben'?vSchreiben() : s.id==='testintro'?vTestIntro()
+    : s.id==='gram'?(KM?vGramKap():vGram()) : s.id==='ex'?vEx(s.ex) : s.id==='recap'?vRecap()
+    : s.id==='speak'?vSpeak() : (saveDone(),setTimeout(jubeln,260),KM?vFinKap():vFin());
+  if(s.id==='schreiben'){ try{ __swZaehl(); }catch(e){} }
   if(s.id==='speak'){ try{ adStart(); }catch(e){} }
   if(s.id==='words'||s.id==='ex'){ try{ wbHolen(); }catch(e){} }
   var p=document.getElementById('bPrev'), n=document.getElementById('bNext');
@@ -853,7 +1021,8 @@ function vIntro(){
   return '<div class="card flush">'
     +(im?'<div class="hero"><img src="'+im+'" alt=""></div>':'')
     +'<div class="body">'
-    +'<div class="kicker">'+esc(D.meta.kurs)+' · Lektion '+D.meta.nr+'</div>'
+    +'<div class="kicker">'+esc(D.meta.kurs)+(D.meta.kapitel?' · Kapitel ':' · Lektion ')+D.meta.nr+'</div>'
+    +(D.meta.kapitel?'<p class="sub" style="margin-top:4px">7 Schritte: Szene · Wörter · Verstehen · Grammatik · Sprechen · Schreiben · Test</p>':'')
     +'<h1>'+esc(D.meta.titel)+'</h1>'
     +'<div class="facts"><span>'+I('chart',14)+esc(D.meta.level)+'</span><span>'+I('clock',14)+esc(D.meta.dauer||'ca. 15 Min')+'</span>'
     +(total?'<span>'+I('puzzle',14)+total+' Übungen</span>':'')+'</div>'
@@ -959,7 +1128,8 @@ var E={ord:[],gaps:[],ml:null,md:0};
 function vEx(i){
   E={ord:[],gaps:[],ml:null,md:0};
   var u=D.uebungen[i], s=st[i], inner='';
-  var head='<div class="exhead"><span class="exn">Übung '+(i+1)+' von '+total+(u.extra?'</span><span class="ex-extra">\u00dcben bis es sitzt':'')+'</span>'+(s.done?'<span class="exdone">'+I('check',13)+'gelöst</span>':'')+'</div>';
+  var gi=0,gn=total,gnr=i+1; if(u.grp){ gn=KAP.grpN[u.grp]; D.uebungen.forEach(function(x,k){ if(x.grp===u.grp&&k<=i) gi++; }); gnr=gi; }
+  var head='<div class="exhead"><span class="exn">'+(u.grp==='test'?'Test · Aufgabe ':'Übung ')+gnr+' von '+gn+(u.extra?'</span><span class="ex-extra">\u00dcben bis es sitzt':'')+'</span>'+(s.done?'<span class="exdone">'+I('check',13)+'gelöst</span>':'')+'</div>';
   if(u.typ==='mc'||u.typ==='listen'||u.typ==='bild'){
     var pre='';
     if(u.typ==='listen') pre='<div class="playbar"><button class="playbtn" onclick="__say(this,\''+qo(u.audio)+'\')">'+I('speaker',17)+'</button><span class="pl">Anhören</span></div>';
@@ -1300,6 +1470,7 @@ function saveDone(){
   try{
     var a=JSON.parse(localStorage.getItem('dow_lek')||'{}');
     a[LID]={done:true,first:first,total:total,ts:Date.now()};
+    if(D.meta&&D.meta.kapitel){ var ts=testStand(); a[LID].test=ts.pz; a[LID].bestanden=ts.pz>=70; }
     localStorage.setItem('dow_lek',JSON.stringify(a));
   }catch(e){}
 }
