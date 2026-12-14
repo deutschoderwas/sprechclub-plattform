@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Hausaufgaben nachkorrigieren · deutschoderwas</title>
+<style>
+body{margin:0;background:#FAF6EC;font-family:Inter,-apple-system,sans-serif;color:#14181B}
+.top{height:6px;background:linear-gradient(90deg,#14181B 0 25%,#D42A21 25% 50%,#FFCE00 50% 75%,#1B9BC0 75%)}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px}
+h1{font-size:1.8rem;margin:0 0 8px}
+p{line-height:1.55}
+.k{background:#fff;border:2px solid #14181B;border-radius:18px;box-shadow:4px 4px 0 #14181B;padding:18px 20px;margin-top:16px}
+button{font:inherit;font-weight:800;font-size:1rem;background:#FFCE00;border:2px solid #14181B;border-radius:50px;padding:12px 24px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#log{font-size:.95rem;white-space:pre-wrap;margin-top:12px}
+.ok{color:#2E7D43;font-weight:700}.warn{color:#B3261E;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="wrap">
+<h1>Hausaufgaben nachkorrigieren</h1>
+<p>Alle eingereichten Hausaufgaben ohne Korrektur werden jetzt automatisch korrigiert. Danach bekommt jeder Schüler <b>eine</b> E-Mail mit allen seinen korrigierten Hausaufgaben – nicht eine pro Hausaufgabe.</p>
+<div class="k">
+<button id="los" onclick="los()">Jetzt nachkorrigieren</button>
+<div id="log">Lädt …</div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const CFG=window.SPRECHCLUB_CONFIG; const sb=supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+const log=document.getElementById('log'); const btn=document.getElementById('los');
+let TOKEN=null;
+(async()=>{ const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ log.innerHTML='Bitte zuerst <a href="index.html?login=1">einloggen</a> (als Admin).'; btn.disabled=true; return; }
+  TOKEN=session.access_token; log.textContent='Bereit.'; })();
+async function ruf(q){ const r=await fetch('/api/ha-nachholen?'+q,{headers:{Authorization:'Bearer '+TOKEN}}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }
+async function los(){
+  btn.disabled=true; const start=new Date(Date.now()-60000).toISOString(); let gesamt=0, fehler=0;
+  log.textContent='Korrigiere …';
+  try{
+    for(let runde=1; runde<=12; runde++){
+      const j=await ruf('tage=60&max=6&sammel=1');
+      const ok=(j.ergebnis||[]).filter(e=>e.ok&&!e.skipped).length; const bad=(j.ergebnis||[]).filter(e=>!e.ok).length;
+      gesamt+=ok; fehler+=bad;
+      log.textContent=`Korrigiert: ${gesamt}${fehler?` · nicht geklappt: ${fehler}`:''} …`;
+      if(!j.bearbeitet || !ok) break;
+    }
+    log.textContent+='\nSchicke die E-Mails …';
+    const m=await ruf('sammelmail='+encodeURIComponent(start));
+    const gm=(m.ergebnis||[]).filter(e=>e.gemailt).length;
+    log.innerHTML=`<span class="ok">Fertig: ${gesamt} Hausaufgaben korrigiert, ${gm} Schüler per E-Mail benachrichtigt.</span>${fehler?`<br><span class="warn">${fehler} konnten nicht korrigiert werden – bitte in der Nachbereitung selbst ansehen.</span>`:''}`;
+  }catch(e){ log.innerHTML='<span class="warn">Fehler: '+e.message+'</span> – bitte nochmal klicken.'; btn.disabled=false; }
+}
+</script>
+</body>
+</html>

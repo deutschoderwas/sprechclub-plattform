@@ -128,3 +128,50 @@ export async function autoKorrigieren(sb, class_id, user_id, { mail = true } = {
   if (mail) { try { gemailt = await mailAnSchueler(sb, class_id, user_id); } catch (e) {} }
   return { ok: true, gesprochen, gemailt };
 }
+
+// Nachholen (Julia 14.12.): EINE Mail pro Schüler mit allen Hausaufgaben, die seit `seit` korrigiert wurden –
+// statt vieler einzelner Mails (manche haben über 10 Abgaben).
+export async function sammelMails(sb, seit) {
+  if (!process.env.BREVO_API_KEY) return { ok: false, error: 'brevo_missing' };
+  const { data: rows } = await sb.from('hausaufgaben_abgaben').select('class_id,user_id,korrigiert_at').gte('korrigiert_at', seit);
+  const proUser = {};
+  (rows || []).forEach(r => { (proUser[r.user_id] = proUser[r.user_id] || []).push(r.class_id); });
+  const site = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
+  const ergebnis = [];
+  for (const uid of Object.keys(proUser)) {
+    const ids = proUser[uid];
+    const [{ data: prof }, { data: kl }] = await Promise.all([
+      sb.from('profiles').select('name,email,email_optout').eq('id', uid).maybeSingle(),
+      sb.from('classes').select('id,title,topic,starts_at').in('id', ids),
+    ]);
+    if (!prof || !prof.email || prof.email_optout) { ergebnis.push({ uid, gemailt: false }); continue; }
+    const vorname = (prof.name || '').split(' ')[0] || 'du';
+    const liste = (kl || []).sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at)).map(c => {
+      const d = c.starts_at ? new Date(c.starts_at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Berlin' }) : '';
+      return `<li style="margin:6px 0"><a href="${site}/nachbereitung.html?id=${c.id}&tab=hausaufgabe" style="color:#0E6D85;font-weight:700">${mEsc(c.topic || c.title || 'Stunde')}</a>${d ? ' · ' + d : ''}</li>`;
+    }).join('');
+    const n = ids.length;
+    const html = rahmen({
+      vorschau: n > 1 ? `${n} Hausaufgaben sind korrigiert` : 'Deine Hausaufgabe ist korrigiert',
+      inhalt: kicker('Hausaufgaben') + titel(n > 1 ? `Deine *${n} Hausaufgaben* sind korrigiert!` : 'Deine Hausaufgabe ist *korrigiert*!')
+        + absatz(`Hallo ${mEsc(vorname)}, danke für deine Geduld! ${n > 1 ? 'Deine Hausaufgaben sind jetzt alle korrigiert' : 'Deine Hausaufgabe ist jetzt korrigiert'} – mit deiner verbesserten Version, den wichtigsten Tipps und einer kurzen Rückmeldung. Ab jetzt bekommst du deine Korrektur immer direkt nach dem Einreichen.`)
+        + `<ul style="padding-left:20px;font-size:15px;line-height:1.5;margin:8px 0 16px">${liste}</ul>`
+        + gruss('Julia'),
+    });
+    let ok = false;
+    try {
+      const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sender: { name: 'Julia | deutschoderwas', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
+          to: [{ email: prof.email, name: prof.name || undefined }],
+          subject: n > 1 ? `Deine ${n} Hausaufgaben sind korrigiert` : 'Deine Hausaufgabe ist korrigiert',
+          htmlContent: html,
+        }),
+      });
+      ok = r.ok;
+    } catch (e) {}
+    ergebnis.push({ uid, anzahl: n, gemailt: ok });
+  }
+  return { ok: true, ergebnis };
+}
