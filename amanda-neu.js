@@ -240,9 +240,14 @@
             + '<button class="an-play" type="button" aria-label="Satz anhören" data-sag="' + E(s) + '">▶</button></div>';
         }).join('') + uebBlock(z.text) + '</div>';
       }
-      zaehlen(z.text);
+      /* alt (14.12.2026): Zeilen aus dem letzten, wiederhergestellten
+         Gespräch – die sind schon gezählt und geprüft. Nicht noch
+         einmal zählen und nicht noch einmal Geld fürs Prüfen ausgeben. */
       var k = KORR[z.text];
-      if (korr && !k) pruefen(z.text, vorher);
+      if (!z.alt) {
+        zaehlen(z.text);
+        if (korr && !k) pruefen(z.text, vorher);
+      }
       var txt = E(z.text), fuss = '';
       if (korr && k) {
         if (k.laed) fuss = '<div class="an-kfuss an-pruef">wird geprüft …</div>';

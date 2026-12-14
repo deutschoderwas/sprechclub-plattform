@@ -124,7 +124,12 @@
     /* Kommt man zurueck, steht das letzte Gespraech wieder da –
        aber Amanda faengt nicht von selbst an. Weiter geht es erst
        mit einem Druck auf "Sprechen". */
-    if (!G.mitschrift.length && !laeuftEtwas()) letztesHolen();
+    if (laeuftEtwas()) return;
+    if (!G.mitschrift.length) letztesHolen();
+    else if (G.zustand === 'aus') {
+      G.hinweis = 'Hier steht euer letztes Gespräch. Drück auf „Sprechen“, wenn du weiterreden willst.';
+      zeichnen();
+    }
   };
 
   function laeuftEtwas() {
@@ -443,24 +448,64 @@
      muss. */
   var ANBIETER = 'gemini';
 
+  /* Wann ein Fehler welchen Satz bekommt. Jeder Fehler bekommt einen
+     verstaendlichen Satz – und der rohe Grund landet in der Konsole
+     und im Protokoll (G.grund), statt einfach zu verschwinden. */
+  function fehlerText(e) {
+    var m = String((e && e.message) || e || '');
+    var n = String((e && e.name) || '');
+    if (m === 'nicht_eingerichtet') return ['Sprechen ist noch nicht freigeschaltet. Schreib Amanda so lange im Chat — sie antwortet dort genauso.', true];
+    if (m === 'gemini_fehlt') return ['Das Sprechen konnte nicht geladen werden. Lade die Seite bitte neu.', true];
+    if (m === 'kein_zugang') return ['Sprechen gehört zur Mitgliedschaft. Im Chat kannst du Amanda trotzdem fragen.', true];
+    if (m.indexOf('monat:') === 0) return ['Für diesen Monat sind deine Sprechminuten aufgebraucht. Ab dem Ersten geht es wieder los — bis dahin schreibt Amanda dir gern.', true];
+    if (m === 'anmeldung') return ['Deine Anmeldung ist abgelaufen. Lade die Seite bitte neu und melde dich wieder an.', true];
+    if (m === 'offline') return ['Du bist gerade nicht mit dem Internet verbunden. Sobald es wieder geht, drück noch einmal auf „Sprechen“.', true];
+    if (/NotAllowed|Permission|denied|SecurityError/i.test(n + ' ' + m)) return ['Ich darf das Mikrofon nicht benutzen. Erlaub es bitte im Browser (Schloss-Symbol neben der Adresse) und versuch es noch einmal.', true];
+    if (/NotFound|DevicesNotFound|OverConstrained/i.test(n + ' ' + m)) return ['Ich finde kein Mikrofon. Schließ eins an oder nimm ein anderes Gerät und versuch es noch einmal.', true];
+    if (/NotReadable|TrackStart|AbortError/i.test(n + ' ' + m)) return ['Dein Mikrofon wird gerade von einem anderen Programm benutzt (z. B. Zoom). Schließ es und versuch es noch einmal.', true];
+    if (/NotSupported|kein_mikrofon_zugriff/i.test(n + ' ' + m)) return ['Dieser Browser lässt mich nicht ans Mikrofon. Nimm bitte Chrome oder Safari in der neuesten Version.', true];
+    if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return ['Ich erreiche den Server gerade nicht. Prüf kurz dein Internet und versuch es noch einmal.', false];
+    return ['Die Verbindung kam nicht zustande. Versuch es gleich noch einmal.', false];
+  }
+
   window.amStimmeStart = function (anbieter) {
-    if (G.lauf) return;
-    G.zustand = 'verbindet'; G.mitschrift = []; G.grund = ''; zeichnen();
+    /* Kein Doppelstart: auch waehrend des Verbindens nicht. Frueher
+       pruefte das nur G.lauf, und das ist erst NACH dem Verbinden
+       gesetzt – zwei schnelle Klicks oeffneten zwei Leitungen. */
+    if (G.lauf || G.zustand === 'verbindet' || F.laeuft) return;
+    if (!imBlick()) return;            // nicht im Hintergrund losreden
+    var mein = ++G.versuch;
+    var weg = (anbieter || ANBIETER);
+    G.zustand = 'verbindet'; G.mitschrift = []; G.grund = ''; G.hinweis = ''; G.selbst = false;
+    G.zeile = null;
+    var aw = el('asAuswertung'); if (aw) aw.innerHTML = '';
+    zeichnen();
+
+    if (navigator.onLine === false) { return melden(fehlerText(new Error('offline'))[0], true); }
 
     if (G.wachhund) clearTimeout(G.wachhund);
     G.wachhund = setTimeout(function () {
-      if (G.lauf || G.zustand !== 'verbindet') return;
-      melden('Die Verbindung kommt gerade nicht zustande. Schreib Amanda so lange im Chat \u2014 sie antwortet dort genauso.', true);
+      if (mein !== G.versuch || G.lauf || G.zustand !== 'verbindet') return;
+      /* Nicht nur den Text aendern: den halben Start wirklich
+         abbrechen, sonst springt Amanda Sekunden spaeter doch noch an
+         (mit offenem Mikrofon), obwohl "Fehler" dasteht. */
+      G.grund = 'wachhund_25s';
+      startAbbrechen();
+      melden('Die Verbindung kommt gerade nicht zustande. Versuch es gleich noch einmal — oder schreib Amanda so lange im Chat, sie antwortet dort genauso.', true);
     }, 25000);
 
     var karte = null;
+    function nochAktuell() { if (mein !== G.versuch) throw new Error('veraltet'); }
 
     /* Bei Gemini brauchen wir das ElevenLabs-SDK nicht - ein
        Megabyte, das sonst bei jedem Start mitlaeuft. Und das Mikrofon
        holt sich amanda-gemini.js selbst, direkt nach dem Klick. */
-    var erst = ((anbieter || ANBIETER) === 'gemini')
+    var erst = (weg === 'gemini')
       ? Promise.resolve()
       : sdkLaden().then(function () {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            var f = new Error('kein_mikrofon_zugriff'); f.name = 'NotSupportedError'; throw f;
+          }
           return navigator.mediaDevices.getUserMedia({ audio: true });
         }).then(function (strom) {
           strom.getTracks().forEach(function (t) { t.stop(); });
@@ -468,17 +513,28 @@
 
     erst
       .then(function () {
+        nochAktuell();
         /* Das Thema kommt aus der Sprech-Zentrale (Diskutieren, 9.11.2026) */
-        return ruf({ quelle: 'sprechen', thema: String(window.AM_THEMA || '').slice(0, 80), anbieter: (anbieter || ANBIETER) });
+        return ruf({ quelle: 'sprechen', thema: String(window.AM_THEMA || '').slice(0, 80), anbieter: weg });
       })
       .then(function (a) {
+        /* Hat der Server schon eine Zeile angelegt, sie aber niemand
+           mehr braucht (weggeklickt), wird sie gleich wieder geschlossen. */
+        if (mein !== G.versuch) {
+          if (a && a.j && a.j.gespraech) endeMelden(a.j.gespraech, 0, '', 'abgebrochen_vor_start', true);
+          throw new Error('veraltet');
+        }
         if (a.status === 503) throw new Error('nicht_eingerichtet');
         if (a.status === 402) throw new Error('kein_zugang');
+        if (a.status === 401) throw new Error('anmeldung');
         if (a.status === 429) throw new Error('monat:' + (a.j.grenze_minuten || 60));
-        if (!a.j || !a.j.ok) throw new Error(a.j && a.j.error || 'unbekannt');
+        if (!a.j || !a.j.ok) throw new Error(a.j && a.j.error || ('status_' + a.status));
         karte = a.j;
         G.zeile = a.j.gespraech;
-        G.rest = a.j.rest_sekunden || 3600;
+        /* rest_sekunden kann 0 sein – das "|| 3600" machte daraus
+           frueher eine volle Stunde. */
+        G.rest = (typeof a.j.rest_sekunden === 'number') ? a.j.rest_sekunden : 3600;
+        if (G.rest <= 0) throw new Error('monat:60');
 
         var o = {
           dynamicVariables: {
@@ -488,10 +544,12 @@
             thema:         karte.variablen.thema || ''
           },
           onConnect:    function () {
+            if (mein !== G.versuch) return;
             if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
             G.start = Date.now(); G.zustand = 'hoert'; zeichnen(); uhrAn(); pegelAn();
           },
           onDisconnect: function (d) {
+            if (mein !== G.versuch) return;
             /* Den Grund festhalten, BEVOR aufgeraeumt wird. Der SDK
                legt ihn je nach Fassung anders ab. */
             try {
@@ -502,15 +560,20 @@
             aufraeumen(false);
           },
           onError: function (e) {
+            if (mein !== G.versuch) return;
             try { G.grund = String((e && e.message) || e).slice(0, 300); } catch (x) {}
-            melden(String((e && e.message) || e));
+            try { console.warn('[amanda] Fehler in der Leitung:', e); } catch (x) {}
+            /* Frueher stand hier die rohe englische Meldung des SDK im
+               Bild, und die Leitung blieb halb offen. */
+            if (G.lauf) { G.selbst = false; try { G.lauf.endSession(); } catch (x) {} aufraeumen(false); }
           },
           onModeChange: function (m) {
+            if (mein !== G.versuch) return;
             G.zustand = (m && m.mode === 'speaking') ? 'spricht' : 'hoert';
             zeichnen();
           },
           onMessage: function (m) {
-            if (!m) return;
+            if (!m || mein !== G.versuch) return;
             if (m.source === 'ai' || m.source === 'agent') sagen('am', m.message);
             else if (m.source === 'user') sagen('du', m.message);
           }
@@ -520,12 +583,15 @@
         if (karte.art === 'gemini') {
           if (!window.AMGEMINI) throw new Error('gemini_fehlt');
           return window.AMGEMINI.start(karte, function (was, wert) {
-            if (was === 'hoert')   { G.zustand = 'hoert';   zeichnen(); return; }
-            if (was === 'spricht') { G.zustand = 'spricht'; zeichnen(); return; }
+            if (mein !== G.versuch) return;
+            if (was === 'hoert')   { if (G.lauf) { G.zustand = 'hoert';   zeichnen(); } return; }
+            if (was === 'spricht') { if (G.lauf) { G.zustand = 'spricht'; zeichnen(); } return; }
             if (was === 'du~' || was === 'am~') { sagenLaufend(was.charAt(0) === 'd' ? 'du' : 'am', wert); return; }
             if (was === 'du' || was === 'am') { sagen(was, wert); return; }
             if (was === 'zu') { G.grund = String(wert || ''); aufraeumen(false); }
           }).then(function () {
+            if (mein !== G.versuch) { try { window.AMGEMINI.ende(); } catch (e) {} throw new Error('veraltet'); }
+            if (window.AMGEMINI.laeuft && !window.AMGEMINI.laeuft()) throw new Error('verbindung_sofort_zu');
             if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
             G.lauf = { gemini: true,
                        setMicMuted: function (an) { window.AMGEMINI.stumm(an); },
@@ -541,31 +607,70 @@
 
         return window.ElevenLabsClient.Conversation.startSession(o);
       })
-      .then(function (unterhaltung) { G.lauf = unterhaltung; })
-      .catch(function (e) {
+      .then(function (unterhaltung) {
+        if (mein !== G.versuch) {
+          /* Zu spaet angekommen: auflegen, Mikrofon frei. */
+          try { unterhaltung && unterhaltung.endSession && unterhaltung.endSession(); } catch (e) {}
+          return;
+        }
+        G.lauf = unterhaltung;
         if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
+        if (G.start && !G.uhr) uhrAn();
+        /* Falls onConnect schon vor dem Zurueckgeben kam, laeuft die
+           Uhr bereits; sonst startet sie dort. */
+      })
+      .catch(function (e) {
         var m = String((e && e.message) || e);
+        if (m === 'veraltet' || m === 'abgebrochen') return;    // weggeklickt oder neu gestartet
+        if (mein !== G.versuch) return;
+        if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
+        try { console.warn('[amanda] Start fehlgeschlagen:', e); } catch (x) {}
+        G.grund = (String((e && e.name) || '') + ' ' + m).trim().slice(0, 300);
+        /* Hat der Server schon eine Zeile angelegt, wird sie mit dem
+           Grund geschlossen – sonst zaehlt sie bis zu 15 Minuten mit. */
+        var id = G.zeile; G.zeile = null;
+        if (id) endeMelden(id, 0, '', G.grund, true);
+        try { if (window.AMGEMINI) window.AMGEMINI.ende(); } catch (x) {}
         /* Der Gemini-Schluessel fehlt noch? Dann einmal still den
            alten Weg versuchen, statt der Schuelerin zu sagen, es
            ginge nicht. Nur einmal - sonst drehen wir uns im Kreis. */
-        if (m === 'nicht_eingerichtet' && (anbieter || ANBIETER) === 'gemini') {
+        if (m === 'nicht_eingerichtet' && weg === 'gemini') {
           G.zustand = 'aus';
           return window.amStimmeStart('eleven');
         }
-        if (m === 'nicht_eingerichtet') return melden('Sprechen ist noch nicht freigeschaltet. Schreib Amanda so lange im Chat — sie antwortet dort genauso.', true);
-        if (m === 'gemini_fehlt') return melden('Das Sprechen konnte nicht geladen werden. Lade die Seite bitte neu.', true);
-        if (m === 'kein_zugang')       return melden('Sprechen gehört zur Mitgliedschaft. Im Chat kannst du Amanda trotzdem fragen.', true);
-        if (m.indexOf('monat:') === 0) return melden('Für diesen Monat sind deine Sprechminuten aufgebraucht. Ab dem Ersten geht es wieder los — bis dahin schreibt Amanda dir gern.', true);
-        if (/Permission|NotAllowed|denied/i.test(m)) return melden('Ich darf das Mikrofon nicht benutzen. Erlaub es bitte im Browser und versuch es noch einmal.', true);
-        melden('Die Verbindung kam nicht zustande. Versuch es gleich noch einmal.');
+        var t = fehlerText(e);
+        melden(t[0], t[1]);
       });
   };
 
+  /* Einen halb fertigen Start beenden (Wachhund, Wegklicken,
+     Abbrechen-Knopf): alle spaeteren Antworten werden ignoriert, das
+     Mikrofon wird freigegeben, die Zeile beim Server geschlossen. */
+  function startAbbrechen() {
+    G.versuch++;
+    if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
+    try { if (window.AMGEMINI) window.AMGEMINI.ende(); } catch (e) {}
+    var id = G.zeile; G.zeile = null;
+    if (id) endeMelden(id, 0, '', G.grund || 'abgebrochen_beim_verbinden', true);
+    G.zustand = 'aus';
+    zeichnen();
+  }
+
+  function endeMelden(id, sek, gespraechId, grund, abgebrochen) {
+    if (!id) return;
+    ruf({ aktion: 'ende', gespraech: id, sekunden: sek || 0,
+          gespraech_id: gespraechId || '', grund: grund || '', abgebrochen: !!abgebrochen })
+      .catch(function () {});
+  }
+
   function melden(text, sanft) {
-    G.zustand = 'fehler'; zeichnen();
+    if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
+    G.zustand = 'fehler'; G.hinweis = ''; zeichnen();
     var z = el('asZustand'); if (z) z.textContent = text;
+    G.fehlerText = text;
     var k = el('asKreis'); if (k && sanft) k.className = 'as-kreis aus';
     uhrAus();
+    pegelAus();
   }
 
   window.amStimmeStumm = function () {
@@ -576,23 +681,46 @@
   };
 
   window.amStimmeEnde = function (wegenZeit) {
-    if (!G.lauf) return;
-    try { G.lauf.endSession(); } catch (e) {}
-    aufraeumen(!!wegenZeit);
+    if (!G.lauf) {
+      /* Auch waehrend des Verbindens darf man auflegen. */
+      if (G.zustand === 'verbindet') { G.grund = 'abgebrochen_beim_verbinden'; startAbbrechen(); }
+      return;
+    }
+    G.selbst = true;
+    var lauf = G.lauf;
+    aufraeumen(!!wegenZeit, lauf);
   };
 
-  function aufraeumen(wegenZeit) {
+  function aufraeumen(wegenZeit, lauf) {
+    /* Nur einmal aufraeumen. Frueher kam nach dem Auflegen noch ein
+       zweites "zu" von der Leitung und loeschte die Anzeige wieder. */
+    if (!G.lauf && !lauf) return;
+    lauf = lauf || G.lauf;
     if (G.wachhund) { clearTimeout(G.wachhund); G.wachhund = null; }
     var sek = G.start ? Math.round((Date.now() - G.start) / 1000) : 0;
-    var sofortWeg = (G.start > 0 && sek < 5 && !wegenZeit);
+    var selbst = G.selbst;
+    var sofortWeg = (G.start > 0 && sek < 5 && !wegenZeit && !selbst);
     var grund = G.grund;
-    var id = G.zeile, lauf = G.lauf;
+    var id = G.zeile;
     var gespraechId = '';
     try { gespraechId = (lauf && lauf.getId && lauf.getId()) || ''; } catch (e) {}
 
-    G.lauf = null; G.zeile = null; G.start = 0; G.stumm = false;
+    G.lauf = null; G.zeile = null; G.start = 0; G.stumm = false; G.selbst = false;
+    /* Leitung und Mikrofon wirklich zu – auch wenn sie von selbst
+       zuging (dann ist das ein harmloser zweiter Aufruf). Die letzten
+       Saetze, die dabei noch hereinkommen, werden noch mitgeschrieben;
+       erst danach zaehlt diese Leitung nicht mehr. */
+    try { lauf && lauf.endSession && lauf.endSession(); } catch (e) {}
+    G.versuch++;
+    /* Saetze, die beim Auflegen noch "liefen", nicht verlieren. */
+    var offen = G.mitschrift.filter(function (z) { return z.laeuft; });
+    G.mitschrift = G.mitschrift.filter(function (z) { return !z.laeuft; });
+    offen.forEach(function (z) { sagen(z.wer, z.text); });
+    lokalMerken();
+
     if (sek) G.hatte = true;
     G.zustand = 'aus';
+    G.hinweis = '';
     uhrAus();
     pegelAus();
     /* Den letzten Satz nicht im Stapel liegen lassen. */
@@ -608,18 +736,88 @@
     if (sofortWeg) {
       melden('Amanda konnte das Gespräch gerade nicht annehmen. Das liegt nicht an dir — '
              + 'wir kümmern uns darum. Schreib ihr so lange im Chat, dort antwortet sie wie immer.', true);
-    }
-    if (wegenZeit) {
+    } else if (wegenZeit) {
       var z = el('asZustand');
       if (z) z.textContent = 'Deine Sprechminuten für diesen Monat sind aufgebraucht.';
+    } else if (!selbst && sek) {
+      /* Die Leitung ging von selbst zu: Netz weg, oder die Sitzung
+         war zu Ende (Gemini schliesst lange Gespraeche nach einer
+         Weile). Kein stilles "Bereit" – sondern sagen, was los war,
+         und dass nichts verloren ist. Neu verbunden wird erst auf
+         Knopfdruck. */
+      melden((navigator.onLine === false
+        ? 'Die Internetverbindung ist weg. '
+        : 'Die Verbindung zu Amanda ist abgerissen. ')
+        + 'Euer Gespräch ist gespeichert — drück auf „Sprechen“, um weiterzumachen.', true);
     }
 
     if (sek >= 20 && !sofortWeg) auswerten(G.mitschrift.slice());
 
-    if (id) ruf({ aktion: 'ende', gespraech: id, sekunden: sek,
-                  gespraech_id: gespraechId, grund: grund })
-      .catch(function () {});
+    endeMelden(id, sek, gespraechId, grund, !selbst && !wegenZeit);
   }
+
+  /* ============================================================
+     Wegklicken = auflegen (14.12.2026)
+     Julia: "wenn man wegklickt, zum Beispiel zurück oder woanders
+     hingeht, soll das Gespräch automatisch beendet werden."
+     go(...) setzt location.hash, der Zurueck-Knopf auch – beides
+     kommt als hashchange/popstate hier an. Das Gespraech selbst
+     bleibt als Mitschrift stehen.
+     ============================================================ */
+  function imBlick() {
+    var v = el('v-amandasprechen');
+    if (!v) return false;
+    if (v.classList && v.classList.contains('active')) return true;
+    /* Gleich nach go('amandasprechen') ist die Klasse evtl. noch
+       nicht gesetzt – dann zaehlt die Adresse. */
+    var h = String(location.hash || '').replace('#', '').split('?')[0];
+    return h === 'amandasprechen';
+  }
+  function verlassen() {
+    if (G.versteckt) { clearTimeout(G.versteckt); G.versteckt = null; }
+    if (F.laeuft) { freiEnde(); return; }
+    if (G.lauf) { window.amStimmeEnde(); G.hinweis = ''; return; }
+    if (G.zustand === 'verbindet') { G.grund = 'weggeklickt_beim_verbinden'; startAbbrechen(); }
+  }
+  function adresseGeaendert() {
+    var h = String(location.hash || '').replace('#', '').split('?')[0];
+    if (h !== 'amandasprechen' && laeuftEtwas()) verlassen();
+  }
+  window.addEventListener('hashchange', adresseGeaendert);
+  window.addEventListener('popstate', adresseGeaendert);
+
+  /* Tab im Hintergrund: kurz aufs Handy schauen ist in Ordnung, eine
+     Minute weg ist es nicht – sonst laeuft die Uhr (und die
+     Monatsminuten) fuer niemanden weiter. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      if (!laeuftEtwas()) return;
+      if (G.versteckt) clearTimeout(G.versteckt);
+      G.versteckt = setTimeout(function () {
+        G.versteckt = null;
+        if (document.visibilityState === 'hidden' && laeuftEtwas()) verlassen();
+      }, VERSTECKT_MS);
+    } else if (G.versteckt) {
+      clearTimeout(G.versteckt); G.versteckt = null;
+    }
+  });
+
+  /* Netz weg mitten im Gespraech: sofort sauber auflegen statt
+     minutenlang ins Leere zu reden. Kein automatisches Neuverbinden –
+     weiter geht es mit "Sprechen". */
+  window.addEventListener('offline', function () {
+    if (!laeuftEtwas()) return;
+    G.grund = 'offline';
+    if (G.lauf) { aufraeumen(false); }        // selbst=false -> Hinweis "Internet weg"
+    else if (G.zustand === 'verbindet') { startAbbrechen(); melden(fehlerText(new Error('offline'))[0], true); }
+    else if (F.laeuft) { freiEnde(); }
+  });
+  window.addEventListener('online', function () {
+    if (G.zustand === 'fehler' && /Internet/.test(G.fehlerText || '')) {
+      var z = el('asZustand');
+      if (z) z.textContent = 'Du bist wieder online. Drück auf „Sprechen“, um weiterzumachen.';
+    }
+  });
 
   /* ============================================================
      Die Auswertung (9.11.2026, nach dem Blick auf Talkpal)
@@ -704,17 +902,30 @@
       .then(function (ok) { if (!ok) { w._drin = false; awZeichnen(); } });
   };
 
-  /* Wer den Tab zumacht, legt auch auf — sonst laeuft die Uhr weiter. */
+  /* Wer den Tab zumacht, legt auch auf — sonst laeuft die Uhr weiter.
+     Frueher ging die Abmeldung per sendBeacon raus. sendBeacon kann
+     aber keinen Anmelde-Kopf mitschicken, und der Server antwortet
+     ohne ihn mit 401 – die Meldung kam nie an. Jetzt: fetch mit
+     keepalive und dem zuletzt bekannten Schluessel. */
   window.addEventListener('pagehide', function () {
+    if (F.laeuft) { try { freiEnde(); } catch (e) {} }
+    if (G.zustand === 'verbindet' && !G.lauf) { try { startAbbrechen(); } catch (e) {} }
     if (!G.lauf) return;
-    try { G.lauf.endSession(); } catch (e) {}
+    var id = G.zeile, sek = G.start ? Math.round((Date.now() - G.start) / 1000) : 0;
+    var lauf = G.lauf;
+    G.versuch++;
+    G.lauf = null; G.zeile = null; G.start = 0; G.zustand = 'aus';
+    uhrAus(); pegelAus();
+    try { lauf.endSession(); } catch (e) {}
+    lokalMerken();
+    try { if (window.AmandaMitschrift) window.AmandaMitschrift.spuelen(); } catch (e) {}
+    if (!id) return;
     try {
-      if (G.zeile && navigator.sendBeacon) {
-        navigator.sendBeacon('/api/amanda-stimme', new Blob([JSON.stringify({
-          aktion: 'ende', gespraech: G.zeile,
-          sekunden: Math.round((Date.now() - G.start) / 1000), abgebrochen: true
-        })], { type: 'application/json' }));
-      }
+      fetch('/api/amanda-stimme', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (G.tok || '') },
+        body: JSON.stringify({ aktion: 'ende', gespraech: id, sekunden: sek, abgebrochen: true, grund: 'tab_geschlossen' })
+      }).catch(function () {});
     } catch (e) {}
   });
 
