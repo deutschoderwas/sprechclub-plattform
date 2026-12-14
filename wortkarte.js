@@ -159,6 +159,21 @@
       + '</select></label></div>';
   }
 
+  /* Julia, 14.12.2026: aktive und passive Wörter zählen. Ein angetipptes
+     Wort zählt als passiv („nachgeschlagen“). Die Grundform wird
+     gespeichert (Menschen → Mensch), jedes Wort nur einmal je Sitzung.
+     Zählt nur bei angemeldeten Schülern, nie blockierend. */
+  var GEZAEHLT = {};
+  function alsPassivZaehlen(d, wort) {
+    try {
+      var w = String((d && d.grundform) || wort || '').trim();
+      if (!w || GEZAEHLT[w.toLowerCase()] || !window.sb || !window.sb.rpc) return;
+      GEZAEHLT[w.toLowerCase()] = 1;
+      window.sb.rpc('wortschatz_merken', { p_text: w, p_art: 'passiv', p_quelle: 'wortkarte' })
+        .then(function () {}, function () {});
+    } catch (e) {}
+  }
+
   function oeffnen(wort, satz, anker) {
     stil(); zu();
     aktivEl = anker || null; if (aktivEl) aktivEl.classList.add('wk-an');
@@ -168,6 +183,7 @@
     document.body.appendChild(box); offen = box; setzen(box, anker);
     box.querySelector('.wk-x').onclick = zu;
     holen(wort, satz).then(function (d) {
+      alsPassivZaehlen(d, wort);
       if (offen !== box) return;
       box.innerHTML = '<button class="wk-x" type="button" aria-label="Schließen">✕</button>' + inhalt(d);
       box.querySelector('.wk-x').onclick = zu;

@@ -26,6 +26,7 @@
 <script src="config.js"></script>
 <script src="amanda-mitschrift.js?v=1"></script>
 <script src="live-korrektur.js?v=1" defer></script>
+<script src="wortschatz-live.js?v=1" defer></script>
 <style>
   :root{
     --tuerkis:#2DD4BF; --tuerkis-dunkel:#14B8A6; --tuerkis-soft:#A7F3D0;
@@ -1162,7 +1163,9 @@
     const parent=document.getElementById('jitsi'); if(parent){ parent.innerHTML='<div class="dgrid" id="dgrid"></div>'; }
     // Eigenes Raster statt Standard-UI → wir können IMMER alle Teilnehmer (inkl. sich selbst) zeigen.
     dframe = window.DailyIframe.createCallObject({ subscribeToTracksAutomatically:true });
-    dframe.on('joined-meeting', (ev)=>{ window._inCall=true; renderGrid(); if(ev&&ev.participants&&ev.participants.local) dailySyncButtons(ev.participants.local); setTimeout(checkMic,2500);
+    dframe.on('joined-meeting', (ev)=>{ window._inCall=true; renderGrid();
+      /* Julia 14.12.2026: aktive Wörter auch LIVE zählen – nur Schüler, nur wenn das Mikro an ist */
+      setTimeout(()=>{ try{ if(!istLehrer && window.DowWortLive) window.DowWortLive.start(()=>{ try{ const lp=dframe.participants().local; return !!(lp && lp.audio); }catch(e){ return false; } }); }catch(e){} }, 3000); if(ev&&ev.participants&&ev.participants.local) dailySyncButtons(ev.participants.local); setTimeout(checkMic,2500);
       setTimeout(()=>{ if(typeof applySavedBg==='function') applySavedBg(); }, 1800);
       // Bildqualität/Abos clever steuern: bis ~20 alle Kameras klein, erst darüber Sparmodus
       setTimeout(()=>manageSubscriptions(), 1500);
@@ -1192,7 +1195,7 @@
     dframe.on('participant-left', renderGrid);
     dframe.on('track-started', renderGrid);
     dframe.on('track-stopped', renderGrid);
-    dframe.on('left-meeting', ()=>{ if(window._switching) return; window._inCall=false; dailyLeftMsg(); });
+    dframe.on('left-meeting', ()=>{ if(window._switching) return; window._inCall=false; try{ if(window.DowWortLive) window.DowWortLive.stop(); }catch(e){} dailyLeftMsg(); });
     dframe.on('error', (e)=>{ console.warn('Daily-Fehler', e); });
     dailyAudioUnlock();
     dframe.join({ url, token }).catch(e=>{ console.warn('Daily join fehlgeschlagen → Jitsi', e); dailyFallbackJitsi(); });

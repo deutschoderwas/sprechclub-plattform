@@ -364,6 +364,48 @@
       + '</div>';
   }
 
+  /* ---------- 1b. Mein Wortschatz: aktiv und passiv ----------
+     Julia, 14.12.2026: „Wir müssen Aktive und Passive Wörter zählen
+     individuell … oben muss es gezeigt werden in meinem Bereich."
+     Die Zahlen rechnet Supabase (wortschatz_zahlen):
+       aktiv  = Wörter, die man selbst gesagt oder geschrieben hat
+                (Amanda, Live-Unterricht, Texte, Chat, Nachrichten)
+       passiv = Wörter, die man kennt (Vokabeltrainer, in der
+                Wortkarte nachgeschlagen, selbst benutzt)
+     Füllwörter wie „und“ oder „ich“ zählen nicht. */
+  function wortschatz(){
+    if(!document.getElementById('mbWsStil')){
+      var st = document.createElement('style'); st.id = 'mbWsStil';
+      st.textContent =
+        '.mb-ws{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}' +
+        '.mb-ws>div{background:#fff;border:1.5px solid #14181B;border-radius:18px;box-shadow:3px 3px 0 #14181B;padding:14px 16px}' +
+        '.mb-ws .a{border-top:7px solid #1F5FBF}.mb-ws .p{border-top:7px solid #F2B705}' +
+        '.mb-ws .v{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:34px;line-height:1.05;color:#14181B}' +
+        '.mb-ws .l{font-weight:800;font-size:14px;margin-top:2px;color:#14181B}' +
+        '.mb-ws .e{font-size:12.5px;color:#5F6B76;line-height:1.35;margin-top:4px}' +
+        '@media(max-width:520px){.mb-ws .v{font-size:28px}}';
+      document.head.appendChild(st);
+    }
+    return '<div class="mb-ws" id="mbWortschatz">'
+      + '<div class="a"><div class="v" id="mbWsAktiv">…</div><div class="l">' + T('mb_wsaktiv','🗣️ Aktive Wörter') + '</div>'
+      + '<div class="e">' + T('mb_wsaktiv_e','Selbst gesagt oder geschrieben – mit Amanda, im Live-Unterricht, in Texten und im Chat.') + '</div></div>'
+      + '<div class="p"><div class="v" id="mbWsPassiv">…</div><div class="l">' + T('mb_wspassiv','📖 Passive Wörter') + '</div>'
+      + '<div class="e">' + T('mb_wspassiv_e','Wörter, die du kennst – gelernt, nachgeschlagen oder schon benutzt.') + '</div></div>'
+      + '</div>';
+  }
+  function wortschatzLaden(){
+    var c = window.sb;
+    if(!c || !c.rpc) return;
+    c.rpc('wortschatz_zahlen').then(function(r){
+      var z = r && r.data && (Array.isArray(r.data) ? r.data[0] : r.data);
+      var a = document.getElementById('mbWsAktiv'), p = document.getElementById('mbWsPassiv');
+      function zahl(n){ return Number(n||0).toLocaleString('de-DE'); }
+      if(a) a.textContent = z ? zahl(z.aktiv) : '–';
+      if(p) p.textContent = z ? zahl(z.passiv) : '–';
+    }, function(){});
+  }
+  window.mbWortschatzLaden = wortschatzLaden;
+
   /* ---------- 2. Mein Unterricht ---------- */
 
   function unterricht(){
@@ -666,6 +708,7 @@
 
     ziel.innerHTML = '<div class="mb">'
       + kopf()
+      + wortschatz()
       + zahlen()
       + reiter(offen)
       + fach('unterricht', offen, fachUnterricht)
@@ -677,5 +720,6 @@
        Kasten unter "Meine Sachen" hinein statt über die ganze Seite. */
     try{ if(window.renderFortschritt) window.renderFortschritt(); }catch(e){ console.error('Abzeichen:', e); }
     try{ nachladen(); }catch(e){ console.error('Mein Bereich:', e); }
+    try{ wortschatzLaden(); }catch(e){}
   };
 })();
