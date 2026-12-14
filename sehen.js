@@ -151,7 +151,7 @@
   function mitschriftHolen(id, versuch) {
     var m = document.getElementById('seMit'); if (!m || !AKT || AKT.id !== id) return;
     if (versuch) m.innerHTML = '<div class="se-leer se-macht"><div class="se-laed"><i></i><i></i><i></i></div>'
-      + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert bei langen Videos etwa eine Minute. Du kannst schon schauen.</div>';
+      + '<b>Die Mitschrift wird gerade erstellt.</b><br>Das passiert nur einmal pro Video und dauert meist nur ein paar Sekunden, bei langen Videos bis zu einer Minute. Du kannst schon schauen.</div>';
     api({ art: 'mitschrift', id: id, titel: AKT.titel || '' }).then(function (j) {
       if (!AKT || AKT.id !== id) return;
       if (j && j.ok && j.laeuft && versuch < 40) { setTimeout(function () { mitschriftHolen(id, versuch + 1); }, 6000); return; }
@@ -185,7 +185,14 @@
       return;
     }
     if (!j || !j.ok || !j.zeilen || !j.zeilen.length) {
-      m.innerHTML = '<div class="se-leer">Für dieses Video gibt es (noch) keine Mitschrift. Schau es trotzdem an – und sprich danach mit Amanda darüber, was du verstanden hast.</div>';
+      /* 15.12.2026: ehrliche Gründe statt „(noch) keine“ */
+      var grund = 'Für dieses Video gibt es (noch) keine Mitschrift.';
+      if (j && j.kein_dienst) grund = 'Die Live-Mitschrift gibt es bei Julias Videos. Für eigene Videos kommt sie bald.';
+      else if (j && j.nicht_deutsch) grund = 'Dieses Video hat keine deutschen Untertitel – darum gibt es keine Mitschrift.';
+      else if (j && j.keine) grund = 'Dieses Video hat keine Untertitel – darum gibt es keine Mitschrift.';
+      else if (j && j.grenze) grund = 'Du hast heute schon 5 neue Videos geöffnet. Morgen geht es weiter – Julias Videos haben immer eine Mitschrift.';
+      else if (j && j.fehler_dienst) grund = 'Die Mitschrift lässt sich gerade nicht holen. Versuch es später noch einmal.';
+      m.innerHTML = '<div class="se-leer">' + grund + ' Schau das Video trotzdem an – und sprich danach mit Amanda darüber, was du verstanden hast.</div>';
       return;
     }
     var mitWorten = !!(j.zeilen[0] && j.zeilen[0].w);

@@ -13,6 +13,8 @@
 //       Eigene Mitschrift mit Zeit für JEDES Wort (ElevenLabs Scribe holt
 //       den Ton selbst von YouTube). Einmal erstellt, für alle gespeichert
 //       in der Tabelle video_mitschrift.
+//       Fremde Videos (15.12.): deutsche Untertitel über Supadata (SUPADATA_API_KEY)
+//       -> { fehlt, kein_dienst | keine | nicht_deutsch | grenze | fehler_dienst }
 //  POST { art: 'link', url } -> { titel, quelle, absaetze }   (Text von einer Webseite)
 //  POST { art: 'vereinfachen', text, niveau } -> { absaetze }
 //  POST { art: 'textuebungen', text, niveau } -> { bild, richtig_falsch, luecken, gespraech }  (09.12.)
@@ -268,6 +270,93 @@ async function scribeUrl(url) {
   throw new Error('scribe ' + letzter);
 }
 
+/* ---------- Fremde Videos: Mitschrift über Supadata (15.12.2026) ----------
+   Julia: „Wenn ich ein beliebiges Video einfüge, zeigt er nicht LIVE
+   die Wörter.“ YouTube gibt Ton und Untertitel nicht an unseren Server
+   heraus (Test 14.12.). Darum holt ein Dienst (Supadata) die deutschen
+   Untertitel, die das Video schon hat (1 Credit pro Video, nur einmal –
+   danach für alle gespeichert). Die Zeit kommt pro Satzstück; die
+   Wörter darin verteilen wir nach Länge, damit sie mitleuchten.
+   Ohne SUPADATA_API_KEY bleibt alles wie vorher. */
+const FREMD_PRO_TAG = 5;                    // neue fremde Videos pro Person und Tag
+const JOB_GILT_MS = 55 * 60 * 1000;         // Supadata hebt Ergebnisse 1 Std. auf
+
+function zeilenAusSegmenten(content) {
+  const words = [];
+  (Array.isArray(content) ? content : []).forEach(seg => {
+    const txt = String(seg && seg.text || '').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!txt) return;
+    const st = (+seg.offset || 0) / 1000, du = Math.max(0.3, (+seg.duration || 0) / 1000);
+    const ws = txt.split(' '), ges = ws.reduce((x, w) => x + w.length + 1, 0);
+    let pos = 0;
+    ws.forEach(w => {
+      const a = st + du * pos / ges; pos += w.length + 1;
+      words.push({ type: 'word', text: w, start: a, end: st + du * pos / ges });
+    });
+  });
+  return zeilenAusWoertern(words);
+}
+
+async function supadata(pfad) {
+  const r = await fetch('https://api.supadata.ai/v1/' + pfad, {
+    headers: { 'x-api-key': process.env.SUPADATA_API_KEY }, signal: AbortSignal.timeout(60000) });
+  const j = await r.json().catch(() => ({}));
+  return { status: r.status, j };
+}
+
+/* Ergebnis von Supadata in die Tabelle schreiben */
+async function supadataFertig(admin, id, titel, j) {
+  const lang = String(j.lang || '');
+  const zeilen = /^de/i.test(lang) ? zeilenAusSegmenten(j.content) : [];
+  if (!zeilen.length) {
+    await admin.from('video_mitschrift').update({ status: 'keine', zeilen: null, sprache: lang || null,
+      quelle: /^de/i.test(lang) || !lang ? 'supadata-leer' : 'supadata-nicht-deutsch', aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+    return { fehlt: true, keine: true, nicht_deutsch: !!lang && !/^de/i.test(lang) };
+  }
+  const letzte = zeilen[zeilen.length - 1], ende = letzte.w[letzte.w.length - 1][2];
+  await admin.from('video_mitschrift').update({ status: 'fertig', zeilen, sprache: lang, dauer_sek: Math.round(ende) || null,
+    quelle: 'supadata', aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+  return { titel, zeilen, quelle: 'supadata', automatisch: true };
+}
+
+async function fremdMitschrift(admin, uid, id, titel, da) {
+  if (!process.env.SUPADATA_API_KEY) return { fehlt: true, kein_dienst: true };
+  /* Läuft schon ein Auftrag (lange Videos)? Dann nur nachfragen. */
+  if (da && da.status === 'laeuft' && /^supadata-job:/.test(da.quelle || '')) {
+    const { status, j } = await supadata('transcript/' + encodeURIComponent(da.quelle.slice(13)));
+    if (status === 200 && j.status === 'completed') return supadataFertig(admin, id, titel || da.titel, j);
+    if (status === 200 && (j.status === 'queued' || j.status === 'active')) return { laeuft: true };
+    await admin.from('video_mitschrift').update({ status: 'keine', quelle: 'supadata-fehler', aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+    return { fehlt: true, keine: true };
+  }
+  /* Sparbremse: jede Person höchstens FREMD_PRO_TAG neue Videos am Tag (Team frei) */
+  if (!(await istTeam(admin, uid))) {
+    const { count } = await admin.from('video_mitschrift').select('video_id', { count: 'exact', head: true })
+      .eq('erstellt_von', uid).like('quelle', 'supadata%').gte('erstellt_am', new Date(Date.now() - 864e5).toISOString());
+    if ((count || 0) >= FREMD_PRO_TAG) return { fehlt: true, grenze: true };
+  }
+  const jetzt = new Date().toISOString();
+  await admin.from('video_mitschrift').upsert({ video_id: id, titel: titel || null, status: 'laeuft', zeilen: null,
+    quelle: 'supadata-start', erstellt_von: uid, erstellt_am: jetzt, aktualisiert_am: jetzt }, { onConflict: 'video_id' });
+  try {
+    const { status, j } = await supadata('transcript?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&lang=de&mode=native');
+    if (status === 202 && j.jobId) {
+      await admin.from('video_mitschrift').update({ quelle: 'supadata-job:' + j.jobId, aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+      return { laeuft: true };
+    }
+    if (status === 200) return supadataFertig(admin, id, titel, j);
+    if (status === 206 || status === 404 || status === 403) {
+      await admin.from('video_mitschrift').update({ status: 'keine', quelle: 'supadata-' + status, aktualisiert_am: new Date().toISOString() }).eq('video_id', id);
+      return { fehlt: true, keine: true };
+    }
+    throw new Error('supadata ' + status + ' ' + JSON.stringify(j).slice(0, 200));
+  } catch (e) {
+    console.log('[sprach-hilfe] supadata', id, String(e && e.message || e).slice(0, 300));
+    await admin.from('video_mitschrift').delete().eq('video_id', id).eq('status', 'laeuft');   // später nochmal versuchen
+    return { fehlt: true, fehler_dienst: true };
+  }
+}
+
 async function istTeam(admin, uid) {
   const { data } = await admin.from('profiles').select('is_admin,is_teacher').eq('id', uid).maybeSingle();
   return !!(data && (data.is_admin || data.is_teacher));
@@ -277,12 +366,16 @@ async function videoMitschrift(admin, uid, id, titel, teile) {
   if (!/^[\w-]{11}$/.test(id)) throw new Error('video_ungueltig');
   const { data: da } = await admin.from('video_mitschrift').select('status,zeilen,titel,quelle,erstellt_am,aktualisiert_am').eq('video_id', id).maybeSingle();
   const fertig = da && da.status === 'fertig' && Array.isArray(da.zeilen) && da.zeilen.length;
-  if (fertig && !teile) return { titel: da.titel || titel, zeilen: da.zeilen, quelle: da.quelle || 'scribe' };
+  if (fertig && !teile) return { titel: da.titel || titel, zeilen: da.zeilen, quelle: da.quelle || 'scribe',
+    automatisch: /^supadata/.test(da.quelle || '') };
+  if (!teile && da && da.status === 'keine') return { fehlt: true, keine: true, nicht_deutsch: da.quelle === 'supadata-nicht-deutsch' };
+  if (!teile && da && da.status === 'laeuft' && /^supadata-job:/.test(da.quelle || '')
+    && Date.now() - new Date(da.erstellt_am).getTime() < JOB_GILT_MS) return fremdMitschrift(admin, uid, id, titel, da);
   if (da && da.status === 'laeuft' && Date.now() - new Date(da.aktualisiert_am || da.erstellt_am).getTime() < MIT_LAEUFT_MS) {
     return { laeuft: true };
   }
+  if (!teile) return fremdMitschrift(admin, uid, id, titel, null);   // noch nichts da – Untertitel über Supadata holen
   const team = await istTeam(admin, uid);
-  if (!teile) return { fehlt: true, team };           // noch nichts da – das Team kann hochladen
   if (!team) return { fehlt: true, team: false };
 
   /* Hochgeladene Tonstücke mitschreiben lassen */
