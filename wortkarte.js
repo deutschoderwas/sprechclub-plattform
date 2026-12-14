@@ -32,7 +32,20 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
+  /* Julia, 14.12.2026: "eine Erklärung UND eine Übersetzung in die
+     Sprache des Schülers". Ohne hinterlegte Muttersprache (z. B. die
+     Lehrerin am Beamer) kam bisher keine Übersetzung. Jetzt hat die
+     Karte unten eine Sprachwahl; die Wahl gilt nur für die Wortkarte. */
+  var SPRACHEN = [['en','Englisch'],['ru','Russisch'],['uk','Ukrainisch'],['tr','Türkisch'],['ar','Arabisch'],
+    ['fa','Persisch'],['es','Spanisch'],['pt','Portugiesisch'],['it','Italienisch'],['fr','Französisch'],
+    ['pl','Polnisch'],['ro','Rumänisch'],['bg','Bulgarisch'],['hr','Kroatisch'],['sq','Albanisch'],
+    ['cs','Tschechisch'],['hu','Ungarisch'],['el','Griechisch'],['ku','Kurdisch'],['hi','Hindi'],
+    ['fil','Filipino'],['vi','Vietnamesisch'],['zh','Chinesisch']];
+  function wahl() { try { return localStorage.getItem('dow_wk_sprache') || ''; } catch (e) { return ''; } }
   function l1() {
+    var w = wahl();
+    if (w === 'aus') return '';
+    if (w) return w;
     var l = window.DOW_L1 || null;
     if (!l) { try { l = localStorage.getItem('dow_l1'); } catch (e) {} }
     var an = true; try { an = localStorage.getItem('dow_uebers') !== '0'; } catch (e) {}
@@ -71,6 +84,9 @@
       '.wk-laed{display:flex;gap:6px;padding:18px 0 8px}.wk-laed i{width:9px;height:9px;border-radius:50%;background:#1B9BC0;animation:wkPunkt 1s infinite ease-in-out}',
       '.wk-laed i:nth-child(2){animation-delay:.15s}.wk-laed i:nth-child(3){animation-delay:.3s}',
       '@keyframes wkPunkt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}',
+      '.wk-spr{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;font-weight:700;color:#5F6B76}',
+      '.wk-spr select{font:inherit;font-weight:700;color:#14181B;border:1.5px solid #14181B;border-radius:99px;padding:5px 8px;background:#fff;cursor:pointer;max-width:130px}',
+      '.wk-ueb{background:#E4F6FB;border-radius:10px;padding:6px 10px;margin-top:6px}',
       '.wk-fehler{color:#D42A21;font-size:14px;font-weight:600;padding:8px 0}',
       '@media(max-width:560px){.wk{left:12px !important;right:12px;bottom:12px;top:auto !important;width:auto}}'
     ].join('\n');
@@ -136,7 +152,11 @@
          + (d.beispiel_l1 ? '<i>' + E(d.beispiel_l1) + '</i>' : '') + '</p></div>' : '')
       + (d.familie && d.familie.length ? '<div class="wk-ab"><div class="wk-k">Wortfamilie</div><div class="wk-fam">'
          + d.familie.map(function (f) { return '<span>' + E(f) + '</span>'; }).join('') + '</div></div>' : '')
-      + '<div class="wk-fuss"><button class="wk-merk" type="button">+ In meinen Vokabeltrainer</button></div>';
+      + '<div class="wk-fuss"><button class="wk-merk" type="button">+ In meinen Vokabeltrainer</button>'
+      + '<label class="wk-spr" title="Übersetzung">🌐 <select aria-label="Sprache der Übersetzung">'
+      + '<option value="aus"' + (l1() ? '' : ' selected') + '>Keine Übersetzung</option>'
+      + SPRACHEN.map(function (s) { return '<option value="' + s[0] + '"' + (l1() === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('')
+      + '</select></label></div>';
   }
 
   function oeffnen(wort, satz, anker) {
@@ -153,6 +173,14 @@
       box.querySelector('.wk-x').onclick = zu;
       var h = box.querySelector('.wk-hoer');
       if (h) h.onclick = function () { if (window.sagen) window.sagen(h.getAttribute('data-sag')); };
+      var sel = box.querySelector('.wk-spr select');
+      if (sel) {
+        sel.onclick = function (ev) { ev.stopPropagation(); };
+        sel.onchange = function () {
+          try { localStorage.setItem('dow_wk_sprache', sel.value); } catch (e) {}
+          oeffnen(wort, satz, anker);
+        };
+      }
       var m = box.querySelector('.wk-merk');
       if (m) m.onclick = function () {
         if (m.classList.contains('drin') || typeof window.vokMerken !== 'function') return;
