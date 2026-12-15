@@ -84,6 +84,16 @@
       + (d.beispiel ? '<p><b>Beispiel:</b> ' + E(d.beispiel) + (d.beispiel_l1 ? '<br><i>' + E(d.beispiel_l1) + '</i>' : '') + '</p>' : '')
       + (d.familie && d.familie.length ? '<p><b>Wortfamilie:</b> ' + d.familie.map(E).join(' · ') + '</p>' : '') + '</div>';
   }
+  /* 15.12.2026 Julia: „wie verschwindet das Fenster??“ – ✕ oben rechts,
+     nochmal aufs selbe Wort, Klick daneben oder Esc schließt es. */
+  var ZU = '<button type="button" class="le-wi-zu" data-was="zu" aria-label="Schließen">✕</button>';
+  function infoZu() {
+    document.querySelectorAll('#v-lesen .le-info').forEach(function (x) { x.hidden = true; x.innerHTML = ''; x.removeAttribute('data-k'); });
+    document.querySelectorAll('#v-lesen .le-s.an').forEach(function (x) { x.classList.remove('an'); });
+    document.querySelectorAll('#v-lesen .le-w.auf').forEach(function (x) { x.classList.remove('auf'); });
+  }
+  function infoOffen() { return !!document.querySelector('#v-lesen .le-info:not([hidden])'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && infoOffen()) infoZu(); });
   function satzAktiv(zeile) {
     document.querySelectorAll('#v-lesen .le-s.an').forEach(function (x) { if (x !== zeile) x.classList.remove('an'); });
     document.querySelectorAll('#v-lesen .le-info').forEach(function (x) { if (x.previousElementSibling !== zeile) { x.hidden = true; x.innerHTML = ''; } });
@@ -92,33 +102,36 @@
     return zeile.nextElementSibling;
   }
   function wortAntippen(w) {
+    if (w.classList.contains('auf') && infoOffen()) return infoZu();
     var zeile = w.closest('.le-s'), info = satzAktiv(zeile), wort = w.textContent.trim(), key = w.getAttribute('data-k');
     w.classList.add('auf'); info.hidden = false; info.setAttribute('data-k', key);
     var schon = AKT.woerter && AKT.woerter[key];
-    if (schon) { info.innerHTML = infoHtml(schon, false); info._d = schon; return; }
-    info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">Aa</span><b>' + E(wort) + '</b><span class="le-wi-ueb le-laed-t">wird nachgeschlagen …</span></div>';
+    if (schon) { info.innerHTML = ZU + infoHtml(schon, false); info._d = schon; return; }
+    info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ic">Aa</span><b>' + E(wort) + '</b><span class="le-wi-ueb le-laed-t">wird nachgeschlagen …</span></div>';
     api({ art: 'wort', wort: wort, satz: zeile.getAttribute('data-satz'), l1: l1(), niveau: AKT.niveau || niveau() }).then(function (d) {
       if (!d || !d.ok) throw 0;
       d.satz = zeile.getAttribute('data-satz'); wortMerkenImText(key, d);
       if (info.getAttribute('data-k') !== key || info.hidden) return gesehenMarkieren();
-      info.innerHTML = infoHtml(d, true); info._d = d; gesehenMarkieren();
+      info.innerHTML = ZU + infoHtml(d, true); info._d = d; gesehenMarkieren();
     }).catch(function () {
-      if (info.getAttribute('data-k') === key) info.innerHTML = '<div class="le-wi"><b>' + E(wort) + '</b><span class="le-wi-ueb">Kam gerade nicht an – tipp nochmal aufs Wort.</span></div>';
+      if (info.getAttribute('data-k') === key) info.innerHTML = ZU + '<div class="le-wi"><b>' + E(wort) + '</b><span class="le-wi-ueb">Kam gerade nicht an – tipp nochmal aufs Wort.</span></div>';
     });
   }
   function satzUebersetzen(zeile) {
     var info = satzAktiv(zeile), satz = zeile.getAttribute('data-satz');
     info.hidden = false; info.setAttribute('data-k', '');
-    if (!l1()) { info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb">Wähl im Profil deine Muttersprache – dann übersetze ich dir jeden Satz.</span></div>'; return; }
-    if (UEB['s:' + satz]) { info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(UEB['s:' + satz]) + '</span></div>'; return; }
-    info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb le-laed-t">wird übersetzt …</span></div>';
+    if (!l1()) { info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb">Wähl im Profil deine Muttersprache – dann übersetze ich dir jeden Satz.</span></div>'; return; }
+    if (UEB['s:' + satz]) { info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(UEB['s:' + satz]) + '</span></div>'; return; }
+    info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-ueb le-laed-t">wird übersetzt …</span></div>';
     api({ art: 'uebersetzen', text: satz, l1: l1() }).then(function (j) {
       if (!j || !j.ok) throw 0; UEB['s:' + satz] = j.uebersetzung;
-      if (!info.hidden && info.getAttribute('data-k') === '') info.innerHTML = '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(j.uebersetzung) + '</span></div>';
-    }).catch(function () { info.innerHTML = '<div class="le-wi"><span class="le-wi-ueb">Die Übersetzung kam gerade nicht an.</span></div>'; });
+      if (!info.hidden && info.getAttribute('data-k') === '') info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ic">🌐</span><span class="le-wi-satz">' + E(j.uebersetzung) + '</span></div>';
+    }).catch(function () { info.innerHTML = ZU + '<div class="le-wi"><span class="le-wi-ueb">Die Übersetzung kam gerade nicht an.</span></div>'; });
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !AKT) return;
+    if (e.target.closest('#v-lesen .le-wi-zu')) return infoZu();
+    if (infoOffen() && !e.target.closest('#v-lesen .le-info, #v-lesen .le-w, #v-lesen .le-sk')) infoZu();
     var w = e.target.closest('#v-lesen .le-w');
     if (w) { e.preventDefault(); return wortAntippen(w); }
     var sk = e.target.closest('#v-lesen .le-sk');
@@ -365,9 +378,11 @@
       '.le-w:hover{background:#E3F4F9}',
       '.le-w.le-gesehen{box-shadow:inset 0 0 0 1.5px #1B9BC0;background:#E3F4F9;border-bottom-color:transparent}',
       '.le-w.auf{background:#14181B;color:#fff;box-shadow:none;border-bottom-color:transparent}',
-      '.le-info{margin:4px 0 10px 8px;background:#FAF6EC;border:1.5px solid #14181B;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.45;animation:leRein .18s ease-out}',
+      '.le-info{position:relative;margin:4px 0 10px 8px;background:#FAF6EC;border:1.5px solid #14181B;border-radius:14px;padding:10px 48px 10px 14px;font-size:15.5px;line-height:1.45;animation:leRein .18s ease-out}',
       '@keyframes leRein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}',
       '.le-wi{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
+      '.le-wi-zu{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #14181B;background:#fff;color:#14181B;font:700 13px Inter,sans-serif;line-height:1;cursor:pointer}',
+      '.le-wi-zu:hover{background:#FFCE00}',
       '.le-wi-ic{font-weight:900;color:#1B9BC0;font-size:14px}',
       '.le-wi>b{font-family:"Cabinet Grotesk",Inter,sans-serif;font-weight:900;font-size:19px}',
       '.le-wi-plu{color:#5F6B76;font-size:14px}',

@@ -197,6 +197,42 @@ async function ytVideos() {
   if (!lang.length && !kurz.length) throw new Error('keine_videos');
   return { lang, kurz };
 }
+/* 15.12.2026: YouTubes Video-Feed fiel aus (503) – „Die Videos lassen sich
+   gerade nicht laden“. Darum: jede gute Liste wird gemerkt (einstellungen
+   yt_videos_cache). Fällt der Feed aus, kommt die gemerkte Liste; gibt es
+   noch keine, bauen wir sie aus Julias Videos mit Mitschrift (Titel über
+   YouTube-oEmbed). */
+async function ytVideosSicher(admin) {
+  try {
+    const v = await ytVideos();
+    await admin.from('einstellungen').upsert({ schluessel: 'yt_videos_cache', wert: JSON.stringify(v),
+      notiz: 'Letzte gute Videoliste für Sehen (automatisch)', geaendert: new Date().toISOString() }, { onConflict: 'schluessel' });
+    return v;
+  } catch (e) {
+    console.log('[sprach-hilfe] yt-feed', String(e && e.message || e).slice(0, 120));
+    const { data: c } = await admin.from('einstellungen').select('wert').eq('schluessel', 'yt_videos_cache').maybeSingle();
+    try { const v = JSON.parse(c && c.wert || 'null'); if (v && ((v.lang || []).length || (v.kurz || []).length)) return v; } catch (e2) {}
+    const { data: rows } = await admin.from('video_mitschrift').select('video_id,titel,dauer_sek,erstellt_am')
+      .eq('status', 'fertig').like('quelle', 'upload%').order('erstellt_am', { ascending: false }).limit(60);
+    const liste = await Promise.all((rows || []).map(async r => {
+      let titel = r.titel || '';
+      if (!titel) {
+        try {
+          const o = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + r.video_id),
+            { signal: AbortSignal.timeout(5000) });
+          if (o.ok) titel = String((await o.json()).title || '');
+        } catch (e3) {}
+      }
+      return { id: r.video_id, titel, am: r.erstellt_am, kurz: (+r.dauer_sek || 0) > 0 && +r.dauer_sek < 90 };
+    }));
+    const gut = liste.filter(x => x.titel);
+    const lang = gut.filter(x => !x.kurz).map(({ id, titel, am }) => ({ id, titel, am }));
+    const kurz = gut.filter(x => x.kurz).map(({ id, titel, am }) => ({ id, titel, am }));
+    if (!lang.length && !kurz.length) throw e;
+    return { lang, kurz };
+  }
+}
+
 async function ytUntertitel(id) {
   if (!/^[\w-]{11}$/.test(id)) throw new Error('video_ungueltig');
   const h = await holeText('https://www.youtube.com/watch?v=' + id + '&hl=de');
@@ -451,7 +487,7 @@ export default async function handler(req, res) {
     if (satz.split(/\s+/).length < 2) return res.status(200).json({ ok: true, richtig: true, besser: '', teile: [], warum: '' });
     p = promptSatz(satz, kurz(req.body?.kontext, 400), niveau, sprache); maxTok = 700;
   } else if (art === 'videos') {
-    try { const v = await ytVideos(); return res.status(200).json({ ok: true, lang: v.lang, kurz: v.kurz, videos: v.lang.concat(v.kurz) }); }
+    try { const v = await ytVideosSicher(admin); return res.status(200).json({ ok: true, lang: v.lang, kurz: v.kurz, videos: v.lang.concat(v.kurz) }); }
     catch (e) { return res.status(502).json({ error: String(e.message || 'yt_fehler') }); }
   } else if (art === 'untertitel') {
     try { return res.status(200).json({ ok: true, ...(await ytUntertitel(kurz(req.body?.id, 20))) }); }
