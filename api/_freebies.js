@@ -187,6 +187,24 @@ export const FREEBIES = {
     knopf:  'Schick mir das Freebie',
     listen: [30, 10],
   },
+  /* Julius 15.12.2026: Freebie „False Friends“ (Julia). Link fürs Reel/ManyChat: deutschoderwas-club.de/f/false-friends */
+  'false-friends': {
+    augen:  'Dein Freebie',
+    titel:  'False Friends',
+    zeile2: 'Die 18 gemeinsten',
+    stark:  'falschen Freunde.',
+    zitat:  '„Ich will Lehrerin bekommen.“ – Oh nein!',
+    unter:  'Trag dich ein – dann kannst du sofort loslegen.',
+    punkte: [
+      '18 Wörter, die auf Englisch und Deutsch gleich aussehen – aber etwas anderes bedeuten',
+      'Mit Merkkarten, Beispielsätzen und dem richtigen Wort',
+      '15 Übungen zum Klicken – mit Lösungen',
+    ],
+    bild:   '/freebies/deutschoderwas_false-friends-1.jpg',
+    datei:  '/freebies/deutschoderwas_false-friends.html',
+    knopf:  'Schick mir das Freebie',
+    listen: [30, 10],
+  },
 };
 
 /* Julia, 06.12.2026: Die Freebie-Bibliothek (/freebie-bibliothek) –
