@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf · deutschoderwas club (modern)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  ENTWURF (15.12.2026) – noch nicht live, index.html ist unverändert.
+  Julia: „überhaupt nicht modern ansprechend … Brand so lassen mit den Farben,
+  aber WENIGER KI, mehr modern.“ Gewünscht: große Schrift, viel Platz,
+  echte Fotos/Videos, feine Animationen, dunkle starke Flächen.
+  Marke bleibt: Tinte #14181B, Rot #D42A21, Gold #FFCE00, Creme #FAF6EC,
+  Cabinet Grotesk + Inter, Wortmarke „deutschoderwas club“.
+  Weg sind: Laufband, Textmarker-Striche, dicke schwarze Ränder mit
+  versetztem Schatten, schiefe Karten, Emojis, bunte Kartenreihen.
+-->
+<style>
+:root{
+  --ink:#14181B; --ink2:#1E2327; --creme:#FAF6EC; --creme2:#F2ECDD;
+  --red:#D42A21; --gold:#FFCE00; --soft:#5F6B76; --line:rgba(20,24,27,.12);
+  --head:"Cabinet Grotesk",Inter,system-ui,sans-serif;
+  --body:Inter,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.025em;line-height:.98}
+.label{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.label.on-dark{color:rgba(250,246,236,.6)}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--body);text-decoration:none;
+  padding:18px 26px;border-radius:999px;transition:transform .3s var(--ease),background .3s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{transform:translateY(-2px);background:#bf241c}
+.btn-ghost{color:inherit;padding-inline:6px;border-radius:0;border-bottom:1px solid currentColor;padding-block:6px}
+.btn .pfeil{transition:transform .3s var(--ease)}
+.btn:hover .pfeil{transform:translateX(4px)}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav.fest{background:rgba(20,24,27,.82);backdrop-filter:blur(14px)}
+.logo{font:800 21px/1 var(--head);color:var(--creme);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--gold);font-weight:800}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{color:rgba(250,246,236,.75);text-decoration:none;font-size:15px;transition:color .2s}
+.nav ul a:hover{color:#fff}
+.nav-r{display:flex;gap:22px;align-items:center}
+.nav-r .login{color:rgba(250,246,236,.75);font-size:15px;text-decoration:none}
+.nav .btn{padding:12px 20px;font-size:15px}
+
+/* Hero – dunkel, echtes Foto */
+.hero{background:var(--ink);color:var(--creme);min-height:100svh;display:grid;align-items:end;
+  position:relative;overflow:hidden;padding:140px 0 72px}
+.hero-bild{position:absolute;inset:0 0 0 42%;}
+.hero-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+  transform:scale(1.08);animation:ruhig 2.4s var(--ease) forwards;filter:saturate(.95)}
+.hero-bild::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--ink) 0%,rgba(20,24,27,.55) 30%,rgba(20,24,27,0) 60%),
+             linear-gradient(0deg,var(--ink) 0%,rgba(20,24,27,0) 35%),
+             linear-gradient(180deg,rgba(20,24,27,.75) 0%,rgba(20,24,27,0) 18%)}
+@keyframes ruhig{to{transform:scale(1)}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(56px,9.2vw,148px);max-width:9.5em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-unten{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:48px;flex-wrap:wrap}
+.hero p.sub{font-size:20px;max-width:28em;color:rgba(250,246,236,.78)}
+.hero-cta{display:flex;gap:28px;align-items:center;margin-top:32px}
+.hero .klein{font-size:13px;color:rgba(250,246,236,.5);margin-top:14px}
+.fakten{display:flex;gap:44px}
+.fakten div{border-top:1px solid rgba(250,246,236,.2);padding-top:14px;min-width:120px}
+.fakten strong{display:block;font:800 34px/1 var(--head);letter-spacing:-.02em}
+.fakten span{font-size:13px;color:rgba(250,246,236,.6)}
+.fakten .gold{color:var(--gold)}
+
+/* Abschnitte */
+section{padding:clamp(96px,13vw,176px) 0}
+.kopf{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:end;margin-bottom:64px}
+.kopf h2{font-size:clamp(40px,5.6vw,84px)}
+.kopf p{color:var(--soft);font-size:18px;max-width:30em}
+
+/* Aussage */
+.aussage h2{font-size:clamp(40px,6.4vw,104px);max-width:13em}
+.aussage h2 span{color:var(--soft)}
+
+/* Stimmen – echte Videos */
+.stimmen{padding-top:0}
+.reihe{display:grid;grid-auto-flow:column;grid-auto-columns:250px;gap:16px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:28px 12px 40px;margin:-28px -12px -40px;scroll-padding-inline:12px;scrollbar-width:none}
+.reihe::-webkit-scrollbar{display:none}
+.vid{position:relative;aspect-ratio:3/4.4;border-radius:18px;overflow:hidden;background:var(--ink2);
+  scroll-snap-align:start;cursor:pointer}
+.vid img,.vid video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vid:hover img{transform:scale(1.04)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,24,27,.7),transparent 45%);pointer-events:none}
+.vid .name{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:700 20px/1 var(--head)}
+.vid .play{position:absolute;right:16px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;
+  background:rgba(250,246,236,.92);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vid:hover .play{transform:scale(1.1)}
+.vid.laeuft::after,.vid.laeuft .play,.vid.laeuft .name{opacity:0}
+
+/* So läuft's – nummerierte Liste */
+.schritte{border-top:1px solid var(--line)}
+.schritt{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:32px;padding:40px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.schritt .nr{font:800 18px/1 var(--head);color:var(--red)}
+.schritt h3{font-size:clamp(26px,2.8vw,40px)}
+.schritt p{color:var(--soft);font-size:18px}
+
+/* Produktbild */
+.produkt{margin-top:80px;border-radius:22px;overflow:hidden;background:var(--ink);padding:clamp(16px,3vw,40px)}
+.produkt img{border-radius:12px;width:100%}
+.unterzeile{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:16px}
+
+/* Was drin ist – dunkle Fläche */
+.dunkel{background:var(--ink);color:var(--creme)}
+.dunkel .kopf p{color:rgba(250,246,236,.65)}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(250,246,236,.15)}
+.drei article{padding:40px 40px 8px 0}
+.drei article+article{padding-left:40px;border-left:1px solid rgba(250,246,236,.15)}
+.drei .nr{font:800 64px/1 var(--head);color:var(--gold);letter-spacing:-.03em}
+.drei h3{font-size:30px;margin:28px 0 14px}
+.drei p{color:rgba(250,246,236,.68)}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.person .foto{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--creme2);display:grid;place-items:center;
+  font:800 56px/1 var(--head);color:rgba(20,24,27,.18)}
+.person .foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s}
+.person:hover .foto img{filter:none}
+.person h3{font-size:22px;margin-top:14px}
+.person p{font-size:14px;color:var(--soft)}
+
+/* Preis */
+.preis{background:var(--ink2);color:var(--creme);border-radius:28px;padding:clamp(40px,6vw,88px);
+  display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.preis h2{font-size:clamp(40px,5vw,76px)}
+.preis .betrag{font:800 clamp(72px,9vw,128px)/1 var(--head);letter-spacing:-.04em}
+.preis .betrag small{font:500 18px var(--body);letter-spacing:0;color:rgba(250,246,236,.6)}
+.preis ul{list-style:none;margin:28px 0 36px}
+.preis li{padding:12px 0;border-bottom:1px solid rgba(250,246,236,.12);color:rgba(250,246,236,.8)}
+.preis li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 14px 3px 0}
+.preis .klein{font-size:13px;color:rgba(250,246,236,.5);margin-top:14px}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:28px 0;
+  font:700 clamp(20px,2vw,26px)/1.2 var(--head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{font-style:normal;transition:transform .4s var(--ease);color:var(--red)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{color:var(--soft);padding:0 0 28px;max-width:44em}
+
+/* Schluss */
+.schluss{background:var(--ink);color:var(--creme);text-align:left}
+.schluss h2{font-size:clamp(52px,8.5vw,136px);max-width:10em}
+.schluss h2 em{font-style:normal;color:var(--gold)}
+.schluss .btn{margin-top:48px}
+footer{background:var(--ink);color:rgba(250,246,236,.5);font-size:14px;padding:32px 0;border-top:1px solid rgba(250,246,236,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none;margin-left:20px}
+
+/* ===== 3D-Effekte (Julia: „3D Effekte etc“) ===== */
+/* Hero: Foto und Text liegen auf verschiedenen Ebenen (Parallax mit Maus + Scroll) */
+.hero-bild{will-change:transform;transition:transform .9s var(--ease)}
+.hero .wrap{will-change:transform;transition:transform .9s var(--ease)}
+/* Kippen beim Drüberfahren: Videos, Team, Preis-Kasten */
+.kipp{transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s var(--ease);will-change:transform}
+.kipp:hover{box-shadow:0 30px 60px -20px rgba(20,24,27,.45)}
+.kipp .name,.kipp .play{transform:translateZ(40px)}
+.kipp::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%);transition:opacity .4s}
+.kipp:hover::before{opacity:1}
+.person .foto{position:relative}
+/* Produktbild: liegt schräg im Raum und richtet sich beim Scrollen auf */
+.buehne{perspective:1600px}
+.produkt{transform:rotateX(var(--rx,22deg)) scale(var(--sc,.9));transform-origin:50% 0;transition:transform .15s linear;
+  box-shadow:0 60px 120px -40px rgba(20,24,27,.55)}
+/* Große Zahlen mit Tiefe */
+.drei .nr{text-shadow:1px 1px 0 #c9a200,2px 2px 0 #b08d00,3px 3px 0 #967800,4px 4px 0 #7c6300,12px 14px 24px rgba(0,0,0,.45);
+  display:inline-block;transition:transform .6s var(--ease)}
+.drei article:hover .nr{transform:translate(-3px,-3px)}
+/* Preis schwebt leicht */
+.preis{position:relative}
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .kipp,.produkt{transform:none!important}
+}
+
+/* Feine Animationen beim Scrollen */
+.auf{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.auf.da{opacity:1;transform:none}
+.auf.v1{transition-delay:.08s}.auf.v2{transition-delay:.16s}.auf.v3{transition-delay:.24s}
+.zeile{display:block;overflow:hidden}
+.zeile>span{display:block;transform:translateY(105%);animation:hoch 1.1s var(--ease) forwards}
+.zeile:nth-child(2)>span{animation-delay:.1s}.zeile:nth-child(3)>span{animation-delay:.2s}
+@keyframes hoch{to{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .auf,.zeile>span,.hero-bild img{opacity:1;transform:none;animation:none;transition:none}
+}
+
+/* Handy */
+@media(max-width:900px){
+  .nav ul,.nav-r .login{display:none}
+  .hero{padding-top:110px;align-items:end}
+  .hero-bild{inset:0}
+  .hero-bild::after{background:linear-gradient(0deg,var(--ink) 38%,rgba(20,24,27,.55) 70%,rgba(20,24,27,.35))}
+  .fakten{gap:20px;width:100%}.fakten div{min-width:0;flex:1}.fakten strong{font-size:26px}
+  .kopf,.preis{grid-template-columns:1fr}
+  .schritt{grid-template-columns:1fr;gap:10px}
+  .drei{grid-template-columns:1fr}
+  .drei article,.drei article+article{padding:32px 0;border-left:0;border-bottom:1px solid rgba(250,246,236,.15)}
+  .team{grid-template-columns:repeat(3,1fr)}
+  .reihe{grid-auto-columns:62%}
+  .hero-cta{flex-wrap:wrap;gap:18px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">deutschoderwas <b>club</b></a>
+    <ul>
+      <li><a href="#ablauf">So läuft's</a></li>
+      <li><a href="#drin">Plattform</a></li>
+      <li><a href="#stimmen">Stimmen</a></li>
+      <li><a href="niveau-test.html">Niveau-Test</a></li>
+      <li><a href="#preis">Preis</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="login" href="konto.html">Einloggen</a>
+      <a class="btn btn-red" href="#preis">Mitglied werden</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bild"><img src="julia-stadion.jpg" alt="Julia mit Deutschlandfahne im Stadion"></div>
+  <div class="wrap">
+    <p class="label on-dark auf da" style="margin-bottom:28px">Sprechclub · täglich live · A2 bis C1</p>
+    <h1>
+      <span class="zeile"><span>Deutsch lernt</span></span>
+      <span class="zeile"><span>man durch</span></span>
+      <span class="zeile"><span><em>Sprechen.</em></span></span>
+    </h1>
+    <div class="hero-unten">
+      <div class="auf v2">
+        <p class="sub">Genug Kurse gemacht. Im Sprechclub redest du jeden Tag mit echten Menschen in kleinen Gruppen, wie im Sprachcafé, nur online.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#preis">3 Tage kostenlos testen <span class="pfeil">→</span></a>
+          <a class="btn btn-ghost" href="#ablauf">So läuft's</a>
+        </div>
+        <p class="klein">Danach 139 € im Monat · vorher jederzeit kündbar</p>
+      </div>
+      <div class="fakten auf v3">
+        <div><strong class="gold">4,8</strong><span>von 5 · 300 Bewertungen</span></div>
+        <div><strong>800k+</strong><span>folgen Julia</span></div>
+        <div><strong>7/7</strong><span>Tage live</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="aussage">
+  <div class="wrap">
+    <p class="label auf">Warum der Club</p>
+    <h2 class="auf v1" style="margin-top:28px">Du verstehst schon viel. <span>Nur das Sprechen fehlt noch. Genau dafür gibt es uns.</span></h2>
+  </div>
+</section>
+
+<section class="stimmen" id="stimmen">
+  <div class="wrap">
+    <div class="kopf">
+      <h2 class="auf">Echte Stimmen<br>aus dem Club</h2>
+      <p class="auf v1">Keine Schauspieler und keine Werbevideos. Das sind Mitglieder, die nach ein paar Wochen erzählen, wie es ihnen geht. Tipp drauf, mit Ton.</p>
+    </div>
+    <div class="reihe auf v2" id="reihe"></div>
+  </div>
+</section>
+
+<section id="ablauf" style="padding-top:0">
+  <div class="wrap">
+    <div class="kopf">
+      <h2 class="auf">So läuft<br>eine Stunde</h2>
+      <p class="auf v1">Jeden Tag morgens und abends. Du kommst, wann es dir passt, ohne feste Termine.</p>
+    </div>
+    <div class="schritte">
+      <div class="schritt auf"><span class="nr">01</span><h3>Das Thema steht</h3><p>Es ist als Präsentation vorbereitet. Du musst nichts mitbringen.</p></div>
+      <div class="schritt auf"><span class="nr">02</span><h3>Ihr sprecht in kleinen Gruppen</h3><p>Du redest selbst, vom ersten bis zum letzten Satz, statt nur zuzuhören.</p></div>
+      <div class="schritt auf"><span class="nr">03</span><h3>Die Lehrkraft hilft</h3><p>Neue Wörter landen direkt auf der Live-Tafel, Fehler werden freundlich korrigiert.</p></div>
+    </div>
+    <div class="buehne"><figure class="produkt" id="produkt">
+      <img src="club-hero.jpg" alt="Live-Klassenraum im deutschoderwas club">
+    </figure></div>
+    <div class="unterzeile"><span>Der Live-Klassenraum: Lektion links, Gruppe und Tafel rechts</span><span>Gesichter unscharf gemacht</span></div>
+  </div>
+</section>
+
+<section class="dunkel" id="drin">
+  <div class="wrap">
+    <div class="kopf">
+      <h2 class="auf">Alles an<br>einem Ort</h2>
+      <p class="auf v1">Sprechen im Club, üben zwischendurch. Mit einer Mitgliedschaft bekommst du alles drei.</p>
+    </div>
+    <div class="drei">
+      <article class="auf"><span class="nr">01</span><h3>Der Sprechclub</h3><p>Echte Menschen live im Video, täglich. Ihr diskutiert in kleinen Gruppen über Themen aus dem Alltag.</p></article>
+      <article class="auf v1"><span class="nr">02</span><h3>Die Lernplattform</h3><p>Lektionen zu echten Situationen: Bewerbung, Arzt, Amt, erster Arbeitstag. Von A1 bis C1, Schritt für Schritt.</p></article>
+      <article class="auf v2"><span class="nr">03</span><h3>Amanda</h3><p>Deine Sprechpartnerin für zwischendurch. Du tippst auf „Gespräch beginnen“ und redest einfach los.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kopf">
+      <h2 class="auf">Wer dich<br>erwartet</h2>
+      <p class="auf v1">Ein kleines Team aus Lehrkräften. Nach ein paar Stunden kennst du alle beim Namen.</p>
+    </div>
+    <div class="team">
+      <div class="person auf"><div class="foto"><img src="start-bilder/team-julia.jpg" alt="Julia"></div><h3>Julia</h3><p>Gründerin</p></div>
+      <div class="person auf v1"><div class="foto"><img src="start-bilder/team-mateo.jpg" alt="Mateo"></div><h3>Mateo</h3><p>lustig und energetisch</p></div>
+      <div class="person auf v2"><div class="foto">N</div><h3>Nikos</h3><p>präzise und locker</p></div>
+      <div class="person auf v3"><div class="foto">A</div><h3>Abil</h3><p>ruhig und humorvoll</p></div>
+      <div class="person auf v1"><div class="foto">I</div><h3>Ingrid</h3><p>lebensfroh</p></div>
+      <div class="person auf v2"><div class="foto">D</div><h3>Diana</h3><p>neu im Team</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preis" style="padding-top:0">
+  <div class="wrap">
+    <div class="preis auf">
+      <div>
+        <p class="label on-dark">Mitgliedschaft</p>
+        <h2 style="margin-top:20px">Sprechclub und Plattform</h2>
+        <ul>
+          <li>Unbegrenzt in den Sprechclub, so oft du willst</li>
+          <li>Die ganze Lernplattform mit Kursen, Podcast und Amanda</li>
+          <li>Jederzeit kündbar, keine versteckten Kosten</li>
+        </ul>
+      </div>
+      <div>
+        <div class="betrag">139 € <small>im Monat</small></div>
+        <a class="btn btn-red" style="margin-top:32px" href="preise.html">3 Tage kostenlos testen <span class="pfeil">→</span></a>
+        <p class="klein">Wird nach 3 Tagen automatisch abgebucht. Vorher jederzeit kündbar. Sichere Zahlung über Stripe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kopf"><h2 class="auf">Fragen</h2><p class="auf v1">Noch etwas unklar? Schreib uns jederzeit.</p></div>
+    <details class="auf"><summary>Was ist der deutschoderwas Club?<i>+</i></summary><p>Ein Sprechclub mit täglichen Live-Stunden plus eine Lernplattform mit Lektionen, Podcast, Vokabeltrainer und Amanda.</p></details>
+    <details class="auf"><summary>Ich habe abends keine Zeit. Bringt mir der Club trotzdem etwas?<i>+</i></summary><p>Ja. Es gibt Stunden morgens und abends, und die Plattform kannst du jederzeit nutzen.</p></details>
+    <details class="auf"><summary>Wie läuft eine Stunde ab?<i>+</i></summary><p>Das Thema ist vorbereitet, ihr sprecht in kleinen Gruppen und die Lehrkraft hilft und korrigiert.</p></details>
+    <details class="auf"><summary>Bin ich langfristig gebunden?<i>+</i></summary><p>Nein. Du kannst jederzeit kündigen.</p></details>
+  </div>
+</section>
+
+<section class="schluss">
+  <div class="wrap">
+    <h2 class="auf">Bereit, endlich <em>frei</em> zu sprechen?</h2>
+    <a class="btn btn-red auf v1" href="preise.html">3 Tage kostenlos testen <span class="pfeil">→</span></a>
+  </div>
+</section>
+<footer><div class="wrap"><span>© deutschoderwas club</span><span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></span></div></footer>
+
+<script>
+// Navigation bekommt beim Scrollen einen Hintergrund
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('fest',scrollY>40),{passive:true});
+
+// Echte Feedback-Videos (dieselben wie auf der Live-Seite)
+const leute=[['Olga','olga'],['Berrak','berrak'],['Kim','kim'],['Anna','anna'],['Katerina','katerina'],['Katka','katka']];
+const reihe=document.getElementById('reihe');
+leute.forEach(([n,f])=>{
+  const d=document.createElement('div');d.className='vid';
+  d.innerHTML=`<img src="feedback-videos/${f}.jpg" alt="${n}" loading="lazy"><span class="name">${n}</span>
+    <span class="play"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#14181B"/></svg></span>`;
+  d.onclick=()=>{
+    if(d.classList.contains('laeuft'))return;
+    document.querySelectorAll('.vid video').forEach(v=>v.pause());
+    const v=document.createElement('video');v.src=`feedback-videos/${f}.mp4`;v.controls=true;v.playsInline=true;v.autoplay=true;
+    v.style.cssText='position:absolute;inset:0';d.appendChild(v);d.classList.add('laeuft');
+  };
+  reihe.appendChild(d);
+});
+
+// ===== 3D =====
+const ruhe=matchMedia('(prefers-reduced-motion:reduce)').matches, maus=matchMedia('(hover:hover)').matches;
+// Kippen: Videos, Teamfotos, Preis-Kasten folgen der Maus
+document.querySelectorAll('.vid,.person .foto,.preis').forEach(el=>el.classList.add('kipp'));
+if(maus&&!ruhe){
+  document.querySelectorAll('.kipp').forEach(el=>{
+    const stark=el.classList.contains('preis')?4:10;
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform=`perspective(900px) rotateY(${(x-.5)*stark}deg) rotateX(${(.5-y)*stark}deg) translateZ(10px)`;
+      el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');
+    });
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  // Hero: Foto und Text bewegen sich gegenläufig zur Maus
+  const hb=document.querySelector('.hero-bild'),hw=document.querySelector('.hero .wrap');
+  document.querySelector('.hero').addEventListener('pointermove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    hb.style.transform=`translate3d(${x*-24}px,${y*-16}px,0)`;hw.style.transform=`translate3d(${x*10}px,${y*6}px,0)`;
+  });
+}
+// Produktbild richtet sich beim Scrollen auf, Hero-Foto scrollt langsamer (Parallax)
+const pr=document.getElementById('produkt'),hbild=document.querySelector('.hero-bild img');
+function scroll3d(){
+  if(ruhe)return;
+  const r=pr.getBoundingClientRect(),t=Math.min(1,Math.max(0,1-(r.top-innerHeight*.15)/(innerHeight*.75)));
+  pr.style.setProperty('--rx',(22*(1-t)).toFixed(2)+'deg');pr.style.setProperty('--sc',(.9+.1*t).toFixed(3));
+  if(scrollY<innerHeight)hbild.style.translate=`0 ${scrollY*.25}px`;
+}
+addEventListener('scroll',scroll3d,{passive:true});scroll3d();
+
+// Weiches Einblenden beim Scrollen
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.auf:not(.da)').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
