@@ -126,6 +126,74 @@
   A.rabatt = function () { return A.laeuft() ? A.preis : 0; };
   A.preisJetzt = function () { return A.laeuft() ? A.preis : A.alt; };
 
+  /* ------------------------------------------------------------
+     JAHRESSTART 2027 (Julia, 16.12.2026): „Neues Jahr, neues Glück mit
+     der Deutschen Sprache. Für den Jahresstart gebe ich euch 30% Rabatt
+     und wir starten ab dem 02.01 den Unterricht im Club.“
+     Zwei Optionen: 1. jetzt Mitglied werden, -30 % (Monat) bzw. -50 %
+     (6 Monate), dauerhaft, Start und Laufzeit ab 02.01.2027.
+     2. Sofort starten: 3 Tage kostenlos, danach regulärer Preis.
+     Buchbar 17.12.2026 bis 01.01.2027 23:59. Kasse: api/_tueren.js
+     (JAHRESSTART_*), Box + Kauf: jahresstart.js.
+     Vorschau vor dem 17.12.: ?jahresstart=1 (nur Anzeige, die Kasse
+     entscheidet nach der echten Uhr).
+     ------------------------------------------------------------ */
+  var JVOR = /[?&]jahresstart=1\b/.test(location.search);
+  var J = {
+    von: Date.parse('2026-12-17T00:00:00+01:00'),
+    bis: Date.parse('2027-01-02T00:00:00+01:00'),
+    startText: '02.01.2027',
+    monat: { id: 'premium_month', alt: 139, preis: 97.3, prozent: 30, naechste: '02.02.2027' },
+    halb:  { id: 'premium_6m', alt: 834, preis: 417, prozent: 50, naechste: '02.07.2027' }
+  };
+  J.laeuft = function (jetzt) { var t = jetzt || Date.now(); return JVOR || (t >= J.von && t < J.bis); };
+  window.JAHRESSTART = J;
+
+  (function jahresLeiste() {
+    if (!J.laeuft() || A.laeuft()) return;
+    function bau() {
+      if (document.getElementById('offen-leiste')) return;
+      try { if (sessionStorage.getItem('dow_js_leiste_zu') === '1') return; } catch (e) {}
+      var st = document.createElement('style');
+      st.textContent = '#offen-leiste{position:relative;z-index:60;background:#14181B;color:#fff;overflow:hidden;cursor:pointer;'
+        + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.2;border-bottom:3px solid #FFCE00}'
+        + '#offen-leiste .ol-lauf{display:flex;width:max-content;animation:ol-scroll 46s linear infinite}'
+        + '#offen-leiste:hover .ol-lauf{animation-play-state:paused}'
+        + '#offen-leiste .ol-teil{display:flex;flex:0 0 auto;padding:11px 0}'
+        + '#offen-leiste b{color:#FFCE00;font-weight:800}'
+        + '#offen-leiste .ol-pkt{padding:0 22px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}'
+        + '#offen-leiste .ol-zu{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#14181B;border:0;color:#fff;opacity:.7;font-size:19px;line-height:1;cursor:pointer;padding:6px 10px}'
+        + '@keyframes ol-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
+        + '@media (prefers-reduced-motion:reduce){#offen-leiste .ol-lauf{animation:none;flex-wrap:wrap;width:100%;justify-content:center}#offen-leiste .ol-teil:nth-child(2){display:none}}';
+      document.head.appendChild(st);
+      var p = [
+        '🎉 <b>Neues Jahr, neues Glück</b> mit der deutschen Sprache',
+        '<b>30 % Jahresstart-Rabatt</b> auf den Sprechclub',
+        'Unterricht im Club ab dem <b>02.01.</b>',
+        'Oder jetzt sofort starten: <b>3 Tage kostenlos testen</b>'
+      ];
+      if (!O.test()) p.pop();
+      var teil = '<span class="ol-teil">' + p.map(function (x) { return '<span class="ol-pkt">' + x + '</span>'; })
+        .join('<span class="ol-pkt" aria-hidden="true">·</span>') + '<span class="ol-pkt" aria-hidden="true">·</span></span>';
+      var bar = document.createElement('div');
+      bar.id = 'offen-leiste';
+      bar.setAttribute('role', 'button'); bar.setAttribute('tabindex', '0');
+      bar.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt auf den Sprechclub, Unterricht ab dem 2. Januar. Zu den Preisen.');
+      bar.innerHTML = '<div class="ol-lauf">' + teil + teil + '</div><button class="ol-zu" type="button" aria-label="Hinweis schließen">&times;</button>';
+      bar.querySelector('.ol-zu').onclick = function (e) { e.stopPropagation(); bar.remove(); try { sessionStorage.setItem('dow_js_leiste_zu', '1'); } catch (e2) {} };
+      var hin = function () {
+        try { if (typeof window.openPreise === 'function') return window.openPreise(); } catch (e) {}
+        var box = document.getElementById('jsBox');
+        if (box) return box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        location.href = '/preise';
+      };
+      bar.addEventListener('click', hin);
+      bar.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hin(); } });
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bau); else bau();
+  })();
+
   /* ---------- Laufende Leiste „Die Türen sind offen“ (ab 10.12.2026) ----------
      Julia, 09.12.2026: „rollende Leiste wie immer … werbetechnisch sichtbar
      machen, dass man 3 Tage kostenlos testen kann (bitte ganz wichtig
@@ -135,7 +203,7 @@
      Tage“ wäre dann nicht wahr (irreführende Werbung). Läuft auf allen Seiten,
      die aktion.js laden; im Schülerbereich nicht. */
   (function offenLeiste() {
-    if (!O.test() || A.laeuft()) return;   /* nur waehrend der Testphase (bis 27.12.) */
+    if (!O.test() || A.laeuft() || J.laeuft()) return;   /* nur waehrend der Testphase (bis 27.12.); im Jahresstart laeuft die Jahresstart-Leiste */
     function bau() {
       if (document.getElementById('offen-leiste')) return;
       try { if (sessionStorage.getItem('dow_offen_leiste_zu') === '1') return; } catch (e) {}

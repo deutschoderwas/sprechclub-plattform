@@ -267,7 +267,10 @@ async function sendPaymentMail(sub, inv) {
        bekommen. */
     const abo = /premium/.test(tier);
     const community = tier === 'community';
-    const abDatum = tier === 'premiumplus' ? '1. Februar 2027' : '1. November 2026';
+    /* Jahresstart (Dez. 2026): eigenes Startdatum am Abo (metadata.start_ab). */
+    const startAbMeta = String(sub.metadata?.start_ab || '');
+    const abDatum = startAbMeta === '2027-01-02' ? '2. Januar 2027'
+      : (tier === 'premiumplus' ? '1. Februar 2027' : '1. November 2026');
     /* Laeuft der Unterricht schon? Fuer Premium seit dem 1. November,
        fuer Premium Plus ab dem 1. Februar 2027.
 
@@ -277,9 +280,11 @@ async function sendPaymentMail(sub, inv) {
        buchst du...". Wer in der Black Week kauft, liest also ein
        Datum, das drei Wochen zurueckliegt, und denkt, er muesse
        warten - dabei kann er sofort buchen. */
-    const startTs = tier === 'premiumplus'
-      ? Date.parse('2027-02-01T00:00:00+01:00')
-      : Date.parse('2026-11-01T00:00:00+01:00');
+    const startTs = startAbMeta
+      ? Date.parse(startAbMeta + 'T00:00:00+01:00')
+      : (tier === 'premiumplus'
+        ? Date.parse('2027-02-01T00:00:00+01:00')
+        : Date.parse('2026-11-01T00:00:00+01:00'));
     const laeuftSchon = Date.now() >= startTs;
     /* Julia, 18.10.2026: "die Leute haben keine bestaetigung, dass sie
        erst am 01.12 zahlen muessen. Ich will nicht, dass ihnen im
@@ -328,7 +333,7 @@ async function sendPaymentMail(sub, inv) {
             <div style="font-size:15px;line-height:1.55;color:#06403A">${laeuftSchon
               ? 'Der Sprechclub l&auml;uft t&auml;glich von Montag bis Sonntag &ndash; <b>jeden Tag eine Stunde</b>. Such dir im Stundenplan eine aus; die erste kann heute sein. Die ganze Lernplattform ist inklusive.'
               : 'Ab dann buchst du so viele Stunden, wie du willst &ndash; ohne Guthaben, ohne Limit. Deine Pl&auml;tze kannst du dir <b>schon jetzt</b> im Stundenplan reservieren.'}</div>
-            ${naechsteAbbuchung ? `<div style="font-size:15px;line-height:1.55;color:#06403A;margin-top:10px;padding-top:10px;border-top:1px solid rgba(6,64,58,.18)">Bezahlt hast du schon &ndash; das n&auml;chste Mal erst am <b>${naechsteAbbuchung}</b>.${laeuftSchon ? '' : ' <b>Im November wird nichts abgebucht.</b>'}</div>` : ''}
+            ${naechsteAbbuchung ? `<div style="font-size:15px;line-height:1.55;color:#06403A;margin-top:10px;padding-top:10px;border-top:1px solid rgba(6,64,58,.18)">Bezahlt hast du schon &ndash; das n&auml;chste Mal erst am <b>${naechsteAbbuchung}</b>.${(laeuftSchon || startAbMeta) ? '' : ' <b>Im November wird nichts abgebucht.</b>'}</div>` : ''}
           </td></tr></table>`
       : (community
       ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
@@ -767,8 +772,9 @@ export default async function handler(req, res) {
   // Wer schon Unterricht hat, wird NICHT ausgesperrt: Bestandsschueler bekommen
   // kein Startdatum und sehen ab der Sekunde des Kaufs alles wie bisher.
   // Nur wirklich neue Mitglieder sehen den Countdown.
-  async function startFuer(userId, tier) {
-    const iso = startDatum(tier);
+  async function startFuer(userId, tier, eigenesIso) {
+    /* eigenesIso: Startdatum direkt am Abo (Jahresstart, metadata.start_ab). */
+    const iso = (eigenesIso && berlinMitternacht(eigenesIso) > new Date()) ? eigenesIso : startDatum(tier);
     if (!iso || !userId) return iso;
     try {
       const { data: p } = await sb.from('profiles')
@@ -788,11 +794,15 @@ export default async function handler(req, res) {
      Monat: aus dem 31.10. plus ein Monat wurde der 2. Dezember statt des
      1. Dezember. Hier kommt aus 2026-11-01 sauber 2026-12-01 bzw. fuer das
      Jahresabo 2027-11-01. */
-  function einePeriodeSpaeter(iso, interval){
+  /* anzahl: interval_count (Halbjahr = 6 Monate). Vorher immer 1 - aus
+     einem Halbjahr ab 02.01. waere die naechste Abbuchung am 02.02. geworden. */
+  function einePeriodeSpaeter(iso, interval, anzahl){
     const [j, m, t] = iso.split('-').map(Number);
+    const n = Math.max(1, Number(anzahl) || 1);
+    const mm = m - 1 + n;
     const [J, M] = (interval === 'year')
-      ? [j + 1, m]
-      : (m === 12 ? [j + 1, 1] : [j, m + 1]);
+      ? [j + n, m]
+      : [j + Math.floor(mm / 12), (mm % 12) + 1];
     return J + '-' + String(M).padStart(2, '0') + '-' + String(t).padStart(2, '0');
   }
 
@@ -802,8 +812,9 @@ export default async function handler(req, res) {
     try {
       const start = berlinMitternacht(iso);
       if (start <= new Date()) return;
-      const interval = sub.items?.data?.[0]?.price?.recurring?.interval || 'month';
-      const ende = berlinMitternacht(einePeriodeSpaeter(iso, interval));
+      const rec = sub.items?.data?.[0]?.price?.recurring || {};
+      const interval = rec.interval || 'month';
+      const ende = berlinMitternacht(einePeriodeSpaeter(iso, interval, rec.interval_count));
       const jetztEnde = sub.current_period_end ? new Date(sub.current_period_end * 1000) : null;
       if (jetztEnde && ende <= jetztEnde) return;   // nichts zu verschieben
       await stripe.subscriptions.update(sub.id, {
@@ -1033,7 +1044,7 @@ export default async function handler(req, res) {
                         && (inv.amount_due || 0) === 0
                         && !(inv.discount || (inv.total_discount_amounts || []).length));
       if (((inv.amount_paid || 0) > 0 || !istProbe) && inv.subscription) {
-        const sub = await stripe.subscriptions.retrieve(inv.subscription);
+        let sub = await stripe.subscriptions.retrieve(inv.subscription);
         const stunden = parseInt(sub.metadata?.stunden || '0', 10);
         /* Premium-Vorverkauf: Wer vor dem 1.11.2026 bucht, zahlt sofort (damit feststeht,
            wie viele Anmeldungen es gibt). Die Laufzeit zaehlt aber erst ab 1.11. —
@@ -1041,6 +1052,14 @@ export default async function handler(req, res) {
            Gilt fuer ALLE Premium-Kaeufer, auch Bestandsmitglieder und Kaeufer ohne Konto,
            deshalb hier vor jeder anderen Verzweigung. Nach dem 1.11. passiert nichts. */
         if ((sub.metadata?.tier || '') === 'premium') await laufzeitAbStart(sub, '2026-11-01');
+        /* Jahresstart: jetzt bezahlt, Laufzeit ab 02.01.2027 - naechste Abbuchung
+           02.02. (Monat) bzw. 02.07. (6 Monate). Vor der Mail, damit dort das
+           richtige Datum steht; darum danach frisch laden. Gilt fuer alle
+           Kaeufer, auch ohne Konto (deshalb vor der pending-Verzweigung). */
+        if (sub.metadata?.start_ab && inv.billing_reason === 'subscription_create') {
+          await laufzeitAbStart(sub, sub.metadata.start_ab);
+          try { sub = await stripe.subscriptions.retrieve(inv.subscription); } catch (e) {}
+        }
         let userId = sub.metadata?.userId;
         const plan = sub.metadata?.plan || 'abo';
         let invEmail = (inv.customer_email || '').trim().toLowerCase();
@@ -1051,7 +1070,7 @@ export default async function handler(req, res) {
         if (invEmail) {
           const { data: ip } = await sb.from('profiles').select('id').ilike('email', invEmail).maybeSingle();
           if (ip) { userId = ip.id; }
-          else { await addPending(sb, invEmail, stunden, plan, 'aktiv', false, 'inv_' + inv.id); return res.status(200).json({ received: true, pending: invEmail }); }
+          else { await addPending(sb, invEmail, stunden, sub.metadata?.start_ab ? plan + ':jahresstart' : plan, 'aktiv', false, 'inv_' + inv.id);   /* :jahresstart -> apply_pending_purchases setzt tier_ab 2027-01-02 */ return res.status(200).json({ received: true, pending: invEmail }); }
         }
         await saveCustomer(userId, inv.customer);   // Kundennummer merken
         const tier = await stufeVonAbo(sub);
@@ -1083,7 +1102,7 @@ export default async function handler(req, res) {
         } else {
           // Premium + alte Pässe: Stunden gutschreiben (grant setzt auch pass_until fürs Buchen).
           // Beim Vorverkauf laufen die Stunden erst ab dem Starttag ab (Wartezeit wird draufgelegt).
-          const abPrem = (tier === 'premium') ? await startFuer(userId, 'premium') : null;
+          const abPrem = (tier === 'premium') ? await startFuer(userId, 'premium', sub.metadata?.start_ab) : null;
           /* Mitgliedschaft: kein Guthaben, nur der Pass. Altpaesse
              (testpass, gelegenheitspass, allinclusive, sparpass) haben
              kein tier und bekommen ihre Stunden wie bisher. */

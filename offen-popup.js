@@ -15,12 +15,14 @@
   if (window.OFFENPOPUP) return;
   window.OFFENPOPUP = true;
 
-  var O = window.OFFEN, A = window.AKTION;
+  var O = window.OFFEN, A = window.AKTION, J = window.JAHRESSTART;
+  /* Jahresstart (17.12.-01.01.): dasselbe Fenster, Julias Jahresstart-Text. */
+  var JS = !!(J && J.laeuft && J.laeuft());
   if (!O || !O.offen || !O.offen()) return;
-  if (O.test && !O.test()) return;   /* Julia 12.12.: Pop-up nur bis 27.12. */
+  if (!JS && O.test && !O.test()) return;   /* Julia 12.12.: Pop-up nur bis 27.12. */
   if (A && A.laeuft && A.laeuft()) return;
 
-  var SCHUBLADE = 'dow_offen_popup';
+  var SCHUBLADE = JS ? 'dow_js_popup' : 'dow_offen_popup';
   var RUHE_STD  = 20;
   var NACH_MS   = 12000;
   var AB_ANTEIL = 0.4;
@@ -39,6 +41,12 @@
   }
   function kaufen() {
     merken(); zumachen();
+    if (JS) {
+      try { if (typeof window.openPreise === 'function') return window.openPreise(); } catch (e) {}
+      var b = document.getElementById('jsBox');
+      if (b) return b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      location.href = '/preise'; return;
+    }
     try {
       if (typeof window.premiumKaufen === 'function') return window.premiumKaufen();
       if (typeof window.buyPass === 'function') return window.buyPass('premium_month');
@@ -130,8 +138,20 @@
     vorher = document.activeElement;
     hg = document.createElement('div');
     hg.id = 'apHg';
-    hg.innerHTML =
-      '<div class="ap-karte" role="dialog" aria-modal="true" aria-labelledby="apTitel">'
+    hg.innerHTML = JS
+      ? '<div class="ap-karte" role="dialog" aria-modal="true" aria-labelledby="apTitel">'
+      + '<button class="ap-zu" type="button" aria-label="Schließen">✕</button>'
+      + '<span class="ap-fahne">Jahresstart · −30 %</span>'
+      + '<h3 id="apTitel">Neues Jahr, neues Glück mit der <b>deutschen Sprache</b></h3>'
+      + '<p>Für den Jahresstart gebe ich euch <b>30 % Rabatt</b>, und ab dem <b>02.01.</b> starten wir mit dem Unterricht im Club.</p>'
+      + '<ul class="ap-liste">'
+      +   '<li><span class="h">1</span><span><b>Jetzt Mitglied werden</b> und im neuen Jahr sofort mit uns sprechen: 97,30 € statt 139 € im Monat, dauerhaft</span></li>'
+      +   '<li><span class="h">2</span><span>' + ((O.test && O.test()) ? 'Noch in diesem Jahr testen? <b>3 Tage kostenlos</b>, danach zum regulären Preis' : 'Lieber sofort loslegen? <b>Heute starten</b> zum regulären Preis') + '</span></li>'
+      + '</ul>'
+      + '<button class="ap-kauf" type="button" id="apKauf">Zu den zwei Optionen</button>'
+      + '<button class="ap-spaeter" type="button">Vielleicht später</button>'
+      + '</div>'
+      : '<div class="ap-karte" role="dialog" aria-modal="true" aria-labelledby="apTitel">'
       + '<button class="ap-zu" type="button" aria-label="Schließen">✕</button>'
       + '<span class="ap-fahne">Die Türen sind wieder geöffnet</span>'
       + '<h3 id="apTitel">Teste den Sprechclub <b style="color:#FFCE00">3 Tage kostenlos</b></h3>'

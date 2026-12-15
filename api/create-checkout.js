@@ -5,7 +5,8 @@
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { tuerenZu, istSprechclubPlan, premiumPausiert, aktionLaeuft, AKTION_PREIS, AKTION_PREIS_6M,
-         testzeitAktiv, TESTZEIT_TAGE, TESTZEIT_PLAENE, TUEREN_AUF, HALBJAHR_PREIS_AB_0112 } from './_tueren.js';
+         testzeitAktiv, TESTZEIT_TAGE, TESTZEIT_PLAENE, TUEREN_AUF, HALBJAHR_PREIS_AB_0112,
+         jahresstartLaeuft, JAHRESSTART_START, JAHRESSTART_COUPON, JAHRESSTART_GRUNDPREIS, JAHRESSTART_PROZENT } from './_tueren.js';
 
 // Vorverkauf: Ab wann ist der gekaufte Bereich nutzbar? (Berlin-Zeit, ISO-Datum)
 // Wer vorher kauft, zahlt sofort — die Laufzeit beginnt aber erst an diesem Tag.
@@ -284,9 +285,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { packageId, passId, userId, email, embedded, trial } = (req.body || {});
+    const { packageId, passId, userId, email, embedded, trial, jahresstart } = (req.body || {});
     const id = passId || packageId;
-    const plan = aktuellerPlan(id);
+    let plan = aktuellerPlan(id);
+    /* Jahresstart (Julia 16.12.2026): Option 1 - jetzt zahlen, Start 02.01.2027,
+       30 % (Monat) bzw. 50 % (6 Monate) dauerhaft per Stripe-Coupon auf den
+       regulaeren Preis. Nur solange die Aktion laeuft (17.12.-01.01.). */
+    const jsCoupon = (jahresstart && jahresstartLaeuft() && plan && plan.tier === 'premium')
+      ? (JAHRESSTART_COUPON[id] || null) : null;
+    if (jsCoupon) plan = Object.assign({}, plan, { preis: JAHRESSTART_GRUNDPREIS[id] });
     if (!plan) return res.status(400).json({ error: 'unknown_plan' });
     /* Tueren zu: der Sprechclub laesst sich nicht kaufen, egal ueber
        welche Seite jemand kommt. Der Riegel liegt bewusst hier und
@@ -371,6 +378,7 @@ export default async function handler(req, res) {
          pro Person. Lernclub und Black-Week-Preise bleiben ohne Testzeit. */
       const istTestzeitPlan = plan.tier === 'premium' && TESTZEIT_PLAENE.includes(id) && testzeitAktiv();
       if (istTestzeitPlan && trial !== false) trialDays = TESTZEIT_TAGE;
+      if (jsCoupon) trialDays = 0;   // Jahresstart: sofort zahlen, Laufzeit ab 02.01.
       try {
         if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
           const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -427,7 +435,7 @@ export default async function handler(req, res) {
         }
       } catch (e) { console.error('trial-check', e); }
 
-      const zugangAb = plan.tier ? startDatum(plan.tier) : null;
+      const zugangAb = jsCoupon ? JAHRESSTART_START : (plan.tier ? startDatum(plan.tier) : null);
       /* Julia am 18.10.2026, mit einem Bildschirmfoto aus Stripe:
          "Das hier z.B warum 8 Stunden???? Wir haben keine Abos mehr mit
          8 Stunden. Wir haben nur Unlimited Premium."
@@ -448,6 +456,9 @@ export default async function handler(req, res) {
       const metaBasis = { userId, plan: id, tier: plan.tier || '',
                           zugang_ab: zugangAb || '', mindest_bis: mindestBis(plan) };
       if (!istMitgliedschaft) metaBasis.stunden = String(plan.stunden);
+      /* start_ab liest der Webhook: er schiebt die Laufzeit auf den 02.01.
+         (naechste Abbuchung 02.02. bzw. 02.07.) und sperrt das Buchen bis dahin. */
+      if (jsCoupon) { metaBasis.start_ab = JAHRESSTART_START; metaBasis.aktion = 'jahresstart'; }
       const subData = { metadata: { ...metaBasis } };
       if (trialDays > 0) subData.trial_period_days = trialDays; // nur Neue bekommen die Testzeit
       if (trialDays > 0 && istTestzeitPlan) subData.metadata.testzeit = String(trialDays);
@@ -484,6 +495,21 @@ export default async function handler(req, res) {
         common.custom_text = { submit: { message:
           `Heute zahlst du 0 €. Am ${abbuchungTxt} buchen wir automatisch ${plan.preis} € ab, ${rhythmus}. `
           + `Vorher jederzeit kündbar. Melde dich danach mit genau dieser E-Mail-Adresse an.` } };
+      }
+      if (jsCoupon) {
+        const proz = JAHRESSTART_PROZENT[id];
+        const netto = Math.round(plan.preis * (100 - proz)) / 100;
+        const nettoTxt = (netto % 1 === 0 ? String(netto) : netto.toFixed(2).replace('.', ',')) + ' €';
+        const halb = plan.intervallAnzahl === 6;
+        const naechste = halb ? '2. Juli 2027' : '2. Februar 2027';
+        abodesc = `Jahresstart −${proz} %: ${nettoTxt} statt ${plan.preis} € ${halb ? 'für 6 Monate' : 'im Monat'}, dauerhaft. `
+          + `Der Unterricht im Club startet am 2. Januar 2027 – deine bezahlte Zeit beginnt erst dann. `
+          + `Nächste Abbuchung am ${naechste}, ${halb ? 'danach alle 6 Monate' : 'danach jeden Monat'}. Jederzeit kündbar.`;
+        common.custom_text = { submit: { message:
+          `Heute zahlst du ${nettoTxt}. Deine Mitgliedschaft startet am 2. Januar 2027, die nächste Abbuchung ist am ${naechste}. `
+          + `Melde dich danach mit genau dieser E-Mail-Adresse an.` } };
+        delete common.allow_promotion_codes;   // Stripe erlaubt nicht beides
+        common.discounts = [{ coupon: jsCoupon }];
       }
       session = await createSafe({
         ...common,

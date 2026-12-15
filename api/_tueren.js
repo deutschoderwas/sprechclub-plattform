@@ -137,3 +137,27 @@ export const PREMIUM_PAUSIERT = premiumPausiert();
 
 /* Alter Name, damit nichts bricht, was ihn noch benutzt. */
 export const VERKAUF_PAUSIERT = PREMIUM_PAUSIERT;
+
+/* ------------------------------------------------------------
+   JAHRESSTART 2027 — Julia, 16.12.2026:
+   "Neues Jahr, neues Glueck mit der Deutschen Sprache. Fuer den
+   Jahresstart gebe ich euch 30% Rabatt und wir starten ab dem 02.01
+   den Unterricht im Club." Zwei Optionen:
+     1. Jahresstart: jetzt zahlen, Laufzeit (und Unterricht) ab 02.01.2027.
+        Monat 30 % (Stripe-Coupon JAHRESSTART30), 6 Monate 50 %
+        (JAHRESSTART50, auf den regulaeren 834). Rabatt dauerhaft.
+        Naechste Abbuchung 02.02.2027 bzw. 02.07.2027.
+     2. Sofort starten: 3 Tage kostenlos testen (bis 27.12., siehe
+        TESTZEIT_BIS), danach regulaerer Preis.
+   Buchbar 17.12.2026 0 Uhr bis 01.01.2027 23:59 Berliner Zeit.
+   Die Coupons laufen bei Stripe am 02.01. 0 Uhr ab (redeem_by).
+   Dieselben Daten stehen in jahresstart.js fuer die Seiten.
+   ------------------------------------------------------------ */
+export const JAHRESSTART_VON   = Date.parse('2026-12-17T00:00:00+01:00');
+export const JAHRESSTART_BIS   = Date.parse('2027-01-02T00:00:00+01:00');
+export const JAHRESSTART_START = '2027-01-02';   // ab hier laeuft die bezahlte Zeit
+export const JAHRESSTART_COUPON = { premium_month: 'JAHRESSTART30', premium_6m: 'JAHRESSTART50' };
+export const JAHRESSTART_GRUNDPREIS = { premium_month: 139, premium_6m: 834 };   // Rabatt gilt auf den regulaeren Preis
+export const JAHRESSTART_PROZENT = { premium_month: 30, premium_6m: 50 };
+export const jahresstartLaeuft = (jetzt = Date.now()) =>
+  jetzt >= JAHRESSTART_VON && jetzt < JAHRESSTART_BIS;
