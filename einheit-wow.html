@@ -814,6 +814,30 @@ body.direkt .to-themen{display:none!important}
 .th-s{border-radius:14px;padding:12px 16px;font-size:1.05rem;line-height:1.45}.th-s ul{margin:4px 0 0;padding-left:1.1em}
 .th-s.pro{background:#E6F8FC}.th-s.contra{background:#FDECEA}.th-s .lbl{font-weight:800}
 @media(max-width:700px){.th-arg{grid-template-columns:1fr}}
+.th-k{padding:0 0 14px;overflow:hidden;text-align:left;align-items:stretch;justify-content:flex-start;gap:10px}
+.th-k .th-t,.th-k .gm-s{padding:0 16px}
+.th-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1.5px solid var(--ink,#14181B);display:block}
+.th-det{margin-top:10px;background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:22px;box-shadow:3px 3px 0 var(--ink,#14181B);padding:20px 24px}
+.th-kopf{display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:22px;align-items:center}
+.th-gross{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1.5px solid var(--ink,#14181B)}
+.th-rollen{display:flex;gap:8px;flex-wrap:wrap}.th-r{border:1.5px solid var(--ink,#14181B);border-radius:99px;padding:5px 14px;font-weight:700;font-size:.95rem}
+.th-r.pro{background:#E6F8FC}.th-r.contra{background:#FDECEA}.th-r.mod{background:#FFF3C4}
+.th-arg{margin-top:16px}.th-arg .th-s{display:block}
+.th-fr{margin-top:14px}.th-fr .lbl{font-weight:800;margin-bottom:8px}
+.th-chips{display:flex;flex-wrap:wrap;gap:8px}.th-chips span{background:#FAF6EC;border:1.5px dashed #B9B1A0;border-radius:14px;padding:8px 14px;font-size:1.02rem}
+@media(max-width:700px){.th-kopf{grid-template-columns:1fr}}
+.th-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.th-img{aspect-ratio:auto;height:clamp(70px,12vh,120px)}
+.th-gross{aspect-ratio:auto;height:clamp(110px,22vh,210px)}
+.th-kopf{grid-template-columns:minmax(0,30%) 1fr}
+.th-s{font-size:1.15rem}.th-chips span{font-size:1.08rem}
+.th-knoepfe{margin-top:12px}
+.th-rm[hidden]{display:none}
+.th-rm{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.th-rmg{background:#FAF6EC;border:1.5px solid var(--ink,#14181B);border-radius:14px;padding:10px 14px}
+.th-rmg .lbl{font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#0E6D85;margin-bottom:4px}
+.th-rmg span{display:block;font-size:1.02rem;line-height:1.45}
+@media(max-width:900px){.th-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
@@ -7052,13 +7076,16 @@ function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i];
    <div class="btnrow">${i+1<GM[r].karten.length?`<button class="done-btn" onclick="gmZeig('${r}',${i+1})">Nächste Karte ›</button>`:`<button class="done-btn" onclick="gmListe('${r}')">Alle besprochen ✓</button>`}</div></div>`; }
 function thInit(){ thListe(); }
 function thListe(){ const el=document.getElementById('th'); if(!el||!GM||!GM.thesen) return; ST.th=ST.th||{};
-  el.innerHTML=`<div class="gm-grid th-grid">${GM.thesen.map((t,i)=>`<button class="gm-k th-k ${ST.th[i]?'fertig':''}" onclick="thZeig(${i})"><span class="th-t">${t.t}</span><span class="gm-s">${ST.th[i]?'debattiert':'Debattieren ›'}</span></button>`).join('')}</div>`; }
+  el.innerHTML=`<div class="gm-grid th-grid">${GM.thesen.map((t,i)=>`<button class="gm-k th-k ${ST.th[i]?'fertig':''}" onclick="thZeig(${i})"><img class="th-img" src="${t.bild||titelBild()||''}" alt="" onerror="this.remove()"><span class="th-t">${t.t}</span><span class="gm-s">${ST.th[i]?'✓ debattiert':'Debattieren ›'}</span></button>`).join('')}</div>`; }
 function thZeig(i){ const el=document.getElementById('th'), t=GM.thesen[i]; ST.th[i]=1;
   el.innerHTML=`<button class="back" onclick="thListe()">‹ Alle Thesen</button>
-  <div class="gm-det"><div class="gm-kn">These ${i+1} von ${GM.thesen.length}</div><div class="gm-q">„${t.t}“</div>
-   <button class="ghost gm-bb" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Argumente zeigen</button>
-   <div class="th-arg" hidden><div class="th-s pro"><div class="lbl">Dafür</div><ul>${t.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="th-s contra"><div class="lbl">Dagegen</div><ul>${t.contra.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  <div class="th-det"><div class="th-kopf"><img class="th-gross" src="${t.bild||titelBild()||''}" alt="" onerror="this.remove()"><div><div class="gm-kn">These ${i+1} von ${GM.thesen.length}</div><div class="gm-q">„${t.t}“</div>
+   <div class="th-rollen"><span class="th-r pro">Dafür</span><span class="th-r contra">Dagegen</span><span class="th-r mod">Moderation</span></div></div></div>
+   <div class="th-arg"><div class="th-s pro"><div class="lbl">Dafür</div><ul>${t.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="th-s contra"><div class="lbl">Dagegen</div><ul>${t.contra.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="th-knoepfe"><button class="ghost" onclick="thRm(this)">So argumentierst du</button></div><div class="th-rm" hidden>${(T.redemittel||[]).map(g=>`<div class="th-rmg"><div class="lbl">${g.funktion||g.titel||''}</div>${(g.items||[]).map(x=>`<span>${mk(x.s)}</span>`).join('')}</div>`).join('')}</div>
+   ${(t.fragen&&t.fragen.length)?`<div class="th-fr"><div class="lbl">Fragt die andere Seite</div><div class="th-chips">${t.fragen.map(x=>`<span>${x}</span>`).join('')}</div></div>`:''}
    <div class="btnrow">${i+1<GM.thesen.length?`<button class="done-btn" onclick="thZeig(${i+1})">Nächste These ›</button>`:`<button class="done-btn" onclick="thListe()">Alle debattiert ✓</button>`}</div></div>`; }
+function thRm(b){ const p=b.parentElement.nextElementSibling; p.hidden=!p.hidden; b.textContent=p.hidden?'So argumentierst du':'Sätze ausblenden'; fitBald(); }
 function eoInit(){ ST.eo=ST.eo||0; eoZeig(); }
 function eoZeig(){ const el=document.getElementById('eo'); if(!el||!GM||!GM.eo) return; const n=GM.eo.length, i=Math.min(ST.eo,n-1), p=GM.eo[i];
   el.innerHTML=`<div class="eo-zahl">${i+1} von ${n}</div><div class="eo-paar"><div class="eo-a">${p[0]}</div><div class="eo-oder">oder</div><div class="eo-a">${p[1]}</div></div>
@@ -7113,7 +7140,7 @@ SL.push(()=>`<div class="slide">
   <svg class="spark" style="top:17vh;left:40vw" viewBox="0 0 42 42"><line x1="21" y1="3" x2="21" y2="14"/><line x1="5" y1="9" x2="14" y2="18"/><line x1="37" y1="9" x2="28" y2="18"/></svg>
   ${titelBild()?`<figure class="dow-polaroid titel-polaroid"><img src="${titelBild()}" alt="" onerror="this.closest('figure').remove()"><figcaption>${T.titelZuruf||'Und bei euch?'}</figcaption></figure>`:''}
   <div class="big-word titel-final"><h1 class="dow-titel">${T.titel}</h1></div>
-  <p class="s-sub">${T.intro||''}</p>
+  ${GM?'':`<p class="s-sub">${T.intro||''}</p>`}
   <div class="dow-hand titel-hand">Zu dritt oder zu viert – los geht's!</div></div>`);
 // So läuft es heute (statt „Wer macht was“ – Julia 27.11.)
 if(!T.ohneAblauf && !GM && T.bereich!=='Freies Sprechen') /* Freies Sprechen: ohne Ablauf-Folie (Julia 13.12.) */ SL.push(()=>{const sch=[];
@@ -7299,8 +7326,7 @@ if(T.redemittel && T.redemittel.length) anw('redemittel');
 // Satzbau: Bauplan farbig + Satzbaukasten (Julia 13.12.: visuell, A2/B1 mehr Hilfe beim Sätze bauen)
 if(GM && GM.thesen){ SL.push(()=>`<div class="slide" data-init="thInit">
   <span class="kicker">Debatte</span><div class="s-h" style="margin-top:4px">Wählt eine These – und debattiert!</div>
-  ${sg('Dafür – dagegen – Moderation. Dann Rollen tauschen.')}
-  <div id="th"></div></div>`); }
+    <div id="th"></div></div>`); }
 if(GM){ ['r1','r2','r3'].forEach(r=>{ if(!GM[r]) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
   <span class="kicker">${r==='r3'?'Sprechaufgaben':'Sprechkarten · Runde '+(r==='r1'?1:2)}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
   ${sg(GM[r].tipp||(r==='r3'?'Karte umdrehen – los geht’s.':'Karte umdrehen, vorlesen – alle antworten.'))}
