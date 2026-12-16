@@ -241,6 +241,24 @@
     var kl = document.getElementById('dowTestKlein');
     if (kl) kl.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01. · '
       + (TEST ? 'oder jetzt 3 Tage kostenlos testen' : 'oder heute sofort starten');
+    /* Julia 16.12.: „-30 % oben anzeigen“ - gross, ganz oben auf der Startseite. */
+    var h1 = document.querySelector('.rhero h1');
+    if (h1 && !document.getElementById('jsStempel')) {
+      var st = document.createElement('style');
+      st.textContent = '#jsStempel{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 18px 8px 10px;background:#D42A21;color:#fff;'
+        + 'border:1.5px solid #14181B;border-radius:999px;box-shadow:4px 4px 0 #14181B;text-decoration:none;font-family:Inter,-apple-system,"Segoe UI",sans-serif;'
+        + 'font-weight:800;font-size:15px;line-height:1;transform:rotate(-2deg);transition:transform .15s}'
+        + '#jsStempel:hover{transform:rotate(0) translate(-1px,-1px)}'
+        + '#jsStempel .jss-z{background:#FFCE00;color:#14181B;border-radius:999px;padding:7px 12px;font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}'
+        + '@media(max-width:480px){#jsStempel{font-size:13.5px}}';
+      document.head.appendChild(st);
+      var a = document.createElement('a');
+      a.id = 'jsStempel'; a.href = '/preise.html#jsBox';
+      a.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt. Zu den Angeboten.');
+      a.innerHTML = '<span class="jss-z">−30 %</span><span>Jahresstart-Rabatt · ab 02.01.</span>';
+      a.onclick = function (e) { e.preventDefault(); zurBox(); };
+      h1.parentNode.insertBefore(a, h1);
+    }
     var lbl = document.getElementById('raLabel');
     if (lbl) { lbl.removeAttribute('data-i18n'); lbl.textContent = '🎉 Jahresstart · −30 %'; }
   }
