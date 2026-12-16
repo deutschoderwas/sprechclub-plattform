@@ -167,18 +167,15 @@
         + '@media (prefers-reduced-motion:reduce){#offen-leiste .ol-lauf{animation:none;flex-wrap:wrap;width:100%;justify-content:center}#offen-leiste .ol-teil:nth-child(2){display:none}}';
       document.head.appendChild(st);
       var p = [
-        '🎉 <b>Neues Jahr, neues Glück</b> mit der deutschen Sprache',
-        '<b>30 % Jahresstart-Rabatt</b> auf den Sprechclub',
-        'Unterricht im Club ab dem <b>02.01.</b>',
-        'Oder jetzt sofort starten: <b>3 Tage kostenlos testen</b>'
+        '<b>Jahresstart: 30 % Rabatt</b> auf den Sprechclub',
+        'Start am <b>02.01.</b>'
       ];
-      if (!O.test()) p.pop();
       var teil = '<span class="ol-teil">' + p.map(function (x) { return '<span class="ol-pkt">' + x + '</span>'; })
         .join('<span class="ol-pkt" aria-hidden="true">·</span>') + '<span class="ol-pkt" aria-hidden="true">·</span></span>';
       var bar = document.createElement('div');
       bar.id = 'offen-leiste';
       bar.setAttribute('role', 'button'); bar.setAttribute('tabindex', '0');
-      bar.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt auf den Sprechclub, Unterricht ab dem 2. Januar. Zu den Preisen.');
+      bar.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt auf den Sprechclub, Start am 2. Januar. Zu den Preisen.');
       bar.innerHTML = '<div class="ol-lauf">' + teil + teil + '</div><button class="ol-zu" type="button" aria-label="Hinweis schließen">&times;</button>';
       bar.querySelector('.ol-zu').onclick = function (e) { e.stopPropagation(); bar.remove(); try { sessionStorage.setItem('dow_js_leiste_zu', '1'); } catch (e2) {} };
       var hin = function () {

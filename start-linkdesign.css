@@ -1,0 +1,142 @@
+/* ==========================================================
+   start-linkdesign.css  (Vorschau 16.12.2026)
+   Julia: "Landingpage verbessern mit diesem Design, das auch auf
+   unserer Linkseite sein wird ... menschlicher, nicht so statisch,
+   weniger Text". Vorlage: Linkseite "deutschoderwas – alle Angebote".
+   Merkmale: weiß, Polaroid mit Klebestreifen, Handschrift-Notizen,
+   blaue Schlüsselwörter mit goldenem Kritzel-Strich, gestrichelte
+   Linien, rote Pillen-Knöpfe mit harter Kante.
+   Nur eine Haut über der bestehenden Seite: Kauf-Logik, Übersetzungen
+   und die Jahresstart-Box (jahresstart.js) bleiben unberührt.
+   ========================================================== */
+
+/* Space Grotesk war die alte Überschriften-Schrift: auf Cabinet Grotesk umleiten */
+@font-face{font-family:'Space Grotesk';font-weight:100 749;font-display:swap;src:url('https://cdn.fontshare.com/wf/ZX6AQLSFYVDPN2URWO2MQFGTYYOHIS64/TPYPKOYWFQVNJHLLRXD4KFYX4LUOUW4Z/6QH2ALVTTK7IRVO5MYOQQ3OZNXW5SSS3.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:750 1000;font-display:swap;src:url('https://cdn.fontshare.com/wf/54BYDK52GK4J6SPDN2E656FIZHUETKL3/ACYE4XDNEUAHIOQEOGPYPDVAVDI5P67Q/TZVUWRP4UW5PEJWBLXHG5VVGPODI2WLC.woff2') format('woff2')}
+
+:root{--ld-ink:#14181B;--ld-soft:#5F6B76;--ld-blue:#1B9BC0;--ld-blue-d:#0E6D85;--ld-red:#D42A21;--ld-red-d:#B0221B;--ld-gold:#FFCE00;--ld-paper:#FFFBEA;--ld-dash:#cfd6dc;--ld-ease:cubic-bezier(.2,.75,.2,1)}
+html{scroll-behavior:smooth}
+html body{background:#fff !important}
+html body .rhero,html body .rniv-band,html body .rteam,html body .dow-stimmen,html body .nend,html body .warm-sec,html body .dpr,html body .proof,html body .rdrei{background:#fff !important}
+/* Julia 16.12.: "bitte die Landingpage weiß" - alle Flächen weiß, nur Karten und Akzente farbig */
+html body .rabend,html body section,html body header.rhero,html body .nav,html body footer,html body .proof,html body .kaufbar{background-color:#fff !important;background-image:none !important}
+.ld-hand{font-family:'Caveat Brush',cursive !important;font-weight:400 !important;letter-spacing:0 !important}
+
+/* ---- Gelbe Laufzeile oben (nur während der Jahresstart-Aktion) ---- */
+.ld-lauf{position:relative;z-index:200;background:var(--ld-gold);color:var(--ld-ink);font:600 14px/1.4 Inter,sans-serif;text-align:center;padding:10px 12px;border-bottom:1.5px solid var(--ld-ink)}
+.ld-lauf b{font-weight:800;color:var(--ld-red)}
+.ld-lauf a{font-weight:800;white-space:nowrap;text-decoration:underline 2px;text-underline-offset:3px;color:inherit}
+
+/* ---- Hero ---- */
+html body .rhero h1{line-height:1 !important;letter-spacing:-1px !important}
+.ld-sig{font:23px/1.2 'Caveat Brush',cursive;color:var(--ld-blue-d);margin:14px 0 0;rotate:-1.5deg;transform-origin:left}
+/* Die große Bühne wird ein Foto mit Klebestreifen */
+html body .rhero .hs-stage{border:0 !important;border-radius:2px !important;padding:8px 8px 8px;background:#fff !important;
+  box-shadow:0 14px 34px rgba(20,24,27,.16),0 1px 2px rgba(20,24,27,.1) !important;rotate:1.2deg}
+html body .rhero .hs-stage::before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:26px;translate:-50% 0;rotate:-3deg;background:rgba(255,206,0,.6);z-index:5}
+html body .rhero .jrahmen{border:0 !important;box-shadow:0 12px 26px rgba(20,24,27,.2) !important;border-radius:2px !important}
+html body .rhero .jrahmen::before{content:"";position:absolute;top:-11px;left:50%;width:60px;height:22px;translate:-50% 0;rotate:5deg;background:rgba(27,155,192,.45);z-index:5}
+html body .rhero .jrahmen::after{font-family:'Caveat Brush',cursive !important}
+.ld .rhero .jrahmen{animation:ldWackeln 6s ease-in-out 1.4s infinite alternate}
+@keyframes ldWackeln{to{translate:0 -6px;rotate:-2deg}}
+/* weniger Text oben */
+html body .rhero .rchips{display:none !important}
+
+/* ---- Überschriften: Schlüsselwort blau, darunter ein goldener Kritzel ---- */
+html body h2 .mark,html body h2 .hl-t,html body .sec-head h2 .hl-t,html body h2 .dpr-tk{background:none !important;color:var(--ld-blue) !important;-webkit-text-fill-color:var(--ld-blue) !important;position:relative;display:inline;padding:0 !important;transform:none !important}
+.ld-kritzel{position:absolute;left:-3%;bottom:-.2em;width:106%;height:.32em;overflow:visible;pointer-events:none}
+.ld-kritzel path{fill:none;stroke:var(--ld-gold);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ld .ld-kritzel path{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.1s var(--ld-ease) .2s}
+.ld .ld-da .ld-kritzel path,.ld .ld-da.ld-kritzel path{stroke-dashoffset:0}
+/* kleine Oberzeilen über den Überschriften werden handschriftlich */
+html body .sec-head .sec-tag,html body .dow-kicker,html body .rfb-k{font-family:'Caveat Brush',cursive !important;font-weight:400 !important;font-size:22px !important;letter-spacing:0 !important;text-transform:none !important;color:var(--ld-blue-d) !important}
+html body .sec-head .sec-tag::before,html body .dow-kicker::before{display:none !important}
+
+/* ---- Learn / Speak German: große Akt-Überschriften wie auf der Linkseite ---- */
+.ld-akt{max-width:1100px;margin:0 auto;padding:clamp(60px,8vw,100px) 24px 0;position:relative}
+.ld-akt-t{font:900 clamp(52px,9vw,104px)/.92 'Cabinet Grotesk',Inter,sans-serif;letter-spacing:-2px;margin:0;color:var(--ld-ink)}
+.ld-akt-t .kw{position:relative;display:inline-block;color:var(--ld-blue)}
+.ld-akt-speak .ld-akt-t .kw{color:var(--ld-red)}
+.ld-akt-t .kw svg{position:absolute;left:-4%;bottom:-.14em;width:108%;height:.2em;overflow:visible}
+.ld-akt-t .kw path{fill:none;stroke:var(--ld-gold);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ld .ld-akt-t .kw path{stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset 1.2s var(--ld-ease) .3s}
+.ld .ld-akt.ld-da .ld-akt-t .kw path{stroke-dashoffset:0}
+.ld-notiz{display:flex;align-items:flex-start;gap:6px;margin:16px 0 0 12px;rotate:-2deg;transform-origin:left}
+.ld-notiz p{margin:0;font:clamp(22px,2.4vw,27px)/1.15 'Caveat Brush',cursive;color:var(--ld-soft);max-width:18em}
+.ld-notiz svg{flex:none;width:36px;height:42px;margin-top:6px}
+.ld-notiz svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ld-notiz.rot{color:var(--ld-red)}.ld-notiz.rot p{color:var(--ld-red)}
+.ld-notiz{color:var(--ld-soft)}
+.ld .ld-notiz{opacity:0;translate:-14px 0;transition:opacity .7s var(--ld-ease) .5s,translate .7s var(--ld-ease) .5s}
+.ld .ld-da .ld-notiz,.ld .ld-notiz.ld-da{opacity:1;translate:0 0}
+.ld-notiz-frei{max-width:1100px;margin:0 auto 10px;padding:0 24px}
+html body .rdrei,html body #ablauf{padding-top:28px !important}
+
+/* ---- Karten: weniger Text, mehr Foto, sanftes Kippen ---- */
+html body .rcard .rb>p{display:none !important}
+html body .rcard{transition:translate .4s var(--ld-ease),rotate .4s var(--ld-ease),box-shadow .4s var(--ld-ease) !important}
+@media(hover:hover){html body .rcard:hover{translate:0 -8px;rotate:-.8deg;transform:none !important}}
+html body .rdrei .rcard:nth-child(2){rotate:.6deg}
+html body .rdrei .rcard:nth-child(3){rotate:-.5deg}
+
+/* ---- Stimmen: nur eine Reihe Zitate, und die läuft ---- */
+html body .sec-head>p{display:none}
+html body #preise .sec-head>p,html body #mitgliedschaft .sec-head>p{display:block}
+
+/* ---- Fragen: gestrichelt statt Kästen ---- */
+html body .faq-list details,html body .faq-list .faq{background:none !important;border:0 !important;box-shadow:none !important;border-bottom:1.5px dashed var(--ld-dash) !important;border-radius:0 !important;margin:0 !important}
+html body .faq-list details:first-child,html body .faq-list .faq:first-child{border-top:1.5px dashed var(--ld-dash) !important}
+html body .faq-list summary:hover{background:var(--ld-paper)}
+details[open]>*:not(summary){animation:ldRein .45s var(--ld-ease)}
+
+/* ---- Knöpfe: rot, Pille, harte Kante ---- */
+html body .btn-kauf,html body .btn.btn-kauf,html body .np-btn-kauf,html body .np-btn{background:var(--ld-red) !important;color:#fff !important;border:1.5px solid var(--ld-ink) !important;box-shadow:3px 3px 0 var(--ld-ink) !important;border-radius:999px !important;
+  transition:translate .2s,box-shadow .2s,background .2s !important}
+html body .btn-kauf:hover,html body .np-btn:hover{background:var(--ld-red-d) !important;translate:-1px -1px;box-shadow:4px 4px 0 var(--ld-ink) !important}
+html body .nav .btn-kauf{box-shadow:2px 2px 0 var(--ld-ink) !important}
+.ld .rhero .rcta .btn-kauf{animation:ldAtem 3.2s ease-in-out 2.6s infinite}
+@keyframes ldAtem{0%,100%{box-shadow:3px 3px 0 #14181B,0 0 0 0 rgba(212,42,33,.35)}50%{box-shadow:3px 3px 0 #14181B,0 0 0 12px rgba(212,42,33,0)}}
+
+/* ---- Einblick in den Club: Video als Polaroid ---- */
+.ld-einblick{padding:clamp(40px,6vw,70px) 20px clamp(50px,7vw,90px);background:#fff}
+.ld-ein-in{max-width:1000px;margin:0 auto}
+.ld-ein-in h2{font:900 clamp(34px,4.4vw,52px)/1.02 'Cabinet Grotesk',Inter,sans-serif;letter-spacing:-1px;margin:0 0 6px}
+.ld-ein-in .ld-unter{font:23px/1.2 'Caveat Brush',cursive;color:var(--ld-blue-d);margin:0 0 30px}
+.ld-polaroid{position:relative;background:#fff;padding:10px 10px 46px;box-shadow:0 22px 50px rgba(20,24,27,.18),0 1px 2px rgba(20,24,27,.1);rotate:-1deg;
+  transform:perspective(1600px) rotateX(var(--ld-rx,12deg)) scale(var(--ld-sc,.94));transform-origin:50% 0}
+.ld-polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;translate:-50% 0;rotate:3deg;background:rgba(255,206,0,.6);z-index:3}
+.ld-polaroid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#14181B}
+.ld-polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:24px/1.2 'Caveat Brush',cursive}
+.ld-live{position:absolute;left:22px;top:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ld-ink);border-radius:999px;padding:6px 12px;font:700 13px Inter,sans-serif}
+.ld-live i{width:8px;height:8px;border-radius:50%;background:var(--ld-red);animation:ldPuls 1.4s infinite}
+@keyframes ldPuls{50%{opacity:.2}}
+.ld-ein-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+
+/* ---- Einblenden ---- */
+.ld .ld-auf{opacity:0;translate:0 26px;transition:opacity .8s var(--ld-ease),translate .8s var(--ld-ease)}
+.ld .ld-auf.ld-da{opacity:1;translate:0 0}
+@keyframes ldRein{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+/* Laufband der Zitate */
+.ld-band{display:flex !important;flex-wrap:nowrap !important;width:max-content !important;gap:18px !important;animation:ldBand 70s linear infinite}
+.ld-band:hover{animation-play-state:paused}
+@keyframes ldBand{to{translate:-50% 0}}
+.ld-band-huelle{overflow:hidden !important;max-width:none !important}
+
+@media(max-width:760px){
+  .ld-akt{padding:56px 20px 0}
+  .ld-polaroid{padding:6px 6px 38px}
+  .ld-polaroid figcaption{font-size:20px}
+  .ld-live{left:14px;top:14px;font-size:12px;padding:5px 9px}
+  html body .rhero .hs-stage{rotate:.6deg}
+  html body .rhero .rhero-img{margin-top:64px !important}
+  .ld-sig{text-align:center;transform-origin:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .ld *,.ld *::before,.ld *::after{animation:none !important;transition:none !important}
+  .ld .ld-auf,.ld .ld-notiz{opacity:1;translate:none}
+  .ld .ld-kritzel path,.ld .ld-akt-t .kw path{stroke-dashoffset:0}
+  .ld-polaroid{transform:none}
+}
+
+/* weniger Text: nur eine Reihe Zitate */
+html body #dowBand2{display:none !important}

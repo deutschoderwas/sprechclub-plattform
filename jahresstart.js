@@ -75,80 +75,43 @@
   }, true);
 
   /* ---------- Die Box ---------- */
+  /* Julia 16.12.: „viel zu viel, viel zu KI ... Die Menschen werden
+     verwirrt sein“. Darum radikal schlicht: zwei Karten, je eine Zeile,
+     ein Preis, ein Knopf. Das Halbjahr gibt es weiter ueber den
+     Umschalter an der Sprechclub-Karte. */
   var CSS = ''
-    + '.jsb{max-width:1040px;margin:0 auto 34px;padding:0 4px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#14181B;text-align:left}'
+    + '.jsb{max-width:760px;margin:0 auto 40px;padding:0 4px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#14181B;text-align:center}'
     + '.jsb *{box-sizing:border-box}'
-    + '.jsb-kopf{text-align:center;margin:0 auto 20px;max-width:720px}'
-    + '.jsb-fahne{display:inline-block;background:#FFCE00;color:#14181B;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:999px}'
-    + '.jsb-kopf h3{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 8px;color:#14181B}'
-    + '.jsb-kopf h3 b{color:#D42A21}'
-    + '.jsb-kopf p{font-size:17px;line-height:1.55;margin:0;color:#39424B}'
-    + '.jsb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}'
-    + '@media(max-width:760px){.jsb-grid{grid-template-columns:1fr}}'
-    + '.jsb-k{background:#FFFDF7;border:1.5px solid #14181B;border-radius:20px;padding:22px 20px 20px;box-shadow:6px 6px 0 #14181B;display:flex;flex-direction:column}'
-    + '.jsb-k--eins{border-top:7px solid #D42A21}'
-    + '.jsb-k--zwei{border-top:7px solid #1B9BC0}'
-    + '.jsb-nr{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5F6B76}'
-    + '.jsb-k h4{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:24px;line-height:1.15;margin:6px 0 8px;color:#14181B}'
-    + '.jsb-k p.s{font-size:15.5px;line-height:1.55;margin:0 0 14px;color:#39424B}'
-    + '.jsb-t{display:flex;flex-direction:column;gap:10px;margin-top:auto}'
-    + '.jsb-z{border:1.5px solid rgba(20,24,27,.16);border-radius:14px;padding:12px 14px;background:#fff}'
-    + '.jsb-p{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}'
-    + '.jsb-p b{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-size:28px;font-weight:900;color:#14181B}'
-    + '.jsb-p s{color:#8A9099;font-size:16px}'
-    + '.jsb-p i{font-style:normal;font-size:14px;color:#39424B}'
-    + '.jsb-p em{font-style:normal;background:#FFCE00;color:#14181B;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}'
-    + '.jsb-klein{font-size:13px;line-height:1.5;color:#5F6B76;margin:6px 0 10px}'
-    + '.jsb-knopf{display:block;width:100%;font:inherit;font-weight:800;font-size:16px;cursor:pointer;border:1.5px solid #14181B;border-radius:999px;padding:13px 16px;'
-    + 'background:#D42A21;color:#fff;box-shadow:4px 4px 0 #14181B;transition:transform .15s,box-shadow .15s}'
-    + '.jsb-knopf:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #14181B}'
-    + '.jsb-knopf.blau{background:#1B9BC0}'
-    + '.jsb-knopf.hell{background:#fff;color:#14181B}'
+    + '.jsb h3{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 18px;color:#14181B}'
+    + '.jsb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}'
+    + '@media(max-width:640px){.jsb-grid{grid-template-columns:1fr}}'
+    + '.jsb-k{background:#fff;border:1.5px solid #E3DED2;border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:6px}'
+    + '.jsb-k.eins{border:2px solid #D42A21}'
+    + '.jsb-k h4{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:22px;margin:0;color:#14181B}'
+    + '.jsb-k p{margin:0;font-size:15px;color:#5F6B76}'
+    + '.jsb-preis{margin:10px 0 14px;font-size:15px;color:#5F6B76}'
+    + '.jsb-preis b{font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-size:34px;font-weight:900;color:#14181B;margin-right:4px}'
+    + '.jsb-preis s{margin-right:6px}'
+    + '.jsb-knopf{margin-top:auto;width:100%;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:0;border-radius:999px;padding:14px 16px;background:#D42A21;color:#fff}'
+    + '.jsb-knopf:hover{filter:brightness(.95)}'
+    + '.jsb-knopf.zwei{background:#14181B}'
     + '.jsb-knopf:disabled{opacity:.7;cursor:wait}';
 
-  function zeile(preis, alt, takt, prozent, klein, knopfText, knopfKlasse, plan, js) {
-    return '<div class="jsb-z"><div class="jsb-p"><b>' + preis + '</b>'
-      + (alt ? '<s>' + alt + '</s>' : '') + '<i>' + takt + '</i>'
-      + (prozent ? '<em>−' + prozent + ' %</em>' : '') + '</div>'
-      + '<p class="jsb-klein">' + klein + '</p>'
-      + '<button type="button" class="jsb-knopf ' + (knopfKlasse || '') + '" data-plan="' + plan + '" data-js="' + (js ? 1 : 0) + '">' + knopfText + '</button></div>';
-  }
-
   function boxHtml() {
-    var m = J.monat, h = J.halb;
-    var eins = '<div class="jsb-k jsb-k--eins">'
-      + '<span class="jsb-nr">Option 1 · Jahresstart</span>'
-      + '<h4>Werde jetzt Club-Mitglied</h4>'
-      + '<p class="s">…und starte sofort im neuen Jahr mit uns zu sprechen. Der Unterricht im Club beginnt am <b>' + J.startText + '</b>, und dein Rabatt bleibt dir <b>dauerhaft</b>.</p>'
-      + '<div class="jsb-t">'
-      + zeile(euro(m.preis), euro(m.alt), 'im Monat', m.prozent,
-          'Heute zahlst du ' + euro(m.preis) + ', deine Mitgliedschaft startet am ' + J.startText + '. Nächste Abbuchung am ' + m.naechste + '. Monatlich kündbar.',
-          'Jahresstart sichern', '', m.id, true)
-      + zeile(euro(h.preis), euro(h.alt), 'für 6 Monate', h.prozent,
-          'Eine Zahlung für 6 Monate ab dem ' + J.startText + ' (' + euro(h.preis / 6) + ' im Monat). Nächste Abbuchung am ' + h.naechste + '.',
-          '6 Monate sichern', 'hell', h.id, true)
-      + '</div></div>';
-    var zwei = TEST
-      ? '<div class="jsb-k jsb-k--zwei">'
-        + '<span class="jsb-nr">Option 2 · Sofort starten</span>'
-        + '<h4>Noch in diesem Jahr testen?</h4>'
-        + '<p class="s">Du möchtest es noch in diesem Jahr testen und auch sofort starten? Dann kannst du <b>3 Tage kostenlos testen</b> und zum regulären Preis bleiben.</p>'
-        + '<div class="jsb-t">'
-        + zeile('0 €', '', 'die ersten 3 Tage', 0,
-            'Danach 139 € im Monat. Wird nach 3 Tagen automatisch abgebucht. Vorher jederzeit kündbar.',
-            '3 Tage kostenlos testen', 'blau', 'premium_month', false)
-        + '</div></div>'
-      : '<div class="jsb-k jsb-k--zwei">'
-        + '<span class="jsb-nr">Option 2 · Sofort starten</span>'
-        + '<h4>Lieber sofort loslegen?</h4>'
-        + '<p class="s">Du möchtest nicht bis zum neuen Jahr warten? Dann starte noch heute zum regulären Preis.</p>'
-        + '<div class="jsb-t">'
-        + zeile('139 €', '', 'im Monat', 0, 'Ab heute dabei. Monatlich kündbar.', 'Sofort starten', 'blau', 'premium_month', false)
-        + '</div></div>';
-    return '<div class="jsb-kopf"><span class="jsb-fahne">Jahresstart · −30 %</span>'
-      + '<h3>Neues Jahr, neues Glück mit der <b>deutschen Sprache</b></h3>'
-      + '<p>Für den Jahresstart gebe ich euch <b>30 % Rabatt</b>, und ab dem <b>02.01.</b> starten wir mit dem Unterricht im Club. Du hast zwei Möglichkeiten:</p></div>'
-      + '<div class="jsb-grid">' + eins + zwei + '</div>';
+    var m = J.monat;
+    var eins = '<div class="jsb-k eins">'
+      + '<h4>Start am 02.01.</h4>'
+      + '<p>30 % Rabatt, dauerhaft</p>'
+      + '<div class="jsb-preis"><b>' + euro(m.preis) + '</b><s>' + euro(m.alt) + '</s>im Monat</div>'
+      + '<button type="button" class="jsb-knopf" data-plan="' + m.id + '" data-js="1">Jetzt sichern</button>'
+      + '</div>';
+    var zwei = '<div class="jsb-k">'
+      + '<h4>Sofort starten</h4>'
+      + '<p>' + (TEST ? '3 Tage kostenlos testen' : 'Ab heute dabei') + '</p>'
+      + '<div class="jsb-preis"><b>139 €</b>im Monat</div>'
+      + '<button type="button" class="jsb-knopf zwei" data-plan="premium_month" data-js="0">' + (TEST ? 'Kostenlos testen' : 'Jetzt starten') + '</button>'
+      + '</div>';
+    return '<h3>Neues Jahr, neues Glück</h3><div class="jsb-grid">' + eins + zwei + '</div>';
   }
 
   /* Wohin? Startseite: oben in den Preisbereich (#preise wandert ins
@@ -183,7 +146,7 @@
      und index.html schreiben dort spaet ihren Text - darum nachsetzen. */
   function leiste() {
     var t = document.getElementById('kbxTitel'), x = document.getElementById('kbxText'), k = document.getElementById('kbxKnopf');
-    if (t) { t.removeAttribute('data-i18n'); t.textContent = '🎉 Jahresstart · −30 %'; }
+    if (t) { t.removeAttribute('data-i18n'); t.textContent = 'Jahresstart −30 %'; }
     if (x) { x.removeAttribute('data-i18n'); x.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01.'; }
     if (k && !k.dataset.js) {
       k.dataset.js = '1'; k.removeAttribute('data-i18n');
@@ -233,29 +196,27 @@
     var k = document.querySelector('.rhero .rcta .zu-weg');
     if (k) {
       k.removeAttribute('data-i18n');
-      k.textContent = 'Jahresstart sichern · ' + euro(J.monat.preis);
+      k.textContent = 'Jetzt sichern';
       if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = zurBox; }
     }
     var g = document.querySelector('#dowTest .dt-gross');
     if (g) g.textContent = 'Jahresstart · −30 %';
     var kl = document.getElementById('dowTestKlein');
-    if (kl) kl.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01. · '
-      + (TEST ? 'oder jetzt 3 Tage kostenlos testen' : 'oder heute sofort starten');
+    if (kl) kl.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01.';
     /* Julia 16.12.: „-30 % oben anzeigen“ - gross, ganz oben auf der Startseite. */
     var h1 = document.querySelector('.rhero h1');
     if (h1 && !document.getElementById('jsStempel')) {
       var st = document.createElement('style');
       st.textContent = '#jsStempel{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 18px 8px 10px;background:#D42A21;color:#fff;'
-        + 'border:1.5px solid #14181B;border-radius:999px;box-shadow:4px 4px 0 #14181B;text-decoration:none;font-family:Inter,-apple-system,"Segoe UI",sans-serif;'
-        + 'font-weight:800;font-size:15px;line-height:1;transform:rotate(-2deg);transition:transform .15s}'
-        + '#jsStempel:hover{transform:rotate(0) translate(-1px,-1px)}'
+        + 'border:0;border-radius:999px;text-decoration:none;font-family:Inter,-apple-system,"Segoe UI",sans-serif;'
+        + 'font-weight:700;font-size:15px;line-height:1}'
         + '#jsStempel .jss-z{background:#FFCE00;color:#14181B;border-radius:999px;padding:7px 12px;font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em}'
         + '@media(max-width:480px){#jsStempel{font-size:13.5px}}';
       document.head.appendChild(st);
       var a = document.createElement('a');
       a.id = 'jsStempel'; a.href = '/preise.html#jsBox';
       a.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt. Zu den Angeboten.');
-      a.innerHTML = '<span class="jss-z">−30 %</span><span>Jahresstart-Rabatt · ab 02.01.</span>';
+      a.innerHTML = '<span class="jss-z">−30 %</span><span>Jahresstart</span>';
       a.onclick = function (e) { e.preventDefault(); zurBox(); };
       h1.parentNode.insertBefore(a, h1);
     }
@@ -268,32 +229,24 @@
     var halb = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m');
     var t = halb ? J.halb : J.monat;
     function setz(id, txt) { var e = document.getElementById(id); if (e) { var c = e.firstChild; if (c && c.nodeType === 3 && e.children.length) c.nodeValue = txt; else e.textContent = txt; } }
-    setz('pFahne', 'Jahresstart · −' + t.prozent + ' %');
+    setz('pFahne', '−' + t.prozent + ' %');
     var w = document.getElementById('pAltWrap'); if (w) w.style.display = '';
     setz('pAlt', euro(t.alt)); setz('pSpar', '−' + t.prozent + ' %');
     setz('pZahl', euro(t.preis));
     var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? 'für 6 Monate' : 'im Monat';
-    setz('pHinweis', 'Start am ' + J.startText + ' · Rabatt bleibt dauerhaft');
+    setz('pHinweis', 'Start am 02.01.');
     /* Der Umschalter zeigt sonst -30 % beim Halbjahr (583 statt 834) - im Jahresstart sind es 50 %. */
     document.querySelectorAll('.tf-spar').forEach(function (e) { e.textContent = '−' + J.halb.prozent + ' %'; });
-    k.textContent = halb ? '6 Monate sichern' : 'Jahresstart sichern';
+    k.textContent = 'Jetzt sichern';
     k.className = 'knopf rot';
     if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = function () { var h = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m'); kaufen(h ? J.halb.id : J.monat.id, true, k); }; }
-    setz('pKlein', 'Heute zahlst du ' + euro(t.preis) + ', deine Mitgliedschaft startet am ' + J.startText + '. Nächste Abbuchung am ' + t.naechste + '.');
-    if (!document.getElementById('jsOpt2')) {
-      var o = document.createElement('button');
-      o.type = 'button'; o.id = 'jsOpt2';
-      o.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:14.5px;color:#1B9BC0;cursor:pointer;text-decoration:underline';
-      o.textContent = TEST ? 'Lieber noch dieses Jahr? 3 Tage kostenlos testen' : 'Lieber sofort starten? 139 € im Monat, ab heute';
-      o.onclick = function () { kaufen('premium_month', false, null); };
-      var kl = document.getElementById('pKlein'); if (kl && kl.parentNode) kl.parentNode.insertBefore(o, kl.nextSibling);
-    }
+    setz('pKlein', halb ? 'eine Zahlung für 6 Monate' : 'monatlich kündbar');
   }
   function umbau() { heroUmbau(); karteUmbau(); }
 
   function start() {
-    bauen(); leiste(); heroHinweis(); umbau();
-    setTimeout(function () { bauen(); leiste(); heroHinweis(); umbau(); }, 700);
+    bauen(); leiste(); umbau();
+    setTimeout(function () { bauen(); leiste(); umbau(); }, 700);
     setTimeout(umbau, 2000);
     document.addEventListener('click', function () { setTimeout(umbau, 200); }, true);
     /* index.html schreibt die Klebeleiste spaeter selbst neu - nachziehen. */
