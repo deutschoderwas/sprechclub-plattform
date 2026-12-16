@@ -7201,7 +7201,7 @@ if(T.bloecke){
       GM[r]={titel:'Sprecht über die Wörter',karten:[...(b.sprechen&&b.sprechen.fragen||[]).map(f=>({f:f.f,nach:f.folge||[],bsp:f.a})),...(b.extraFragen||[]).map(q=>({f:q}))]};
       if(GM[r].karten.length) SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
       <span class="kicker">Sprechkarten · Wörter ${bi+1}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
-      ${sg('Eine Person dreht eine Karte um und liest die Frage vor. Alle antworten und benutzen die neuen Wörter. Dann ist die nächste Person dran.')}
+      ${sg('Karte umdrehen – antworten mit den neuen Wörtern.')}
       <div id="gm"></div></div>`);
       return; }
     const UI=b.uebung.items;
@@ -7299,15 +7299,15 @@ if(T.redemittel && T.redemittel.length) anw('redemittel');
 // Satzbau: Bauplan farbig + Satzbaukasten (Julia 13.12.: visuell, A2/B1 mehr Hilfe beim Sätze bauen)
 if(GM && GM.thesen){ SL.push(()=>`<div class="slide" data-init="thInit">
   <span class="kicker">Debatte</span><div class="s-h" style="margin-top:4px">Wählt eine These – und debattiert!</div>
-  ${sg('Eine Person ist dafür, eine dagegen, eine moderiert. Jede Seite hat 1 Minute, dann wird frei diskutiert. Bei der nächsten These tauscht ihr die Rollen.')}
+  ${sg('Dafür – dagegen – Moderation. Dann Rollen tauschen.')}
   <div id="th"></div></div>`); }
-if(GM){ ['r1','r2'].forEach(r=>{ if(!GM[r]) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
-  <span class="kicker">Sprechkarten · Runde ${r==='r1'?1:2}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
-  ${sg(GM[r].tipp||'Eine Person dreht eine Karte um und liest die Frage vor. Alle antworten – dann fragt ihr nach. Dann ist die nächste Person dran.')}
+if(GM){ ['r1','r2','r3'].forEach(r=>{ if(!GM[r]) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
+  <span class="kicker">${r==='r3'?'Sprechaufgaben':'Sprechkarten · Runde '+(r==='r1'?1:2)}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
+  ${sg(GM[r].tipp||(r==='r3'?'Karte umdrehen – los geht’s.':'Karte umdrehen, vorlesen – alle antworten.'))}
   <div id="gm"></div></div>`); });
   if(GM.eo&&GM.eo.length) SL.push(()=>`<div class="slide" data-init="eoInit">
   <span class="kicker">Schnelle Runde</span><div class="s-h" style="margin-top:4px">Entweder – oder?</div>
-  ${sg('Jede Person entscheidet sich und sagt in einem Satz, warum. Wer anders entschieden hat, darf widersprechen.')}
+  ${sg('Entscheide dich – und sag warum.')}
   <div id="eo"></div></div>`); }
 if(!GM && T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfang / Verbindung','pron'],['Wer?','nomen'],['Verb','verb']]; return `<div class="slide" data-init="sbInit">
   <span class="kicker">Satzbau</span>
