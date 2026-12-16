@@ -291,7 +291,12 @@ export default async function handler(req, res) {
     /* Jahresstart (Julia 16.12.2026): Option 1 - jetzt zahlen, Start 02.01.2027,
        30 % (Monat) bzw. 50 % (6 Monate) dauerhaft per Stripe-Coupon auf den
        regulaeren Preis. Nur solange die Aktion laeuft (17.12.-01.01.). */
-    const jsCoupon = (jahresstart && jahresstartLaeuft() && plan && plan.tier === 'premium')
+    /* Julia 16.12.: „überall gleich“ - waehrend der Aktion ist der Jahresstart
+       der Normalfall fuer jeden Sprechclub-Kauf (Startseite, Preisseite, Konto,
+       Pop-up …). Nur der Knopf „3 Tage kostenlos testen“ sagt ausdruecklich
+       jahresstart:false bzw. trial:true und bekommt die Testzeit zum Normalpreis. */
+    const willJs = jahresstart === true || (jahresstart !== false && trial !== true);
+    const jsCoupon = (willJs && jahresstartLaeuft() && plan && plan.tier === 'premium')
       ? (JAHRESSTART_COUPON[id] || null) : null;
     if (jsCoupon) plan = Object.assign({}, plan, { preis: JAHRESSTART_GRUNDPREIS[id] });
     if (!plan) return res.status(400).json({ error: 'unknown_plan' });

@@ -149,47 +149,36 @@
   J.laeuft = function (jetzt) { var t = jetzt || Date.now(); return JVOR || (t >= J.von && t < J.bis); };
   window.JAHRESSTART = J;
 
-  /* Julia 16.12.: „mach die laufende Leiste weg, das ist zu viel“ - aus. */
-  (function jahresLeiste() {
-    return;
+  /* Jahresstart-Zeile ganz oben. Julia 16.12.: erst „mach die laufende
+     Leiste weg, das ist zu viel“, dann „schon hier oben eine Zeile, dass
+     wir jetzt 30 % Rabatt anbieten“ - also statisch, im Stil der Linkseite
+     (gelb, dunkle Schrift, -30 % rot). */
+  (function jahresZeile() {
     if (!J.laeuft() || A.laeuft()) return;
     function bau() {
       if (document.getElementById('offen-leiste')) return;
-      try { if (sessionStorage.getItem('dow_js_leiste_zu') === '1') return; } catch (e) {}
       var st = document.createElement('style');
-      st.textContent = '#offen-leiste{position:relative;z-index:60;background:#FFCE00;color:#14181B;overflow:hidden;cursor:pointer;'
-        + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.2;border-bottom:1px solid rgba(20,24,27,.15)}'
-        + '#offen-leiste .ol-lauf{display:flex;width:max-content;animation:ol-scroll 46s linear infinite}'
-        + '#offen-leiste:hover .ol-lauf{animation-play-state:paused}'
-        + '#offen-leiste .ol-teil{display:flex;flex:0 0 auto;padding:11px 0}'
-        + '#offen-leiste b{color:#14181B;font-weight:800}#offen-leiste .ol-rot{color:#D42A21;font-weight:900}'
-        + '#offen-leiste .ol-pkt{padding:0 22px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}'
-        + '#offen-leiste .ol-zu{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#FFCE00;border:0;color:#14181B;opacity:.7;font-size:19px;line-height:1;cursor:pointer;padding:6px 10px}'
-        + '@keyframes ol-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
-        + '@media (prefers-reduced-motion:reduce){#offen-leiste .ol-lauf{animation:none;flex-wrap:wrap;width:100%;justify-content:center}#offen-leiste .ol-teil:nth-child(2){display:none}}';
+      st.textContent = '#offen-leiste{display:block;position:relative;z-index:60;background:#FFCE00;color:#14181B;text-align:center;text-decoration:none;'
+        + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-weight:600;line-height:1.3;padding:10px 14px;border-bottom:2px solid #14181B}'
+        + '#offen-leiste .oz-rot{color:#D42A21;font-weight:800}'
+        + '#offen-leiste .oz-los{font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;white-space:nowrap}'
+        + '#offen-leiste:hover .oz-los{color:#D42A21}'
+        + '#offen-leiste .oz-kurz{display:none}'
+        + '@media(max-width:640px){#offen-leiste{font-size:14px;padding:9px 10px}#offen-leiste .oz-lang{display:none}#offen-leiste .oz-kurz{display:inline}}';
       document.head.appendChild(st);
-      var p = [
-        '<b>Jahresstart: <span class="ol-rot">−30 %</span></b> auf den Sprechclub',
-        '<b>97 €</b> im Monat',
-        'Start am <b>02.01.</b>'
-      ];
-      var teil = '<span class="ol-teil">' + p.map(function (x) { return '<span class="ol-pkt">' + x + '</span>'; })
-        .join('<span class="ol-pkt" aria-hidden="true">·</span>') + '<span class="ol-pkt" aria-hidden="true">·</span></span>';
-      var bar = document.createElement('div');
-      bar.id = 'offen-leiste';
-      bar.setAttribute('role', 'button'); bar.setAttribute('tabindex', '0');
-      bar.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt auf den Sprechclub, Start am 2. Januar. Zu den Preisen.');
-      bar.innerHTML = '<div class="ol-lauf">' + teil + teil + '</div><button class="ol-zu" type="button" aria-label="Hinweis schließen">&times;</button>';
-      bar.querySelector('.ol-zu').onclick = function (e) { e.stopPropagation(); bar.remove(); try { sessionStorage.setItem('dow_js_leiste_zu', '1'); } catch (e2) {} };
-      var hin = function () {
-        try { if (typeof window.openPreise === 'function') return window.openPreise(); } catch (e) {}
-        var box = document.getElementById('jsBox');
-        if (box) return box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        location.href = '/preise';
-      };
-      bar.addEventListener('click', hin);
-      bar.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hin(); } });
-      document.body.insertBefore(bar, document.body.firstChild);
+      var a = document.createElement('a');
+      a.id = 'offen-leiste';
+      a.href = '/preise.html';
+      a.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt bis zum 31. Dezember, Start ab dem 2. Januar 2027. Jetzt Platz sichern.');
+      a.innerHTML = '<span class="oz-rot">−30 % Rabatt</span> bis zum 31.12.'
+        + '<span class="oz-lang"> · Start ab dem 02.01.2027</span> · <span class="oz-los">Jetzt Platz sichern →</span>';
+      a.addEventListener('click', function (e) {
+        if (/preise/.test(location.pathname)) {
+          var k = document.querySelector('.k--sprech');
+          if (k) { e.preventDefault(); k.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+      });
+      document.body.insertBefore(a, document.body.firstChild);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bau); else bau();
   })();

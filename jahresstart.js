@@ -45,6 +45,7 @@
           if (b && !b.courseId) {
             b.passId = wahl.plan; delete b.packageId;
             if (wahl.jahresstart) { b.jahresstart = true; delete b.trial; }
+            else { b.jahresstart = false; }   /* „3 Tage kostenlos testen“: ausdruecklich kein Jahresstart */
             opt = Object.assign({}, opt, { body: JSON.stringify(b) });
           }
         }
@@ -326,7 +327,72 @@
     zwei.style.display = halb ? 'none' : '';
     setz('pKlein', halb ? 'eine Zahlung für 6 Monate' : '… und danach zum Normalpreis weitermachen');
   }
-  function umbau() { heroUmbau(); karteUmbau(); }
+  /* Startseite, Abschnitt „Deine Mitgliedschaft“ und Endkarte. Julia 16.12.:
+     „hier ist noch der alte Preis“ - wie auf der Preisseite. */
+  var SCSS = '#mitgliedschaft .dpr-grid{grid-template-columns:1.25fr 1fr;max-width:900px;align-items:start;gap:22px}'
+    + '#mitgliedschaft .dpr-hl{order:-1}'
+    + '#mitgliedschaft .dpr-k:not(.dpr-hl){margin-top:28px}'
+    + '#mitgliedschaft .dpr-k:not(.dpr-hl) .dpr-in{padding:16px 20px 20px}#mitgliedschaft .dpr-k:not(.dpr-hl) h3{font-size:28px}'
+    + '#mitgliedschaft .dpr-k:not(.dpr-hl) .dpr-preis b{font-size:38px}#mitgliedschaft .dpr-k:not(.dpr-hl) .dow-bekommst li{font-size:14px}'
+    + '#mitgliedschaft .dpr-in{padding:20px 22px 22px}'
+    + '#mitgliedschaft .dpr-preis{flex-wrap:wrap}#mitgliedschaft .dpr-preis .js-alt{font-family:"Cabinet Grotesk",Inter,sans-serif;font-size:28px;font-weight:800;align-self:center}'
+    + '#mitgliedschaft .dpr-hl .dpr-btn{margin-top:0}#mitgliedschaft .dpr-hl .dow-bekommst{margin-bottom:16px}'
+    + '#jsHerzS::after{content:" \\2665"}'
+    + '#mitgliedschaft .js-normal{font-size:13px;color:#5F6B76;text-align:center;margin:8px 0 0}'
+    + '.dpr-btn.puls{animation:pPulsS 2.2s ease-in-out infinite}@keyframes pPulsS{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}'
+    + '.ekarte #ekAlt{color:#D42A21 !important;text-decoration:line-through;text-decoration-thickness:2px;font-weight:800;margin-right:8px}'
+    + '@media(max-width:760px){#mitgliedschaft .dpr-grid{grid-template-columns:1fr}#mitgliedschaft .dpr-k:not(.dpr-hl){margin-top:0}}'
+    + '@media(prefers-reduced-motion:reduce){.dpr-btn.puls{animation:none}}';
+  function startKarten() {
+    var hl = document.querySelector('#mitgliedschaft .dpr-hl');
+    if (hl) {
+      stilLink();
+      if (!document.getElementById('js-start-stil')) { var st = document.createElement('style'); st.id = 'js-start-stil'; st.textContent = SCSS; document.head.appendChild(st); }
+      var h3 = hl.querySelector('h3');
+      if (h3 && !document.getElementById('jsHerzS')) {
+        var herz = document.createElement('span'); herz.id = 'jsHerzS'; herz.className = 'js-herz'; herz.textContent = 'Mein Herzstück';
+        var art = hl.querySelector('.dpr-art'); (art || h3).parentNode.insertBefore(herz, art || h3);
+        h3.innerHTML = '<span class="js-pinsel">' + h3.textContent + '</span>';
+      }
+      hl.querySelectorAll('.dow-bekommst li').forEach(function (li) { if (/Halbjahr 30/.test(li.textContent)) li.textContent = 'Im Halbjahr 50 % günstiger'; });
+      var pr = hl.querySelector('.dpr-preis');
+      if (pr && !pr.querySelector('.js-alt')) {
+        var sAlt = document.createElement('s'); sAlt.className = 'js-alt'; sAlt.textContent = euro(J.monat.alt);
+        pr.insertBefore(sAlt, pr.firstChild);
+      }
+      if (pr) { var b = pr.querySelector('b'); if (b) b.textContent = euro(J.monat.preis); var sp = pr.querySelector('span'); if (sp) sp.textContent = '(monatlich)'; }
+      var f = document.getElementById('dprFein');
+      var fH = '<b>−30 % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027';
+      if (f && f.innerHTML !== fH) { f.className = 'dpr-fein js-hinweis'; f.innerHTML = fH; }
+      var k = document.getElementById('dprSprech');
+      if (k) {
+        if (k.textContent !== 'Jetzt mitmachen') k.textContent = 'Jetzt mitmachen';
+        k.classList.add('puls');
+        if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = function () { kaufen(J.monat.id, true, k); }; }
+        if (!document.getElementById('jsZweiS')) {
+          var z = document.createElement('button'); z.id = 'jsZweiS'; z.type = 'button'; z.className = 'dpr-btn rand';
+          z.style.marginTop = '10px';
+          z.textContent = TEST ? '3 Tage kostenlos testen' : 'Heute schon starten';
+          z.onclick = function () { kaufen(J.monat.id, false, z); };
+          var n = document.createElement('p'); n.className = 'js-normal'; n.textContent = '… und danach zum Normalpreis weitermachen';
+          k.parentNode.insertBefore(n, k.nextSibling); k.parentNode.insertBefore(z, n);
+        }
+      }
+    }
+    /* Endkarte */
+    var ekN = document.getElementById('ekNeu');
+    if (ekN) {
+      stilLink();
+      var ekA = document.getElementById('ekAlt'); if (ekA && ekA.textContent !== euro(J.monat.alt)) ekA.textContent = euro(J.monat.alt);
+      if (ekN.textContent !== euro(J.monat.preis)) ekN.textContent = euro(J.monat.preis);
+      var abr = document.querySelector('.ek-abr'); var aT = 'Start ab dem 02.01.2027 · monatlich kündbar';
+      if (abr && abr.textContent !== aT) abr.textContent = aT;
+      var ekK = document.getElementById('ekBtnK'); if (ekK && ekK.textContent !== 'Jetzt mitmachen') { ekK.removeAttribute('data-i18n'); ekK.textContent = 'Jetzt mitmachen'; }
+      var ekB = document.querySelector('.ek-btn');
+      if (ekB && !ekB.dataset.js) { ekB.dataset.js = '1'; ekB.removeAttribute('onclick'); ekB.onclick = function () { kaufen(J.monat.id, true, null); }; }
+    }
+  }
+  function umbau() { startKarten(); heroUmbau(); karteUmbau(); }
 
   function start() {
     bauen(); leiste(); umbau();
@@ -334,7 +400,7 @@
     setTimeout(umbau, 2000);
     document.addEventListener('click', function () { setTimeout(umbau, 200); }, true);
     /* index.html schreibt die Klebeleiste spaeter selbst neu - nachziehen. */
-    setInterval(leiste, 1000);
+    setInterval(function () { leiste(); startKarten(); }, 1000);
     if (location.hash === '#jsBox') setTimeout(function () {
       var b = document.getElementById('jsBox') || document.querySelector('.k--sprech'); if (b) b.scrollIntoView({ block: 'start' });
     }, 300);
