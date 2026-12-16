@@ -351,7 +351,7 @@ document.getElementById('soc').innerHTML = SOCIAL.filter(s => s.url)
 
 const karte = a => `${a.notiz?`<p class="notiz">${esc(a.notiz)}</p>`:''}<button class="item${a.star?' star':''}" data-id="${esc(a.id)}">
   ${a.thumb?`<img class="th" src="${esc(a.thumb)}" alt="">`:''}
-  <span class="t"><h3>${esc(a.titel)}</h3><small>${esc(a.kurz)}</small></span>
+  <span class="t"><h3>${esc(a.titel)}</h3>${a.id==='club'?`<small>${esc(a.kurz)}</small>`:''}</span>
   <span class="side">${a.gratis?'<span class="gratis">gratis</span>':a.preis?`<span class="preis">${a.preisAlt?`<s>${esc(a.preisAlt)}</s> `:''}${esc(a.preis)}${a.takt?` <i>(${esc(a.takt)})</i>`:''}</span>`:''}${a.status==='warteliste'?'<span class="bald">kommt bald</span>':''}</span>
   <span class="pfeil" aria-hidden="true">→</span>
 </button>`;
