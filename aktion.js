@@ -155,19 +155,20 @@
       if (document.getElementById('offen-leiste')) return;
       try { if (sessionStorage.getItem('dow_js_leiste_zu') === '1') return; } catch (e) {}
       var st = document.createElement('style');
-      st.textContent = '#offen-leiste{position:relative;z-index:60;background:#14181B;color:#fff;overflow:hidden;cursor:pointer;'
-        + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.2;border-bottom:3px solid #FFCE00}'
+      st.textContent = '#offen-leiste{position:relative;z-index:60;background:#FFCE00;color:#14181B;overflow:hidden;cursor:pointer;'
+        + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14.5px;line-height:1.2;border-bottom:1px solid rgba(20,24,27,.15)}'
         + '#offen-leiste .ol-lauf{display:flex;width:max-content;animation:ol-scroll 46s linear infinite}'
         + '#offen-leiste:hover .ol-lauf{animation-play-state:paused}'
         + '#offen-leiste .ol-teil{display:flex;flex:0 0 auto;padding:11px 0}'
-        + '#offen-leiste b{color:#FFCE00;font-weight:800}'
+        + '#offen-leiste b{color:#14181B;font-weight:800}#offen-leiste .ol-rot{color:#D42A21;font-weight:900}'
         + '#offen-leiste .ol-pkt{padding:0 22px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}'
-        + '#offen-leiste .ol-zu{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#14181B;border:0;color:#fff;opacity:.7;font-size:19px;line-height:1;cursor:pointer;padding:6px 10px}'
+        + '#offen-leiste .ol-zu{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#FFCE00;border:0;color:#14181B;opacity:.7;font-size:19px;line-height:1;cursor:pointer;padding:6px 10px}'
         + '@keyframes ol-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}'
         + '@media (prefers-reduced-motion:reduce){#offen-leiste .ol-lauf{animation:none;flex-wrap:wrap;width:100%;justify-content:center}#offen-leiste .ol-teil:nth-child(2){display:none}}';
       document.head.appendChild(st);
       var p = [
-        '<b>Jahresstart: 30 % Rabatt</b> auf den Sprechclub',
+        '<b>Jahresstart: <span class="ol-rot">−30 %</span></b> auf den Sprechclub',
+        '<b>97 €</b> im Monat',
         'Start am <b>02.01.</b>'
       ];
       var teil = '<span class="ol-teil">' + p.map(function (x) { return '<span class="ol-pkt">' + x + '</span>'; })

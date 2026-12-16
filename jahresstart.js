@@ -142,13 +142,55 @@
     });
   }
 
-  /* Klebeleiste unten (Startseite, Handy) auf den Jahresstart. tarif.js
-     und index.html schreiben dort spaet ihren Text - darum nachsetzen. */
+  /* Countdown bis Aktionsende (01.01. 23:59). */
+  function rest() {
+    var ms = Math.max(0, J.bis - Date.now()), s = Math.floor(ms / 1000);
+    return { t: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+  }
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+  window.jahresstartRest = rest;
+
+  /* Klebeleiste unten. Julia 16.12.: „139 nicht erwähnen, so kurz wie
+     möglich … moderner und catchiger“ - weisse schwebende Leiste,
+     grosse -30 %, Countdown, pulsierender Knopf. index.html schreibt
+     dort spaet eigenen Text - darum jede Sekunde nachsetzen. */
+  var LCSS = '#kaufbar.jsl{left:12px;right:12px;bottom:12px;margin:0 auto;max-width:720px;background:#fff !important;color:#14181B !important;'
+    + 'border:0 !important;border-radius:20px;padding:10px 52px 10px 10px;gap:14px;justify-content:flex-start;box-shadow:0 18px 50px rgba(20,24,27,.22),0 0 0 1px rgba(20,24,27,.06) !important;'
+    + 'transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.3,.4,1);font-family:Inter,-apple-system,"Segoe UI",sans-serif}'
+    + '#kaufbar.jsl.an{transform:none}'
+    + '#kaufbar.jsl .kbx-t{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left}'
+    + '#kaufbar.jsl #kbxTitel{flex:none;background:#D42A21;color:#fff !important;border-radius:14px;padding:8px 12px;'
+    + 'font-family:"Cabinet Grotesk","Space Grotesk",Inter,sans-serif;font-weight:900;font-size:28px !important;letter-spacing:-.03em;line-height:1}'
+    + '#kaufbar.jsl #kbxText{margin:0;opacity:1;display:flex;flex-direction:column;gap:3px;font-size:15px}'
+    + '#kaufbar.jsl #kbxText b{color:#14181B !important;font-size:16px;font-weight:800}'
+    + '#kaufbar.jsl #kbxText i{font-style:normal;font-size:13px;color:#D42A21;font-weight:700;font-variant-numeric:tabular-nums}'
+    + '#kaufbar.jsl #kbxKnopf{position:relative;background:#D42A21 !important;color:#fff !important;border:0 !important;box-shadow:none !important;font-weight:800;padding:13px 24px;animation:jslPuls 2.2s ease-in-out infinite}'
+    + '#kaufbar.jsl #kbxKnopf::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:jslRing 2.2s ease-out infinite;pointer-events:none}'
+    + '#kaufbar.jsl .kurz{display:none}'
+    + '#kaufbar.jsl .kbx-zu{color:#14181B;opacity:.4}'
+    + '@keyframes jslPuls{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}'
+    + '@keyframes jslRing{0%{box-shadow:0 0 0 0 rgba(212,42,33,.5)}70%,100%{box-shadow:0 0 0 12px rgba(212,42,33,0)}}'
+    + '@media(max-width:640px){#kaufbar.jsl{flex-direction:row;padding:9px 40px 9px 9px;gap:10px;left:8px;right:8px;bottom:8px}'
+    + '#kaufbar.jsl .kbx-t{gap:10px}#kaufbar.jsl #kbxTitel{font-size:22px !important;padding:7px 9px}'
+    + '#kaufbar.jsl .kbx-t,#kaufbar.jsl #kbxText{text-align:left !important;align-items:flex-start}#kaufbar.jsl #kbxText i{white-space:nowrap}#kaufbar.jsl #kbxText span{opacity:1;margin:0;font-size:inherit;color:inherit !important}#kaufbar.jsl #kbxText i,#kaufbar.jsl #kbxText i span{color:#D42A21 !important}'
+    + '#kaufbar.jsl #kbxText b{font-size:15px}#kaufbar.jsl #kbxText i{font-size:12px}#kaufbar.jsl .lang{display:none}#kaufbar.jsl .kurz{display:inline}'
+    + '#kaufbar.jsl #kbxKnopf{width:auto;padding:11px 14px;font-size:14px}}'
+    + '@media(prefers-reduced-motion:reduce){#kaufbar.jsl{transition:none}#kaufbar.jsl #kbxKnopf,#kaufbar.jsl #kbxKnopf::after{animation:none}}';
   function leiste() {
+    var bar = document.getElementById('kaufbar');
     var t = document.getElementById('kbxTitel'), x = document.getElementById('kbxText'), k = document.getElementById('kbxKnopf');
-    if (t) { t.removeAttribute('data-i18n'); t.textContent = 'Jahresstart −30 %'; }
-    if (x) { x.removeAttribute('data-i18n'); x.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01.'; }
-    if (k && !k.dataset.js) {
+    if (!bar || !t || !x || !k) return;
+    if (!document.getElementById('jsl-stil')) {
+      var s = document.createElement('style'); s.id = 'jsl-stil'; s.textContent = LCSS; document.head.appendChild(s);
+    }
+    bar.classList.add('jsl');
+    if (t.textContent !== '−30 %') { t.removeAttribute('data-i18n'); t.textContent = '−30 %'; }
+    var r = rest();
+    var zeit = zwei(r.h) + ':' + zwei(r.m) + ':' + zwei(r.s);
+    var html = '<b><span class="lang">Jahresstart · </span>' + euro(J.monat.preis) + '/Monat</b>'
+      + '<i><span class="lang">noch ' + r.t + (r.t === 1 ? ' Tag ' : ' Tage ') + '</span><span class="kurz">noch ' + r.t + ' T. </span>' + zeit + '</i>';
+    if (x.innerHTML !== html) { x.removeAttribute('data-i18n'); x.innerHTML = html; }
+    if (!k.dataset.js) {
       k.dataset.js = '1'; k.removeAttribute('data-i18n');
       k.setAttribute('onclick', '');
       k.onclick = function () {
@@ -156,7 +198,7 @@
         var b = document.getElementById('jsBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     }
-    if (k) k.textContent = 'Zum Jahresstart';
+    if (k.textContent !== 'Jetzt sichern') k.textContent = 'Jetzt sichern';
   }
 
   /* Startseite: der Preisbereich ist dort ausgeblendet („Preise“ fuehrt
@@ -202,7 +244,7 @@
     var g = document.querySelector('#dowTest .dt-gross');
     if (g) g.textContent = 'Jahresstart · −30 %';
     var kl = document.getElementById('dowTestKlein');
-    if (kl) kl.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01.';
+    if (kl) kl.textContent = euro(J.monat.preis) + ' im Monat · Start am 02.01.';
     /* Julia 16.12.: „-30 % oben anzeigen“ - gross, ganz oben auf der Startseite. */
     var h1 = document.querySelector('.rhero h1');
     if (h1 && !document.getElementById('jsStempel')) {
@@ -250,7 +292,7 @@
     setTimeout(umbau, 2000);
     document.addEventListener('click', function () { setTimeout(umbau, 200); }, true);
     /* index.html schreibt die Klebeleiste spaeter selbst neu - nachziehen. */
-    var n = 0, iv = setInterval(function () { leiste(); if (++n > 12) clearInterval(iv); }, 1500);
+    setInterval(leiste, 1000);
     if (location.hash === '#jsBox') setTimeout(function () {
       var b = document.getElementById('jsBox'); if (b) b.scrollIntoView({ block: 'start' });
     }, 300);
