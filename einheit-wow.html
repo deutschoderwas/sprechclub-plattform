@@ -792,12 +792,35 @@ body.direkt .to-themen{display:none!important}
 .mi-a{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;font-size:clamp(1.05rem,1.8vw,1.4rem);font-weight:600;background:#fff;border:2.5px solid var(--ink,#14181B);border-radius:16px;padding:14px 18px;box-shadow:4px 4px 0 var(--ink,#14181B);cursor:pointer}
 .mi-c{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold,#FFCE00);border:2.5px solid var(--ink,#14181B);font-weight:800}
 .mi-a.ok{background:#E6F6EA}.mi-a.ok .mi-c{background:#2E7D43;color:#fff;font-size:0}.mi-a.ok .mi-c::after{content:'✓';font-size:1.2rem}
+.gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.gm-k{font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:18px;box-shadow:3px 3px 0 var(--ink,#14181B);padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s}
+.gm-k:hover{transform:translate(-1px,-1px)}
+.gm-k .gm-n{font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1;background:linear-gradient(transparent 58%,#FFCE00 58%,#FFCE00 92%,transparent 92%);padding:0 8px}
+.gm-k .gm-s{font-size:.95rem;font-weight:600;color:#4A5560}
+.gm-k.fertig{opacity:.5;box-shadow:none}
+.gm-det{margin-top:10px;background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:22px;box-shadow:3px 3px 0 var(--ink,#14181B);padding:22px 26px}
+.gm-kn{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0E6D85}
+.gm-q{font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15;margin:8px 0 14px}
+.gm-nach .lbl{font-weight:700;color:#4A5560;font-size:.95rem}.gm-nach ul{margin:6px 0 0;padding-left:1.2em;font-size:1.15rem;line-height:1.5}
+.gm-bb{margin-top:12px}
+.eo-zahl{text-align:center;font-weight:700;color:#4A5560;margin-top:10px}
+.eo-paar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin:16px 0 20px}
+.eo-a{background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:20px;box-shadow:3px 3px 0 var(--ink,#14181B);padding:30px 18px;text-align:center;font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem)}
+.eo-oder{font-family:'Caveat Brush',cursive;font-size:2rem;color:#D42A21}
+@media(max-width:700px){.gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.eo-paar{grid-template-columns:1fr}}
+.th-k{padding:18px 16px;text-align:left;align-items:flex-start;justify-content:space-between;min-height:120px}
+.th-t{font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.2}
+.th-arg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.th-s{border-radius:14px;padding:12px 16px;font-size:1.05rem;line-height:1.45}.th-s ul{margin:4px 0 0;padding-left:1.1em}
+.th-s.pro{background:#E6F8FC}.th-s.contra{background:#FDECEA}.th-s .lbl{font-weight:800}
+@media(max-width:700px){.th-arg{grid-template-columns:1fr}}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
 <script src="grammatik-themen.js?v=1"></script>
 <script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=5"><\/script>');</script>
+<script src="gespraech.js?v=1"></script>
 </head>
 <body>
 <div class="scene"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -7009,7 +7032,38 @@ function anwEinzel(liste,kicker){ liste.forEach((x,i)=>{ const nr=ANW_N++; SL.pu
   return `<div class="slide anw reich einzel"><span class="kicker">${kicker} · Frage ${i+1} von ${liste.length}</span>
    <div class="s-h">${f[0]}</div><p class="s-sub">${f[1]}</p>
    <div class="einzel-wrap">${anwDetail(x)}${f[2]==='blitz'?`<button class="anw-uhr" onclick="anwUhr(this,60)"><span>60</span><small>Sekunden starten</small></button>`:''}</div></div>`;}); }); }
-function anw(k){ const qq=((T.anwenden&&T.anwenden[k])||ANW_STANDARD[k]||[]);
+/* ===== Gesprächsmodus (Julia 16.12.2026) =====
+   Feedback: „viel zu viele Infos, viel zu wenig Fragen für die Kommunikation
+   in den Kleingruppen“. Für Themen mit Daten in gespraech.js (window.GESPRAECH
+   [thema][niveau]) fallen die Stoff-Folien weg (Ablauf, Fakten, 3B, Wörter,
+   Satzbau, Dialog, Was sagst du, Puzzle, Lücken, Quiz, Merke, „Jetzt ihr“-
+   Einschübe). Dafür kommen Sprechkarten (2 Runden à 6) und Entweder-oder. */
+let GM=null;
+function gmDaten(){ try{ const g=window.GESPRAECH&&window.GESPRAECH[curThema]; return (g&&g[curNiv])||null; }catch(e){ return null; } }
+function gmInit(){ const sl=stage.querySelector('[data-init="gmInit"]'); if(!sl) return; gmListe(sl.dataset.r); }
+function gmListe(r){ const el=document.getElementById('gm'); if(!el||!GM||!GM[r]) return; ST.gm=ST.gm||{}; const K=GM[r].karten;
+  el.innerHTML=`<div class="gm-grid">${K.map((k,i)=>`<button class="gm-k ${ST.gm[r+i]?'fertig':''}" onclick="gmZeig('${r}',${i})"><span class="gm-n">${i+1}</span><span class="gm-s">${ST.gm[r+i]?'besprochen':'Karte umdrehen'}</span></button>`).join('')}</div>`; }
+function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i]; ST.gm[r+i]=1;
+  el.innerHTML=`<button class="back" onclick="gmListe('${r}')">‹ Alle Karten</button>
+  <div class="gm-det"><div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
+   <div class="gm-q">${k.f}</div>
+   ${(k.nach&&k.nach.length)?`<div class="gm-nach"><div class="lbl">Fragt nach</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+   ${k.bsp?`<button class="ghost gm-bb" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Beispiel zeigen</button><div class="fr-bsp" hidden><span class="fr-bl">Zum Beispiel</span>„${k.bsp}“</div>`:''}
+   <div class="btnrow">${i+1<GM[r].karten.length?`<button class="done-btn" onclick="gmZeig('${r}',${i+1})">Nächste Karte ›</button>`:`<button class="done-btn" onclick="gmListe('${r}')">Alle besprochen ✓</button>`}</div></div>`; }
+function thInit(){ thListe(); }
+function thListe(){ const el=document.getElementById('th'); if(!el||!GM||!GM.thesen) return; ST.th=ST.th||{};
+  el.innerHTML=`<div class="gm-grid th-grid">${GM.thesen.map((t,i)=>`<button class="gm-k th-k ${ST.th[i]?'fertig':''}" onclick="thZeig(${i})"><span class="th-t">${t.t}</span><span class="gm-s">${ST.th[i]?'debattiert':'Debattieren ›'}</span></button>`).join('')}</div>`; }
+function thZeig(i){ const el=document.getElementById('th'), t=GM.thesen[i]; ST.th[i]=1;
+  el.innerHTML=`<button class="back" onclick="thListe()">‹ Alle Thesen</button>
+  <div class="gm-det"><div class="gm-kn">These ${i+1} von ${GM.thesen.length}</div><div class="gm-q">„${t.t}“</div>
+   <button class="ghost gm-bb" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Argumente zeigen</button>
+   <div class="th-arg" hidden><div class="th-s pro"><div class="lbl">Dafür</div><ul>${t.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="th-s contra"><div class="lbl">Dagegen</div><ul>${t.contra.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="btnrow">${i+1<GM.thesen.length?`<button class="done-btn" onclick="thZeig(${i+1})">Nächste These ›</button>`:`<button class="done-btn" onclick="thListe()">Alle debattiert ✓</button>`}</div></div>`; }
+function eoInit(){ ST.eo=ST.eo||0; eoZeig(); }
+function eoZeig(){ const el=document.getElementById('eo'); if(!el||!GM||!GM.eo) return; const n=GM.eo.length, i=Math.min(ST.eo,n-1), p=GM.eo[i];
+  el.innerHTML=`<div class="eo-zahl">${i+1} von ${n}</div><div class="eo-paar"><div class="eo-a">${p[0]}</div><div class="eo-oder">oder</div><div class="eo-a">${p[1]}</div></div>
+  <div class="btnrow" style="justify-content:center">${i>0?`<button class="ghost" onclick="ST.eo--;eoZeig()">‹ Zurück</button>`:''}${i+1<n?`<button class="done-btn" onclick="ST.eo++;eoZeig()">Nächstes Paar ›</button>`:''}</div>`; }
+function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STANDARD[k]||[]);
   if(!qq.length) return;
   if(qq.some(x=>typeof x==='object'&&(x.bsp||x.folge||x.achtung))) return anwEinzel(qq.map(x=>typeof x==='string'?{f:x}:x),'Jetzt ihr!');
   const nr=ANW_N++; SL.push(()=>{const q=qq;
@@ -7050,7 +7104,9 @@ function anwUhr(btn,sek){if(btn.dataset.l)return;btn.dataset.l=1;let t=sek;const
   const iv=setInterval(()=>{t--;sp.textContent=t;btn.style.setProperty('--p',(1-t/sek)*360+'deg');if(t<=0){clearInterval(iv);sm.textContent='Zeit!';winPts(3);}},1000);}
 function anwWuerfel(id,btn){const fs=[...document.querySelectorAll('#'+id+' .anw-f2')];if(!fs.length)return;let n=0;btn.classList.add('rollt');
   const iv=setInterval(()=>{fs.forEach(f=>f.classList.remove('an'));const i=Math.floor(Math.random()*fs.length);fs[i].classList.add('an');btn.textContent=i+1;if(++n>9){clearInterval(iv);btn.classList.remove('rollt');document.querySelectorAll('#'+id+'-d .ad-one').forEach(d=>d.hidden=(+d.dataset.i!==i));}},110);}
-function buildSL(){ pruefungMerge(); ANW_N=0; SL=[]; for(const k in ST) delete ST[k];
+function buildSL(){ pruefungMerge(); ANW_N=0; SL=[]; for(const k in ST) delete ST[k]; GM=gmDaten(); if(!GM && T.wortschatz && T.bloecke) GM={ws:true}; if(!GM && T.bereich==='Freies Sprechen'){ /* ohne eigene Karten: vorhandene Fragen als Sprechkarten */ const A=T.anwenden||{};
+  const K=[...(T.fragen||[]).map(f=>({f:f.q,nach:f.folge||[],bsp:f.bsp})),...[...(A.redemittel||[]),...(A.dialog||[])].filter(x=>x&&typeof x==='object').map(x=>({f:x.f,nach:x.folge||[],bsp:x.bsp}))].filter(k=>k.f);
+  if(K.length) GM={r1:{titel:'Redet zusammen',karten:K}}; } /* Wortschatz (Julia 16.12.): Wörter → sofort Sprechkarten, keine Lückentexte */
 // Titel
 SL.push(()=>`<div class="slide">
   <span class="kicker">${T.bereich}</span>
@@ -7060,7 +7116,7 @@ SL.push(()=>`<div class="slide">
   <p class="s-sub">${T.intro||''}</p>
   <div class="dow-hand titel-hand">Zu dritt oder zu viert – los geht's!</div></div>`);
 // So läuft es heute (statt „Wer macht was“ – Julia 27.11.)
-if(!T.ohneAblauf && T.bereich!=='Freies Sprechen') /* Freies Sprechen: ohne Ablauf-Folie (Julia 13.12.) */ SL.push(()=>{const sch=[];
+if(!T.ohneAblauf && !GM && T.bereich!=='Freies Sprechen') /* Freies Sprechen: ohne Ablauf-Folie (Julia 13.12.) */ SL.push(()=>{const sch=[];
   if(T.ablaufListe){ T.ablaufListe.filter(x=>!(BIB&&/Niveau/.test(x[0]))).forEach(x=>sch.push(x)); }
   else if(T.bloecke){ sch.push(['Einstieg','Zwei Sätze – oder einer? Und: Wofür brauche ich das?']); T.bloecke.forEach(b=>sch.push([b.titel,'Regel ansehen · üben · sofort fragen und antworten'])); if(T.spiel) sch.push(['Spiel','Wer oder was ist das? – Beschreiben und raten.']); sch.push(['Dialog & 90 Sekunden','Fragen, antworten, frei sprechen.']); sch.push(['Quiz','Wie fit seid ihr?']); }
   else {
@@ -7107,7 +7163,7 @@ if(T.bloecke){
   const legende=T.legende?`<div class="g-leg">${T.legende.map(l=>gChip(l[0],l[1])).join('')}</div>`:`<div class="g-leg">${gChip('Nomen','nomen')}${gChip('der / die / das …','pron')}${gChip('Verb am Ende','verb')}</div>`;
 
   // Start: zwei Sätze → einer
-  if(T.start){ SL.push(()=>{const s=T.start; return `<div class="slide">
+  if(T.start && !GM){ SL.push(()=>{const s=T.start; return `<div class="slide">
     <span class="kicker">Was fällt euch auf?</span>
     <div class="s-h">${s.frage}</div>
     <div class="g-start">${foto(s.bild,T.emoji)}<div>${gBau(s)}${legende}
@@ -7116,7 +7172,7 @@ if(T.bloecke){
       <div class="feedback info">${s.aufloesung}</div></div></div></div>`;}); }
 
   // Wofür?
-  if(T.wozu){ SL.push(()=>`<div class="slide">
+  if(T.wozu && !GM){ SL.push(()=>`<div class="slide">
     <span class="kicker">Wofür brauche ich das?</span>
     <div class="s-h">${T.wozu.titel}</div>
     <div class="g-wozu">${T.wozu.karten.map(k=>`<div class="g-wk">${foto(k.bild,'')}<b>${k.t}</b><div class="g-bsp">${k.bsp}</div></div>`).join('')}</div></div>`);
@@ -7141,6 +7197,13 @@ if(T.bloecke){
       ${b.tabelle?gTab(b.tabelle):''}
       ${b.beispiele?`<div class="g-bsps${b.beispiele.some(x=>x&&x.bild)?' g-bk-grid':''}">${b.beispiele.map(x=>(x&&x.bild)?`<div class="g-bk">${foto(x.bild,'')}${gSatz(x.satz)}</div>`:gSatz(x)).join('')}</div>`:''}
       ${b.merk?`<div class="dow-hand g-merk">${b.merk}</div>`:''}</div>`);
+    if(GM&&GM.ws){ const r='b'+bi;
+      GM[r]={titel:'Sprecht über die Wörter',karten:[...(b.sprechen&&b.sprechen.fragen||[]).map(f=>({f:f.f,nach:f.folge||[],bsp:f.a})),...(b.extraFragen||[]).map(q=>({f:q}))]};
+      if(GM[r].karten.length) SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
+      <span class="kicker">Sprechkarten · Wörter ${bi+1}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
+      ${sg('Eine Person dreht eine Karte um und liest die Frage vor. Alle antworten und benutzen die neuen Wörter. Dann ist die nächste Person dran.')}
+      <div id="gm"></div></div>`);
+      return; }
     const UI=b.uebung.items;
     if(T.wortschatz){ /* Julia 02.12.: Wortschatz-Übung offen – Lösung erst auf Klick, mehr Sätze pro Folie */
       const lang=UI.reduce((n,x)=>n+x.s.length+(x.s.includes('___')?0:60),0)/UI.length; const PRO=lang>55?4:8, seitenO=Math.ceil(UI.length/PRO);
@@ -7184,20 +7247,20 @@ if(T.bloecke){
     <button class="done-btn" onclick="winPts(10,this)">Erraten! +10 Punkte</button></div>`;}); }
 }
 // Wortfeld mit Bildern (Freies Sprechen)
-if(T.wortfeld && T.wortfeld.length){ SL.push(()=>`<div class="slide">
+if(!GM && T.wortfeld && T.wortfeld.length){ SL.push(()=>`<div class="slide">
   <span class="kicker">Wörter für die Situation</span>
   <div class="s-h">${T.wortfeldTitel||'Diese Wörter braucht ihr'}</div>
   ${sg('Jede Person nimmt ein Wort, sagt es laut und tippt die Karte an. Lest das Beispiel – dann macht einen eigenen Satz.')}
   <div class="wf-grid">${T.wortfeld.map(w=>`<button class="wf-k" onclick="this.classList.toggle('auf')">${w.bild?`<img src="${w.bild}" alt="" onerror="this.remove()">`:''}<b>${w.w}</b><span class="wf-b">${w.bsp}</span></button>`).join('')}</div></div>`); }
 // 2 So ist es in DACH
-if(T.dach){ SL.push(()=>`<div class="slide">
+if(!GM && T.dach){ SL.push(()=>`<div class="slide">
   <div class="s-h">${T.dachTitel?'<span class="u">'+T.dachTitel+'</span>':`🇩🇪 🇦🇹 🇨🇭 <span class="u">So ist es hier<svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M5 10 C90 4, 210 4, 295 8"/></svg></span>`}</div>
   ${sg('Lest zusammen. Tippt auf <b>gelbe Wörter</b> – sie werden erklärt.')}
   <div class="card" style="max-width:900px;margin-top:22px">${T.dach.map(f=>`<div class="fakt"><div class="ic">✓</div><div class="t">${gloss(f)}</div></div>`).join('')}</div></div>`); }
 
 if(T.dach) anw('dach');
 // 3-B-Regel: Argument bauen (Debatte, Julia 13.12.: Hilfestellung wie man debattiert)
-if(T.dreiB){ SL.push(()=>{const d=T.dreiB, f=['var(--tur)','var(--gold-d)','#c0392b']; return `<div class="slide">
+if(!GM && T.dreiB){ SL.push(()=>{const d=T.dreiB, f=['var(--tur)','var(--gold-d)','#c0392b']; return `<div class="slide">
   <span class="kicker">Die 3-B-Regel</span>
   <div class="s-h">So baut ihr ein starkes Argument</div>
   <div class="grid g3" style="margin-top:16px">${['Behauptung','Begründung','Beispiel'].map((h,i)=>`<div class="card" style="border-top:6px solid ${f[i]}">${d.bilder&&d.bilder[i]?`<img src="${d.bilder[i]}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:8px" onerror="this.remove()">`:''}<div style="font-weight:800;font-size:1.15rem;margin-bottom:6px">${i+1}. ${h}</div><div style="font-size:1.05rem">${d.beispiel[i]}</div></div>`).join('')}</div>
@@ -7213,7 +7276,7 @@ if(T.karte && T.karte.punkte){ SL.push(()=>`<div class="slide" data-init="karteI
 
 if(T.karte && T.karte.punkte) anw('karte');
 // 3 Ampel „Wo gilt das?“
-if(T.situationen && T.situationen.length){ SL.push(()=>`<div class="slide">
+if(!GM && T.situationen && T.situationen.length){ SL.push(()=>`<div class="slide">
   <div class="s-h">${(T.skala&&T.skala.titel)||'⏱️ Wo ist es wichtig?'}</div>
   <p class="s-sub">${(T.skala&&T.skala.legende)||''}</p>
   <div class="grid g3">${T.situationen.map(s=>`<div class="card sit s${s.s}${s.bild?' mit-bild':''}">${s.bild?foto(s.bild,''):`<div class="badge">${IC[s.ic]||''}</div>`}<div class="o">${s.o}<span class="tag">${s.w}</span></div><div class="t">${s.t}</div><div class="meter"><i data-w="${s.meter}"></i></div></div>`).join('')}</div></div>`); }
@@ -7225,7 +7288,7 @@ if(T.merk && !T.redemittel && !T.bloecke){ SL.push(()=>`<div class="slide" style
   <div class="merk" style="margin-top:14px"><span class="ml">💡 Merke</span><div class="mt">${T.merk}</div></div></div>`); }
 
 // 4 Redemittel nach Funktion
-if(T.redemittel && T.redemittel.length){ SL.push(()=>`<div class="slide">
+if(!GM && T.redemittel && T.redemittel.length){ SL.push(()=>`<div class="slide">
   <div class="s-h">🧩 So sagt man das</div>
   ${sg('Lest die Sätze laut. Tippt einen Satz an: Erklärung, Beispiel, andere Möglichkeiten und wie man es <b>locker</b> sagt.')}
   <div class="rm-grid">${T.redemittel.map((g,i)=>`<div class="rm-box ${g.farbe==='tuerkis'?'':g.farbe}"><div class="rm-f">${g.funktion}</div>
@@ -7234,7 +7297,19 @@ if(T.redemittel && T.redemittel.length){ SL.push(()=>`<div class="slide">
 
 if(T.redemittel && T.redemittel.length) anw('redemittel');
 // Satzbau: Bauplan farbig + Satzbaukasten (Julia 13.12.: visuell, A2/B1 mehr Hilfe beim Sätze bauen)
-if(T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfang / Verbindung','pron'],['Wer?','nomen'],['Verb','verb']]; return `<div class="slide" data-init="sbInit">
+if(GM && GM.thesen){ SL.push(()=>`<div class="slide" data-init="thInit">
+  <span class="kicker">Debatte</span><div class="s-h" style="margin-top:4px">Wählt eine These – und debattiert!</div>
+  ${sg('Eine Person ist dafür, eine dagegen, eine moderiert. Jede Seite hat 1 Minute, dann wird frei diskutiert. Bei der nächsten These tauscht ihr die Rollen.')}
+  <div id="th"></div></div>`); }
+if(GM){ ['r1','r2'].forEach(r=>{ if(!GM[r]) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
+  <span class="kicker">Sprechkarten · Runde ${r==='r1'?1:2}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
+  ${sg(GM[r].tipp||'Eine Person dreht eine Karte um und liest die Frage vor. Alle antworten – dann fragt ihr nach. Dann ist die nächste Person dran.')}
+  <div id="gm"></div></div>`); });
+  if(GM.eo&&GM.eo.length) SL.push(()=>`<div class="slide" data-init="eoInit">
+  <span class="kicker">Schnelle Runde</span><div class="s-h" style="margin-top:4px">Entweder – oder?</div>
+  ${sg('Jede Person entscheidet sich und sagt in einem Satz, warum. Wer anders entschieden hat, darf widersprechen.')}
+  <div id="eo"></div></div>`); }
+if(!GM && T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfang / Verbindung','pron'],['Wer?','nomen'],['Verb','verb']]; return `<div class="slide" data-init="sbInit">
   <span class="kicker">Satzbau</span>
   <div class="s-h">${s.titel||'So baut ihr eure Sätze'}</div>
   <div class="sb-plan">${(s.bauplan||[]).map(b=>`<div class="sb-pz"><div class="g-satz">${b.satz.map(x=>`<span class="g-chip ${x[1]||''}">${x[0]}</span>`).join(' ')}</div><div class="sb-regel dow-hand">${b.regel}</div></div>`).join('')}</div>
@@ -7242,7 +7317,7 @@ if(T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfang / Ve
   ${sg('Jetzt ihr: Tippt die Teile in der <b>richtigen Reihenfolge</b> an. Dann sagt jede Person den Satz laut.')}
   <div id="sb"></div></div>`;}); }
 // 5 Beispieldialog (Zeile für Zeile)
-if(T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dialogInit">
+if(!GM && T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dialogInit">
   <div class="s-h">💬 So klingt das</div>
   <p class="s-sub" style="margin-top:8px">${T.dialog.situation||''}</p>
   ${T.dialog.zeilen.some(z=>z.wer==='C')?sg('Drei Personen lesen die Rollen <b>A</b>, <b>B</b> und <b>C</b>. Tippt „Nächste Zeile“.'):sg('Zwei Personen lesen die Rollen <b>A</b> und <b>B</b>. Tippt „Nächste Zeile“.')}
@@ -7251,14 +7326,14 @@ if(T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dial
 
 if(T.dialog) anw('dialog');
 // 6 „Was sagst du hier?“
-if(T.wassagen && T.wassagen.length){ SL.push(()=>`<div class="slide" data-init="wsInit">
+if(!GM && T.wassagen && T.wassagen.length){ SL.push(()=>`<div class="slide" data-init="wsInit">
   <span class="zusatz-badge">🎯 Üben</span><div class="s-h" style="margin-top:4px">🗨️ Was sagst du hier?</div>
   ${sg('Lest die Situation. Sagt zuerst laut, was ihr sagen würdet. Dann tippt.')}
   <div id="ws" style="margin-top:18px;max-width:860px"></div></div>`); }
 
 if(T.wassagen && T.wassagen.length) anw('wassagen');
 // 7 Satz-Puzzle
-if(T.puzzle && T.puzzle.length){ SL.push(()=>`<div class="slide" data-init="pzInit">
+if(!GM && T.puzzle && T.puzzle.length){ SL.push(()=>`<div class="slide" data-init="pzInit">
   <span class="zusatz-badge">🎯 Üben</span><div class="s-h" style="margin-top:4px">🧩 Satz-Puzzle</div>
   ${sg('Tippt links einen Anfang, dann rechts das passende Ende. Lest den ganzen Satz laut.')}
   <div class="pz"><div class="pz-col" id="pz-l"></div><div class="pz-col" id="pz-r"></div></div>
@@ -7266,7 +7341,7 @@ if(T.puzzle && T.puzzle.length){ SL.push(()=>`<div class="slide" data-init="pzIn
 
 if(T.puzzle) anw('puzzle');
 // 8 Lückendialog
-if(T.luecken && T.luecken.zeilen){ SL.push(()=>{const L=T.luecken; ST.luSel=null;
+if(!GM && T.luecken && T.luecken.zeilen){ SL.push(()=>{const L=T.luecken; ST.luSel=null;
   /* Julia 13.12.: Wörter gemischt, Schüler ordnen selbst zu (nicht in Reihenfolge aufdecken) */
   const W=(L.woerter&&L.woerter.length?L.woerter.slice():L.zeilen.filter(z=>z.loes).map(z=>z.loes)).map((w,i)=>[w,Math.random(),i]).sort((x,y)=>x[1]-y[1]);
   let g=0; return `<div class="slide">
@@ -7284,13 +7359,13 @@ if(T.mission && T.vokabeln){ SL.push(()=>`<div class="slide">
   <div class="mgoal" id="mgoal">Schafft ihr alle Wörter? → <b>+${T.mission.pts} Punkte</b> 🎉</div></div>`); }
 
 // 9 Rollenspiel mit Situationskarten
-if(T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpInit">
+if(!(GM&&GM.thesen) && T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpInit">
   <span class="zusatz-badge">🎭 Spiel-Station</span><div class="s-h" style="margin-top:4px">🎭 Rollenspiel</div>
   ${sg('Wählt eine Karte. Zwei spielen, die dritte Person hört zu und hilft. Dann tauschen.')}
   <div id="rp"></div></div>`); }
 
 // 10 Fragen zum Reden
-(T.fragen||[]).forEach((fr,i)=>SL.push(()=>`<div class="slide">
+(GM?[]:(T.fragen||[])).forEach((fr,i)=>SL.push(()=>`<div class="slide">
   <span class="kicker">💬 Redet zusammen · Frage ${i+1}</span>
   <div class="frage-q" style="margin-top:18px"><span class="qn">${i+1}</span>${fr.q}</div>
   ${fr.bsp?`<div class="fr-bsp"><span class="fr-bl">Zum Beispiel</span>„${mk(fr.bsp)}“</div>`:''}
@@ -7314,7 +7389,7 @@ if(T.aktiv && !T.rollen){ SL.push(()=>`<div class="slide">
   <button class="done-btn" onclick="winPts(${T.aktiv.pts},this)">✅ Szene gespielt! +${T.aktiv.pts} Punkte</button></div>`); }
 
 // 11 Mini-Debatte
-if(T.debatte){ SL.push(()=>{const d=T.debatte; return `<div class="slide">
+if(!(GM&&GM.thesen) && T.debatte){ SL.push(()=>{const d=T.debatte; return `<div class="slide">
   <span class="kicker">⚖️ Mini-Debatte</span>
   <div class="these">„${d.these}“</div>
   ${d.ablauf?`<ol class="ablauf" style="margin:10px 0 14px">${d.ablauf.map((x,i)=>`<li><span class="nr">${i+1}</span><div><span>${x}</span></div></li>`).join('')}</ol>`:sg('Eine Person ist <b>dafür</b>, eine <b>dagegen</b>, eine moderiert. Jede Seite 1 Minute. Dann tauscht.')}
@@ -7323,13 +7398,13 @@ if(T.debatte){ SL.push(()=>{const d=T.debatte; return `<div class="slide">
   <button class="done-btn" onclick="winPts(15,this)">✅ Debattiert! +15 Punkte</button></div>`;}); }
 
 // (alt) Chunks
-if(T.chunks && !T.redemittel){ SL.push(()=>`<div class="slide">
+if(!GM && T.chunks && !T.redemittel){ SL.push(()=>`<div class="slide">
   <div class="s-h">🧩 Diese Sätze helfen immer</div>
   <p class="s-sub">Fertige Bausteine – damit ihr nie stecken bleibt.</p>
   <div class="grid g2">${T.chunks.map(c=>`<div class="card chunk-card"><div class="h4">${c.h}</div>${c.l.map(x=>`<div class="chunk">${x}</div>`).join('')}</div>`).join('')}</div></div>`); }
 
 // 12 90-Sekunden-Challenge
-if(T.challenge && T.challenge.length){ SL.push(()=>`<div class="slide">
+if(!(GM&&GM.thesen) && T.challenge && T.challenge.length){ SL.push(()=>`<div class="slide">
   <span class="zusatz-badge">⏱️ Challenge</span><div class="s-h" style="margin-top:4px">⏱️ 90 Sekunden sprechen</div>
   ${sg('Eine Person wählt eine Frage und tippt <b>Start</b>. Sprich 90 Sekunden – die Wörter helfen dir.')}
   <div class="ch-list">${T.challenge.map((c,i)=>`<div class="ch"><div><div class="q">${c.frage}</div><div class="hw">${(c.hilfe||[]).map(h=>`<span>${h}</span>`).join('')}</div></div><button class="go2" onclick="chStart(this)">▶ Start</button></div>`).join('')}</div></div>`); }
@@ -7343,7 +7418,7 @@ if(T.vokabeln && !T.redemittel){ SL.push(()=>`<div class="slide">
     <div class="face fback"><div class="w">${v.w}</div><div class="d">→ ${v.ue}</div></div></div></div>`).join('')}</div></div>`); }
 
 // 13 Quiz (+ persönliche Anschlussfrage)
-if(T.quiz && T.quiz.length){ SL.push(()=>`<div class="slide"><span class="zusatz-badge">🏆 Challenge</span><div class="s-h">🏆 Quiz – wie viel wisst ihr?</div><p class="s-sub">Tippt die richtige Antwort. Jede richtige = Punkte!</p><div class="quiz" id="quiz"></div></div>`); }
+if(!GM && T.quiz && T.quiz.length){ SL.push(()=>`<div class="slide"><span class="zusatz-badge">🏆 Challenge</span><div class="s-h">🏆 Quiz – wie viel wisst ihr?</div><p class="s-sub">Tippt die richtige Antwort. Jede richtige = Punkte!</p><div class="quiz" id="quiz"></div></div>`); }
 
 if(T.quiz && T.quiz.length) anw('quiz');
 // 14 Kulturschock-Simulator
@@ -7360,7 +7435,7 @@ if(T.abstimmung && T.einstieg){ SL.push(()=>`<div class="slide">
   <div class="optlist" style="margin-top:18px;max-width:760px">${T.einstieg.o.map((o,i)=>`<button class="opt" onclick="const z=this.querySelector('.st');z.textContent=(+z.textContent||0)+1"><span class="mk">${String.fromCharCode(65+i)}</span>${o}<b class="st" style="margin-left:auto;font-size:1.3rem"></b></button>`).join('')}</div>
   <div class="fbox folge" style="margin-top:16px;max-width:760px"><div class="lbl">❓ Redet noch kurz</div><ul><li>Wer hat seine Meinung geändert – und warum?</li><li>Welches Argument war heute am stärksten?</li><li>Was war schwer beim Debattieren?</li></ul></div></div>`); }
 // 15 Merke + Tipp (v2: am Ende als Zusammenfassung)
-if(T.merkVisual){ SL.push(()=>{const m=T.merkVisual; return `<div class="slide">
+if(!GM && T.merkVisual){ SL.push(()=>{const m=T.merkVisual; return `<div class="slide">
   <span class="kicker">Das Wichtigste auf einen Blick</span>
   <div class="s-h">${m.titel}</div>
   <div class="mv">${foto(m.bild,'')}<div class="mv-bau"><div class="g-lab">Bauplan</div><div class="g-satz">${m.bau.map(x=>Array.isArray(x)?`<span class="g-chip ${x[1]||''}">${x[0]}</span>`:`<span class="g-txt">${x}</span>`).join(' ')}</div>
@@ -7372,7 +7447,7 @@ else if(T.mission){ /* Freies Sprechen (Julia 13.12.): statt „Merke“ eine Mi
   <p class="s-sub">Probier es diese Woche im echten Leben aus. Tipp an, was du geschafft hast!</p>
   <div class="mi-liste">${M.aufgaben.map((x,i)=>`<button class="mi-a" onclick="this.classList.toggle('ok')"><span class="mi-c">${i+1}</span><span>${mk(x)}</span></button>`).join('')}</div>
   <div class="dow-hand" style="font-size:1.5rem;margin-top:14px">${M.satz}</div></div>`;}); }
-else if(T.merk && (T.redemittel||T.bloecke)){ SL.push(()=>`<div class="slide" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+else if(T.merk && !GM && (T.redemittel||T.bloecke)){ SL.push(()=>`<div class="slide" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
   <span class="kicker">💡 Das Wichtigste</span>
   <div class="merk"><span class="ml">💡 Merke</span><div class="mt">${T.merk}</div></div>
   ${T.tipp?`<div class="tipp"><div class="ic">💡</div><div class="t">${T.tipp}</div></div>`:''}</div>`); }
