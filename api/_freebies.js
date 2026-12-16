@@ -81,7 +81,7 @@ export const FREEBIES = {
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/orte */
   'orte': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'nach, in, zu',
     zeile2: '',
     stark:  'oder bei?',
@@ -94,12 +94,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_praepositionen-orte-1.jpg',
     datei:  '/freebies/deutschoderwas_praepositionen-orte.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/geschenke */
   'geschenke': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'Geschenke kaufen',
     zeile2: '',
     stark:  '& umtauschen',
@@ -112,12 +112,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_geschenke-umtauschen-1.jpg',
     datei:  '/freebies/deutschoderwas_geschenke-umtauschen.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/dativ */
   'dativ': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'Verben',
     zeile2: '',
     stark:  'mit Dativ',
@@ -130,12 +130,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_verben-mit-dativ-1.jpg',
     datei:  '/freebies/deutschoderwas_verben-mit-dativ.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/handy */
   'handy': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'Handy & Technik',
     zeile2: '',
     stark:  'im Alltag',
@@ -148,12 +148,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_handy-technik-1.jpg',
     datei:  '/freebies/deutschoderwas_handy-technik.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/werden */
   'werden': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'Die vielen Gesichter',
     zeile2: '',
     stark:  'von werden',
@@ -166,12 +166,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_werden-1.jpg',
     datei:  '/freebies/deutschoderwas_werden.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 14.12.2026: Quiz-Freebie (Felix), interaktiv. Link fürs Reel/ManyChat: deutschoderwas-club.de/f/advent */
   'advent': {
-    augen:  'Dein Freebie zum Quiz',
+    augen:  'Dein Spickzettel zum Quiz',
     titel:  'Advent',
     zeile2: '',
     stark:  '& Weihnachten',
@@ -184,12 +184,12 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_advent-weihnachten-1.jpg',
     datei:  '/freebies/deutschoderwas_advent-weihnachten.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
   /* Julius 15.12.2026: Freebie „False Friends“ (Julia). Link fürs Reel/ManyChat: deutschoderwas-club.de/f/false-friends */
   'false-friends': {
-    augen:  'Dein Freebie',
+    augen:  'Dein Spickzettel',
     titel:  'False Friends',
     zeile2: 'Die 18 gemeinsten',
     stark:  'falschen Freunde.',
@@ -202,7 +202,7 @@ export const FREEBIES = {
     ],
     bild:   '/freebies/deutschoderwas_false-friends-1.jpg',
     datei:  '/freebies/deutschoderwas_false-friends.html',
-    knopf:  'Schick mir das Freebie',
+    knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
 };
@@ -216,8 +216,8 @@ export const FREEBIES = {
    dass der Newsletter dazugehoert). NICHT 14 – das sind Sprechclub-
    Interessenten. */
 export const BIBLIOTHEK = {
-  augen:  'Freebie-Bibliothek',
-  titel:  'Deine Freebie-Bibliothek',
+  augen:  'Gratis für dich',
+  titel:  'Deine kostenlose Lernbibliothek',
   zeile2: 'ist freigeschaltet',
   stark:  '',
   zitat:  '', unter: '', punkte: [], bild: '',
@@ -230,16 +230,16 @@ export const BIBLIOTHEK = {
    Link: deutschoderwas-club.de/f/ueben – Eintragen schaltet die ganze
    Bibliothek frei (neueste oben, mit NEU). Listen wie Bibliothek. */
 export const UEBEN = {
-  augen:  'Dein Freebie zum Quiz',
+  augen:  'Dein Spickzettel zum Quiz',
   titel:  'Üben, üben, üben!',
   zeile2: 'Alle Spickzettel zu unseren Quizzen –',
   stark:  'gratis für dich.',
   zitat:  '',
-  unter:  'Trag dich ein – dann öffnet sich die Freebie-Bibliothek. Das neueste Freebie steht ganz oben.',
+  unter:  'Trag dich ein – dann öffnet sich deine kostenlose Lernbibliothek. Der neueste Spickzettel steht ganz oben.',
   punkte: [
     'Merkkarten, Beispielsätze und Übungen zum Klicken',
-    'Jede Woche neue Freebies zu den Quiz-Themen',
-    'Alle Freebies an einem Ort – auch die älteren',
+    'Jede Woche neue Spickzettel zu den Quiz-Themen',
+    'Alle Spickzettel an einem Ort – auch die älteren',
   ],
   bild:   '/freebies/deutschoderwas_praepositionen-orte-1.jpg',
   datei:  '/freebie-bibliothek?frei=1',

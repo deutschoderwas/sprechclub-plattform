@@ -20,6 +20,39 @@
     var cta=q('.rhero .rtrust')||q('.rhero .rcta');
     if(cta&&!q('.ld-sig')) cta.parentNode.insertBefore(el('<p class="ld-sig">Schön, dass du da bist! – Julia</p>'),cta.nextSibling);
 
+    /* Klare Positionierung direkt unter dem Kopf: lernen UND sprechen.
+       Zeilen wie in der Freebie-Bibliothek; Angebote führen zur Preisseite. */
+    var kopf=q('header.rhero');
+    if(kopf&&!q('.ld-weg')){
+      var zeile=function(href,bild,titel,unter,seite){
+        return '<a class="ld-zeile" href="'+href+'"><img class="ld-th" src="'+bild+'" alt=""><span class="ld-t"><b>'+titel+'</b><small>'+unter+'</small></span>'+(seite||'')+'<span class="ld-pfeil" aria-hidden="true">→</span></a>';
+      };
+      kopf.parentNode.insertBefore(el('<section class="ld-weg"><div class="ld-weg-in">'
+        +'<h2>Bei uns lernst du Deutsch – <span class="hl-t">und sprichst&nbsp;es.</span></h2>'
+        +'<p class="ld-unter">Such dir aus, wie du anfangen willst.</p>'
+        +'<div class="ld-liste">'
+        +zeile('/preise.html','/start-bilder/20-lernbereich.jpg','<span class="ld-blau">Learn German</span> · Lernclub','Kurse A1–C1, Übungen, Podcast und Amanda. In deinem Tempo.')
+        +zeile('/preise.html','/start-bilder/club-julia.jpg','<span class="ld-rot">Speak German</span> · Sprechclub','Jeden Tag live sprechen, in kleinen Gruppen. Alles aus dem Lernclub inklusive.','<span class="ld-herz">mein Herzstück</span>')
+        +zeile('/freebie-bibliothek','/start-bilder/julia-freebie.jpg','Deine kostenlose Lernbibliothek','Spickzettel zum Herunterladen und der Niveau-Test.','<span class="ld-gratis">gratis</span>')
+        +'</div></div></section>'),kopf.nextSibling);
+    }
+
+    /* Die drei Plattform-Karten sind ganz anklickbar und führen zur Preisseite */
+    alle('#plattform .rcard').forEach(function(k){
+      if(k.getAttribute('data-ld')) return; k.setAttribute('data-ld','1');
+      k.style.cursor='pointer'; k.setAttribute('role','link'); k.tabIndex=0;
+      var rb=k.querySelector('.rb'); if(rb) rb.insertAdjacentHTML('beforeend','<span class="ld-karte-link">Zu den Preisen →</span>');
+      var geh=function(){ location.href='/preise.html'; };
+      k.addEventListener('click',function(e){ if(!e.target.closest('a,button')) geh(); });
+      k.addEventListener('keydown',function(e){ if(e.key==='Enter') geh(); });
+    });
+
+    /* Kontakt: immer WhatsApp */
+    var faq=q('.faq-list'); var faqSek=faq&&faq.closest('section');
+    if(faqSek&&!q('.ld-frag')){
+      faqSek.appendChild(el('<div class="ld-frag"><img src="/start-bilder/team-julia.jpg" alt=""><p>Noch Fragen? Schreib mir auf <a href="https://wa.me/4917643425306?text=Hallo%20Julia%2C%20ich%20habe%20eine%20Frage%20zum%20Club%3A%20" target="_blank" rel="noopener">WhatsApp</a>, ich antworte dir persönlich. <span>Julia</span></p></div>'));
+    }
+
     /* Große Akt-Überschriften wie auf der Linkseite */
     function akt(vor,art,wort,notiz,k){
       if(!vor||q('.ld-akt-'+art)) return;
@@ -48,9 +81,9 @@
 
     /* Beim Hineinscrollen: Kritzel malen, Notizen und Akte erscheinen */
     var beo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ld-da');beo.unobserve(e.target);}});},{threshold:.25,rootMargin:'0px 0px -6% 0px'});
-    alle('h2, .ld-akt, .ld-notiz-frei .ld-notiz').forEach(function(x){if(!x.closest('.rhero'))beo.observe(x);});
+    alle('h2, .ld-akt, .ld-notiz-frei .ld-notiz, .ld-liste').forEach(function(x){if(!x.closest('.rhero'))beo.observe(x);});
     alle('.faq-list details, .faq-list .faq, .rteam-liste li').forEach(function(x,i){x.classList.add('ld-auf');x.style.transitionDelay=((i%6)*70)+'ms';beo.observe(x);});
-    setTimeout(function(){alle('.ld-auf,h2,.ld-akt,.ld-notiz').forEach(function(x){x.classList.add('ld-da');});},20000);
+    setTimeout(function(){alle('.ld-auf,h2,.ld-akt,.ld-notiz,.ld-liste').forEach(function(x){x.classList.add('ld-da');});},20000);
 
     /* Video-Foto kippt beim Scrollen gerade */
     var pol=q('.ld-polaroid'),warte=false;

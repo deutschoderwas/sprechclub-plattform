@@ -323,6 +323,12 @@
       zwei.onclick = function () { kaufen(J.monat.id, false, zwei); };
       k.parentNode.insertBefore(zwei, k.nextSibling);
     }
+    /* Julia 16.12.: unter „Jetzt mitmachen“ klein „Rabattpreis bleibt für immer“. */
+    if (!document.getElementById('jsNotiz1')) {
+      var n1 = document.createElement('p'); n1.id = 'jsNotiz1'; n1.className = 'klein'; n1.style.margin = '6px 0 4px';
+      n1.textContent = 'Rabattpreis bleibt für immer';
+      k.parentNode.insertBefore(n1, zwei);
+    }
     zwei.textContent = TEST ? '3 Tage kostenlos testen' : 'Heute schon starten';
     zwei.style.display = halb ? 'none' : '';
     setz('pKlein', halb ? 'eine Zahlung für 6 Monate' : '… und danach zum Normalpreis weitermachen');
@@ -375,7 +381,8 @@
           z.textContent = TEST ? '3 Tage kostenlos testen' : 'Heute schon starten';
           z.onclick = function () { kaufen(J.monat.id, false, z); };
           var n = document.createElement('p'); n.className = 'js-normal'; n.textContent = '… und danach zum Normalpreis weitermachen';
-          k.parentNode.insertBefore(n, k.nextSibling); k.parentNode.insertBefore(z, n);
+          var n1 = document.createElement('p'); n1.className = 'js-normal'; n1.style.margin = '6px 0 0'; n1.textContent = 'Rabattpreis bleibt für immer';
+          k.parentNode.insertBefore(n, k.nextSibling); k.parentNode.insertBefore(z, n); k.parentNode.insertBefore(n1, z);
         }
       }
     }

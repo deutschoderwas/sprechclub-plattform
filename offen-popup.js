@@ -39,9 +39,11 @@
     for (var i = 0; i < fenster.length; i++) { var e = document.querySelector(fenster[i]); if (e && e.offsetParent !== null) return true; }
     return false;
   }
-  function kaufen() {
+  function kaufen(e, test) {
     merken(); zumachen();
     if (JS) {
+      /* Julia 16.12.: zwei Wege, überall gleich - direkt in den Checkout. */
+      try { if (typeof window.jahresstartKaufen === 'function') return window.jahresstartKaufen('premium_month', !test, null); } catch (e2) {}
       try { if (typeof window.openPreise === 'function') return window.openPreise(); } catch (e) {}
       var b = document.getElementById('jsBox');
       if (b) return b.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -146,6 +148,9 @@
       '#apHg .ap-js .ap-kauf{margin:20px 0 0;padding:17px 18px;font-size:17.5px;font-weight:800;border:0;box-shadow:none;',
       '  background:#D42A21;color:#fff;animation:jsPuls 2.2s ease-in-out infinite}',
       '#apHg .ap-js .ap-kauf:hover{transform:scale(1.03);box-shadow:none}',
+      '#apHg .ap-js .ap-zwei{display:block;width:100%;margin:12px 0 0;padding:13px 18px;font:inherit;font-size:15.5px;font-weight:800;background:#fff;color:#14181B;border:1.5px solid #14181B;border-radius:999px;cursor:pointer}',
+      '#apHg .ap-js .ap-zwei:hover{background:#F6F7F8}',
+      '#apHg .ap-js .js-notiz{margin:9px 0 0;font-size:13px;color:#5F6B76}',
       '#apHg .ap-js .ap-zu{background:#F3F1EC;color:#14181B;width:36px;height:36px;font-size:16px;top:14px;right:14px}',
       '@keyframes jsPuls{0%,100%{box-shadow:0 0 0 0 rgba(212,42,33,.5)}50%{box-shadow:0 0 0 12px rgba(212,42,33,0)}}',
       '@media(prefers-reduced-motion:no-preference){',
@@ -191,7 +196,10 @@
       + '<div class="js-uhr" aria-label="Angebot endet bald">'
       +   '<span><b id="jsT">0</b>Tage</span><span><b id="jsH">00</b>Std</span><span><b id="jsM">00</b>Min</span><span><b id="jsS">00</b>Sek</span>'
       + '</div>'
-      + '<button class="ap-kauf" type="button" id="apKauf">Jetzt sichern</button>'
+      + '<button class="ap-kauf" type="button" id="apKauf">Jetzt mitmachen</button>'
+      + '<p class="js-notiz">Rabattpreis bleibt für immer</p>'
+      + '<button class="ap-zwei" type="button" id="apZwei">3 Tage kostenlos testen</button>'
+      + '<p class="js-notiz">… und danach zum Normalpreis weitermachen</p>'
       + '<button class="ap-spaeter" type="button" hidden></button>'
       + '</div>'
       : '<div class="ap-karte" role="dialog" aria-modal="true" aria-labelledby="apTitel">'
@@ -211,7 +219,8 @@
     document.body.appendChild(hg);
     hg.querySelector('.ap-zu').onclick = zumachen;
     hg.querySelector('.ap-spaeter').onclick = zumachen;
-    hg.querySelector('#apKauf').onclick = kaufen;
+    hg.querySelector('#apKauf').onclick = function (e) { kaufen(e, false); };
+    if (hg.querySelector('#apZwei')) hg.querySelector('#apZwei').onclick = function (e) { kaufen(e, true); };
     hg.addEventListener('click', function (e) { if (e.target === hg) zumachen(); });
     document.addEventListener('keydown', aufTaste);
     if (JS) { uhr(); uhrIv = setInterval(uhr, 1000); }

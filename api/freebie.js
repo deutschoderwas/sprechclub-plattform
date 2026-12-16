@@ -49,13 +49,13 @@ function mailHtml(vorname, f, link) {
   const name = [f.titel, f.zeile2, f.stark].filter(Boolean).join(' ');
   return rahmen({
     vorschau: 'Hier ist dein Spickzettel – druck ihn aus und sprich die Sätze laut.',
-    grund: 'Du bekommst diese Mail, weil du dir ein Freebie auf deutschoderwas-club.de geholt hast.',
+    grund: 'Du bekommst diese Mail, weil du dir einen Spickzettel aus der kostenlosen Lernbibliothek auf deutschoderwas-club.de geholt hast.',
     inhalt: kicker('Dein Geschenk', FARBE.rot) + titel(`Hier ist dein *Geschenk*, ${vorname || 'du'}`)
       + karte(etikett('Gratis') + `<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:8px 0 2px">${mEsc(name)}</div><div style="color:${FARBE.grau}">PDF zum Ausdrucken</div>`, FARBE.goldDunkel, FARBE.creme)
-      + knopf(/\.html(\?|#|$)/.test(f.datei || '') ? 'Freebie öffnen & üben' : 'PDF öffnen', link)
+      + knopf(/\.html(\?|#|$)/.test(f.datei || '') ? 'Spickzettel öffnen & üben' : 'PDF öffnen', link)
       + zuruf('Unser Tipp: Sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
       + absatz('Druck es aus und leg es neben dich. Was du laut sagst, bleibt im Kopf.')
-      + absatz('Noch mehr Spickzettel findest du in der <a href="https://www.deutschoderwas-club.de/freebies.html" style="color:#0E6D85;font-weight:700">Freebie-Bibliothek</a>.')
+      + absatz('Noch mehr Spickzettel findest du in der <a href="https://www.deutschoderwas-club.de/freebie-bibliothek" style="color:#0E6D85;font-weight:700">deiner kostenlosen Lernbibliothek</a>.')
       + gruss('Julia'),
   });
 }
@@ -64,10 +64,10 @@ function bibMailHtml(vorname, link) {
   /* 09.12.2026: deutschoderwas-Maildesign */
   return rahmen({
     vorschau: 'Alle Spickzettel zum Herunterladen – auch später und auf jedem Gerät.',
-    grund: 'Du bekommst diese Mail, weil du dich für die Freebie-Bibliothek auf deutschoderwas-club.de angemeldet hast.',
-    inhalt: kicker('Freebie-Bibliothek', FARBE.rot) + titel(`Deine *Bibliothek* ist offen, ${vorname || 'du'}!`)
+    grund: 'Du bekommst diese Mail, weil du dich für deine kostenlose Lernbibliothek auf deutschoderwas-club.de angemeldet hast.',
+    inhalt: kicker('Deine kostenlose Lernbibliothek', FARBE.rot) + titel(`Deine *Bibliothek* ist offen, ${vorname || 'du'}!`)
       + absatz('Alle Spickzettel kannst du dir jetzt herunterladen – auch später und auf jedem Gerät, mit diesem Knopf:')
-      + knopf('Zur Freebie-Bibliothek', link)
+      + knopf('Zu deiner Lernbibliothek', link)
       + zuruf('Druck dir einen aus und sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
       + absatz('Neue Spickzettel kommen regelmäßig dazu – du bekommst Bescheid.')
       + gruss('Julia'),
@@ -189,7 +189,7 @@ export default async function handler(req, res) {
           sender: { name: 'Julia · deutschoderwas', email: process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de' },
           replyTo: { email: process.env.ADMIN_EMAIL || 'deutschoderwas@gmail.com', name: 'Julia' },
           to: [{ email, name: vorname }],
-          subject: istBib ? 'Deine Freebie-Bibliothek ist freigeschaltet' : 'Dein Geschenk: ' + f.titel + ' ' + (f.zeile2 || ''),
+          subject: istBib ? 'Deine kostenlose Lernbibliothek ist freigeschaltet' : 'Dein Geschenk: ' + f.titel + ' ' + (f.zeile2 || ''),
           htmlContent: istBib ? bibMailHtml(vorname, link) : mailHtml(vorname, f, link),
         }),
       });
