@@ -244,7 +244,9 @@
     var g = document.querySelector('#dowTest .dt-gross');
     if (g) g.textContent = 'Jahresstart · −30 %';
     var kl = document.getElementById('dowTestKlein');
-    if (kl) kl.textContent = euro(J.monat.preis) + ' im Monat · Start am 02.01.';
+    /* Julia 16.12.: „den 139 Euro Preis durchstreichen und schöner machen, wie unser LINK“. */
+    var klHtml = '<s class="js-alt">' + euro(J.monat.alt) + '</s> <b class="js-neu">' + euro(J.monat.preis) + '</b> (monatlich) · Start ab dem 02.01.2027';
+    if (kl && kl.innerHTML !== klHtml) { stilLink(); kl.innerHTML = klHtml; }
     /* Julia 16.12.: „-30 % oben anzeigen“ - gross, ganz oben auf der Startseite. */
     var h1 = document.querySelector('.rhero h1');
     if (h1 && !document.getElementById('jsStempel')) {
@@ -268,17 +270,45 @@
   /* Preisseite, Julia 16.12.: Sprechclub zuerst, „Jetzt mitmachen“ oder
      darunter „3 Tage kostenlos testen“ (danach zum Normalpreis), kein
      Streichpreis, kein -30 %-Abzeichen. */
+  /* Einheitlich mit Julias Linkseite: roter durchgestrichener Altpreis,
+     fetter neuer Preis, Handschrift-Akzent, gelbe Pinsel-Unterstreichung. */
+  function stilLink() {
+    if (document.getElementById('js-link-stil')) return;
+    var st = document.createElement('style'); st.id = 'js-link-stil';
+    st.textContent = '.js-alt{color:#D42A21 !important;text-decoration:line-through !important;text-decoration-thickness:2px !important;font-weight:700}'
+      + '#dowTestKlein{display:block !important;font-size:16px !important;color:#39424B !important;opacity:1 !important}#dowTestKlein .js-neu{color:#14181B;font-weight:800;font-size:19px}#dowTestKlein .js-alt{font-size:16px}'
+      + '.k--sprech .preis{flex-wrap:wrap}'
+      + '.k--sprech .preis .js-alt{font-family:"Cabinet Grotesk",Inter,sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;align-self:center}'
+      + '.k--sprech .preis .je{font-size:17px}'
+      + '.js-herz{font-family:"Caveat Brush",cursive;color:#D42A21;font-size:28px;line-height:1;margin:0 0 6px;transform:rotate(-2deg);transform-origin:left;display:inline-block}'
+      + '.js-pinsel{display:inline-block;position:relative;isolation:isolate}'
+      + '.js-pinsel::after{content:"";position:absolute;left:-4px;right:-6px;bottom:-4px;height:9px;border-radius:9px 4px 9px 5px;background:#FFCE00;transform:rotate(-1.5deg);z-index:-1}'
+      + '.js-hinweis{font-weight:600;color:#14181B !important}.js-hinweis b{color:#D42A21}'
+      + '@media(max-width:560px){.k--sprech .preis{gap:6px}.k--sprech .preis .zahl{font-size:50px !important}.k--sprech .preis .je{font-size:15px}.k--sprech .preis .js-alt{font-size:22px}.js-herz{font-size:24px}}';
+    document.head.appendChild(st);
+  }
   function karteUmbau() {
     var z = document.getElementById('pZahl'), k = document.getElementById('pKnopf');
     if (!z || !k) return;
     var halb = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m');
     var t = halb ? J.halb : J.monat;
     function setz(id, txt) { var e = document.getElementById(id); if (e) { var c = e.firstChild; if (c && c.nodeType === 3 && e.children.length) c.nodeValue = txt; else e.textContent = txt; } }
-    setz('pFahne', 'Jahresstart');
+    stilLink();
+    var f = document.getElementById('pFahne'); if (f) f.style.display = 'none';
+    var h2 = document.querySelector('.k--sprech h2');
+    if (h2 && !document.getElementById('jsHerz')) {
+      var herz = document.createElement('span'); herz.id = 'jsHerz'; herz.className = 'js-herz'; herz.textContent = 'Mein Herzstück ♥';
+      h2.parentNode.insertBefore(herz, h2.previousElementSibling && h2.previousElementSibling.classList.contains('k-art') ? h2.previousElementSibling : h2);
+      h2.innerHTML = '<span class="js-pinsel">' + h2.textContent + '</span>';
+    }
     var w = document.getElementById('pAltWrap'); if (w) w.style.display = 'none';
+    var alt = document.getElementById('jsAlt');
+    if (!alt) { alt = document.createElement('s'); alt.id = 'jsAlt'; alt.className = 'js-alt'; z.parentNode.insertBefore(alt, z); }
+    alt.textContent = euro(t.alt);
     setz('pZahl', euro(t.preis));
-    var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? 'für 6 Monate' : 'im Monat';
-    setz('pHinweis', 'Start am 02.01.');
+    var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? '(für 6 Monate)' : '(monatlich)';
+    var hw = document.getElementById('pHinweis');
+    if (hw) { hw.className = 'hinweis js-hinweis'; hw.innerHTML = '<b>−' + t.prozent + ' % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027'; }
     document.querySelectorAll('.tf-spar').forEach(function (e) { e.textContent = '−' + J.halb.prozent + ' %'; });
     k.textContent = 'Jetzt mitmachen';
     k.className = 'knopf rot puls';

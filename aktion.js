@@ -149,7 +149,9 @@
   J.laeuft = function (jetzt) { var t = jetzt || Date.now(); return JVOR || (t >= J.von && t < J.bis); };
   window.JAHRESSTART = J;
 
+  /* Julia 16.12.: „mach die laufende Leiste weg, das ist zu viel“ - aus. */
   (function jahresLeiste() {
+    return;
     if (!J.laeuft() || A.laeuft()) return;
     function bau() {
       if (document.getElementById('offen-leiste')) return;
