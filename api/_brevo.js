@@ -42,6 +42,13 @@ export const WARTELISTEN = {
   retreat:        { liste: 41, titel: 'Retreat 2027' },
 };
 
+/* Julia, 16.12.2026: "Wir brauchen alle E-Mail-Adressen, wenn sie sich fuer
+   ein Produkt entscheiden." Wer auf der Link-Seite beim CLUB auf „Jetzt
+   anmelden“ tippt, gibt erst Vorname + E-Mail ein und geht dann zur Kasse.
+   So koennen wir auch die anschreiben, die an der Kasse abbrechen.
+   Liste 42 + die Sprechclub-Liste 14 (es SIND Sprechclub-Interessenten). */
+export const LISTE_CLUB_INTERESSE = 42;
+
 /* 'sprechtraining' oder 'WL sprechtraining' (so steht es in leads.tarif) */
 export function wartelisteFuer(angebot) {
   const id = String(angebot || '').trim().toLowerCase().replace(/^wl\s+/, '');
@@ -51,6 +58,7 @@ export function wartelisteFuer(angebot) {
 export function listeFuer(quelle, tarif) {
   const q = String(quelle || '').toLowerCase();
   if (q === 'linkseite') { const w = wartelisteFuer(tarif); return w ? w.liste : 0; }
+  if (q === 'linkseite-club') return LISTE_CLUB_INTERESSE;
   if (q.includes('newsletter')) return Number(process.env.BREVO_NEWSLETTER_LIST_ID || LISTE_NEWSLETTER);
   return Number(process.env.BREVO_WAITLIST_LIST_ID || process.env.BREVO_LIST_ID || LISTE_WEBSEITE);
 }

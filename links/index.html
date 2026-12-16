@@ -108,6 +108,12 @@ ul.get li::before{content:"✓";flex:none;font:24px/1 "Caveat Brush",cursive;col
 .wl .cta:disabled{opacity:.6;cursor:wait}
 .wl-msg{margin:4px 0 0;font-size:14px;min-height:1em}.wl-msg.err{color:var(--red)}
 .wl-klein{margin:2px 0 0;font-size:13px;color:var(--soft);text-align:center}
+#kasse{border:0;border-radius:18px;padding:0;width:min(92vw,420px);box-shadow:0 24px 60px rgba(20,24,27,.25)}
+#kasse::backdrop{background:rgba(20,24,27,.45)}
+.kasse-f{position:relative;padding:26px 22px 20px;margin:0}
+.kasse-f h2{font-size:24px;margin:0 0 8px}
+.kasse-hand{margin:0 0 2px;font:21px/1.1 "Caveat Brush",cursive;color:var(--red);transform:rotate(-2deg);transform-origin:left}
+.kasse-zu{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--soft);cursor:pointer}
 .wl-ok{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--mint);border:1.5px solid var(--ink);font-weight:600}
 .note{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
 details{border-bottom:1.5px solid var(--line);padding:12px 0}
@@ -224,7 +230,7 @@ const GRUPPEN = [
     url:"https://www.deutschoderwas.de/mini-kurs" },
  ]},
  { akt:"speak", ohneTitel:true, titel:"Regelmäßig sprechen", sub:"Echte Gespräche mit echten Menschen.", angebote:[
-  { id:"club", star:true, notiz:"Mein Herzstück ♥", thumb:"img/club-gruppe.jpg", takt:"monatlich", icon:"🗣️", foto:"img/club-gruppe.jpg", status:"live",
+  { id:"club", emailVorKasse:true, star:true, notiz:"Mein Herzstück ♥", thumb:"img/club-gruppe.jpg", takt:"monatlich", icon:"🗣️", foto:"img/club-gruppe.jpg", status:"live",
     titel:"deutschoderwas CLUB",
     kurz:"Feste Gesprächsgruppen, Themenwochen und echte Lehrer.",
     nutzen:"Kurse hast du genug gemacht – gesprochen hast du zu wenig. Im CLUB sprichst du regelmäßig Deutsch, in kleinen Gruppen, wie in einem Sprachcafé.",
@@ -383,7 +389,7 @@ function zeige() {
       <ul class="get">${a.vorschau.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
       <div class="buy">
         ${a.preis?`<div class="price">${a.preisAlt?`<s class="alt">${esc(a.preisAlt)}</s>`:''}<strong>${esc(a.preis)}</strong><span>${esc(a.einheit)}</span></div>`:''}
-        ${link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener">${esc(btn)} →</a>`
+        ${link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Kasse"`:''}>${esc(btn)} →</a>`
                : `<form class="wl" data-id="${esc(a.id)}" novalidate>
             <p class="wl-t">${a.gratis ? 'Trag dich ein – du bekommst Bescheid, sobald es losgeht.' : !a.preis ? 'Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn die Plätze freigegeben werden.' : 'Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn es losgeht – und bekommst den Startpreis.'}</p>
             <label for="wl-name">Vorname</label><input id="wl-name" name="name" autocomplete="given-name" required>
@@ -394,7 +400,7 @@ function zeige() {
           </form>`}
         ${a.hinweis?`<p class="note">${esc(a.hinweis)}</p>`:''}
       </div>
-      ${a.test && !(a.test.bis && Date.now() >= new Date(a.test.bis+'T00:00:00+01:00')) ?`<div class="test"><p>${esc(a.test.text)}</p><a class="cta2" href="${esc(a.test.url)}" target="_blank" rel="noopener">${esc(a.test.button)}</a></div>`:''}
+      ${a.test && !(a.test.bis && Date.now() >= new Date(a.test.bis+'T00:00:00+01:00')) ?`<div class="test"><p>${esc(a.test.text)}</p><a class="cta2" href="${esc(a.test.url)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Test"`:''}>${esc(a.test.button)}</a></div>`:''}
       ${a.faq?.length?`<h2>Häufige Fragen</h2>${a.faq.map(([q,r,u,lt]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}${u?` <a class="flink" href="${esc(u)}" target="_blank" rel="noopener">${esc(lt||'Mehr')} →</a>`:''}</p></details>`).join('')}`:''}
     </div>
   </div>
@@ -430,6 +436,56 @@ document.addEventListener('submit', async e => {
 addEventListener('hashchange', zeige);
 zeige();
 }
+</script>
+<dialog id="kasse" aria-labelledby="kasseT">
+  <form class="wl kasse-f" method="dialog" novalidate>
+    <button class="kasse-zu" type="button" aria-label="Schließen">×</button>
+    <p class="kasse-hand">Fast geschafft!</p>
+    <h2 id="kasseT">Wohin dürfen wir dir deinen Zugang schicken?</h2>
+    <label for="kVn">Vorname</label><input id="kVn" name="name" autocomplete="given-name" required>
+    <label for="kEm">E-Mail</label><input id="kEm" name="email" type="email" autocomplete="email" inputmode="email" required>
+    <button class="cta" type="submit">Weiter zur Anmeldung →</button>
+    <p class="wl-msg" role="status" aria-live="polite"></p>
+    <p class="wl-klein">Kein Spam. Wenn an der Kasse etwas hakt, können wir dir helfen. <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+  </form>
+</dialog>
+<script>
+/* Julia, 16.12.2026: „Wir brauchen alle E-Mail-Adressen, wenn sie sich für
+   ein Produkt entscheiden.“ – Vor der Kasse des CLUB kurz Vorname + E-Mail.
+   Sie landen in Brevo (Liste 42 + 14). Danach geht es sofort zur Kasse,
+   auch wenn das Speichern einmal hakt: der Kauf darf nie daran hängen. */
+(function () {
+  const dlg = document.getElementById('kasse'); if (!dlg || !dlg.showModal) return;
+  const WARTELISTE_API = 'https://www.deutschoderwas-club.de/api/waitlist';
+  const herkunft = () => { try { return sessionStorage.getItem('dow_herkunft') || 'direkt'; } catch (e) { return 'direkt'; } };
+  const f = dlg.querySelector('form'), msg = f.querySelector('.wl-msg'), btn = f.querySelector('button[type=submit]');
+  let ziel = null;
+  const gemerkt = () => { try { return localStorage.getItem('dow_kasse_email'); } catch (e) { return null; } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-kasse]'); if (!a) return;
+    if (gemerkt()) return;                       // schon einmal eingetragen → direkt weiter
+    e.preventDefault();
+    ziel = { url: a.href, art: a.dataset.art || 'Kasse' };
+    msg.textContent = ''; msg.className = 'wl-msg'; btn.disabled = false;
+    dlg.showModal(); setTimeout(() => f.name.focus(), 50);
+  });
+  dlg.querySelector('.kasse-zu').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); e.stopPropagation();
+    const name = f.name.value.trim(), email = f.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = 'Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein.'; return; }
+    btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = 'Einen Moment …';
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+      await fetch(WARTELISTE_API, { method:'POST', headers:{'Content-Type':'application/json'}, signal: ctl.signal, keepalive: true,
+        body: JSON.stringify({ name, email, quelle:'linkseite-club', herkunft: herkunft(), tarif: 'CLUB ' + (ziel && ziel.art || 'Kasse'), mehr: 'Link-Seite · CLUB · ' + (ziel && ziel.art || '') + ' · Herkunft: ' + herkunft() }) });
+      clearTimeout(t);
+    } catch (err) { /* nicht schlimm – weiter zur Kasse */ }
+    try { localStorage.setItem('dow_kasse_email', email); } catch (e) {}
+    location.href = (ziel && ziel.url) || 'https://www.deutschoderwas-club.de/preise.html#jsBox';
+  });
+})();
 </script>
 </body>
 </html>
