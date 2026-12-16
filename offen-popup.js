@@ -145,7 +145,7 @@
       + '<h3 id="apTitel">Neues Jahr, neues Glück mit der <b>deutschen Sprache</b></h3>'
       + '<p>Für den Jahresstart gebe ich euch <b>30 % Rabatt</b>, und ab dem <b>02.01.</b> starten wir mit dem Unterricht im Club.</p>'
       + '<ul class="ap-liste">'
-      +   '<li><span class="h">1</span><span><b>Jetzt Mitglied werden</b> und im neuen Jahr sofort mit uns sprechen: 97,30 € statt 139 € im Monat, dauerhaft</span></li>'
+      +   '<li><span class="h">1</span><span><b>Jetzt Mitglied werden</b> und im neuen Jahr sofort mit uns sprechen: 97 € statt 139 € im Monat, dauerhaft</span></li>'
       +   '<li><span class="h">2</span><span>' + ((O.test && O.test()) ? 'Noch in diesem Jahr testen? <b>3 Tage kostenlos</b>, danach zum regulären Preis' : 'Lieber sofort loslegen? <b>Heute starten</b> zum regulären Preis') + '</span></li>'
       + '</ul>'
       + '<button class="ap-kauf" type="button" id="apKauf">Zu den zwei Optionen</button>'

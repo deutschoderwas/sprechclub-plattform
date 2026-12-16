@@ -6,7 +6,7 @@ import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { tuerenZu, istSprechclubPlan, premiumPausiert, aktionLaeuft, AKTION_PREIS, AKTION_PREIS_6M,
          testzeitAktiv, TESTZEIT_TAGE, TESTZEIT_PLAENE, TUEREN_AUF, HALBJAHR_PREIS_AB_0112,
-         jahresstartLaeuft, JAHRESSTART_START, JAHRESSTART_COUPON, JAHRESSTART_GRUNDPREIS, JAHRESSTART_PROZENT } from './_tueren.js';
+         jahresstartLaeuft, JAHRESSTART_START, JAHRESSTART_COUPON, JAHRESSTART_GRUNDPREIS, JAHRESSTART_PROZENT, JAHRESSTART_NETTO } from './_tueren.js';
 
 // Vorverkauf: Ab wann ist der gekaufte Bereich nutzbar? (Berlin-Zeit, ISO-Datum)
 // Wer vorher kauft, zahlt sofort — die Laufzeit beginnt aber erst an diesem Tag.
@@ -498,7 +498,7 @@ export default async function handler(req, res) {
       }
       if (jsCoupon) {
         const proz = JAHRESSTART_PROZENT[id];
-        const netto = Math.round(plan.preis * (100 - proz)) / 100;
+        const netto = JAHRESSTART_NETTO[id];
         const nettoTxt = (netto % 1 === 0 ? String(netto) : netto.toFixed(2).replace('.', ',')) + ' €';
         const halb = plan.intervallAnzahl === 6;
         const naechste = halb ? '2. Juli 2027' : '2. Februar 2027';

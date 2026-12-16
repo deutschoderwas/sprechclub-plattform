@@ -220,9 +220,64 @@
     cta.parentNode.insertBefore(a, cta);
   }
 
+  /* Julia, 16.12.: „Alles auf Jahresstart“ - das bisherige Angebot
+     (Hauptknopf oben, Sprechclub-Karte) wirbt jetzt mit dem Jahresstart.
+     index.html und tarif.js schreiben diese Stellen selbst (teils spaet
+     und nach jedem Klick) - darum setzen wir sie wiederholt nach. */
+  function zurBox() {
+    var b = document.getElementById('jsBox');
+    if (b && b.offsetParent !== null) return b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    location.href = '/preise.html' + (/[?&]jahresstart=1/.test(location.search) ? '?jahresstart=1' : '') + '#jsBox';
+  }
+  function heroUmbau() {
+    var k = document.querySelector('.rhero .rcta .zu-weg');
+    if (k) {
+      k.removeAttribute('data-i18n');
+      k.textContent = 'Jahresstart sichern · ' + euro(J.monat.preis);
+      if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = zurBox; }
+    }
+    var g = document.querySelector('#dowTest .dt-gross');
+    if (g) g.textContent = 'Jahresstart · −30 %';
+    var kl = document.getElementById('dowTestKlein');
+    if (kl) kl.textContent = euro(J.monat.preis) + ' statt ' + euro(J.monat.alt) + ' im Monat · Start am 02.01. · '
+      + (TEST ? 'oder jetzt 3 Tage kostenlos testen' : 'oder heute sofort starten');
+    var lbl = document.getElementById('raLabel');
+    if (lbl) { lbl.removeAttribute('data-i18n'); lbl.textContent = '🎉 Jahresstart · −30 %'; }
+  }
+  function karteUmbau() {
+    var z = document.getElementById('pZahl'), k = document.getElementById('pKnopf');
+    if (!z || !k) return;
+    var halb = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m');
+    var t = halb ? J.halb : J.monat;
+    function setz(id, txt) { var e = document.getElementById(id); if (e) { var c = e.firstChild; if (c && c.nodeType === 3 && e.children.length) c.nodeValue = txt; else e.textContent = txt; } }
+    setz('pFahne', 'Jahresstart · −' + t.prozent + ' %');
+    var w = document.getElementById('pAltWrap'); if (w) w.style.display = '';
+    setz('pAlt', euro(t.alt)); setz('pSpar', '−' + t.prozent + ' %');
+    setz('pZahl', euro(t.preis));
+    var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? 'für 6 Monate' : 'im Monat';
+    setz('pHinweis', 'Start am ' + J.startText + ' · Rabatt bleibt dauerhaft');
+    /* Der Umschalter zeigt sonst -30 % beim Halbjahr (583 statt 834) - im Jahresstart sind es 50 %. */
+    document.querySelectorAll('.tf-spar').forEach(function (e) { e.textContent = '−' + J.halb.prozent + ' %'; });
+    k.textContent = halb ? '6 Monate sichern' : 'Jahresstart sichern';
+    k.className = 'knopf rot';
+    if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = function () { var h = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m'); kaufen(h ? J.halb.id : J.monat.id, true, k); }; }
+    setz('pKlein', 'Heute zahlst du ' + euro(t.preis) + ', deine Mitgliedschaft startet am ' + J.startText + '. Nächste Abbuchung am ' + t.naechste + '.');
+    if (!document.getElementById('jsOpt2')) {
+      var o = document.createElement('button');
+      o.type = 'button'; o.id = 'jsOpt2';
+      o.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;font:inherit;font-weight:700;font-size:14.5px;color:#1B9BC0;cursor:pointer;text-decoration:underline';
+      o.textContent = TEST ? 'Lieber noch dieses Jahr? 3 Tage kostenlos testen' : 'Lieber sofort starten? 139 € im Monat, ab heute';
+      o.onclick = function () { kaufen('premium_month', false, null); };
+      var kl = document.getElementById('pKlein'); if (kl && kl.parentNode) kl.parentNode.insertBefore(o, kl.nextSibling);
+    }
+  }
+  function umbau() { heroUmbau(); karteUmbau(); }
+
   function start() {
-    bauen(); leiste(); heroHinweis();
-    setTimeout(function () { bauen(); leiste(); heroHinweis(); }, 700);
+    bauen(); leiste(); heroHinweis(); umbau();
+    setTimeout(function () { bauen(); leiste(); heroHinweis(); umbau(); }, 700);
+    setTimeout(umbau, 2000);
+    document.addEventListener('click', function () { setTimeout(umbau, 200); }, true);
     /* index.html schreibt die Klebeleiste spaeter selbst neu - nachziehen. */
     var n = 0, iv = setInterval(function () { leiste(); if (++n > 12) clearInterval(iv); }, 1500);
     if (location.hash === '#jsBox') setTimeout(function () {

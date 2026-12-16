@@ -156,7 +156,11 @@ export const VERKAUF_PAUSIERT = PREMIUM_PAUSIERT;
 export const JAHRESSTART_VON   = Date.parse('2026-12-17T00:00:00+01:00');
 export const JAHRESSTART_BIS   = Date.parse('2027-01-02T00:00:00+01:00');
 export const JAHRESSTART_START = '2027-01-02';   // ab hier laeuft die bezahlte Zeit
-export const JAHRESSTART_COUPON = { premium_month: 'JAHRESSTART30', premium_6m: 'JAHRESSTART50' };
+/* Julia 16.12.: "97€ glatt" - darum beim Monat ein fester Betrag (-42 EUR,
+   dauerhaft, Name "Jahresstart -30 %") statt -30 % (=97,30). Der alte
+   Coupon JAHRESSTART30 (-30 %) ist unbenutzt und laeuft am 02.01. ab. */
+export const JAHRESSTART_COUPON = { premium_month: 'JAHRESSTART97', premium_6m: 'JAHRESSTART50' };
+export const JAHRESSTART_NETTO = { premium_month: 97, premium_6m: 417 };   // was nach Coupon bezahlt wird
 export const JAHRESSTART_GRUNDPREIS = { premium_month: 139, premium_6m: 834 };   // Rabatt gilt auf den regulaeren Preis
 export const JAHRESSTART_PROZENT = { premium_month: 30, premium_6m: 50 };
 export const jahresstartLaeuft = (jetzt = Date.now()) =>

@@ -143,7 +143,7 @@
     von: Date.parse('2026-12-17T00:00:00+01:00'),
     bis: Date.parse('2027-01-02T00:00:00+01:00'),
     startText: '02.01.2027',
-    monat: { id: 'premium_month', alt: 139, preis: 97.3, prozent: 30, naechste: '02.02.2027' },
+    monat: { id: 'premium_month', alt: 139, preis: 97, prozent: 30, naechste: '02.02.2027' },
     halb:  { id: 'premium_6m', alt: 834, preis: 417, prozent: 50, naechste: '02.07.2027' }
   };
   J.laeuft = function (jetzt) { var t = jetzt || Date.now(); return JVOR || (t >= J.von && t < J.bis); };
