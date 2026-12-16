@@ -153,7 +153,7 @@ export const VERKAUF_PAUSIERT = PREMIUM_PAUSIERT;
    Die Coupons laufen bei Stripe am 02.01. 0 Uhr ab (redeem_by).
    Dieselben Daten stehen in jahresstart.js fuer die Seiten.
    ------------------------------------------------------------ */
-export const JAHRESSTART_VON   = Date.parse('2026-12-17T00:00:00+01:00');
+export const JAHRESSTART_VON   = Date.parse('2026-12-16T00:00:00+01:00');   // Julia 16.12.: "ab JETZT"
 export const JAHRESSTART_BIS   = Date.parse('2027-01-02T00:00:00+01:00');
 export const JAHRESSTART_START = '2027-01-02';   // ab hier laeuft die bezahlte Zeit
 /* Julia 16.12.: "97€ glatt" - darum beim Monat ein fester Betrag (-42 EUR,

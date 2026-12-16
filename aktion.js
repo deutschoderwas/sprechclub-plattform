@@ -140,7 +140,7 @@
      ------------------------------------------------------------ */
   var JVOR = /[?&]jahresstart=1\b/.test(location.search);
   var J = {
-    von: Date.parse('2026-12-17T00:00:00+01:00'),
+    von: Date.parse('2026-12-16T00:00:00+01:00'),   /* Julia 16.12.: „ab JETZT“ */
     bis: Date.parse('2027-01-02T00:00:00+01:00'),
     startText: '02.01.2027',
     monat: { id: 'premium_month', alt: 139, preis: 97, prozent: 30, naechste: '02.02.2027' },
