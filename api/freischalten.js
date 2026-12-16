@@ -22,6 +22,7 @@
 //  der Bitte, die Mail zu bestätigen.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { jahresstartStartNachziehen } from './_jahresstart-start.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -67,6 +68,7 @@ export default async function handler(req, res) {
       if (prof && prof.tier && prof.status !== 'beendet') { bezahlt = true; grund = 'profil'; }
     }
     if (!bezahlt) return res.status(200).json({ ok: true, freigeschaltet: false, grund: 'nicht_bezahlt' });
+    await jahresstartStartNachziehen(sb, email);   /* Jahresstart: Buchen erst ab 02.01. */
 
     /* Das Konto zu der Adresse suchen. listUsers blättert, deshalb
        gehen wir die Seiten durch, bis wir sie haben. */

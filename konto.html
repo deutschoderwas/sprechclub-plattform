@@ -1435,7 +1435,7 @@ function vorverkaufKarte(){
       <div style="flex:1;min-width:240px">
         <b style="font-size:19px">🎉 Dein LIVE-Unterricht startet am ${startText()}</b>
         <p class="muted" style="margin-top:5px">Danke, dass du von Anfang an dabei bist! ${prem
-          ? 'Deine Stunden stehen schon im Kalender — <b>buchen kannst du ab sofort</b>. Such dir die Termine aus, die dir passen; los geht es am ' + startText() + '. Abgebucht wird im November nichts mehr — du hast ja schon bezahlt.'
+          ? 'Der Kalender ist schon offen: <b>Stunden ab dem ' + startText() + ' kannst du jetzt schon vorbuchen</b>, frühere Stunden sind für dich gesperrt. Bis dahin kannst du schon die ganze Lernplattform nutzen.'
           : 'Deine Mitgliedschaft ist bezahlt und läuft ab dem ' + startText() + ' — du verlierst also keinen einzigen Tag.'}</p>
       </div>
     </div>
@@ -3267,7 +3267,7 @@ function kalEv(c){
   else if((Number(c.capacity)||0)===0){ btn=`<span class="ev-btn off">kein Unterricht</span>`; }
   /* Vor dem eigenen Starttag: ansehen ja, buchen nein. Der Satz steht
      so da, wie Julia ihn geschrieben hat. */
-  else if(!stundeErlaubt(c.starts_at)){ btn=`<button class="ev-btn off" style="white-space:normal;line-height:1.25;text-align:left" onclick="erstAbStart()">Buche den Unterricht ab dem ${startTextKurz()}</button>`; }
+  else if(!stundeErlaubt(c.starts_at)){ btn=`<button class="ev-btn off" style="white-space:normal;line-height:1.25;text-align:left" onclick="erstAbStart()">Für dich ab dem ${startTextKurz()} buchbar</button>`; }
   /* Julia, 1.11.2026: "Keine Anmeldung mehr für den Unterricht heute
      um 11 möglich, ausgebucht ... In Zukunft: bei 30 Anmeldungen
      Sperre einlegen."
@@ -3637,7 +3637,7 @@ async function doBook(id){
        des Knopfes, und kalBook() faengt es noch einmal ab. Falls doch:
        mit dem Datum aus der Datenbank, nicht mit "fehlgeschlagen". */
     if(data&&data.error==='mitgliedschaft_startet_spaeter'){
-      closeCfm(); toast('Deine Mitgliedschaft startet am '+(data.ab||'1.11.2026')+' — ab dann kannst du diese Stunde buchen.');
+      closeCfm(); toast('Deine Mitgliedschaft startet am '+(data.ab||startText()||'02.01.2027')+' — Buchen ab dann möglich.');
       return;
     }
     /* Seit dem 3.11.2026 gibt es kein Guthaben mehr; gebucht wird allein

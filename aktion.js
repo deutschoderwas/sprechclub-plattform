@@ -158,7 +158,7 @@
     function bau() {
       if (document.getElementById('offen-leiste')) return;
       var st = document.createElement('style');
-      st.textContent = '#offen-leiste{display:block;position:relative;z-index:60;background:#FFCE00;color:#14181B;text-align:center;text-decoration:none;'
+      st.textContent = '#offen-leiste{display:block;position:sticky;top:0;z-index:60;background:#FFCE00;color:#14181B;text-align:center;text-decoration:none;'
         + 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-weight:600;line-height:1.3;padding:10px 14px;border-bottom:2px solid #14181B}'
         + '#offen-leiste .oz-rot{color:#D42A21;font-weight:800}'
         + '#offen-leiste .oz-los{font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;white-space:nowrap}'
@@ -179,6 +179,22 @@
         }
       });
       document.body.insertBefore(a, document.body.firstChild);
+      /* Julia 16.12.: „Zeile bleibt auch wenn man scrollt“ - die Zeile klebt
+         oben, eine klebende Navigation rutscht darunter, Anker landen frei. */
+      var fest = document.createElement('style'); fest.id = 'oz-fest';
+      fest.textContent = 'nav.nav{top:var(--ozH,0px) !important}'
+        + 'html{scroll-padding-top:calc(var(--ozH,0px) + var(--ozNav,0px) + 12px)}';
+      document.head.appendChild(fest);
+      var masse = function () {
+        var root = document.documentElement;
+        root.style.setProperty('--ozH', a.offsetHeight + 'px');
+        var n = document.querySelector('nav.nav');
+        var klebt = n && /sticky|fixed/.test(getComputedStyle(n).position);
+        root.style.setProperty('--ozNav', (klebt ? n.offsetHeight : 0) + 'px');
+      };
+      masse();
+      window.addEventListener('resize', masse);
+      window.addEventListener('load', masse);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bau); else bau();
   })();

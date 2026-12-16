@@ -780,6 +780,9 @@ export default async function handler(req, res) {
       const { data: p } = await sb.from('profiles')
         .select('status, credits, pass_until, tier, tier_ab').eq('id', userId).maybeSingle();
       if (!p) return iso;
+      /* Jahresstart: das Startdatum gilt fuer alle - auch fuer Lernclub-
+         Mitglieder. Nur wer schon Sprechclub ohne Startdatum hat, bleibt offen. */
+      if (eigenesIso && iso === eigenesIso) return (p.tier === 'premium' && !p.tier_ab) ? null : iso;
       const hatSchonZugang =
         (p.credits || 0) > 0 ||
         (p.pass_until && new Date(p.pass_until) > new Date()) ||

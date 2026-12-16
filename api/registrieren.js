@@ -18,6 +18,7 @@
 //    grund:'nicht_bezahlt' -> Seite nimmt den normalen Weg (signUp)
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { jahresstartStartNachziehen } from './_jahresstart-start.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -56,6 +57,7 @@ export default async function handler(req, res) {
     }
     try { await sb.from('registrier_versuche').insert({ email, erlaubt: true, grund: 'registrieren_direkt' }); } catch (e) {}
     console.log('registrieren: Konto angelegt', email, data && data.user && data.user.id);
+    await jahresstartStartNachziehen(sb, email);   /* Jahresstart: Buchen erst ab 02.01. */
     return res.status(200).json({ ok: true, grund: 'angelegt' });
   } catch (e) {
     console.error('registrieren', e && e.message);
