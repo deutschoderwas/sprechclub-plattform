@@ -251,7 +251,10 @@ async function sendPaymentMail(sub, inv) {
     const hallo = name ? `Hallo ${name},` : 'Hallo,';
     const plan = sub.metadata?.plan || '';
     const PL = { testpass: 'Ab und zu Pass', gelegenheitspass: 'Gelegenheitspass', allinclusive: 'Profi-Pass' };
-    const label = PL[plan] || 'Mitgliedschaft';
+    /* Julia 16.12.: statt "Mitgliedschaft" den echten Namen zeigen. */
+    const label = PL[plan] || (plan === 'premium_6m' ? 'Sprechclub · 6 Monate'
+      : tier === 'premium' ? 'Sprechclub' : tier === 'community' ? 'Lernclub'
+      : tier === 'premiumplus' ? 'Premium Plus' : 'Mitgliedschaft');
     const PORTAL = 'https://billing.stripe.com/p/login/cNi8wP2DQcez5av6Yd5Rm00';
     const BOOK = 'https://www.deutschoderwas-club.de/schuelerbereich#kalender';
     /* Gleicher Aufbau wie Willkommens- und Erinnerungsmail (Julia,
