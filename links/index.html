@@ -360,12 +360,12 @@ const KRITZEL = {   // handgezeichnete Unterstreichungen, jede ein bisschen ande
   live: "M3 10c14-6 30 2 46-3s34 1 48-4",
 };
 const AKTE = {
-  learn:{ wort:"Learn", note:"Starte leicht – kostenlos und in deinem Tempo." },
-  speak:{ wort:"Speak", note:"Hier passiert es: Du sprichst. Jeden Tag." },
-  live: { wort:"Live",  note:"Deutsch zum Anfassen und Erleben." },
+  learn:{ wort:"learn", note:"Starte leicht – kostenlos und in deinem Tempo." },
+  speak:{ wort:"speak", note:"Hier passiert es: Du sprichst. Jeden Tag." },
+  live: { wort:"live",  note:"Deutsch zum Anfassen und Erleben." },
 };
 document.getElementById('groups').innerHTML = sichtbar.filter(g => g.angebote.length).map(g =>
-  (g.akt && AKTE[g.akt] ? `<div class="akt akt-${g.akt}"><div class="akt-t"><span class="kw">${AKTE[g.akt].wort}<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="${KRITZEL[g.akt]}"/></svg></span> German.</div><div class="akt-n"><p>${esc(AKTE[g.akt].note)}</p><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4c14 2 22 12 20 30M17 28l7 7 6-9"/></svg></div></div>` : '') +
+  (g.akt && AKTE[g.akt] ? `<div class="akt akt-${g.akt}"><div class="akt-t"><span class="kw">${AKTE[g.akt].wort}<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="${KRITZEL[g.akt]}"/></svg></span> german.</div><div class="akt-n"><p>${esc(AKTE[g.akt].note)}</p><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4c14 2 22 12 20 30M17 28l7 7 6-9"/></svg></div></div>` : '') +
   `<section>${g.ohneTitel?'':`<h2>${esc(g.titel)}</h2>${g.sub?`<p class="sub">${esc(g.sub)}</p>`:''}`}<div class="list">${g.angebote.map(karte).join('')}</div></section>`).join('');
 
 const det = document.getElementById('detail');
