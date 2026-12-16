@@ -7,6 +7,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { willkommenSenden } from './_lead-willkommen-mail.js';
+import { wartelisteFuer } from './_brevo.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -28,9 +29,17 @@ export default async function handler(req, res) {
   /* Der Newsletter-Kasten auf der Startseite fragt nur die Adresse ab —
      einen Namen zu verlangen kostet dort mehr Eintragungen, als er wert
      ist. Fuer die Warteliste bleibt der Name Pflicht wie bisher. */
-  const quelle = (String(b.quelle || '').trim().toLowerCase() === 'newsletter')
-    ? 'newsletter' : 'warteliste';
+  const qRoh = String(b.quelle || '').trim().toLowerCase();
+  const quelle = qRoh === 'newsletter' ? 'newsletter' : qRoh === 'linkseite' ? 'linkseite' : 'warteliste';
   const nurMail = quelle === 'newsletter';
+
+  /* 16.12.2026: Wartelisten der Link-Seite. Jedes Angebot hat seine
+     eigene Brevo-Liste; dazu halten wir fest, wofuer sich die Person
+     interessiert (INTERESSE) und woher sie kam (HERKUNFT, z. B. instagram). */
+  const ausLinkseite = quelle === 'linkseite';
+  const angebot = ausLinkseite ? wartelisteFuer(b.angebot || tarif) : null;
+  const herkunft = String(b.herkunft || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40) || 'direkt';
+  if (ausLinkseite && !angebot) return res.status(400).json({ ok: false, error: 'angebot_unbekannt' });
 
   if ((!name && !nurMail) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: 'bad_request' });
@@ -53,7 +62,8 @@ export default async function handler(req, res) {
          api/lead-willkommen.js sie nach — der Eintrag in der Liste darf
          davon nie abhaengen. */
       /* 09.12.2026: Newsletter-Anmeldungen bekommen keine Sprechclub-Willkommensmail. */
-      if (!nurMail) try { const r = await willkommenSenden(sb, { name, email }); willkommen = !!(r && r.ok); }
+      /* 16.12.2026: Link-Seite (Buch, Retreat …) auch nicht – das ist keine Sprechclub-Anfrage. */
+      if (!nurMail && !ausLinkseite) try { const r = await willkommenSenden(sb, { name, email }); willkommen = !!(r && r.ok); }
       catch (e) { willkommen = false; }
     } catch (e) { gespeichert = false; }
   }
@@ -69,6 +79,7 @@ export default async function handler(req, res) {
     const LISTE_NEWSLETTER = 10;
     const listen = [];
     if (nurMail) listen.push(Number(process.env.BREVO_NEWSLETTER_LIST_ID || LISTE_NEWSLETTER));
+    else if (ausLinkseite) listen.push(angebot.liste);
     else listen.push(Number(process.env.BREVO_WAITLIST_LIST_ID || process.env.BREVO_LIST_ID || LISTE_WARTELISTE));
     // Ohne Namen nimmt Brevo den Teil vor dem @ — besser als ein leeres Feld.
     const vorname = (name.split(/\s+/)[0] || name) || email.split('@')[0];
@@ -82,7 +93,8 @@ export default async function handler(req, res) {
           { VORNAME: vorname, NAME: name || vorname, QUELLE: quelle },
           niveau ? { NIVEAU: niveau } : {},
           tarif ? { TARIF: tarif } : {},
-          whatsapp ? { WHATSAPP: whatsapp } : {}
+          whatsapp ? { WHATSAPP: whatsapp } : {},
+          ausLinkseite ? { INTERESSE: angebot.titel, HERKUNFT: herkunft } : {}
         ),
         listIds: listen.length ? listen : undefined,
       }),
@@ -105,7 +117,9 @@ export default async function handler(req, res) {
   const istPlus = /plus/i.test(tarif);
   const betreff = istPlus
     ? `👑 PREMIUM PLUS · Warteliste: ${name}`
-    : `🔔 Warteliste: ${name}${tarif ? ' · ' + tarif : ''}`;
+    : ausLinkseite
+      ? `🔔 Warteliste ${angebot.titel}: ${name} (über ${herkunft})`
+      : `🔔 Warteliste: ${name}${tarif ? ' · ' + tarif : ''}`;
 
   let ok = false;
   try {

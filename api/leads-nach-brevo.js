@@ -78,16 +78,16 @@ export default async function handler(req, res) {
 
   if (trocken) {
     const { data: probe } = await sb.from('leads')
-      .select('email,quelle,created_at').is('brevo_at', null)
+      .select('email,quelle,tarif,created_at').is('brevo_at', null)
       .order('created_at', { ascending: false }).limit(10);
     return res.status(200).json({
       ok: true, trocken: true, offen: offen || 0,
-      naechste: (probe || []).map(l => ({ email: l.email, quelle: l.quelle, liste: listeFuer(l.quelle) })),
+      naechste: (probe || []).map(l => ({ email: l.email, quelle: l.quelle, liste: listeFuer(l.quelle, l.tarif) })),
     });
   }
 
   const { data: leute, error } = await sb.from('leads')
-    .select('id,email,name,quelle').is('brevo_at', null)
+    .select('id,email,name,quelle,tarif').is('brevo_at', null)
     .order('created_at', { ascending: false }).limit(grenze);
   if (error) return res.status(500).json({ ok: false, error: error.message });
 
@@ -95,7 +95,7 @@ export default async function handler(req, res) {
   let geschafft = 0;
   const gescheitert = [];
   for (const l of (leute || [])) {
-    const gut = await leadNachBrevo({ email: l.email, name: l.name, quelle: l.quelle });
+    const gut = await leadNachBrevo({ email: l.email, name: l.name, quelle: l.quelle, tarif: l.tarif });
     if (gut) {
       await sb.from('leads').update({ brevo_at: jetzt }).eq('id', l.id);
       geschafft++;

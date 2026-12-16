@@ -65,6 +65,9 @@ export async function erinnerungLauf(sb, { senden = false, max = MAX } = {}) {
   const { data: leads, error } = await sb.from('leads')
     .select('id,name,email')
     .not('email', 'is', null)
+    /* 16.12.2026: Wer nur auf einer Warteliste der Link-Seite steht (Buch,
+       Retreat, 30-Tage-Programme …), bekommt keine Sprechclub-Erinnerung. */
+    .or('quelle.is.null,quelle.neq.linkseite')
     .limit(2000);
   if (error) return { ok: false, grund: 'leads_nicht_lesbar' };
 

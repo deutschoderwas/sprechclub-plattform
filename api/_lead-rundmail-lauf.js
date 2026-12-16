@@ -209,7 +209,10 @@ export async function rundmailLauf(sb, {
         an, mit Datum nur die, die sich seitdem eingetragen haben. Wer
         im Oktober dabei war, hat die Oktober-Mails schon bekommen. */
   let frage = sb.from('leads')
-    .select('id,name,email,created_at').not('email', 'is', null);
+    .select('id,name,email,created_at').not('email', 'is', null)
+    /* 16.12.2026: Wartelisten der Link-Seite laufen ueber ihre eigenen
+       Brevo-Listen (33–41), nicht ueber die Sprechclub-Rundmail. */
+    .or('quelle.is.null,quelle.neq.linkseite');
   if (seit) frage = frage.gte('created_at', new Date(seit).toISOString());
   const { data: leads, error } = await frage.limit(2000);
   if (error) return { ok: false, grund: 'leads_nicht_lesbar' };

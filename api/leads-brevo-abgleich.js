@@ -47,6 +47,9 @@ export default async function handler(req, res) {
   const { data: leads, error } = await sb.from('leads')
     .select('id,name,email,quelle,niveau,whatsapp')
     .is('brevo_liste_at', null)
+    /* 16.12.2026: Wartelisten der Link-Seite (Buch, Retreat, 30-Tage-
+       Programme …) gehoeren nicht in die Sprechclub-Liste 14. */
+    .or('quelle.is.null,quelle.neq.linkseite')
     .order('created_at', { ascending: false })
     .limit(PRO_RUNDE);
   if (error) return res.status(500).json({ error: 'leads_nicht_lesbar', detail: error.message });

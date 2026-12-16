@@ -15,6 +15,8 @@
 //  Brevo-Listen (Stand 11.11.2026):
 //    14  Sprechclub Interessenten   — alles von der Webseite
 //    10  Newsletter
+//    33–41  Wartelisten der Link-Seite (je Angebot eine Liste, Ordner
+//           "deutschoderwas club", angelegt 16.12.2026)
 // ============================================================
 
 export const LISTE_WEBSEITE   = 14;
@@ -22,19 +24,44 @@ export const LISTE_NEWSLETTER = 10;
 
 /* Welche Liste passt zu welcher Herkunft? Eine Stelle, damit
    Warteliste, Freebie und das Nachholen dieselbe Antwort geben. */
-export function listeFuer(quelle) {
+/* Julia, 16.12.2026: "wenn die sich auf die Warteliste eintragen bitte in
+   die richtige Liste auf Brevo legen, so dass wir verfolgen koennen, woher
+   die Leute kommen und wofuer sie sich interessieren."
+   Jedes noch nicht fertige Angebot der Link-Seite hat seine eigene Liste.
+   Diese Leute sind KEINE Sprechclub-Interessenten: nie Liste 14, nie die
+   Sprechclub-Willkommensmail. */
+export const WARTELISTEN = {
+  challenge:      { liste: 33, titel: '7-Tage Speaking Challenge' },
+  sprechtraining: { liste: 34, titel: '30 Tage Sprechtraining' },
+  wortschatz:     { liste: 35, titel: '30 Tage Wortschatzboost' },
+  grammatik:      { liste: 36, titel: '30 Tage Grammatikboost' },
+  aussprache:     { liste: 37, titel: 'Aussprachekurs' },
+  intensiv:       { liste: 38, titel: 'Intensivkurse' },
+  beruf:          { liste: 39, titel: 'Deutsch im Beruf' },
+  buch:           { liste: 40, titel: 'Buch „Hallo Alltag“' },
+  retreat:        { liste: 41, titel: 'Retreat 2027' },
+};
+
+/* 'sprechtraining' oder 'WL sprechtraining' (so steht es in leads.tarif) */
+export function wartelisteFuer(angebot) {
+  const id = String(angebot || '').trim().toLowerCase().replace(/^wl\s+/, '');
+  return Object.prototype.hasOwnProperty.call(WARTELISTEN, id) ? { id, ...WARTELISTEN[id] } : null;
+}
+
+export function listeFuer(quelle, tarif) {
   const q = String(quelle || '').toLowerCase();
+  if (q === 'linkseite') { const w = wartelisteFuer(tarif); return w ? w.liste : 0; }
   if (q.includes('newsletter')) return Number(process.env.BREVO_NEWSLETTER_LIST_ID || LISTE_NEWSLETTER);
   return Number(process.env.BREVO_WAITLIST_LIST_ID || process.env.BREVO_LIST_ID || LISTE_WEBSEITE);
 }
 
-export async function leadNachBrevo({ email, name, vorname, quelle, listen, attribute }) {
+export async function leadNachBrevo({ email, name, vorname, quelle, tarif, listen, attribute }) {
   if (!process.env.BREVO_API_KEY) return false;
   const adresse = String(email || '').trim();
   if (!adresse || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(adresse)) return false;
 
   const vor = (vorname || String(name || '').split(/\s+/)[0] || adresse.split('@')[0] || '').trim();
-  const liste = (Array.isArray(listen) && listen.length ? listen : [listeFuer(quelle)])
+  const liste = (Array.isArray(listen) && listen.length ? listen : [listeFuer(quelle, tarif)])
     .map(Number).filter(n => n > 0);
 
   try {
