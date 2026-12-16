@@ -8,6 +8,7 @@ import { GRUPPEN_LINK } from './_whatsapp-gruppe-mail.js';
    Begruessungsmail — Julia: "Das ist ganz wichtig." */
 import { gruppeBlockHtml } from './_whatsapp-gruppe-mail.js';
 import { createClient } from '@supabase/supabase-js';
+import { jahresstartFakten, jahresstartKastenHtml, htmlEnt } from './_jahresstart-start.js';
 
 // Roh-Body für die Signaturprüfung (kein JSON-Parsing durch Vercel)
 import { testzeitMail } from './_testzeit-mail.js';
@@ -326,7 +327,7 @@ async function sendPaymentMail(sub, inv) {
        Knopf, ein Satz zum Schluss. Drei Faelle, weil drei verschiedene
        Dinge gekauft werden koennen. */
     const kopf = abo ? 'Du bist dabei!' : (community ? 'Willkommen in der Community!' : `Deine ${stunden} Stunden sind da!`);
-    const kasten1 = abo
+    const kasten1 = (abo && startAbMeta && !laeuftSchon) ? jahresstartKastenHtml(plan) : abo
       ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
           <tr><td style="padding:16px 18px">
             <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">${laeuftSchon ? '&#128483;&#65039; Du kannst sofort buchen' : '&#128197; Dein Unterricht startet am ' + abDatum}</div>
@@ -432,7 +433,7 @@ async function sendPaymentMail(sub, inv) {
 // selbst liegt bei Stripe; wir verschicken die Zusammenfassung und die zwei
 // Links darauf (ansehen und PDF).
 // ---------------------------------------------------------------------------
-async function sendRechnung(inv, email) {
+async function sendRechnung(inv, email, sub) {
   try {
     if (!inv || !email || !process.env.BREVO_API_KEY) return false;
     const cent = inv.amount_paid || 0;
@@ -453,6 +454,11 @@ async function sendRechnung(inv, email) {
       ? `<a href="${href}" style="display:inline-block;margin:4px 6px 0 0;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;`
         + (haupt ? 'background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A' : 'background:#fff;color:#1A1A1A;border:1.5px solid #E0D8C6')
         + `">${txt}</a>` : '';
+    /* Jahresstart: bei der ersten Rechnung Start und naechste Abbuchung dazu. */
+    const jsF = (sub && sub.metadata && sub.metadata.start_ab && inv.billing_reason === 'subscription_create')
+      ? jahresstartFakten(sub.metadata.plan) : null;
+    const jsBeleg = jsF ? zeile('Dein Sprechclub startet am', jsF.start)
+      + zeile(htmlEnt('Nächste Abbuchung'), jsF.naechste + ' <span style="font-weight:400;color:#6B7280">(' + htmlEnt(jsF.danach) + ')</span>') : '';
     const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
   <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
     <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
@@ -470,6 +476,7 @@ async function sendRechnung(inv, email) {
           ${zeile('Datum', datum)}
           ${zeile('Leistung', posten)}
           ${zeile('Betrag', `<span style="font-size:16px">${betrag}</span>`)}
+          ${jsBeleg}
         </table>
       </td></tr>
       <tr><td style="padding:0 32px 6px">${knopf(pdf, '&#128196; Rechnung als PDF', true)}${knopf(web, 'Im Browser ansehen', false)}</td></tr>
@@ -505,7 +512,7 @@ const JULIA = process.env.JULIA_EMAIL || 'deutschoderwas@gmail.com';
 
 // Sofort-Mail, wenn jemand bezahlt hat, aber noch kein Konto hat.
 // Frueher kam die erst am naechsten Morgen ueber den Tages-Cron — zu spaet.
-async function sendRegisterNow(email) {
+async function sendRegisterNow(email, jsPlan) {
   try {
     if (!email || !process.env.BREVO_API_KEY) return false;
     const site = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
@@ -522,6 +529,7 @@ async function sendRegisterNow(email) {
         <p style="font-size:16px;line-height:1.6;color:#1A1A1A;margin:8px 0 4px">Deine Zahlung ist da &ndash; super! &#127881; Damit du die ganze Lernplattform nutzen kannst, legst du dir jetzt noch schnell ein Konto an.</p>
         <p style="font-size:15px;line-height:1.6;color:#5B6A70;margin:8px 0 0">Wichtig: Registrier dich mit <b>genau dieser E-Mail-Adresse</b> (${safe}) &ndash; dann wird deine Mitgliedschaft automatisch erkannt und freigeschaltet.</p>
       </td></tr>
+      ${jsPlan ? `<tr><td style="padding:12px 30px 0">${jahresstartKastenHtml(jsPlan)}</td></tr>` : ''}
       <tr><td style="padding:14px 30px 8px" align="center">
         <a href="${url}" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:800;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Jetzt registrieren &amp; loslegen</a>
       </td></tr>
@@ -909,7 +917,7 @@ export default async function handler(req, res) {
         .insert({ email, stunden, plan: plan || null, make_status: makeStatus || null, is_trial: !!isTrial, stripe_ref: ref })
         .select('id').maybeSingle();
       // Sofort Bescheid geben statt bis zum naechsten Morgen zu warten.
-      const ok = await sendRegisterNow(email);
+      const ok = await sendRegisterNow(email, /:jahresstart$/.test(String(plan || '')) ? String(plan).replace(/:jahresstart$/, '') : null);
       if (ok && neu && neu.id) {
         await sb2.from('pending_purchases').update({ reg_reminded: true }).eq('id', neu.id);
       }
@@ -1069,7 +1077,7 @@ export default async function handler(req, res) {
         if (!invEmail && inv.customer) { try { const c = await stripe.customers.retrieve(inv.customer); invEmail = (c.email || '').trim().toLowerCase(); } catch (e) {} }
         // Beleg zuerst: wer bezahlt hat, bekommt seine Rechnung — auch dann,
         // wenn es noch kein Konto zu der Adresse gibt.
-        if (invEmail) await sendRechnung(inv, invEmail);
+        if (invEmail) await sendRechnung(inv, invEmail, sub);
         if (invEmail) {
           const { data: ip } = await sb.from('profiles').select('id').ilike('email', invEmail).maybeSingle();
           if (ip) { userId = ip.id; }

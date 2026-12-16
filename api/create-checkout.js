@@ -3,6 +3,7 @@
 // Gibt { url } (hosted) ODER { clientSecret, publishableKey } (embedded) zurück. Nach Zahlung schreibt api/stripe-webhook.js gut.
 // Benötigt ENV: STRIPE_SECRET_KEY, (optional) SITE_URL.
 import Stripe from 'stripe';
+import { jahresstartFakten } from './_jahresstart-start.js';
 import { createClient } from '@supabase/supabase-js';
 import { tuerenZu, istSprechclubPlan, premiumPausiert, aktionLaeuft, AKTION_PREIS, AKTION_PREIS_6M,
          testzeitAktiv, TESTZEIT_TAGE, TESTZEIT_PLAENE, TUEREN_AUF, HALBJAHR_PREIS_AB_0112,
@@ -507,12 +508,12 @@ export default async function handler(req, res) {
         const nettoTxt = (netto % 1 === 0 ? String(netto) : netto.toFixed(2).replace('.', ',')) + ' €';
         const halb = plan.intervallAnzahl === 6;
         const naechste = halb ? '2. Juli 2027' : '2. Februar 2027';
+        /* Julia 16.12.: an allen Stellen dieselbe Zeile (siehe jahresstartFakten). */
+        const jf = jahresstartFakten(id);
         abodesc = `Jahresstart −${proz} %: ${nettoTxt} statt ${plan.preis} € ${halb ? 'für 6 Monate' : 'im Monat'}, dauerhaft. `
-          + `Der Unterricht im Club startet am 2. Januar 2027 – deine bezahlte Zeit beginnt erst dann. `
-          + `Nächste Abbuchung am ${naechste}, ${halb ? 'danach alle 6 Monate' : 'danach jeden Monat'}. Jederzeit kündbar.`;
+          + jf.zeile() + '. ' + jf.buchen + ' Jederzeit kündbar.';
         common.custom_text = { submit: { message:
-          `Heute zahlst du ${nettoTxt}. Deine Mitgliedschaft startet am 2. Januar 2027, die nächste Abbuchung ist am ${naechste}. `
-          + `Melde dich danach mit genau dieser E-Mail-Adresse an.` } };
+          jf.zeile() + '. ' + jf.buchen + ' Melde dich danach mit genau dieser E-Mail-Adresse an.' } };
         delete common.allow_promotion_codes;   // Stripe erlaubt nicht beides
         common.discounts = [{ coupon: jsCoupon }];
       }
