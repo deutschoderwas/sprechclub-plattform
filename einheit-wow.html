@@ -838,6 +838,17 @@ body.direkt .to-themen{display:none!important}
 .th-rmg .lbl{font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#0E6D85;margin-bottom:4px}
 .th-rmg span{display:block;font-size:1.02rem;line-height:1.45}
 @media(max-width:900px){.th-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:14px}
+.ws-k{background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:20px;box-shadow:3px 3px 0 var(--ink,#14181B);overflow:hidden;display:flex;flex-direction:column}
+.ws-k img{width:100%;height:clamp(90px,17vh,170px);object-fit:cover;object-position:center 28%;border-bottom:1.5px solid var(--ink,#14181B)}
+.ws-in{padding:12px 16px 14px}
+.ws-w{font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:900;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.1;display:inline;background:linear-gradient(transparent 60%,#FFCE00 60%,#FFCE00 92%,transparent 92%)}
+.ws-b{color:#0E6D85;font-weight:700;margin-top:6px}
+.ws-s{margin-top:6px;font-size:1.02rem;line-height:1.4}
+.gm-det.mit-bild{display:grid;grid-template-columns:minmax(0,34%) 1fr;column-gap:22px;align-items:start}
+.gm-det.mit-bild>*:not(.gm-bild){grid-column:2}
+.gm-bild{grid-column:1;grid-row:1 / span 6;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1.5px solid var(--ink,#14181B)}
+@media(max-width:700px){.gm-det.mit-bild{grid-template-columns:1fr}.gm-det.mit-bild>*{grid-column:1!important}.gm-bild{grid-row:auto}}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
@@ -7063,13 +7074,26 @@ function anwEinzel(liste,kicker){ liste.forEach((x,i)=>{ const nr=ANW_N++; SL.pu
    Satzbau, Dialog, Was sagst du, Puzzle, Lücken, Quiz, Merke, „Jetzt ihr“-
    Einschübe). Dafür kommen Sprechkarten (2 Runden à 6) und Entweder-oder. */
 let GM=null;
+/* Wortschatz (Julia 16.12.): „mehr Bilder, mehr visuell“ – jedes Wort als Karte mit Bild */
+function wsSlug(w){ return String(w).toLowerCase().replace(/\(.*?\)/g,'').trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+function wsBild(b,i,w){ if(w){ const sl=wsSlug(w); if((window.WS_BILDER||[]).includes(sl)) return 'bilder/wortschatz/'+sl+'.webp'; } const st=String(w).toLowerCase().replace(/^(sich|jemandem|jemanden|der|die|das)\s+/,'').split(/[\s(]/)[0].slice(0,6);
+  const B=b.beispiele||[];
+  if(st){ const u=((b.uebung&&b.uebung.items)||[]).find(x=>x.bild&&(x.s+' '+(x.o||[]).join(' ')+' '+(x.w||'')).toLowerCase().includes(st)); if(u) return u.bild;
+    const f=((b.sprechen&&b.sprechen.fragen)||[]).find(x=>x.bild&&(x.f+' '+(x.a||'')).toLowerCase().includes(st)); if(f) return f.bild; }
+  if(B[i]&&B[i].bild) return B[i].bild;
+  return ''; }
+function wsFrageBild(b,q){ const z=(b.tabelle&&b.tabelle.zeilen)||[]; const ql=String(q).toLowerCase();
+  for(let i=0;i<z.length;i++){ const w=String(z[i][0]).replace(/<[^>]+>/g,''); const st=w.toLowerCase().replace(/^(sich|jemandem|jemanden|der|die|das)\s+/,'').split(/[\s(]/)[0].slice(0,6); if(st&&ql.includes(st)) return wsBild(b,i,w); }
+  return ''; }
+function wsKarten(b){ const z=b.tabelle.zeilen; return `<div class="ws-grid">${z.map((r,i)=>{const w=String(r[0]).replace(/<[^>]+>/g,'');
+  return `<div class="ws-k"><img src="${wsBild(b,i,w)}" alt="" onerror="this.remove()"><div class="ws-in"><div class="ws-w">${r[0]}</div><div class="ws-b">${r[1]||''}</div><div class="ws-s">${r[2]||''}</div></div></div>`;}).join('')}</div>`; }
 function gmDaten(){ try{ const g=window.GESPRAECH&&window.GESPRAECH[curThema]; return (g&&g[curNiv])||null; }catch(e){ return null; } }
 function gmInit(){ const sl=stage.querySelector('[data-init="gmInit"]'); if(!sl) return; gmListe(sl.dataset.r); }
 function gmListe(r){ const el=document.getElementById('gm'); if(!el||!GM||!GM[r]) return; ST.gm=ST.gm||{}; const K=GM[r].karten;
   el.innerHTML=`<div class="gm-grid">${K.map((k,i)=>`<button class="gm-k ${ST.gm[r+i]?'fertig':''}" onclick="gmZeig('${r}',${i})"><span class="gm-n">${i+1}</span><span class="gm-s">${ST.gm[r+i]?'besprochen':'Karte umdrehen'}</span></button>`).join('')}</div>`; }
 function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i]; ST.gm[r+i]=1;
   el.innerHTML=`<button class="back" onclick="gmListe('${r}')">‹ Alle Karten</button>
-  <div class="gm-det"><div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
+  <div class="gm-det${k.bild?' mit-bild':''}">${k.bild?`<img class="gm-bild" src="${k.bild}" alt="" onerror="this.remove()">`:''}<div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
    <div class="gm-q">${k.f}</div>
    ${(k.nach&&k.nach.length)?`<div class="gm-nach"><div class="lbl">Fragt nach</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    ${k.bsp?`<button class="ghost gm-bb" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Beispiel zeigen</button><div class="fr-bsp" hidden><span class="fr-bl">Zum Beispiel</span>„${k.bsp}“</div>`:''}
@@ -7221,11 +7245,11 @@ if(T.bloecke){
       <div class="s-h">${(GM&&GM.ws)?String(b.titel).split(':')[0]:b.titel}</div>
       ${(GM&&GM.ws)?'':`<p class="s-sub">${b.kurz}</p>`}
       ${b.bau?gBau(b.bau)+legende:''}
-      ${b.tabelle?gTab(b.tabelle):''}
+      ${b.tabelle?((GM&&GM.ws)?wsKarten(b):gTab(b.tabelle)):''}
       ${(b.beispiele&&!(GM&&GM.ws))?`<div class="g-bsps${b.beispiele.some(x=>x&&x.bild)?' g-bk-grid':''}">${b.beispiele.map(x=>(x&&x.bild)?`<div class="g-bk">${foto(x.bild,'')}${gSatz(x.satz)}</div>`:gSatz(x)).join('')}</div>`:''}
       ${(b.merk&&!(GM&&GM.ws))?`<div class="dow-hand g-merk">${b.merk}</div>`:''}</div>`);
     if(GM&&GM.ws){ const r='b'+bi;
-      GM[r]={titel:'Sprecht über die Wörter',karten:[...(b.sprechen&&b.sprechen.fragen||[]).map(f=>({f:f.f,nach:f.folge||[],bsp:f.a})),...(b.extraFragen||[]).map(q=>({f:q}))]};
+      GM[r]={titel:'Sprecht über die Wörter',karten:[...(b.sprechen&&b.sprechen.fragen||[]).map(f=>({f:f.f,nach:f.folge||[],bsp:f.a,bild:wsFrageBild(b,f.f)||f.bild})),...(b.extraFragen||[]).map(q=>({f:q,bild:wsFrageBild(b,q)}))]};
       if(GM[r].karten.length) SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
       <span class="kicker">Sprechkarten · Wörter ${bi+1}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
       ${sg('Karte umdrehen – antworten mit den neuen Wörtern.')}
