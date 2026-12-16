@@ -114,6 +114,7 @@ ul.get li::before{content:"✓";flex:none;font:24px/1 "Caveat Brush",cursive;col
 .kasse-f h2{font-size:24px;margin:0 0 8px}
 .kasse-hand{margin:0 0 2px;font:21px/1.1 "Caveat Brush",cursive;color:var(--red);transform:rotate(-2deg);transform-origin:left}
 .kasse-zu{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--soft);cursor:pointer}
+.mehr{display:inline-block;margin:4px 0 8px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .wl-ok{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--mint);border:1.5px solid var(--ink);font-weight:600}
 .note{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
 details{border-bottom:1.5px solid var(--line);padding:12px 0}
@@ -242,6 +243,7 @@ const GRUPPEN = [
     kaufUrl:"https://www.deutschoderwas-club.de/preise.html#jsBox",
     test:{ bis:"2026-12-28", text:"Du möchtest es noch in diesem Jahr testen und sofort starten? 3 Tage kostenlos – danach bleibst du zum regulären Preis von 139 € im Monat Mitglied.", button:"3 Tage kostenlos testen", url:"https://www.deutschoderwas-club.de/preise.html#jsBox" },
     url:"https://www.deutschoderwas-club.de",
+    mehr:{ text:"Mehr über den CLUB erfahren", url:"https://www.deutschoderwas-club.de/" },
     faq:[["Wann findet der Unterricht statt?","Es gibt Stunden morgens, mittags, nachmittags, abends und am Wochenende. Alle Termine findest du im Wochenplan.","https://www.deutschoderwas-club.de/#wochenplan","Zum Wochenplan"],
          ["Wie oft kann ich am Unterricht teilnehmen?","So oft du magst und kannst."],
          ["Kann ich jederzeit kündigen?","Ja – außer du hast den Jahresplan."],
@@ -249,7 +251,7 @@ const GRUPPEN = [
  ]},
  { titel:"30-Tage-Programme", sub:"Ein klares Ziel, 30 Tage, sichtbarer Fortschritt.", angebote:[
   { id:"sprechtraining", foto:"img/sprechtraining.jpg", icon:"🎙️", status:"warteliste",
-    titel:"30 Tage Sprechtraining",
+    titel:"30 Tage Sprechchallenge",
     kurz:"Tägliche Sprachmissionen mit Vorher-Nachher-Aufnahme.",
     nutzen:"In 30 Tagen vom Nachdenken zum Sprechen. Du nimmst dich am ersten und am letzten Tag auf – und hörst den Unterschied selbst.",
     fuer:"Du hast Sprechhemmungen und willst flüssiger werden.",
@@ -387,6 +389,7 @@ function zeige() {
       <p class="facts">Niveau <b>${esc(a.niveau)}</b> · ${esc(a.umfang)}</p>
       <h2>${esc(a.vorschauTitel || 'Das bekommst du')}</h2>
       <ul class="get">${a.vorschau.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+      ${a.mehr?`<a class="mehr" href="${esc(a.mehr.url)}" target="_blank" rel="noopener">${esc(a.mehr.text)} →</a>`:''}
       <div class="buy">
         ${a.preis?`<div class="price">${a.preisAlt?`<s class="alt">${esc(a.preisAlt)}</s>`:''}<strong>${esc(a.preis)}</strong><span>${esc(a.einheit)}</span></div>`:''}
         ${link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Kasse"`:''}>${esc(btn)} →</a>`

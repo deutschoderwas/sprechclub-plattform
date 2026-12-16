@@ -32,7 +32,7 @@ export const LISTE_NEWSLETTER = 10;
    Sprechclub-Willkommensmail. */
 export const WARTELISTEN = {
   challenge:      { liste: 33, titel: '7-Tage Speaking Challenge' },
-  sprechtraining: { liste: 34, titel: '30 Tage Sprechtraining' },
+  sprechtraining: { liste: 34, titel: '30 Tage Sprechchallenge' },
   wortschatz:     { liste: 35, titel: '30 Tage Wortschatzboost' },
   grammatik:      { liste: 36, titel: '30 Tage Grammatikboost' },
   aussprache:     { liste: 37, titel: 'Aussprachekurs' },
