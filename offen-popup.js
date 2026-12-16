@@ -24,7 +24,8 @@
 
   var SCHUBLADE = JS ? 'dow_js_popup' : 'dow_offen_popup';
   var RUHE_STD  = 20;
-  var NACH_MS   = 12000;
+  /* Julia 16.12.: Jahresstart-Fenster gleich beim Besuch (nach 4 s). */
+  var NACH_MS   = JS ? 4000 : 12000;
   var AB_ANTEIL = 0.4;
 
   function gesehen() {
@@ -227,8 +228,14 @@
     try { hg.querySelector('#apKauf').focus(); } catch (e) {}
   }
 
+  /* Eingeloggte Mitglieder sehen kein Werbefenster (Supabase-Sitzung im Speicher). */
+  function mitglied() {
+    try { for (var i = 0; i < localStorage.length; i++) { if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } } catch (e) {}
+    return false;
+  }
+  window.dowMitglied = mitglied;
   function start() {
-    if (gesehen()) return;
+    if (gesehen() || mitglied()) return;
     var ab = setTimeout(aufmachen, NACH_MS);
     function beimScrollen() {
       var h = document.documentElement;
