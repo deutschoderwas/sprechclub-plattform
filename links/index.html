@@ -314,7 +314,7 @@ const GRUPPEN = [
     hinweis:"Ort und Dauer werden noch festgelegt. Wer auf der Warteliste steht, erfährt es zuerst." },
  ]},
  { titel:"Shop", angebote:[
-  { id:"shop", icon:"🛍️", status:"live",
+  { id:"shop", aus:true, /* 17.12.2026: stan.store/deutschoderwas ist deaktiviert („im Aufbau“) – ausgeblendet, bis der Shop wieder läuft */ icon:"🛍️", status:"live",
     titel:"Shop: Kurse & Materialien",
     kurz:"Lernkarten, Mini-Guides, Workbooks und Kurse.",
     nutzen:"Kleine Helfer für zwischendurch – einmal kaufen, für immer behalten.",
@@ -335,7 +335,7 @@ const SOCIAL = [
 /* ============================ ENDE BEARBEITEN ============================ */
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const sichtbar = GRUPPEN.map(g => ({...g, angebote:g.angebote.filter(a => !a.aus)}));
+const sichtbar = GRUPPEN.map(g => ({...g, angebote:g.angebote.filter(a => !a.aus)})).filter(g => g.angebote.length);
 const alle = sichtbar.flatMap(g => g.angebote);
 
 document.getElementById('soc').innerHTML = SOCIAL.filter(s => s.url)
