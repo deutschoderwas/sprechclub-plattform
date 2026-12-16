@@ -126,6 +126,18 @@ ul.get li::before{content:"✓";flex:none;font:24px/1 "Caveat Brush",cursive;col
 .kasse-zu{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--soft);cursor:pointer}
 .dfoto.rund{background:none;box-shadow:none;transform:none;padding:0;margin:20px auto 0;max-width:250px}
 .dfoto.rund img{max-height:none;object-fit:contain}
+.globus{position:absolute;top:58px;right:14px;z-index:30}
+[dir=rtl] .globus{right:auto;left:14px}
+.globus summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:14px;box-shadow:3px 3px 0 var(--gold)}
+.globus summary::-webkit-details-marker{display:none}
+.globus summary span{font-size:17px;line-height:1}
+.globus-m{position:absolute;top:44px;right:0;min-width:170px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px;box-shadow:5px 5px 0 var(--gold);display:grid}
+[dir=rtl] .globus-m{right:auto;left:0}
+.globus-m button{all:unset;cursor:pointer;padding:9px 12px;border-radius:9px;font-size:15px}
+.globus-m button:hover,.globus-m button:focus-visible{background:#FFFBEA}
+.globus-m button[aria-current]{font-weight:800}
+[dir=rtl] .akt-t{direction:ltr;unicode-bidi:isolate;text-align:right}
+[dir=rtl] .for{border-left:0;border-right:4px solid var(--gold)}
 .mehr{display:inline-block;margin:4px 0 8px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .wl-ok{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--mint);border:1.5px solid var(--ink);font-weight:600}
 .note{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
@@ -147,14 +159,15 @@ footer img{width:44px;height:44px;border-radius:50%;display:block;margin:0 auto 
 <link rel="stylesheet" href="https://www.deutschoderwas-club.de/dow-logo.css?v=1">
 </head>
 <body>
-<div class="lauf"><b>−30 % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027 · <a href="https://www.deutschoderwas-club.de/">Jetzt Platz sichern →</a></div>
+<div class="lauf"><span data-i18n="lauf"><b>−30 % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027</span> · <a href="https://www.deutschoderwas-club.de/" data-i18n="laufLink">Jetzt Platz sichern →</a></div>
+<details class="globus" id="globus"><summary aria-label="Sprache wählen"><span aria-hidden="true">🌐</span> <b id="globusL">DE</b></summary><div class="globus-m" id="globusM"></div></details>
 <main>
   <div id="home">
     <header class="top">
-      <figure class="foto"><img src="img/julia-buch.jpg" alt="Julia von deutschoderwas zeigt lachend ihr Anti-Lehrbuch"><figcaption>Schön, dass du da bist! – Julia</figcaption></figure>
+      <figure class="foto"><img src="img/julia-buch.jpg" alt="Julia von deutschoderwas zeigt lachend ihr Anti-Lehrbuch"><figcaption data-i18n="caption">Schön, dass du da bist! – Julia</figcaption></figure>
       <div class="logo-zeile"><a class="dow-logo" href="/"><img src="https://www.deutschoderwas-club.de/start-bilder/01-deutschoderwas-logo.png" alt="deutschoderwas Logo"><span class="dow-marke">deutschoderwas <span class="c2">club</span></span></a></div>
-      <p class="intro">Ich helfe dir, Deutsch nicht nur zu lernen, sondern endlich zu <b>sprechen</b>.</p>
-      <div class="proof"><span>DaZ-Lehrerin</span><span><b>★★★★★</b> 4,8/5 · 300 Bewertungen</span><span>♥ 800.000+ folgen Julia</span></div>
+      <p class="intro" data-i18n="intro">Ich helfe dir, Deutsch nicht nur zu lernen, sondern endlich zu <b>sprechen</b>.</p>
+      <div class="proof"><span data-i18n="proof1">DaZ-Lehrerin</span><span><b>★★★★★</b> <i data-i18n="proof2" style="font-style:normal">4,8/5 · 300 Bewertungen</i></span><span>♥ <i data-i18n="proof3" style="font-style:normal">800.000+ folgen Julia</i></span></div>
       <nav class="soc" id="soc"></nav>
     </header>
     <div id="groups"></div>
@@ -164,11 +177,12 @@ footer img{width:44px;height:44px;border-radius:50%;display:block;margin:0 auto 
 
   <footer>
     <img src="img/logo.png" alt="">
-    Mit ♥ für Deutschlernende weltweit.<br>
-    <a href="https://www.deutschoderwas-club.de/impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>
+    <span data-i18n="footer">Mit ♥ für Deutschlernende weltweit.</span><br>
+    <a href="https://www.deutschoderwas-club.de/impressum.html" target="_blank" rel="noopener" data-i18n="impressum">Impressum</a> · <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener" data-i18n="datenschutz">Datenschutz</a>
   </footer>
 </main>
 
+<script src="i18n.js?v=1"></script>
 <script>
 {
 /* =====================================================================
@@ -354,6 +368,53 @@ const SOCIAL = [
 ];
 /* ============================ ENDE BEARBEITEN ============================ */
 
+/* ---------- Sprache (Globus) – Übersetzungen stehen in i18n.js ---------- */
+const SPR = (() => {
+  const ok = l => l === 'de' || !!(window.DOW_I18N && window.DOW_I18N[l]);
+  let l = '';
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('dow_lang') || ''; } catch (e) {}
+  l = String(l).toLowerCase().slice(0, 2);
+  if (!ok(l)) l = 'de';
+  try { localStorage.setItem('dow_lang', l); } catch (e) {}
+  return l;
+})();
+const TR = SPR === 'de' ? null : window.DOW_I18N[SPR];
+const RTL = !!(TR && TR.dir === 'rtl');
+const U = (k, de) => (TR && TR.ui && TR.ui[k] != null) ? TR.ui[k] : de;
+const PF = RTL ? '←' : '→';
+window.DOW_U = U; window.DOW_SPR = SPR;
+if (TR) {
+  document.documentElement.lang = SPR; if (RTL) document.documentElement.dir = 'rtl';
+  document.title = U('title', document.title);
+  document.querySelectorAll('[data-i18n]').forEach(el => { const t = U(el.dataset.i18n, null); if (t != null) el.innerHTML = t; });
+  GRUPPEN.forEach(g => g.angebote.forEach(a => {
+    a.titelDe = a.titel;
+    const t = TR.o && TR.o[a.id]; if (!t) return;
+    ['titel','kurz','nutzen','fuer','umfang','vorschau','vorschauTitel','einheit','button','hinweis','notiz','takt','preis'].forEach(f => { if (t[f] != null && a[f] != null) a[f] = t[f]; });
+    if (t.vorschauTitel) a.vorschauTitel = t.vorschauTitel;
+    if (t.test && a.test) a.test = { ...a.test, ...t.test };
+    if (t.mehr && a.mehr) a.mehr = { ...a.mehr, text: t.mehr };
+    if (t.faq && a.faq) a.faq = a.faq.map((f, i) => t.faq[i] ? [t.faq[i][0], t.faq[i][1], f[2], t.faq[i][2] || f[3]] : f);
+  }));
+  const GT = { "30-Tage-Programme": ['g30', 'g30sub'], "Intensiv & Beruf": ['gIntensiv'] };
+  GRUPPEN.forEach(g => { const k = GT[g.titel]; if (k) { g.titel = U(k[0], g.titel); if (k[1] && g.sub) g.sub = U(k[1], g.sub); } });
+}
+GRUPPEN.forEach(g => g.angebote.forEach(a => { if (!a.titelDe) a.titelDe = a.titel; }));
+/* Globus-Menü */
+(() => {
+  const m = document.getElementById('globusM'), L = document.getElementById('globusL'); if (!m) return;
+  L.textContent = SPR.toUpperCase();
+  document.querySelector('#globus summary').setAttribute('aria-label', U('sprache', 'Sprache wählen'));
+  m.innerHTML = (window.DOW_SPRACHEN || [['de','Deutsch']]).map(([k, n]) =>
+    `<button type="button" data-lang="${k}"${k === SPR ? ' aria-current="true"' : ''} lang="${k}"${k==='ar'?' dir="rtl"':''}>${n}</button>`).join('');
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button[data-lang]'); if (!b) return;
+    try { localStorage.setItem('dow_lang', b.dataset.lang); } catch (x) {}
+    const q = new URLSearchParams(location.search); q.set('lang', b.dataset.lang);
+    location.href = location.pathname + '?' + q.toString() + location.hash;
+  });
+  document.addEventListener('click', e => { const d = document.getElementById('globus'); if (d.open && !d.contains(e.target)) d.open = false; });
+})();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sichtbar = GRUPPEN.map(g => ({...g, angebote:g.angebote.filter(a => !a.aus)})).filter(g => g.angebote.length);
 const alle = sichtbar.flatMap(g => g.angebote);
@@ -364,8 +425,8 @@ document.getElementById('soc').innerHTML = SOCIAL.filter(s => s.url)
 const karte = a => `${a.notiz?`<p class="notiz">${esc(a.notiz)}</p>`:''}<button class="item${a.star?' star':''}${a.id==='club'?' rahmen':''}${a.status==='warteliste'?' inaktiv':''}" data-id="${esc(a.id)}">
   ${a.thumb?`<img class="th" src="${esc(a.thumb)}" alt="">`:''}
   <span class="t"><h3>${esc(a.titel)}</h3>${a.id==='club'?`<small>${esc(a.kurz)}</small>`:''}</span>
-  <span class="side">${a.gratis?'<span class="gratis">gratis</span>':a.preis?`<span class="preis">${a.preisAlt?`<s>${esc(a.preisAlt)}</s> `:''}${esc(a.preis)}${a.takt?` <i>(${esc(a.takt)})</i>`:''}</span>`:''}${a.status==='warteliste'?'<span class="bald">kommt bald</span>':''}</span>
-  <span class="pfeil" aria-hidden="true">→</span>
+  <span class="side">${a.gratis?`<span class="gratis">${esc(U('gratis','gratis'))}</span>`:a.preis?`<span class="preis">${a.preisAlt?`<s>${esc(a.preisAlt)}</s> `:''}${esc(a.preis)}${a.takt?` <i>(${esc(a.takt)})</i>`:''}</span>`:''}${a.status==='warteliste'?`<span class="bald">${esc(U('bald','kommt bald'))}</span>`:''}</span>
+  <span class="pfeil" aria-hidden="true">${PF}</span>
 </button>`;
 
 const KRITZEL = {   // handgezeichnete Unterstreichungen, jede ein bisschen anders
@@ -374,9 +435,9 @@ const KRITZEL = {   // handgezeichnete Unterstreichungen, jede ein bisschen ande
   live: "M3 10c14-6 30 2 46-3s34 1 48-4",
 };
 const AKTE = {
-  learn:{ wort:"learn", note:"Starte leicht – kostenlos und in deinem Tempo." },
-  speak:{ wort:"speak", note:"Hier passiert es: Du sprichst. Jeden Tag." },
-  live: { wort:"live",  note:"Deutsch zum Anfassen und Erleben." },
+  learn:{ wort:"learn", note:U('noteLearn',"Starte leicht – kostenlos und in deinem Tempo.") },
+  speak:{ wort:"speak", note:U('noteSpeak',"Hier passiert es: Du sprichst. Jeden Tag.") },
+  live: { wort:"live",  note:U('noteLive',"Deutsch zum Anfassen und Erleben.") },
 };
 document.getElementById('groups').innerHTML = sichtbar.filter(g => g.angebote.length).map(g =>
   (g.akt && AKTE[g.akt] ? `<div class="akt akt-${g.akt}"><div class="akt-t"><span class="kw">${AKTE[g.akt].wort}<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="${KRITZEL[g.akt]}"/></svg></span> german.</div><div class="akt-n"><p>${esc(AKTE[g.akt].note)}</p><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4c14 2 22 12 20 30M17 28l7 7 6-9"/></svg></div></div>` : '') +
@@ -388,39 +449,39 @@ function zeige() {
   if (i < 0) { document.body.classList.remove('open'); return; }
   const a = alle[i], warte = a.status === 'warteliste';
   const link = warte ? (a.url || WARTELISTE_URL) : (a.kaufUrl || a.url);
-  const btn = a.button || (warte ? 'Auf die Warteliste' : 'Jetzt starten');
+  const btn = a.button || (warte ? U('btnWarte','Auf die Warteliste') : U('btnStart','Jetzt starten'));
   const weiter = alle.slice(i + 1).concat(alle.slice(0, i)).slice(0, 2);
-  det.innerHTML = `<button class="back" id="zur">← Alle Angebote</button>
+  det.innerHTML = `<button class="back" id="zur">${esc(U('back','← Alle Angebote'))}</button>
   <div class="hero">
     <div class="in">
-      <p class="status">${warte?'kommt bald – trag dich auf die Warteliste ein':'jetzt verfügbar'}</p>
+      <p class="status">${esc(warte?U('statusWarte','kommt bald – trag dich auf die Warteliste ein'):U('statusLive','jetzt verfügbar'))}</p>
       <h1>${esc(a.titel)}</h1>
       <p class="lead">${esc(a.nutzen)}</p>
       ${a.foto?`<figure class="dfoto${a.fotoRund?' rund':''}"><img src="${esc(a.foto)}" alt=""></figure>`:''}
-      <div class="for"><b>Für dich, wenn …</b>${esc(a.fuer)}</div>
-      <p class="facts">Niveau <b>${esc(a.niveau)}</b> · ${esc(a.umfang)}</p>
-      <h2>${esc(a.vorschauTitel || 'Das bekommst du')}</h2>
+      <div class="for"><b>${esc(U('fuer','Für dich, wenn …'))}</b>${esc(a.fuer)}</div>
+      <p class="facts">${esc(U('niveau','Niveau'))} <b>${esc(a.niveau)}</b> · ${esc(a.umfang)}</p>
+      <h2>${esc(a.vorschauTitel || U('get','Das bekommst du'))}</h2>
       <ul class="get">${a.vorschau.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
-      ${a.mehr?`<a class="mehr" href="${esc(a.mehr.url)}" target="_blank" rel="noopener">${esc(a.mehr.text)} →</a>`:''}
+      ${a.mehr?`<a class="mehr" href="${esc(a.mehr.url)}" target="_blank" rel="noopener">${esc(a.mehr.text)} ${PF}</a>`:''}
       <div class="buy">
         ${a.preis?`<div class="price">${a.preisAlt?`<s class="alt">${esc(a.preisAlt)}</s>`:''}<strong>${esc(a.preis)}</strong><span>${esc(a.einheit)}</span></div>`:''}
-        ${link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Kasse"`:''}>${esc(btn)} →</a>`
+        ${link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Kasse"`:''}>${esc(btn)} ${PF}</a>`
                : `<form class="wl" data-id="${esc(a.id)}" novalidate>
-            <p class="wl-t">${a.gratis ? 'Trag dich ein – du bekommst Bescheid, sobald es losgeht.' : !a.preis ? 'Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn die Plätze freigegeben werden.' : 'Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn es losgeht – und bekommst den Startpreis.'}</p>
-            <label for="wl-name">Vorname</label><input id="wl-name" name="name" autocomplete="given-name" required>
-            <label for="wl-mail">E-Mail</label><input id="wl-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
-            <button class="cta" type="submit">Auf die Warteliste →</button>
+            <p class="wl-t">${esc(a.gratis ? U('wlGratis','Trag dich ein – du bekommst Bescheid, sobald es losgeht.') : !a.preis ? U('wlOhnePreis','Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn die Plätze freigegeben werden.') : U('wlPreis','Trag dich auf die Warteliste ein. Du erfährst als Erste:r, wenn es losgeht – und bekommst den Startpreis.'))}</p>
+            <label for="wl-name">${esc(U('vorname','Vorname'))}</label><input id="wl-name" name="name" autocomplete="given-name" required>
+            <label for="wl-mail">${esc(U('email','E-Mail'))}</label><input id="wl-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <button class="cta" type="submit">${esc(U('btnWarte','Auf die Warteliste'))} ${PF}</button>
             <p class="wl-msg" role="status" aria-live="polite"></p>
-            <p class="wl-klein">Kostenlos & jederzeit abbestellbar. <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+            <p class="wl-klein">${esc(U('wlKlein','Kostenlos & jederzeit abbestellbar.'))} <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener">${esc(U('datenschutz','Datenschutz'))}</a></p>
           </form>`}
         ${a.hinweis?`<p class="note">${esc(a.hinweis)}</p>`:''}
       </div>
       ${a.test && !(a.test.bis && Date.now() >= new Date(a.test.bis+'T00:00:00+01:00')) ?`<div class="test"><p>${esc(a.test.text)}</p><a class="cta2" href="${esc(a.test.url)}" target="_blank" rel="noopener"${a.emailVorKasse?` data-kasse="${esc(a.id)}" data-art="Test"`:''}>${esc(a.test.button)}</a></div>`:''}
-      ${a.faq?.length?`<h2>Häufige Fragen</h2>${a.faq.map(([q,r,u,lt]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}${u?` <a class="flink" href="${esc(u)}" target="_blank" rel="noopener">${esc(lt||'Mehr')} →</a>`:''}</p></details>`).join('')}`:''}
+      ${a.faq?.length?`<h2>${esc(U('faq','Häufige Fragen'))}</h2>${a.faq.map(([q,r,u,lt]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}${u?` <a class="flink" href="${esc(u)}" target="_blank" rel="noopener">${esc(lt||U('mehr','Mehr'))} ${PF}</a>`:''}</p></details>`).join('')}`:''}
     </div>
   </div>
-  <div class="frag"><img src="img/julia.jpg" alt=""><p>Noch Fragen? Schreib mir einfach auf <a href="https://wa.me/4917643425306?text=${encodeURIComponent('Hallo Julia, ich habe eine Frage zu: '+a.titel)}" target="_blank" rel="noopener">WhatsApp</a> – ich antworte dir persönlich. <span>Julia</span></p></div>
-  <section class="next"><h2>Dein nächster Schritt</h2><div class="list">${weiter.map(karte).join('')}</div></section>`;
+  <div class="frag"><img src="img/julia.jpg" alt=""><p>${esc(U('fragA','Noch Fragen? Schreib mir einfach auf'))} <a href="https://wa.me/4917643425306?text=${encodeURIComponent(U('waGruss','Hallo Julia, ich habe eine Frage zu: ')+a.titelDe)}" target="_blank" rel="noopener">WhatsApp</a> ${esc(U('fragB','– ich antworte dir persönlich.'))} <span>Julia</span></p></div>
+  <section class="next"><h2>${esc(U('next','Dein nächster Schritt'))}</h2><div class="list">${weiter.map(karte).join('')}</div></section>`;
   document.body.classList.add('open');
   scrollTo(0, 0);
 }
@@ -435,17 +496,17 @@ document.addEventListener('submit', async e => {
   const a = alle.find(x => x.id === f.dataset.id) || {};
   const msg = f.querySelector('.wl-msg'), btn = f.querySelector('button');
   const name = f.name.value.trim(), email = f.email.value.trim();
-  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = 'Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein.'; return; }
-  btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = 'Einen Moment …';
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = U('errForm','Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein.'); return; }
+  btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = U('wait','Einen Moment …');
   try {
     const r = await fetch(WARTELISTE_API, { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ name, email, quelle: 'linkseite', angebot: a.id, interesse: a.titel, herkunft: HERKUNFT, tarif: ('WL ' + (a.id || '')).slice(0, 40), mehr: 'Link-Seite · ' + (a.titel || '') + ' · Herkunft: ' + HERKUNFT }) });
+      body: JSON.stringify({ name, email, quelle: 'linkseite', angebot: a.id, interesse: a.titelDe, herkunft: HERKUNFT, tarif: ('WL ' + (a.id || '')).slice(0, 40), mehr: 'Link-Seite · ' + (a.titelDe || '') + ' · Herkunft: ' + HERKUNFT + ' · Sprache: ' + SPR }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.ok === false) throw new Error();
-    f.innerHTML = `<p class="wl-ok">🎉 Danke, ${esc(name)}! Du stehst auf der Warteliste für <b>${esc(a.titel || '')}</b>. Wir melden uns per E-Mail.</p>`;
+    f.innerHTML = `<p class="wl-ok">${U('ok','🎉 Danke, {name}! Du stehst auf der Warteliste für <b>{titel}</b>. Wir melden uns per E-Mail.').replace('{name}', esc(name)).replace('{titel}', esc(a.titel || ''))}</p>`;
   } catch (err) {
     btn.disabled = false; msg.className = 'wl-msg err';
-    msg.textContent = 'Das hat leider nicht geklappt. Versuch es gleich noch einmal oder schreib an deutschoderwas@gmail.com.';
+    msg.textContent = U('err','Das hat leider nicht geklappt. Versuch es gleich noch einmal oder schreib an deutschoderwas@gmail.com.');
   }
 });
 addEventListener('hashchange', zeige);
@@ -454,14 +515,14 @@ zeige();
 </script>
 <dialog id="kasse" aria-labelledby="kasseT">
   <form class="wl kasse-f" method="dialog" novalidate>
-    <button class="kasse-zu" type="button" aria-label="Schließen">×</button>
-    <p class="kasse-hand">Fast geschafft!</p>
-    <h2 id="kasseT">Wohin dürfen wir dir deinen Zugang schicken?</h2>
-    <label for="kVn">Vorname</label><input id="kVn" name="name" autocomplete="given-name" required>
-    <label for="kEm">E-Mail</label><input id="kEm" name="email" type="email" autocomplete="email" inputmode="email" required>
-    <button class="cta" type="submit">Weiter zur Anmeldung →</button>
+    <button class="kasse-zu" type="button" aria-label="Schließen" data-i18n-aria="close">×</button>
+    <p class="kasse-hand" data-i18n="kHand">Fast geschafft!</p>
+    <h2 id="kasseT" data-i18n="kT">Wohin dürfen wir dir deinen Zugang schicken?</h2>
+    <label for="kVn" data-i18n="vorname">Vorname</label><input id="kVn" name="name" autocomplete="given-name" required>
+    <label for="kEm" data-i18n="email">E-Mail</label><input id="kEm" name="email" type="email" autocomplete="email" inputmode="email" required>
+    <button class="cta" type="submit" data-i18n="kBtn">Weiter zur Anmeldung →</button>
     <p class="wl-msg" role="status" aria-live="polite"></p>
-    <p class="wl-klein">Kein Spam. Wenn an der Kasse etwas hakt, können wir dir helfen. <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+    <p class="wl-klein"><span data-i18n="kKlein">Kein Spam. Wenn an der Kasse etwas hakt, können wir dir helfen.</span> <a href="https://www.deutschoderwas-club.de/datenschutz.html" target="_blank" rel="noopener" data-i18n="datenschutz">Datenschutz</a></p>
   </form>
 </dialog>
 <script>
@@ -471,6 +532,11 @@ zeige();
    auch wenn das Speichern einmal hakt: der Kauf darf nie daran hängen. */
 (function () {
   const dlg = document.getElementById('kasse'); if (!dlg || !dlg.showModal) return;
+  const U = window.DOW_U || ((k, de) => de);
+  if (window.DOW_SPR && window.DOW_SPR !== 'de') {
+    dlg.querySelectorAll('[data-i18n]').forEach(el => { const t = U(el.dataset.i18n, null); if (t != null) el.innerHTML = t; });
+    dlg.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', U(el.dataset.i18nAria, el.getAttribute('aria-label'))));
+  }
   const WARTELISTE_API = 'https://www.deutschoderwas-club.de/api/waitlist';
   const herkunft = () => { try { return sessionStorage.getItem('dow_herkunft') || 'direkt'; } catch (e) { return 'direkt'; } };
   const f = dlg.querySelector('form'), msg = f.querySelector('.wl-msg'), btn = f.querySelector('button[type=submit]');
@@ -489,12 +555,12 @@ zeige();
   f.addEventListener('submit', async e => {
     e.preventDefault(); e.stopPropagation();
     const name = f.name.value.trim(), email = f.email.value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = 'Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein.'; return; }
-    btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = 'Einen Moment …';
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'wl-msg err'; msg.textContent = U('errForm','Bitte gib deinen Vornamen und eine gültige E-Mail-Adresse ein.'); return; }
+    btn.disabled = true; msg.className = 'wl-msg'; msg.textContent = U('wait','Einen Moment …');
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
       await fetch(WARTELISTE_API, { method:'POST', headers:{'Content-Type':'application/json'}, signal: ctl.signal, keepalive: true,
-        body: JSON.stringify({ name, email, quelle:'linkseite-club', herkunft: herkunft(), tarif: 'CLUB ' + (ziel && ziel.art || 'Kasse'), mehr: 'Link-Seite · CLUB · ' + (ziel && ziel.art || '') + ' · Herkunft: ' + herkunft() }) });
+        body: JSON.stringify({ name, email, quelle:'linkseite-club', herkunft: herkunft(), tarif: 'CLUB ' + (ziel && ziel.art || 'Kasse'), mehr: 'Link-Seite · CLUB · ' + (ziel && ziel.art || '') + ' · Herkunft: ' + herkunft() + ' · Sprache: ' + (window.DOW_SPR || 'de') }) });
       clearTimeout(t);
     } catch (err) { /* nicht schlimm – weiter zur Kasse */ }
     try { localStorage.setItem('dow_kasse_email', email); } catch (e) {}
