@@ -119,8 +119,8 @@
   function ziel() {
     var kopf = document.querySelector('#preise .sec-head');
     if (kopf) return { el: kopf, wie: 'nach' };
-    var k = document.querySelector('.k--sprech');
-    if (k && k.parentNode) return { el: k.parentNode, wie: 'vor' };
+    /* Preisseite: Julia 16.12. „die beiden Optionen in kleinen Kästchen
+       weglassen“ - dort stehen beide Knoepfe direkt in der Sprechclub-Karte. */
     return null;
   }
 
@@ -265,24 +265,36 @@
     var lbl = document.getElementById('raLabel');
     if (lbl) { lbl.removeAttribute('data-i18n'); lbl.textContent = '🎉 Jahresstart · −30 %'; }
   }
+  /* Preisseite, Julia 16.12.: Sprechclub zuerst, „Jetzt mitmachen“ oder
+     darunter „3 Tage kostenlos testen“ (danach zum Normalpreis), kein
+     Streichpreis, kein -30 %-Abzeichen. */
   function karteUmbau() {
     var z = document.getElementById('pZahl'), k = document.getElementById('pKnopf');
     if (!z || !k) return;
     var halb = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m');
     var t = halb ? J.halb : J.monat;
     function setz(id, txt) { var e = document.getElementById(id); if (e) { var c = e.firstChild; if (c && c.nodeType === 3 && e.children.length) c.nodeValue = txt; else e.textContent = txt; } }
-    setz('pFahne', '−' + t.prozent + ' %');
-    var w = document.getElementById('pAltWrap'); if (w) w.style.display = '';
-    setz('pAlt', euro(t.alt)); setz('pSpar', '−' + t.prozent + ' %');
+    setz('pFahne', 'Jahresstart');
+    var w = document.getElementById('pAltWrap'); if (w) w.style.display = 'none';
     setz('pZahl', euro(t.preis));
     var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? 'für 6 Monate' : 'im Monat';
     setz('pHinweis', 'Start am 02.01.');
-    /* Der Umschalter zeigt sonst -30 % beim Halbjahr (583 statt 834) - im Jahresstart sind es 50 %. */
     document.querySelectorAll('.tf-spar').forEach(function (e) { e.textContent = '−' + J.halb.prozent + ' %'; });
-    k.textContent = 'Jetzt sichern';
-    k.className = 'knopf rot';
+    k.textContent = 'Jetzt mitmachen';
+    k.className = 'knopf rot puls';
     if (!k.dataset.js) { k.dataset.js = '1'; k.removeAttribute('onclick'); k.onclick = function () { var h = !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m'); kaufen(h ? J.halb.id : J.monat.id, true, k); }; }
-    setz('pKlein', halb ? 'eine Zahlung für 6 Monate' : 'monatlich kündbar');
+    /* Zweiter Knopf: sofort starten zum Normalpreis (bis 27.12. mit 3 Tagen kostenlos). */
+    var zwei = document.getElementById('jsZwei');
+    if (!zwei) {
+      zwei = document.createElement('button');
+      zwei.id = 'jsZwei'; zwei.type = 'button'; zwei.className = 'knopf rand';
+      zwei.style.cssText = 'margin-top:10px';
+      zwei.onclick = function () { kaufen(J.monat.id, false, zwei); };
+      k.parentNode.insertBefore(zwei, k.nextSibling);
+    }
+    zwei.textContent = TEST ? '3 Tage kostenlos testen' : 'Heute schon starten';
+    zwei.style.display = halb ? 'none' : '';
+    setz('pKlein', halb ? 'eine Zahlung für 6 Monate' : '… und danach zum Normalpreis weitermachen');
   }
   function umbau() { heroUmbau(); karteUmbau(); }
 
@@ -294,7 +306,7 @@
     /* index.html schreibt die Klebeleiste spaeter selbst neu - nachziehen. */
     setInterval(leiste, 1000);
     if (location.hash === '#jsBox') setTimeout(function () {
-      var b = document.getElementById('jsBox'); if (b) b.scrollIntoView({ block: 'start' });
+      var b = document.getElementById('jsBox') || document.querySelector('.k--sprech'); if (b) b.scrollIntoView({ block: 'start' });
     }, 300);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
