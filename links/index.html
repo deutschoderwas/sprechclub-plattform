@@ -68,6 +68,16 @@ section .sub{margin:0 0 14px 2px;font:20px/1.2 "Caveat Brush",cursive;color:var(
 .pfeil{flex:none;font-weight:700;color:var(--soft);transition:transform .15s}
 .item.star{background:none}
 .item.star h3{font-size:21px}
+/* CLUB im Rahmen hervorgehoben (Julia 16.12.2026) */
+.item.rahmen{margin:6px 0 10px;padding:16px 14px;border:2.5px solid var(--ink);border-radius:16px;background:#FFFBEA;box-shadow:5px 5px 0 var(--gold)}
+.item.rahmen:hover{background:#FFF6D1}
+.item.rahmen h3{font-size:22px}
+/* Angebote, die noch nicht aktiv sind, etwas kleiner */
+.item.inaktiv{padding:11px 6px}
+.item.inaktiv .preis{font-size:14px}
+.item.inaktiv h3{font-size:16.5px;font-weight:700}
+.item.inaktiv .th{width:40px;height:40px}
+.item.inaktiv.star h3{font-size:17.5px}
 .notiz{margin:18px 0 -4px 8px;font:21px/1.1 "Caveat Brush",cursive;color:var(--red);transform:rotate(-2deg);transform-origin:left}
 .list > .notiz:first-child{margin-top:12px}
 .price .alt{font:800 22px "Cabinet Grotesk",Inter,sans-serif;color:var(--soft);text-decoration:line-through 2.5px var(--red)}
@@ -192,16 +202,6 @@ const HERKUNFT = (() => {
 
 const GRUPPEN = [
  { akt:"learn", ohneTitel:true, titel:"Kostenlos starten", sub:"Probier aus, wie Lernen mit mir funktioniert.", angebote:[
-  { id:"challenge", foto:"img/challenge.jpg", star:true, notiz:"Fang am besten hier an!", icon:"🚀", status:"warteliste", gratis:true,
-    titel:"7-Tage Speaking Challenge",
-    kurz:"Jeden Tag eine kleine Sprachmission. Endlich anfangen zu sprechen.",
-    nutzen:"Sieben Tage, sieben kleine Sprachmissionen. Du sprichst jeden Tag ein bisschen – und merkst schnell: Ich kann das ja doch.",
-    fuer:"Du verstehst viel, aber beim Sprechen blockierst du.",
-    niveau:"A2–C1", umfang:"7 Tage · ca. 10 Min. pro Tag",
-    vorschau:["Tägliche Sprachmission per E-Mail","Situationen aus dem echten Alltag","Zugang zur kostenlosen Lernbibliothek"],
-    preis:"Kostenlos",
-    faq:[["Muss ich mich anmelden?","Ja, mit deiner E-Mail-Adresse. Du bestätigst die Anmeldung einmal und kannst dich jederzeit wieder abmelden."],
-         ["Was passiert nach den 7 Tagen?","Du bekommst eine Empfehlung, wie du weitermachen kannst – ohne Pflicht zu kaufen."]] },
   { id:"niveautest", foto:"img/niveautest.jpg", icon:"🎯", status:"live", gratis:true,
     titel:"Welches Niveau habe ich?",
     kurz:"Finde in wenigen Minuten heraus, wo du stehst.",
@@ -220,6 +220,16 @@ const GRUPPEN = [
     vorschau:["Arbeitsblätter und Cheatsheets","Übungen zu Alltag und Beruf","Jede Woche neue Spickzettel"],
     preis:"Kostenlos", button:"Zur Lernbibliothek",
     url:"https://www.deutschoderwas-club.de/freebie-bibliothek" },
+  { id:"challenge", foto:"img/challenge.jpg", star:true, icon:"🚀", status:"warteliste", gratis:true,
+    titel:"7-Tage Speaking Challenge",
+    kurz:"Jeden Tag eine kleine Sprachmission. Endlich anfangen zu sprechen.",
+    nutzen:"Sieben Tage, sieben kleine Sprachmissionen. Du sprichst jeden Tag ein bisschen – und merkst schnell: Ich kann das ja doch.",
+    fuer:"Du verstehst viel, aber beim Sprechen blockierst du.",
+    niveau:"A2–C1", umfang:"7 Tage · ca. 10 Min. pro Tag",
+    vorschau:["Tägliche Sprachmission per E-Mail","Situationen aus dem echten Alltag","Zugang zur kostenlosen Lernbibliothek"],
+    preis:"Kostenlos",
+    faq:[["Muss ich mich anmelden?","Ja, mit deiner E-Mail-Adresse. Du bestätigst die Anmeldung einmal und kannst dich jederzeit wieder abmelden."],
+         ["Was passiert nach den 7 Tagen?","Du bekommst eine Empfehlung, wie du weitermachen kannst – ohne Pflicht zu kaufen."]] },
   { id:"minikurs", aus:true, icon:"⚡", status:"live", gratis:true,
     titel:"Mini-Kurs",
     kurz:"Dein schneller Einstieg in meine Methode.",
@@ -349,7 +359,7 @@ const alle = sichtbar.flatMap(g => g.angebote);
 document.getElementById('soc').innerHTML = SOCIAL.filter(s => s.url)
   .map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('');
 
-const karte = a => `${a.notiz?`<p class="notiz">${esc(a.notiz)}</p>`:''}<button class="item${a.star?' star':''}" data-id="${esc(a.id)}">
+const karte = a => `${a.notiz?`<p class="notiz">${esc(a.notiz)}</p>`:''}<button class="item${a.star?' star':''}${a.id==='club'?' rahmen':''}${a.status==='warteliste'?' inaktiv':''}" data-id="${esc(a.id)}">
   ${a.thumb?`<img class="th" src="${esc(a.thumb)}" alt="">`:''}
   <span class="t"><h3>${esc(a.titel)}</h3>${a.id==='club'?`<small>${esc(a.kurz)}</small>`:''}</span>
   <span class="side">${a.gratis?'<span class="gratis">gratis</span>':a.preis?`<span class="preis">${a.preisAlt?`<s>${esc(a.preisAlt)}</s> `:''}${esc(a.preis)}${a.takt?` <i>(${esc(a.takt)})</i>`:''}</span>`:''}${a.status==='warteliste'?'<span class="bald">kommt bald</span>':''}</span>
