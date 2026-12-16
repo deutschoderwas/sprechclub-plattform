@@ -205,6 +205,42 @@ export const FREEBIES = {
     knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
+  /* Julius 16.12.2026: Quiz-Spickzettel Mi 16.12. (Nr. 21). Link fürs Reel/ManyChat: deutschoderwas-club.de/f/wetter */
+  'wetter': {
+    augen:  'Dein Spickzettel zum Quiz',
+    titel:  'Winter & Wetter',
+    zeile2: 'Glatteis, Schneeregen,',
+    stark:  'Schmuddelwetter.',
+    zitat:  '„Ich bin so kalt!“ – Oh nein!',
+    unter:  'Trag dich ein – dann kannst du sofort loslegen.',
+    punkte: [
+      '18 Winter-Wörter mit Beispielsätzen',
+      'Typische Sätze für Smalltalk, Straße und Zuhause',
+      'Mini-Übung mit Lösung – zum Ausdrucken',
+    ],
+    bild:   '/freebies/deutschoderwas_winter-wetter-1.jpg',
+    datei:  '/freebies/deutschoderwas_winter-wetter.pdf',
+    knopf:  'Schick mir den Spickzettel',
+    listen: [30, 10],
+  },
+  /* Julius 16.12.2026: Quiz-Spickzettel Fr 18.12. (Nr. 22). Link fürs Reel/ManyChat: deutschoderwas-club.de/f/wunsch */
+  'wunsch': {
+    augen:  'Dein Spickzettel zum Quiz',
+    titel:  'Wünsche & Bitten',
+    zeile2: 'Ich hätte gern …',
+    stark:  'statt „Ich will …“.',
+    zitat:  '„Ich will ein Brötchen!“ – Lieber nicht.',
+    unter:  'Trag dich ein – dann kannst du sofort loslegen.',
+    punkte: [
+      '18 freundliche Sätze mit hätte, wäre, könnte und würde',
+      'Direkt → freundlich: 6 Sätze zum Vergleichen',
+      'Mini-Übung mit Lösung – zum Ausdrucken',
+    ],
+    bild:   '/freebies/deutschoderwas_wuensche-konjunktiv-1.jpg',
+    datei:  '/freebies/deutschoderwas_wuensche-konjunktiv.pdf',
+    knopf:  'Schick mir den Spickzettel',
+    listen: [30, 10],
+  },
 };
 
 /* Julia, 06.12.2026: Die Freebie-Bibliothek (/freebie-bibliothek) –
