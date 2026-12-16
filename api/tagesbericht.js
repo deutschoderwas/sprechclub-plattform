@@ -23,6 +23,7 @@
 //                                     nichts — zum Ansehen.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker } from './_mail-design.js';
 
 const TIERS = ['community', 'premium', 'premiumplus', 'premium_plus'];
 const ZUGANG_STATUS = ['aktiv', 'urlaub', 'pause'];
@@ -231,18 +232,18 @@ export default async function handler(req, res) {
 
   const heute = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
 
-  const html = `<!doctype html><html lang="de"><body style="margin:0;padding:0;background:#ffffff">
-<div style="max-width:620px;margin:0 auto;padding:24px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1A1A1A">
-
-  <p style="margin:0 0 4px;font-size:13px;color:#888">Stand ${E(heute)}</p>
-  <h1 style="margin:0 0 16px;font-size:22px">Der Club heute</h1>
-
-  <table role="presentation" width="100%" style="border-collapse:collapse;font-size:15px">
-    <tr><td style="padding:7px 0;border-bottom:1px solid #eee">Premium, monatlich</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eee"><b>${zaehl.premium_monat}</b></td></tr>
-    <tr><td style="padding:7px 0;border-bottom:1px solid #eee">Premium, jährlich</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eee"><b>${zaehl.premium_jahr}</b></td></tr>
-    <tr><td style="padding:7px 0;border-bottom:1px solid #eee">Community</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eee"><b>${zaehl.community}</b></td></tr>
-    <tr><td style="padding:7px 0;border-bottom:1px solid #eee">davon von Hand eingetragen</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eee">${zaehl.von_hand}</td></tr>
-    <tr><td style="padding:7px 0;border-bottom:1px solid #eee">ohne Stufe, noch mit Guthaben</td><td align="right" style="padding:7px 0;border-bottom:1px solid #eee">${zaehl.ohne_stufe}</td></tr>
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+     Zahlen und Listen bleiben vollstaendig, nur der Rahmen ist neu. */
+  const html = rahmen({
+    vorschau: `Stand ${heute}: ${drin.length} Menschen mit Zugang`,
+    titelTag: 'Der Club heute',
+    inhalt: kicker(`Stand ${heute}`) + titel('Der Club heute') + `
+  <table role="presentation" width="100%" style="border-collapse:collapse;font-size:16px;margin:0 0 6px 0">
+    <tr><td style="padding:7px 0;border-bottom:1px solid #E5E7EB">Premium, monatlich</td><td align="right" style="padding:7px 0;border-bottom:1px solid #E5E7EB"><b>${zaehl.premium_monat}</b></td></tr>
+    <tr><td style="padding:7px 0;border-bottom:1px solid #E5E7EB">Premium, jährlich</td><td align="right" style="padding:7px 0;border-bottom:1px solid #E5E7EB"><b>${zaehl.premium_jahr}</b></td></tr>
+    <tr><td style="padding:7px 0;border-bottom:1px solid #E5E7EB">Community</td><td align="right" style="padding:7px 0;border-bottom:1px solid #E5E7EB"><b>${zaehl.community}</b></td></tr>
+    <tr><td style="padding:7px 0;border-bottom:1px solid #E5E7EB">davon von Hand eingetragen</td><td align="right" style="padding:7px 0;border-bottom:1px solid #E5E7EB">${zaehl.von_hand}</td></tr>
+    <tr><td style="padding:7px 0;border-bottom:1px solid #E5E7EB">ohne Stufe, noch mit Guthaben</td><td align="right" style="padding:7px 0;border-bottom:1px solid #E5E7EB">${zaehl.ohne_stufe}</td></tr>
     <tr><td style="padding:9px 0"><b>Menschen mit Zugang</b></td><td align="right" style="padding:9px 0"><b style="font-size:18px">${drin.length}</b></td></tr>
   </table>
 
@@ -275,13 +276,13 @@ export default async function handler(req, res) {
       ? '<p style="margin:22px 0 0;font-size:15px;color:#2d7a4f">Heute gibt es nichts zu tun: niemand hat gekündigt, niemand läuft demnächst ab, und alle, die drin sind, haben eine Zahlung hinter sich.</p>'
       : ''}
 
-  <p style="margin:26px 0 0;padding-top:12px;border-top:1px solid #eee;font-size:12px;line-height:1.5;color:#999">
+  <p style="margin:26px 0 0;padding-top:12px;border-top:1px solid #E5E7EB;font-size:12px;line-height:1.5;color:#999">
     Dieser Bericht läuft jeden Morgen um 6 Uhr, direkt nach dem Abgleich mit Stripe.
     Er zählt nur, was in der Datenbank steht — Stripe selbst wird eine halbe Stunde vorher geprüft.
     Kommt er einmal nicht, ist der tägliche Lauf ausgefallen.
   </p>
-
-</div></body></html>`;
+`,
+  });
 
   const bilanz = {
     ok: true,

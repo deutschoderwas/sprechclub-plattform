@@ -1,6 +1,7 @@
 // Speichert die (geprüfte) Hausaufgaben-Korrektur und benachrichtigt den Schüler.
 // Nur Lehrer/Admin. POST { class_id, user_id, korrektur } + Authorization: Bearer <Lehrer-Token>
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, knopf, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method_not_allowed' });
@@ -34,27 +35,15 @@ export default async function handler(req, res) {
         const vorname = (prof.name || '').split(' ')[0] || 'du';
         const thema = (cls && (cls.topic || cls.title)) || 'deine Stunde';
         const link = `${site}/nachbereitung.html?id=${class_id}&tab=hausaufgabe`;
-        const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-        const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#FDF8F1;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:6px;background:linear-gradient(135deg,#2DD4BF,#FFCE00)"></td></tr>
-      <tr><td style="padding:22px 28px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#9CA3AF;text-transform:uppercase">deutschoderwas club</div>
-        <h1 style="margin:8px 0 0;font-size:21px;color:#1a1a1a">✅ Deine Hausaufgabe wurde korrigiert!</h1>
-      </td></tr>
-      <tr><td style="padding:12px 28px 0;font-size:15px;line-height:1.6;color:#1a1a1a">
-        Hallo ${esc(vorname)},<br><br>
-        deine Hausaufgabe zu <b>${esc(thema)}</b> ist korrigiert — mit Verbesserungen, Hinweisen und einer kurzen Rückmeldung. Schau sie dir an! 🎯
-      </td></tr>
-      <tr><td align="center" style="padding:20px 28px 8px">
-        <a href="${esc(link)}" style="display:inline-block;background:linear-gradient(135deg,#35AFD0,#138a8a);color:#063b35;font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px">📖 Korrektur ansehen</a>
-      </td></tr>
-      <tr><td style="padding:14px 28px 26px;font-size:12px;color:#9CA3AF;text-align:center">Du findest sie im Schülerbereich unter „Meine Stunden" → Hausaufgabe.</td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+        // 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) – Inhalt wie vorher.
+        const html = rahmen({
+          vorschau: `Deine Hausaufgabe zu ${thema} ist korrigiert`,
+          inhalt: titel('✅ Deine Hausaufgabe wurde korrigiert!')
+            + absatz(`Hallo ${esc(vorname)},`)
+            + absatz(`deine Hausaufgabe zu <b>${esc(thema)}</b> ist korrigiert — mit Verbesserungen, Hinweisen und einer kurzen Rückmeldung. Schau sie dir an! 🎯`)
+            + knopf('📖 Korrektur ansehen', link)
+            + absatz('Du findest sie im Schülerbereich unter „Meine Stunden" → Hausaufgabe.', `color:${FARBE.grau};font-size:15px`),
+        });
         await fetch('https://api.brevo.com/v3/smtp/email', {
           method: 'POST',
           headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },

@@ -33,6 +33,7 @@ import { zahlungOffenHtml, ZAHLUNG_OFFEN_BETREFF } from './_zahlung-offen-mail.j
 import { ablaufMail } from './_abo-ablauf-mail.js';
 
 import { kundeSuchen } from './_stripe-kunde.js';
+import { rahmen, absatz, liste as mListe, FARBE } from './_mail-design.js';
 const TIERS = ['community', 'premium', 'premiumplus', 'premium_plus'];
 // 'premiumplus' heisst die Stufe im Checkout, 'premium_plus' stand an
 // aelteren Stellen. Beide pruefen, sonst faellt der erste Premium-Plus-
@@ -1296,33 +1297,41 @@ export default async function handler(req, res) {
     || (bericht.zahlt_ohne_konto || []).length
     || (bericht.webhook && bericht.webhook.lebt === false);
   if (wichtig && !trocken && process.env.BREVO_API_KEY) {
-    const zeile = (x) => `<li>${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.letztes_abo ? ' — Abo: ' + x.letztes_abo : ''}${x.vorher ? ' — war: ' + x.vorher : ''}</li>`;
-    const html =
+    /* 16.12.2026: Auch diese interne Nachricht im schlichten
+       Newsletter-Design (api/_mail-design.js). Inhalt unveraendert. */
+    const zeile = (x) => `${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.letztes_abo ? ' — Abo: ' + x.letztes_abo : ''}${x.vorher ? ' — war: ' + x.vorher : ''}`;
+    const abschnitt = (ueber, punkte) => absatz(`<b>${ueber}</b>`, 'margin-bottom:6px') + mListe(punkte);
+    const grauZeile = (t) => absatz(t, `color:${FARBE.grau}`);
+    const inhalt =
       ((bericht.webhook && bericht.webhook.lebt === false)
-        ? `<p style="background:#FDECEA;border:2px solid #D42A21;border-radius:10px;padding:14px 16px">
-             <b style="color:#B3241C;font-size:16px">⛔ Der Stripe-Webhook ist kaputt.</b><br>
+        ? absatz(`<b style="color:${FARBE.rot}">⛔ Der Stripe-Webhook ist kaputt.</b><br>
              Solange das so ist, kommt kein Kauf mehr bei uns an — keine Bestätigungsmail, keine
-             Mitgliedschaft, keine Abbuchung zum richtigen Termin. Das muss heute repariert werden.</p>`
+             Mitgliedschaft, keine Abbuchung zum richtigen Termin. Das muss heute repariert werden.`)
         : '') +
-      `<p>Der nächtliche Abgleich mit Stripe hat etwas gefunden.</p>` +
-      (bericht.gesperrt.length ? `<p><b>⛔ Zugang abgelaufen — Plattform ist für diese Leute zu:</b></p><ul>${bericht.gesperrt.map(x => `<li>${x.name}${x.email ? ' (' + x.email + ')' : ''} — bezahlt war bis ${x.lief_bis}</li>`).join('')}</ul>` : '') +
-      (bericht.entsperrt.length ? `<p><b>Wieder geöffnet (Abo läuft doch):</b></p><ul>${bericht.entsperrt.map(zeile).join('')}</ul>` : '') +
-      (bericht.archiviert.length ? `<p><b>Ins Archiv verschoben (alter Schüler ohne Guthaben):</b></p><ul>${bericht.archiviert.map(x => `<li>${x.name} (${x.email}) — letzte Guthaben-Bewegung: ${x.letzte_bewegung}</li>`).join('')}</ul>` : '') +
-      (bericht.abschied_gesendet.length ? `<p style="color:#666">„Schade, dass du gehst" ist rausgegangen an: ${bericht.abschied_gesendet.map(x => x.name).join(', ')}.</p>` : '') +
-      ((bericht.gekuendigt_laeuft_aus || []).length ? `<p><b>Gekündigt — der Zugang läuft noch:</b></p><ul>${bericht.gekuendigt_laeuft_aus.map(x => `<li>${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.tier ? ' — ' + x.tier : ''}${x.gekuendigt_am ? ' — gekündigt am ' + x.gekuendigt_am : ''} — Zugang bis <b>${x.bis}</b>, Erinnerung am ${x.erinnerung_am}, Verabschiedung am ${x.verabschiedung_am}</li>`).join('')}</ul>` : '') +
-      ((bericht.als_lead_vermerkt || []).length ? `<p><b>Auf die Leadliste gesetzt (Abo beendet):</b></p><ul>${bericht.als_lead_vermerkt.map(x => `<li>${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.lief_bis ? ' \u2014 Zugang lief bis ' + x.lief_bis : ''}</li>`).join('')}</ul>` : '') +
-      ((bericht.vorwarnung_gesendet || []).length ? `<p style="color:#666">„Dein Zugang läuft aus" ist rausgegangen an: ${bericht.vorwarnung_gesendet.map(x => x.name).join(', ')}.</p>` : '') +
-      ((bericht.nachgetragen || []).length ? `<p><b>Bezahlt, hatte aber keine Mitgliedschaft — jetzt nachgetragen:</b></p><ul>${bericht.nachgetragen.map(x => `<li>${x.name} (${x.email}) — ${x.tier}, ${x.takt}${x.preis ? ', ' + x.preis : ''}${x.naechste_zahlung ? ', nächste Zahlung ' + x.naechste_zahlung : ''}</li>`).join('')}</ul>` : '') +
-      ((bericht.bald_faellig || []).length ? `<p><b>Von Hand bezahlt und läuft bald ab — bitte selbst nachhalten:</b></p><ul>${bericht.bald_faellig.map(x => `<li>${x.name} (${x.email}) — bis ${x.bis}, noch ${x.tage_rest} Tage. ${x.hinweis}</li>`).join('')}</ul>` : '') +
-      ((bericht.von_hand_zahlt_doch || []).length ? `<p><b>Steht auf „von Hand", zahlt aber bei Stripe — NICHT zugemacht:</b></p><ul>${bericht.von_hand_zahlt_doch.map(x => `<li>${x.name} (${x.email}) — Eintrag lief bis ${x.lief_angeblich_bis}, bei Stripe steht das Abo auf „${x.abo}". Bitte den Eintrag richtigstellen.</li>`).join('')}</ul>` : '') +
-      ((bericht.zahlt_ohne_konto || []).length ? `<p><b>⚠️ Zahlt bei Stripe, hat bei uns aber kein Konto:</b></p><ul>${bericht.zahlt_ohne_konto.map(x => `<li><b>${x.email}</b> — ${x.tier || x.plan || 'Stufe unbekannt'}${x.preis ? ', ' + x.preis : ''}${x.takt ? ' pro ' + x.takt : ''}${x.seit ? ', seit ' + x.seit : ''}${x.laeuft_bis ? ', bezahlt bis ' + x.laeuft_bis : ''} <span style="color:#888">(${x.abo_id})</span></li>`).join('')}</ul>` : '') +
-      ((bericht.zahlt_nicht_angemeldet || []).length ? `<p><b>Hat bezahlt, sich aber nie angemeldet:</b></p><ul>${bericht.zahlt_nicht_angemeldet.map(x => `<li>${x.email} — Abo ${x.abo}</li>`).join('')}</ul>` : '') +
-      (bericht.unklar.length ? `<p><b>Unklar — Zugang bleibt offen, bitte bei Stripe nachsehen:</b></p><ul>${bericht.unklar.map(x => `<li>${x.name} (${x.email}) — ${x.hinweis}</li>`).join('')}</ul>` : '') +
-      (bericht.ohne_stripe.length ? `<p><b>Ohne Stripe-Kunde — bitte selbst ansehen:</b></p><ul>${bericht.ohne_stripe.map(zeile).join('')}</ul>` : '') +
-      (bericht.fehler.length ? `<p><b>Fehler beim Prüfen:</b></p><ul>${bericht.fehler.map(x => `<li>${x.name}: ${x.fehler}</li>`).join('')}</ul>` : '') +
-      ((bericht.bestand || []).length ? `<p><b>Bestand bei Stripe — ${bericht.abos_gesamt} Abos:</b></p><ul>${bericht.bestand.map(x => `<li>${x.anzahl}× ${x.was}</li>`).join('')}</ul>` : '') +
-      ((bericht.mehrfach_abos || []).length ? `<p><b>Mehrere Abos auf einer Kundennummer:</b></p><ul>${bericht.mehrfach_abos.map(x => `<li>${x.wer} — ${x.abos.join(' + ')}</li>`).join('')}</ul>` : '') +
-      `<p style="color:#666;font-size:13px">${bericht.geprueft} Mitgliedschaften geprüft.</p>`;
+      absatz('Der nächtliche Abgleich mit Stripe hat etwas gefunden.') +
+      (bericht.gesperrt.length ? abschnitt('⛔ Zugang abgelaufen — Plattform ist für diese Leute zu:', bericht.gesperrt.map(x => `${x.name}${x.email ? ' (' + x.email + ')' : ''} — bezahlt war bis ${x.lief_bis}`)) : '') +
+      (bericht.entsperrt.length ? abschnitt('Wieder geöffnet (Abo läuft doch):', bericht.entsperrt.map(zeile)) : '') +
+      (bericht.archiviert.length ? abschnitt('Ins Archiv verschoben (alter Schüler ohne Guthaben):', bericht.archiviert.map(x => `${x.name} (${x.email}) — letzte Guthaben-Bewegung: ${x.letzte_bewegung}`)) : '') +
+      (bericht.abschied_gesendet.length ? grauZeile(`„Schade, dass du gehst" ist rausgegangen an: ${bericht.abschied_gesendet.map(x => x.name).join(', ')}.`) : '') +
+      ((bericht.gekuendigt_laeuft_aus || []).length ? abschnitt('Gekündigt — der Zugang läuft noch:', bericht.gekuendigt_laeuft_aus.map(x => `${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.tier ? ' — ' + x.tier : ''}${x.gekuendigt_am ? ' — gekündigt am ' + x.gekuendigt_am : ''} — Zugang bis <b>${x.bis}</b>, Erinnerung am ${x.erinnerung_am}, Verabschiedung am ${x.verabschiedung_am}`)) : '') +
+      ((bericht.als_lead_vermerkt || []).length ? abschnitt('Auf die Leadliste gesetzt (Abo beendet):', bericht.als_lead_vermerkt.map(x => `${x.name}${x.email ? ' (' + x.email + ')' : ''}${x.lief_bis ? ' — Zugang lief bis ' + x.lief_bis : ''}`)) : '') +
+      ((bericht.vorwarnung_gesendet || []).length ? grauZeile(`„Dein Zugang läuft aus" ist rausgegangen an: ${bericht.vorwarnung_gesendet.map(x => x.name).join(', ')}.`) : '') +
+      ((bericht.nachgetragen || []).length ? abschnitt('Bezahlt, hatte aber keine Mitgliedschaft — jetzt nachgetragen:', bericht.nachgetragen.map(x => `${x.name} (${x.email}) — ${x.tier}, ${x.takt}${x.preis ? ', ' + x.preis : ''}${x.naechste_zahlung ? ', nächste Zahlung ' + x.naechste_zahlung : ''}`)) : '') +
+      ((bericht.bald_faellig || []).length ? abschnitt('Von Hand bezahlt und läuft bald ab — bitte selbst nachhalten:', bericht.bald_faellig.map(x => `${x.name} (${x.email}) — bis ${x.bis}, noch ${x.tage_rest} Tage. ${x.hinweis}`)) : '') +
+      ((bericht.von_hand_zahlt_doch || []).length ? abschnitt('Steht auf „von Hand", zahlt aber bei Stripe — NICHT zugemacht:', bericht.von_hand_zahlt_doch.map(x => `${x.name} (${x.email}) — Eintrag lief bis ${x.lief_angeblich_bis}, bei Stripe steht das Abo auf „${x.abo}". Bitte den Eintrag richtigstellen.`)) : '') +
+      ((bericht.zahlt_ohne_konto || []).length ? abschnitt('⚠️ Zahlt bei Stripe, hat bei uns aber kein Konto:', bericht.zahlt_ohne_konto.map(x => `<b>${x.email}</b> — ${x.tier || x.plan || 'Stufe unbekannt'}${x.preis ? ', ' + x.preis : ''}${x.takt ? ' pro ' + x.takt : ''}${x.seit ? ', seit ' + x.seit : ''}${x.laeuft_bis ? ', bezahlt bis ' + x.laeuft_bis : ''} <span style="color:${FARBE.grau}">(${x.abo_id})</span>`)) : '') +
+      ((bericht.zahlt_nicht_angemeldet || []).length ? abschnitt('Hat bezahlt, sich aber nie angemeldet:', bericht.zahlt_nicht_angemeldet.map(x => `${x.email} — Abo ${x.abo}`)) : '') +
+      (bericht.unklar.length ? abschnitt('Unklar — Zugang bleibt offen, bitte bei Stripe nachsehen:', bericht.unklar.map(x => `${x.name} (${x.email}) — ${x.hinweis}`)) : '') +
+      (bericht.ohne_stripe.length ? abschnitt('Ohne Stripe-Kunde — bitte selbst ansehen:', bericht.ohne_stripe.map(zeile)) : '') +
+      (bericht.fehler.length ? abschnitt('Fehler beim Prüfen:', bericht.fehler.map(x => `${x.name}: ${x.fehler}`)) : '') +
+      ((bericht.bestand || []).length ? abschnitt(`Bestand bei Stripe — ${bericht.abos_gesamt} Abos:`, bericht.bestand.map(x => `${x.anzahl}× ${x.was}`)) : '') +
+      ((bericht.mehrfach_abos || []).length ? abschnitt('Mehrere Abos auf einer Kundennummer:', bericht.mehrfach_abos.map(x => `${x.wer} — ${x.abos.join(' + ')}`)) : '') +
+      absatz(`${bericht.geprueft} Mitgliedschaften geprüft.`, `font-size:14px;color:${FARBE.grau}`);
+    const html = rahmen({
+      vorschau: 'Der nächtliche Abgleich mit Stripe hat etwas gefunden.',
+      titelTag: 'Mitgliedschaften',
+      inhalt,
+    });
     try {
       await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',

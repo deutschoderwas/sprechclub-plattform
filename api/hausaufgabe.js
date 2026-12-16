@@ -11,6 +11,7 @@
 //  Schueler in seinem Bereich sieht, was er abgegeben hat.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, karte, FARBE } from './_mail-design.js';
 
 const FMT = new Intl.DateTimeFormat('de-DE', {
   timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long',
@@ -79,23 +80,16 @@ export default async function handler(req, res) {
       },
       to: [{ email: an }],
       subject: (istNachricht ? '✉️ Nachricht von ' : '📮 Hausaufgabe von ') + name + ' — ' + cls.title,
-      htmlContent: `
-        <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;color:#20211F">
-          <h2 style="margin:0 0 2px;font-size:20px">${istNachricht ? 'Nachricht zur Stunde' : 'Hausaufgabe abgegeben'}</h2>
-          <p style="margin:0 0 16px;color:#54594A;font-size:14px">
-            <b>${e(name)}</b>${mail ? ' · ' + e(mail) : ''}
-          </p>
-          <div style="background:#FFF8E0;border:1px solid #E7DFC7;border-radius:12px;padding:12px 14px;margin-bottom:16px">
-            <div style="font-size:13px;color:#54594A">Zur Stunde</div>
-            <div style="font-weight:700;font-size:15px">${e(cls.title)}${cls.level ? ' · ' + e(cls.level) : ''}</div>
-            <div style="font-size:13px;color:#54594A">${e(wann)}</div>
-          </div>
-          ${sauber ? `<div style="white-space:pre-wrap;font-size:14.5px;line-height:1.6;background:#FFFDF3;border:1px solid #E7DFC7;border-radius:12px;padding:14px 16px">${e(sauber)}</div>` : ''}
-          ${datei ? `<p style="margin-top:14px;font-size:14px;color:#54594A">📎 Im Anhang: <b>${e(datei.name || 'Datei')}</b></p>` : ''}
-          <p style="margin-top:18px;font-size:13px;color:#8C8574">
-            Antworten geht direkt${mail ? ' an ' + e(mail) : ''} — einfach auf „Antworten" klicken.
-          </p>
-        </div>`,
+      // 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) – Inhalt wie vorher.
+      htmlContent: rahmen({
+        vorschau: (istNachricht ? 'Nachricht zur Stunde' : 'Hausaufgabe abgegeben') + ' – ' + name,
+        inhalt: titel(istNachricht ? 'Nachricht zur Stunde' : 'Hausaufgabe abgegeben')
+          + absatz(`<b>${e(name)}</b>${mail ? ' · ' + e(mail) : ''}`)
+          + karte(`<span style="font-size:15px;color:${FARBE.grau}">Zur Stunde</span><br><b>${e(cls.title)}${cls.level ? ' · ' + e(cls.level) : ''}</b><br><span style="font-size:15px;color:${FARBE.grau}">${e(wann)}</span>`)
+          + (sauber ? karte(`<div style="white-space:pre-wrap">${e(sauber)}</div>`) : '')
+          + (datei ? absatz(`📎 Im Anhang: <b>${e(datei.name || 'Datei')}</b>`) : '')
+          + absatz(`Antworten geht direkt${mail ? ' an ' + e(mail) : ''} — einfach auf „Antworten" klicken.`, `color:${FARBE.grau};font-size:15px`),
+      }),
     };
     if (mail) koerper.replyTo = { email: mail, name };
     if (datei && datei.inhalt) {

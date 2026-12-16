@@ -20,6 +20,7 @@
 //  aeltere Aufrufe nicht ins Leere laufen.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, gruss, esc, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -88,37 +89,25 @@ export default async function handler(req, res) {
 
 async function kopieAnJulia({ betreff, text, list, sent, site }) {
   const an = process.env.JULIA_EMAIL || 'deutschoderwas@gmail.com';
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-
   /* Bei drei Leuten will man die Namen sehen, bei hundert nicht. */
   const namen = list.map(r => (r.name || r.email)).filter(Boolean);
   const zeigen = namen.slice(0, 25);
   const empfaenger = esc(zeigen.join(', ')) + (namen.length > zeigen.length ? ' und ' + (namen.length - zeigen.length) + ' weitere' : '');
 
-  const original = messageEmail({ vorname: '[Vorname]', text, site });
-  const koerper = original.slice(original.indexOf('<body'), original.lastIndexOf('</body>'));
+  /* Die Mail, wie die Lernenden sie sehen: nur der Inhalt, damit
+     Logo und Fuss nicht doppelt erscheinen. */
+  const koerper = messageInhalt({ vorname: '[Vorname]', text });
 
-  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#F6F4F1;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E7E2DA">
-      <tr><td style="padding:18px 22px;background:#1A1A1A;color:#fff">
-        <div style="font-size:13px;letter-spacing:.06em;opacity:.7">KOPIE F\u00dcR DICH</div>
-        <div style="font-size:19px;font-weight:800;margin-top:4px">${esc(betreff)}</div>
-      </td></tr>
-      <tr><td style="padding:16px 22px;font-size:14.5px;line-height:1.7;color:#1A1A1A">
-        Verschickt an <b>${sent}</b> von ${list.length} ${list.length === 1 ? 'Person' : 'Personen'}.<br>
-        <span style="color:#6B7280">${empfaenger}</span>
-        ${sent < list.length ? '<br><b style="color:#B45309">Achtung: ' + (list.length - sent) + ' Mail(s) konnten nicht zugestellt werden.</b>' : ''}
-      </td></tr>
-      <tr><td style="padding:0 22px 8px;font-size:13px;color:#6B7280">So sieht die Mail bei den Lernenden aus \u2014 statt [Vorname] steht dort ihr Name:</td></tr>
-      <tr><td style="padding:0 14px 20px">
-        <div style="border:1px solid #E7E2DA;border-radius:14px;overflow:hidden">${koerper.replace(/^<body[^>]*>/, '<div>').replace(/$/, '</div>')}</div>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const html = rahmen({
+    vorschau: 'Kopie: ' + betreff,
+    inhalt: kicker('Kopie f\u00fcr dich') + titel(betreff)
+      + absatz(`Verschickt an <b>${sent}</b> von ${list.length} ${list.length === 1 ? 'Person' : 'Personen'}.<br>`
+        + `<span style="color:${FARBE.grau}">${empfaenger}</span>`
+        + (sent < list.length ? `<br><b style="color:${FARBE.rot}">Achtung: ` + (list.length - sent) + ' Mail(s) konnten nicht zugestellt werden.</b>' : ''))
+      + absatz('So sieht die Mail bei den Lernenden aus \u2014 statt [Vorname] steht dort ihr Name:', `font-size:15px;color:${FARBE.grau}`)
+      + `<div style="border-top:1px solid ${FARBE.linie};padding-top:16px">${koerper}</div>`,
+  });
 
   await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
@@ -133,31 +122,20 @@ async function kopieAnJulia({ betreff, text, list, sent, site }) {
 }
 
 function messageEmail({ vorname, text, site }) {
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  /* Leerzeilen trennen Absaetze, einfache Zeilenumbrueche bleiben
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+     Leerzeilen trennen Absaetze, einfache Zeilenumbrueche bleiben
      Umbrueche — so sieht die Mail aus wie das, was Julia getippt hat. */
+  return rahmen({
+    vorschau: String(text || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+    inhalt: messageInhalt({ vorname, text }),
+  });
+}
+
+function messageInhalt({ vorname, text }) {
   const absaetze = esc(text).split(/\n\s*\n/).map(a => a.trim()).filter(Boolean)
-    .map(a => `<p style="margin:0 0 14px">${a.replace(/\n/g, '<br>')}</p>`).join('');
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:540px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-      <tr><td style="height:6px;background:#1A1A1A"></td></tr>
-      <tr><td style="height:6px;background:#DD0000"></td></tr>
-      <tr><td style="height:6px;background:#FFCE00"></td></tr>
-      <tr><td align="center" style="padding:22px 28px 0">
-        <div style="font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-      </td></tr>
-      <tr><td style="padding:18px 30px 0;font-size:16px;line-height:1.65;color:#1A1A1A">
-        <p style="margin:0 0 14px">Hallo ${esc(vorname)},</p>
-        ${absaetze}
-      </td></tr>
-      <tr><td style="padding:4px 30px 24px;font-size:16px;line-height:1.65;color:#1A1A1A">
-        Wir lesen alle Nachrichten und beantworten sie.<br><b>Julia &amp; Team</b>
-      </td></tr>
-      <tr><td style="padding:0 30px 26px"><div style="border-top:1px solid #F0E5D8;padding-top:14px;font-size:12px;color:#9CA3AF;text-align:center"><a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a></div></td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+    .map(a => absatz(a.replace(/\n/g, '<br>'))).join('');
+  return absatz(`Hallo ${esc(vorname)},`)
+    + absaetze
+    + absatz('Wir lesen alle Nachrichten und beantworten sie.')
+    + gruss();
 }

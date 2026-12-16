@@ -13,6 +13,7 @@
 //  serverseitig alle Stunden vor tier_ab ('mitgliedschaft_startet_spaeter').
 // ============================================================
 import { JAHRESSTART_START } from './_tueren.js';
+import { karte } from './_mail-design.js';
 
 export async function jahresstartStartNachziehen(sb, email) {
   try {
@@ -55,16 +56,14 @@ export function htmlEnt(s) {
     .replace(/·/g, '&middot;').replace(/–/g, '&ndash;');
 }
 export function jahresstartKastenHtml(plan) {
+  /* 16.12.2026: schlicht im Newsletter-Design (api/_mail-design.js) – kein farbiger Kasten mehr. Text unverändert. */
   const f = jahresstartFakten(plan);
-  const z = (k, v) => `<tr><td style="padding:5px 0;font-size:15px;color:#06403A">${htmlEnt(k)}</td><td style="padding:5px 0;font-size:15px;color:#06403A;text-align:right;font-weight:700">${htmlEnt(v)}</td></tr>`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF4C2;border:2px solid #FFCE00;border-radius:14px;margin-bottom:12px">
-    <tr><td style="padding:16px 18px">
-      <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#14181B;margin-bottom:6px">&#127881; Jahresstart &ndash; deine Daten auf einen Blick</div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-        ${z('Heute bezahlt', f.heute)}
-        ${z('Dein Sprechclub startet am', f.start)}
-        ${z('Nächste Abbuchung', f.naechste)}
-      </table>
-      <div style="font-size:14px;line-height:1.5;color:#39424B;margin-top:8px">${htmlEnt('(' + f.danach + ', jederzeit kündbar)')}<br><b>${htmlEnt(f.buchen)}</b></div>
-    </td></tr></table>`;
+  const z = (k, v) => `${htmlEnt(k)}: <b>${htmlEnt(v)}</b>`;
+  return karte(
+    `<b>&#127881; Jahresstart &ndash; deine Daten auf einen Blick</b><br>`
+    + z('Heute bezahlt', f.heute) + '<br>'
+    + z('Dein Sprechclub startet am', f.start) + '<br>'
+    + z('Nächste Abbuchung', f.naechste) + '<br>'
+    + `${htmlEnt('(' + f.danach + ', jederzeit kündbar)')}<br><b>${htmlEnt(f.buchen)}</b>`
+  );
 }

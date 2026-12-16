@@ -230,25 +230,24 @@ async function sendNachbereitungMails(sb, classId, cls, pc) {
 function msEsc(x){ return String(x==null?'':x).replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
 function msSauber(html){ return String(html||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/ on[a-z]+\s*=\s*"[^"]*"/gi,'').replace(/ on[a-z]+\s*=\s*'[^']*'/gi,'').replace(/javascript:/gi,''); }
 function msHatText(html){ return msSauber(html).replace(/<[^>]+>/g,'').trim().length > 0; }
-function msBlock(farbe, titel, notes){ return `<div style="margin:12px 0;border:1px solid #eee;border-left:4px solid ${farbe};border-radius:10px;padding:12px 14px;background:#FCFBF8"><div style="font-weight:800;font-size:13.5px;color:${farbe};margin-bottom:6px">${titel}</div><div style="font-size:14.5px;line-height:1.7;color:#1a1a1a">${msSauber(notes)}</div></div>`; }
+function msBlock(farbe, titel, notes){ return `<p style="margin:12px 0 6px 0;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:${FARBE.ink}">${titel}</p>` + karte(`<div style="font-size:16px;line-height:1.7;color:${FARBE.ink}">${msSauber(notes)}</div>`); }
 function nachbereitungEmail({ vorname, thema, level, nVok, nUb, nErr, link, mitschrift }) {
-  /* 09.12.2026: deutschoderwas-Maildesign – Inhalt wie vorher. Die Live-Mitschrift kommt fertig (msBlock). */
-  const zahl = (n, w) => `<td align="center" style="padding:10px 6px;border:2px solid ${FARBE.ink};border-radius:12px;background:#fff"><div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:26px;line-height:1;color:${FARBE.ink}">${n}</div><div style="font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:700;color:${FARBE.grau};margin-top:4px">${w}</div></td>`;
+  /* 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) – Inhalt wie vorher. Die Live-Mitschrift kommt fertig (msBlock). */
   const z = [];
-  if (nVok) z.push(zahl(nVok, 'Vokabeln'));
-  if (nUb) z.push(zahl(nUb, 'Übungen'));
-  if (nErr) z.push(zahl(nErr, 'Korrekturen'));
-  const zahlen = z.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="margin:0 0 14px"><tr>${z.join('')}</tr></table>` : '';
+  if (nVok) z.push(`<b>${nVok}</b> Vokabeln`);
+  if (nUb) z.push(`<b>${nUb}</b> Übungen`);
+  if (nErr) z.push(`<b>${nErr}</b> Korrekturen`);
+  const zahlen = z.length ? absatz(z.join(' &nbsp;·&nbsp; ')) : '';
   return rahmen({
     vorschau: `Deine Nachbereitung zu ${thema} ist fertig – Vokabeln, Übungen und deine Korrekturen.`,
     grund: 'Du bekommst diese Mail, weil du an dieser Stunde teilgenommen hast.',
     inhalt: kicker('Nach der Stunde') + titel(`Deine *Nachbereitung* ist da!`)
       + absatz(`Hallo ${mEsc(vorname)}, deine Nachbereitung zu <b>${mEsc(thema)}</b>${level ? ` (${mEsc(level)})` : ''} ist fertig.`)
       + zahlen
-      + knopf('Zur Nachbereitung', link, 'tuerkis')
-      + (mitschrift ? `<p style="margin:6px 0 4px;font-family:Inter,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${FARBE.tuerkisDunkel}">— Eure Live-Mitschrift</p><p style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;font-size:13px;color:${FARBE.grau}">Genau das, was im Unterricht live mitgeschrieben wurde – damit nichts verloren geht.</p>${mitschrift}` : '')
-      + zuruf('Wiederholen ist die halbe Miete!', FARBE.rot)
-      + absatz('Die neuen Vokabeln liegen schon in deinem Vokabeltrainer.', `color:${FARBE.grau};font-size:14px`)
+      + knopf('Zur Nachbereitung', link)
+      + (mitschrift ? absatz(`<b>— Eure Live-Mitschrift</b><br><span style="font-size:15px;color:${FARBE.grau}">Genau das, was im Unterricht live mitgeschrieben wurde – damit nichts verloren geht.</span>`) + mitschrift : '')
+      + zuruf('Wiederholen ist die halbe Miete!')
+      + absatz('Die neuen Vokabeln liegen schon in deinem Vokabeltrainer.', `color:${FARBE.grau};font-size:15px`)
       + gruss(),
   });
 }

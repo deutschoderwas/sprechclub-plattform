@@ -11,71 +11,43 @@
 // pro Mitglied und Woche (email_log, kind 'chat-woche'), Abmeldung moeglich,
 // und ?trocken=1 zeigt die Mail an, ohne sie zu verschicken.
 import { createClient } from '@supabase/supabase-js';
-
-const FF = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+import { rahmen, titel, kicker, absatz, knopf, link, liste, esc, FARBE } from './_mail-design.js';
 const kurz = (t, max = 190) => {
   const s = String(t || '').replace(/\s+/g, ' ').trim();
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
 };
 
 function mailHtml({ vorname, zeitraum, zahlen, top, mitnehmen, site }) {
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+     Die Zahlen stehen ohne Kaesten nebeneinander. */
   const kachel = (wert, text) => `
-    <td align="center" style="padding:12px 6px;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:14px">
-      <div style="font-size:24px;font-weight:800;color:#1A1A1A;line-height:1">${wert}</div>
-      <div style="font-size:11.5px;color:#6B7280;margin-top:4px">${esc(text)}</div>
+    <td align="center" valign="top" style="padding:10px 6px;border-bottom:1px solid #E5E7EB">
+      <div style="font-size:26px;font-weight:700;color:${FARBE.ink};line-height:1">${wert}</div>
+      <div style="font-size:14px;color:${FARBE.grau};margin-top:4px">${esc(text)}</div>
     </td>`;
+  const ff = "Inter,'Segoe UI',Helvetica,Arial,sans-serif";
 
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${FF}">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-  <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-   <tr><td style="height:5px;background:#FFCE00"></td></tr>
-
-   <tr><td style="padding:22px 26px 4px">
-     <div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#9CA3AF;text-transform:uppercase">Die Woche im Club · ${esc(zeitraum)}</div>
-     <h1 style="margin:8px 0 0;font-size:21px;line-height:1.25;color:#1A1A1A">Hallo ${esc(vorname)}, das ist diese Woche hängen geblieben</h1>
-   </td></tr>
-
-   <tr><td style="padding:16px 26px 0">
-     <table role="presentation" width="100%" cellpadding="0" cellspacing="6"><tr>
+  return rahmen({
+    vorschau: `Die Woche im Club · ${zeitraum}`,
+    grund: 'Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.',
+    inhalt: kicker(`Die Woche im Club · ${zeitraum}`) + titel(`Hallo ${vorname}, das ist diese Woche hängen geblieben`)
+      + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 22px 0;font-family:${ff}"><tr>
        ${kachel(zahlen.beitraege, zahlen.beitraege === 1 ? 'Beitrag' : 'Beiträge')}
        ${kachel(zahlen.leute, 'Leute haben geschrieben')}
        ${kachel(zahlen.kanaele, zahlen.kanaele === 1 ? 'Kanal' : 'Kanäle')}
-     </tr></table>
-   </td></tr>
-
-   ${top.length ? `
-   <tr><td style="padding:22px 26px 0">
-     <div style="font-size:13px;font-weight:800;color:#1990A4">Darüber wurde am meisten geredet</div>
-     ${top.map((t) => `
-       <div style="margin-top:11px;padding-left:12px;border-left:2px solid #F0E5D8">
-         <div style="font-size:12px;color:#9CA3AF">${esc(t.kanal)} · ${esc(t.wer)}${t.antworten ? ` · ${t.antworten} ${t.antworten === 1 ? 'Antwort' : 'Antworten'}` : ''}</div>
-         <div style="font-size:14px;color:#1A1A1A;line-height:1.5;margin-top:2px">${esc(t.text)}</div>
-       </div>`).join('')}
-   </td></tr>` : ''}
-
-   ${mitnehmen.length ? `
-   <tr><td style="padding:22px 26px 0">
-     <div style="font-size:13px;font-weight:800;color:#1990A4">Zum Mitnehmen</div>
-     <div style="margin-top:8px;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:14px;padding:14px 16px">
-       ${mitnehmen.map((m) => `<div style="font-size:14px;color:#1A1A1A;line-height:1.55;margin:6px 0">• ${esc(m)}</div>`).join('')}
-     </div>
-   </td></tr>` : ''}
-
-   <tr><td style="padding:22px 26px 26px" align="center">
-     <a href="${site}/konto.html#community" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px">In den Chat gehen</a>
-     <div style="font-size:12.5px;color:#6B7280;margin-top:12px;line-height:1.5">Diese Woche noch nichts geschrieben?<br>Ein Satz reicht. Fehler sind ausdrücklich erlaubt.</div>
-   </td></tr>
-
-   <tr><td style="padding:0 26px 22px;font-size:11.5px;color:#9CA3AF;line-height:1.6;text-align:center">
-     Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.<br>
-     Keine Lust mehr auf die Wochenmail? <a href="${site}/konto.html#einstellungen" style="color:#0F766E">Hier abstellen</a>.<br>
-     deutschoderwas · Julia Karackov · Wiesenstraße 38 · 58119 Hagen
-   </td></tr>
-  </table>
- </td></tr></table>
-</body></html>`;
+     </tr></table>`
+      + (top.length ? absatz('<b>Darüber wurde am meisten geredet</b>', 'margin-bottom:4px')
+        + `<div style="margin:0 0 22px 0;font-family:${ff}">${top.map((t) => `
+       <div style="margin-top:11px;padding-left:12px;border-left:2px solid ${FARBE.linie}">
+         <div style="font-size:14px;color:${FARBE.grau}">${esc(t.kanal)} · ${esc(t.wer)}${t.antworten ? ` · ${t.antworten} ${t.antworten === 1 ? 'Antwort' : 'Antworten'}` : ''}</div>
+         <div style="font-size:16px;color:${FARBE.ink};line-height:1.5;margin-top:2px">${esc(t.text)}</div>
+       </div>`).join('')}</div>` : '')
+      + (mitnehmen.length ? absatz('<b>Zum Mitnehmen</b>', 'margin-bottom:6px')
+        + liste(mitnehmen.map((m) => esc(m))) : '')
+      + knopf('In den Chat gehen', `${site}/konto.html#community`)
+      + absatz('Diese Woche noch nichts geschrieben?<br>Ein Satz reicht. Fehler sind ausdrücklich erlaubt.')
+      + absatz(`Keine Lust mehr auf die Wochenmail? ${link('Hier abstellen', `${site}/konto.html#einstellungen`)}.`, `font-size:14px;color:${FARBE.grau}`),
+  });
 }
 
 export default async function handler(req, res) {

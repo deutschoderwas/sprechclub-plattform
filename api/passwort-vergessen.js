@@ -19,9 +19,9 @@
 //  Ob es die Adresse gibt, verrät die Antwort bewusst nicht.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, knopf, link, FARBE } from './_mail-design.js';
 
 const SITE = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
-const FF = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
 
 export default async function handler(req, res) {
@@ -79,34 +79,21 @@ export default async function handler(req, res) {
   }
 }
 
-function mailHtml({ vorname, ziel }) {
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${FF}">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 14px"><tr><td align="center">
-  <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(26,26,26,.10)">
-   <tr><td style="height:6px;background:#2DD4BF"></td></tr>
-   <tr><td style="padding:26px 30px 6px">
-     <div style="font-weight:800;font-size:14px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-     <h1 style="margin:12px 0 0;font-size:23px;font-weight:800;color:#1A1A1A">Hallo ${esc(vorname)}, hier ist dein Link</h1>
-     <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#1A1A1A">
-       Du hast ein neues Passwort angefordert. Klick auf den Knopf, setz dir ein neues — und danach bist du wieder drin.
-     </p>
-   </td></tr>
-   <tr><td align="center" style="padding:20px 30px 6px">
-     <a href="${esc(ziel)}" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:999px">🔐 Neues Passwort setzen</a>
-   </td></tr>
-   <tr><td style="padding:14px 30px 4px;font-size:13px;line-height:1.6;color:#5C4E3E">
-     <p style="margin:0">Der Link gilt nur eine begrenzte Zeit. Wenn er abgelaufen ist, fordere auf
-     <a href="${SITE}" style="color:#0F766E">deutschoderwas-club.de</a> einfach einen neuen an.</p>
-     <p style="margin:10px 0 0">Du hast das nicht angefordert? Dann ignorier diese Mail einfach — es ändert sich nichts.</p>
-   </td></tr>
-   <tr><td style="padding:16px 30px 6px;font-size:15px;line-height:1.6;color:#1A1A1A">
-     Bis gleich im Club!<br><b>Julia</b>
-   </td></tr>
-   <tr><td style="padding:8px 30px 24px;font-size:11.5px;color:#9CA3AF;line-height:1.6">
-     deutschoderwas · Julia Karackov · Wiesenstraße 38 · 58119 Hagen
-   </td></tr>
-  </table>
- </td></tr></table>
-</body></html>`;
+/* 16.12.2026: im schlichten Newsletter-Design (api/_mail-design.js).
+   Texte unveraendert; der eigene Impressum-Fuss entfaellt, rahmen()
+   bringt ihn mit. */
+export function mailHtml({ vorname, ziel }) {
+  const klein = `font-size:15px;color:${FARBE.grau}`;
+  return rahmen({
+    vorschau: 'Du hast ein neues Passwort angefordert.',
+    titelTag: 'Dein neues Passwort',
+    inhalt:
+      titel(`Hallo ${vorname}, hier ist dein Link`) +
+      absatz('Du hast ein neues Passwort angefordert. Klick auf den Knopf, setz dir ein neues — und danach bist du wieder drin.') +
+      knopf('🔐 Neues Passwort setzen', ziel) +
+      absatz(`Der Link gilt nur eine begrenzte Zeit. Wenn er abgelaufen ist, fordere auf
+     ${link('deutschoderwas-club.de', SITE)} einfach einen neuen an.`, klein) +
+      absatz('Du hast das nicht angefordert? Dann ignorier diese Mail einfach — es ändert sich nichts.', klein) +
+      absatz('Bis gleich im Club!<br><b>Julia</b>'),
+  });
 }

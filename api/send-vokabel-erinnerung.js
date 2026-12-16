@@ -17,6 +17,7 @@
 // email_log (kind:'vokabel') verhindert Nachrichtenflut: höchstens eine
 // Mail alle fünf Tage pro Schüler.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, karte, knopf, gruss, FARBE } from './_mail-design.js';
 
 const PAUSE_TAGE   = 2;   // ab so vielen Tagen ohne Üben schreiben wir
 const SPERRE_TAGE  = 5;   // so lange danach nicht wieder
@@ -121,64 +122,20 @@ function wortAus(vokId) {
   return (w && w.length < 40) ? w : null;
 }
 
-// ---- deutschoderwas-Markendesign (Rot #DD0000 · Gold #FFCE00 · Creme #FFF8E0 · Türkis #7ED8EA) ----
+// 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) – Inhalt wie vorher.
 function vokabelMail({ vorname, anzahl, tage, proben, url, site }) {
   const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff  = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const karten = proben.map(w =>
-    `<span style="display:inline-block;background:#FFF8E0;border:1px solid #F0E5D8;border-radius:999px;padding:8px 16px;margin:4px 3px;font-family:${ff};font-size:15px;font-weight:700;color:#1A1A1A">${esc(w)}</span>`
-  ).join('');
+  const karten = proben.map(w => `<b>${esc(w)}</b>`).join(' &nbsp;·&nbsp; ');
 
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Deine Wörter verblassen gerade – zehn Minuten reichen, um sie zu behalten.</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#7ED8EA">&nbsp;</td></tr>
-
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🃏</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">${anzahl} Wörter warten auf dich</h1>
-        </td></tr>
-
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 10px">Hallo ${esc(vorname)},</p>
-          <p style="margin:0 0 10px">seit <b>${tage} Tagen</b> warst du nicht mehr bei deinen Vokabeln. Das ist nicht schlimm – aber genau jetzt fangen Wörter an zu verblassen. Deshalb melde ich mich.</p>
-        </td></tr>
-
-        ${proben.length ? `<tr><td align="center" style="padding:6px 24px 2px">${karten}</td></tr>
-        <tr><td align="center" style="padding:0 30px 4px;font-family:${ff};font-size:13px;color:#6B7280">… und ${Math.max(0, anzahl - proben.length)} weitere</td></tr>` : ''}
-
-        <tr><td style="padding:12px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #7ED8EA;border-radius:16px">
-            <tr><td style="padding:16px 20px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-              <b>Zehn Minuten reichen.</b><br>
-              Acht Wörter aus einem Thema, mit Bild, Ton und Beispielsatz – danach sitzen sie wieder.
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <tr><td align="center" style="padding:18px 30px 6px">
-          <a href="${esc(url)}" style="display:inline-block;background:#DD0000;color:#ffffff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">🃏 Jetzt wiederholen</a>
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Und wenn heute keine Zeit ist: auch drei Wörter sind besser als keins. 💛<br><br>
-          <b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: 'Deine Wörter verblassen gerade – zehn Minuten reichen, um sie zu behalten.',
+    inhalt: titel(`🃏 ${anzahl} Wörter warten auf dich`)
+      + absatz(`Hallo ${esc(vorname)},`)
+      + absatz(`seit <b>${tage} Tagen</b> warst du nicht mehr bei deinen Vokabeln. Das ist nicht schlimm – aber genau jetzt fangen Wörter an zu verblassen. Deshalb melde ich mich.`)
+      + (proben.length ? absatz(`${karten}<br><span style="font-size:15px;color:${FARBE.grau}">… und ${Math.max(0, anzahl - proben.length)} weitere</span>`) : '')
+      + karte('<b>Zehn Minuten reichen.</b><br>Acht Wörter aus einem Thema, mit Bild, Ton und Beispielsatz – danach sitzen sie wieder.')
+      + knopf('🃏 Jetzt wiederholen', url)
+      + absatz('Und wenn heute keine Zeit ist: auch drei Wörter sind besser als keins. 💛')
+      + gruss(),
+  });
 }

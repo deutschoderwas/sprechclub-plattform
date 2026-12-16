@@ -13,9 +13,7 @@
 //  - Der Vorschau-Modus (?trocken=1) verschickt nichts, sondern gibt
 //    die fertige Mail zurueck. Damit kann man sie ansehen, bevor sie rausgeht.
 import { createClient } from '@supabase/supabase-js';
-
-const FF = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+import { rahmen, titel, kicker, absatz, knopf, link, esc, FARBE } from './_mail-design.js';
 
 /* Ein Beitrag als Anreisser. Bewusst kurz — etwa eine Zeile. Das reicht,
    um neugierig zu machen, und reicht nicht, um die Sache erledigt zu haben.
@@ -67,20 +65,21 @@ function mailHtml({ vorname, datum, kanaele, gesamt, leute, podcasts = [], podca
   const wortBeitrag = (n) => n === 1 ? 'weiterer Beitrag' : 'weitere Beiträge';
   const chatLink = (slug) => `${site}/konto.html?kanal=${encodeURIComponent(slug)}#community`;
 
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
   const bloecke = kanaele.map((k) => `
-    <tr><td style="padding:18px 26px 0">
-      <a href="${chatLink(k.slug)}" style="font-size:13px;font-weight:800;color:#1990A4;text-decoration:none">${esc(k.emoji || '')} ${esc(k.name)}</a>
+    <div style="margin:0 0 20px 0">
+      ${link(`${k.emoji || ''} ${k.name}`.trim(), chatLink(k.slug))}
       ${k.msgs.map((m) => `
-        <div style="margin-top:9px;padding-left:12px;border-left:2px solid #F0E5D8">
-          <div style="font-size:12.5px;font-weight:700;color:#6B7280">${esc(m.wer)}</div>
-          <div style="font-size:14px;color:#1A1A1A;line-height:1.5">${esc(m.text)}${m.gekuerzt ? `
-            <a href="${chatLink(k.slug)}" style="color:#0F766E;font-weight:700;text-decoration:none;white-space:nowrap">weiterlesen&nbsp;›</a>` : ''}</div>
+        <div style="margin-top:9px;padding-left:12px;border-left:2px solid ${FARBE.linie}">
+          <div style="font-size:14px;font-weight:700;color:${FARBE.grau}">${esc(m.wer)}</div>
+          <div style="font-size:16px;color:${FARBE.ink};line-height:1.5">${esc(m.text)}${m.gekuerzt ? `
+            <a href="${chatLink(k.slug)}" style="color:${FARBE.tuerkisDunkel};font-weight:700;text-decoration:none;white-space:nowrap">weiterlesen&nbsp;›</a>` : ''}</div>
         </div>`).join('')}
       ${k.rest > 0 ? `
-        <div style="margin-top:9px;padding-left:14px;font-size:12.5px">
-          <a href="${chatLink(k.slug)}" style="color:#0F766E;font-weight:700;text-decoration:none">+ ${k.rest} ${wortBeitrag(k.rest)} in diesem Kanal ›</a>
+        <div style="margin-top:9px;padding-left:14px;font-size:14px">
+          <a href="${chatLink(k.slug)}" style="color:${FARBE.tuerkisDunkel};font-weight:700;text-decoration:none">+ ${k.rest} ${wortBeitrag(k.rest)} in diesem Kanal ›</a>
         </div>` : ''}
-    </td></tr>`).join('');
+    </div>`).join('');
 
   /* Jeden Tag vier neue Folgen, eine je Niveau. Titel und Thema stehen
      hier, damit man am Betreff und an der Mail sieht, ob es sich lohnt —
@@ -96,10 +95,9 @@ function mailHtml({ vorname, datum, kanaele, gesamt, leute, podcasts = [], podca
     return thema;
   };
   const podcastBlock = podcasts.length ? `
-   <tr><td style="padding:24px 26px 0">
-     <div style="background:#FFFCF5;border:1px solid #F0E5D8;border-radius:16px;padding:16px 18px">
-       <div style="font-size:13px;font-weight:800;color:#1A1A1A">🎧 ${esc(podcastKopf)}: ${podcasts.length} ${podcasts.length === 1 ? 'Folge' : 'Folgen'}</div>
-       <div style="font-size:12.5px;color:#6B7280;margin-top:3px;line-height:1.5">Für jedes Niveau eine — such dir deins aus und hör rein.</div>
+     <div style="margin:4px 0 20px 0">
+       <div style="font-size:17px;font-weight:700;color:${FARBE.ink}">🎧 ${esc(podcastKopf)}: ${podcasts.length} ${podcasts.length === 1 ? 'Folge' : 'Folgen'}</div>
+       <div style="font-size:15px;color:${FARBE.grau};margin-top:3px;line-height:1.5">Für jedes Niveau eine — such dir deins aus und hör rein.</div>
        ${podcasts.map((p) => {
          /* Julia, 20.11.2026: "nicht einfach auf die Hauptseite sondern
             direkt dahin wohin es fuehren muss". Stimmt: Die Folgen
@@ -112,47 +110,30 @@ function mailHtml({ vorname, datum, kanaele, gesamt, leute, podcasts = [], podca
          return `
          <div style="margin-top:12px">
            <a href="${ziel}" style="text-decoration:none;color:inherit">
-             <span style="display:inline-block;background:#FFCE00;color:#1A1A1A;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px">${esc(p.level)}</span>
-             <span style="font-size:14px;font-weight:700;color:#1A1A1A"> ${esc(p.titel)}</span>
-             <span style="font-size:12px;color:#9CA3AF">${p.dauer ? ' · ' + esc(p.dauer) : ''}</span>
+             <span style="font-size:14px;font-weight:700;color:${FARBE.tuerkisDunkel}">${esc(p.level)}</span>
+             <span style="font-size:16px;font-weight:700;color:${FARBE.ink}"> ${esc(p.titel)}</span>
+             <span style="font-size:14px;color:${FARBE.hell}">${p.dauer ? ' · ' + esc(p.dauer) : ''}</span>
            </a>
-           ${untertitel(p) ? `<div style="font-size:13px;color:#5C4E3E;line-height:1.5;margin-top:1px">${esc(untertitel(p))}</div>` : ''}
-           <div style="margin-top:4px"><a href="${ziel}" style="font-size:12.5px;font-weight:700;color:#0F766E;text-decoration:none">▶︎ Diese Folge hören</a></div>
+           ${untertitel(p) ? `<div style="font-size:15px;color:${FARBE.grau};line-height:1.5;margin-top:1px">${esc(untertitel(p))}</div>` : ''}
+           <div style="margin-top:4px;font-size:15px">${link('▶︎ Diese Folge hören', ziel)}</div>
          </div>`;
        }).join('')}
-       <div style="margin-top:14px">
-         <a href="${site}/podcast.html" style="display:inline-block;background:#1A1A1A;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;padding:9px 18px;border-radius:999px">Zum Podcast</a>
-       </div>
-     </div>
-   </td></tr>` : '';
+       <div style="margin-top:14px;font-size:15px">${link('Zum Podcast', `${site}/podcast.html`)}</div>
+     </div>` : '';
 
   const kopfText = gesamt
     ? `${gesamt} ${gesamt === 1 ? 'Beitrag' : 'Beiträge'} von ${leute} ${leute === 1 ? 'Person' : 'Leuten'}. Schau rein — eine Antwort dauert eine Minute und macht für den anderen den ganzen Tag.`
     : 'Im Chat war es heute still. Ein Satz von dir reicht, damit morgen etwas dasteht.';
 
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${FF}">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-  <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-   <tr><td style="height:5px;background:#2DD4BF"></td></tr>
-   <tr><td style="padding:22px 26px 4px">
-     <div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#9CA3AF;text-transform:uppercase">Heute im Club · ${esc(datum)}</div>
-     <h1 style="margin:8px 0 0;font-size:21px;line-height:1.25;color:#1A1A1A">Hallo ${esc(vorname)}, das war heute los</h1>
-     <p style="margin:8px 0 0;font-size:14.5px;color:#5C4E3E;line-height:1.55">${esc(kopfText)}</p>
-   </td></tr>
-   ${bloecke}
-   ${podcastBlock}
-   <tr><td style="padding:22px 26px 26px" align="center">
-     <a href="${site}/konto.html#community" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px">Im Chat antworten</a>
-   </td></tr>
-   <tr><td style="padding:0 26px 22px;font-size:11.5px;color:#9CA3AF;line-height:1.6;text-align:center">
-     Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.<br>
-     Keine Lust mehr auf die Tagesmail? <a href="${site}/konto.html#einstellungen" style="color:#0F766E">Hier abstellen</a>.<br>
-     deutschoderwas · Julia Karackov · Wiesenstraße 38 · 58119 Hagen
-   </td></tr>
-  </table>
- </td></tr></table>
-</body></html>`;
+  return rahmen({
+    vorschau: kopfText,
+    grund: 'Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.',
+    inhalt: kicker(`Heute im Club · ${datum}`) + titel(`Hallo ${vorname}, das war heute los`)
+      + absatz(esc(kopfText))
+      + `<div style="font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif">${bloecke}${podcastBlock}</div>`
+      + knopf('Im Chat antworten', `${site}/konto.html#community`)
+      + absatz(`Keine Lust mehr auf die Tagesmail? ${link('Hier abstellen', `${site}/konto.html#einstellungen`)}.`, `font-size:14px;color:${FARBE.grau}`),
+  });
 }
 
 export default async function handler(req, res) {

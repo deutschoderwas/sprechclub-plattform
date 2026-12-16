@@ -11,6 +11,7 @@
 //  E-Mail an Julia, mit dem Schueler als Antwortadresse.
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, karte } from './_mail-design.js';
 
 const MODELL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-6';
 
@@ -207,23 +208,16 @@ async function mailAnJulia({ frage, antwort, name, email, seite, angemeldet }) {
   if (!process.env.BREVO_API_KEY) return false;
   const an = process.env.ADMIN_EMAIL || 'deutschoderwas@gmail.com';
   const e = s => String(s || '').replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-  const html = `
-    <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px">
-      <h2 style="margin:0 0 4px;font-size:19px">Amanda gibt das an dich weiter</h2>
-      <p style="margin:0 0 14px;color:#666;font-size:13px">
-        ${e(name) || 'Ohne Namen'}${email ? ' &middot; ' + e(email) : ' &middot; keine Adresse angegeben'}
-        ${angemeldet ? '&middot; angemeldet' : '&middot; nicht angemeldet'}${seite ? ' &middot; ' + e(seite) : ''}
-      </p>
-      <div style="background:#FFF8E0;border-radius:12px;padding:12px 14px;margin-bottom:12px">
-        <b>Frage</b><br>${e(frage).replace(/\n/g, '<br>')}
-      </div>
-      <div style="background:#F2FBFA;border:1px solid #CFEFEA;border-radius:12px;padding:12px 14px">
-        <b>Amanda hat geantwortet</b><br>${e(antwort).replace(/\n/g, '<br>')}
-      </div>
-      <p style="margin:14px 0 0;color:#666;font-size:13px">
-        ${email ? 'Auf diese E-Mail antworten geht direkt an den Fragenden.' : 'Keine Adresse hinterlassen — eine Antwort ist nicht möglich.'}
-      </p>
-    </div>`;
+  /* 16.12.2026: interne Mail an Julia im schlichten Newsletter-Design (api/_mail-design.js). */
+  const html = rahmen({
+    vorschau: 'Amanda gibt das an dich weiter',
+    inhalt: titel('Amanda gibt das an dich weiter')
+      + absatz(`${e(name) || 'Ohne Namen'}${email ? ' &middot; ' + e(email) : ' &middot; keine Adresse angegeben'}
+        ${angemeldet ? '&middot; angemeldet' : '&middot; nicht angemeldet'}${seite ? ' &middot; ' + e(seite) : ''}`, 'font-size:14px')
+      + karte(`<b>Frage</b><br>${e(frage).replace(/\n/g, '<br>')}`)
+      + karte(`<b>Amanda hat geantwortet</b><br>${e(antwort).replace(/\n/g, '<br>')}`)
+      + absatz(email ? 'Auf diese E-Mail antworten geht direkt an den Fragenden.' : 'Keine Adresse hinterlassen — eine Antwort ist nicht möglich.', 'font-size:14px'),
+  });
   try {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',

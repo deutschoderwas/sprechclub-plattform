@@ -13,6 +13,7 @@
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
 import { willkommenSenden } from './_lead-willkommen-mail.js';
+import { rahmen, absatz } from './_mail-design.js';
 
 const MAX_ALLE = 60;
 
@@ -174,31 +175,13 @@ export default async function handler(req, res) {
   return res.status(400).json({ error: 'unbekannte_aktion' });
 }
 
-/* Ein schlichter Briefbogen in den Farben der Marke. Der Text kommt
-   von Hand, also bleibt er Absatz fuer Absatz so stehen, wie er
-   geschrieben wurde — nichts wird umformatiert. */
+/* Ein schlichter Briefbogen im Newsletter-Design (16.12.2026,
+   api/_mail-design.js). Der Text kommt von Hand, also bleibt er Absatz
+   fuer Absatz so stehen, wie er geschrieben wurde — nichts wird
+   umformatiert. */
 function briefHtml(text) {
   const sicher = String(text || '')
     .replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-  const absaetze = sicher.split(/\n{2,}/).map(
-    (a) => '<p style="font-size:16px;line-height:1.65;margin:0 0 16px">' + a.replace(/\n/g, '<br>') + '</p>'
-  ).join('');
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-  <tr><td style="padding:24px 32px 8px">
-    <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:22px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span></span>
-    <span style="display:block;font-size:12px;color:#6B7280;margin-top:2px">Deutsch lernen mit Spa&szlig; &amp; Leichtigkeit</span>
-  </td></tr>
-  <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-  <tr><td style="padding:24px 32px 8px">${absaetze}</td></tr>
-  <tr><td style="padding:8px 32px 28px;border-top:1px solid #F0E5D8">
-    <p style="font-size:12.5px;line-height:1.6;color:#6B7280;margin:14px 0 0">
-      deutschoderwas &middot; Julia Karackov &middot; Wiesenstra&szlig;e 38, 58119 Hagen &middot;
-      <a href="mailto:deutschoderwas@gmail.com" style="color:#0F766E">deutschoderwas@gmail.com</a>
-    </p>
-  </td></tr>
-</table></td></tr></table></body></html>`;
+  const absaetze = sicher.split(/\n{2,}/).map((a) => absatz(a.replace(/\n/g, '<br>'))).join('');
+  return rahmen({ vorschau: String(text || '').slice(0, 120), inhalt: absaetze });
 }

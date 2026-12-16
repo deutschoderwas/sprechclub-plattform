@@ -5,6 +5,7 @@
 // Adressat ist teachers.email (NICHT die Schueler). email_log (kind:'teacher_reminder' /
 // 'teacher_dayplan') sorgt fuer genau EINE Mail pro Stunde bzw. pro Lehrer-Tag.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, karte, etikett, knopf, link, esc as mEsc, FARBE } from './_mail-design.js';
 
 const TZ = 'Europe/Berlin';
 const TIME_FMT    = new Intl.DateTimeFormat('de-DE', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
@@ -179,150 +180,69 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, soonSent, planSent, weekSent, errors });
 }
 
-// ---- deutschoderwas-Markendesign (Schwarz/Rot/Gold-Streifen, Creme, Club-Akzent) ----
-const _FF = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const _esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+// ---- 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. ----
+const _esc = mEsc;
+const LEHRERBEREICH = 'https://deutschoderwas-club.de/admin.html';
 
-function _shell(inner, preview) {
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">${_esc(preview)}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-        ${inner}
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${_FF};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${_esc('https://deutschoderwas-club.de/admin.html')}" style="color:#9CA3AF;text-decoration:none">Zum Lehrerbereich</a> · deutschoderwas club 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+function _shell(inhalt, preview) {
+  return rahmen({
+    vorschau: preview,
+    grund: 'Interne Lehrer-Info · deutschoderwas club 🇩🇪',
+    inhalt: inhalt + absatz(link('Zum Lehrerbereich', LEHRERBEREICH), 'font-size:15px'),
+  });
 }
 
+/* Eine Stunde im Plan: schlichte Zeile mit duenner grauer Linie, keine Farbkaesten. */
+function _stundeZeile(it) {
+  const chip = it.club?.name ? etikett(`${it.club.emoji || ''} ${it.club.name}`.trim()) : '';
+  return `
+      <tr><td style="padding:10px 0;border-bottom:1px solid #E5E7EB;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;color:${FARBE.ink}">
+        <div style="font-size:16px;font-weight:700">🕒 ${_esc(it.time)} Uhr <span style="font-weight:600;color:${FARBE.grau};font-size:14px">· ${_esc(it.cls.level)}</span></div>
+        ${chip ? `<div style="margin:3px 0 2px">${chip}</div>` : ''}
+        <div style="font-size:15px;font-weight:700">${_esc(it.cls.title)}${it.cls.topic ? ` <span style="color:${FARBE.grau};font-weight:500">· ${_esc(it.cls.topic)}</span>` : ''}</div>
+        <div style="font-size:14px;color:${FARBE.grau};margin-top:3px">👥 ${it.count}/${it.cls.capacity || 0} gebucht</div>
+      </td></tr>`;
+}
+const _tabelle = (rows) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 18px 0">${rows}</table>`;
+
 function teacherSoonEmail({ teacherName, cls, when, site, clubName, clubEmoji, clubColor, students, count }) {
-  const accent = clubColor || '#7ED8EA';
   const topic = cls.topic ? ` · ${_esc(cls.topic)}` : '';
-  const clubChip = clubName ? `<span style="display:inline-block;background:${accent};color:#ffffff;font-family:${_FF};font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 11px;border-radius:30px">${_esc(clubEmoji)} ${_esc(clubName)}</span>` : '';
-  const meetBtn = `
-        <tr><td style="padding:14px 30px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:6px 0 2px">
-          <a href="${_esc(site)}/klassenraum.html?stunde=${cls.id}" style="display:inline-block;background:#DD0000;color:#ffffff;font-family:${_FF};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">🔴 Zum Klassenraum starten</a>
-        </td></tr></table></td></tr>`;
+  const clubChip = clubName ? etikett(`${clubEmoji || ''} ${clubName}`.trim()) : '';
   const studentLines = count
-    ? `<div style="font-size:14px;color:#1A1A1A;margin-top:10px"><b>${count}</b> gebucht: <span style="color:#6B7280">${_esc(students.slice(0, 8).join(', '))}${count > 8 ? ' …' : ''}</span></div>`
-    : `<div style="font-size:14px;color:#6B7280;margin-top:10px">Noch keine Buchung für diese Stunde.</div>`;
-  const inner = `
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${_FF};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">⏰</div>
-          <h1 style="margin:6px 0 0;font-family:${_FF};font-size:25px;font-weight:800;color:#1A1A1A">Gleich unterrichtest du!</h1>
-        </td></tr>
-        <tr><td style="padding:10px 30px 0;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 4px">Hallo ${_esc(teacherName)},</p>
-          <p style="margin:0">deine Stunde beginnt in etwa einer Stunde. Hier die Details: 💛</p>
-        </td></tr>
-        <tr><td style="padding:18px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid ${accent};border-radius:16px">
-            <tr><td style="padding:18px 20px;font-family:${_FF}">
-              ${clubChip ? `<div style="margin-bottom:9px">${clubChip}</div>` : ''}
-              <div style="font-size:18px;font-weight:800;color:#1A1A1A;margin:0 0 2px">${_esc(cls.title)}</div>
-              <div style="font-size:14px;color:#6B7280;margin-bottom:10px">${_esc(cls.level)}${topic}</div>
-              <div style="font-size:15px;font-weight:700;color:#1A1A1A">🗓️ ${_esc(when)} Uhr</div>
-              ${studentLines}
-            </td></tr>
-          </table>
-        </td></tr>
-        ${meetBtn}
-        <tr><td style="padding:16px 30px 4px;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Viel Freude beim Unterrichten!<br><b>deutschoderwas club</b>
-        </td></tr>`;
-  return _shell(inner, `Deine Stunde ${cls.title} beginnt bald – ${when} Uhr.`);
+    ? `<div style="margin-top:8px"><b>${count}</b> gebucht: <span style="color:${FARBE.grau}">${_esc(students.slice(0, 8).join(', '))}${count > 8 ? ' …' : ''}</span></div>`
+    : `<div style="color:${FARBE.grau};margin-top:8px">Noch keine Buchung für diese Stunde.</div>`;
+  const inhalt = titel('⏰ Gleich unterrichtest du!')
+    + absatz(`Hallo ${_esc(teacherName)},<br>deine Stunde beginnt in etwa einer Stunde. Hier die Details: 💛`)
+    + karte(`${clubChip ? `<div>${clubChip}</div>` : ''}<div style="font-weight:700">${_esc(cls.title)}</div>`
+      + `<div style="color:${FARBE.grau}">${_esc(cls.level)}${topic}</div>`
+      + `<div style="font-weight:700">🗓️ ${_esc(when)} Uhr</div>`
+      + studentLines)
+    + knopf('🔴 Zum Klassenraum starten', `${site}/klassenraum.html?stunde=${cls.id}`)
+    + absatz('Viel Freude beim Unterrichten!<br><b>deutschoderwas club</b>');
+  return _shell(inhalt, `Deine Stunde ${cls.title} beginnt bald – ${when} Uhr.`);
 }
 
 function teacherDayPlanEmail({ teacherName, dateLabel, items, site }) {
-  const rows = items.map(it => {
-    const accent = it.club?.color || '#7ED8EA';
-    const chip = it.club?.name ? `<span style="display:inline-block;background:${accent};color:#fff;font-family:${_FF};font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:30px">${_esc(it.club.emoji || '')} ${_esc(it.club.name)}</span>` : '';
-    return `
-      <tr><td style="padding:8px 0">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid ${accent};border-radius:14px">
-          <tr><td style="padding:13px 16px;font-family:${_FF}">
-            <div style="font-size:16px;font-weight:800;color:#1A1A1A">🕒 ${_esc(it.time)} Uhr <span style="font-weight:600;color:#6B7280;font-size:14px">· ${_esc(it.cls.level)}</span></div>
-            <div style="margin:5px 0 3px">${chip}</div>
-            <div style="font-size:15px;font-weight:700;color:#1A1A1A">${_esc(it.cls.title)}${it.cls.topic ? ` <span style="color:#6B7280;font-weight:500">· ${_esc(it.cls.topic)}</span>` : ''}</div>
-            <div style="font-size:13px;color:#6B7280;margin-top:4px">👥 ${it.count}/${it.cls.capacity || 0} gebucht</div>
-          </td></tr>
-        </table>
-      </td></tr>`;
-  }).join('');
-  const inner = `
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${_FF};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🗓️</div>
-          <h1 style="margin:6px 0 0;font-family:${_FF};font-size:24px;font-weight:800;color:#1A1A1A">Dein Plan für morgen</h1>
-          <div style="font-family:${_FF};font-size:14px;color:#6B7280;margin-top:4px;text-transform:capitalize">${_esc(dateLabel)}</div>
-        </td></tr>
-        <tr><td style="padding:10px 30px 0;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0">Hallo ${_esc(teacherName)}, das steht morgen bei dir an:</p>
-        </td></tr>
-        <tr><td style="padding:8px 30px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table></td></tr>
-        <tr><td style="padding:14px 30px 4px;font-family:${_FF};font-size:13px;line-height:1.6;color:#6B7280">
-          Wer genau gebucht hat, siehst du jederzeit im
-          <a href="${_esc('https://deutschoderwas-club.de/admin.html')}" style="color:#DD0000;font-weight:700;text-decoration:none">Lehrerbereich</a>.
-          Etwa 1 Std. vor jeder Stunde bekommst du nochmal eine kurze Erinnerung.
-        </td></tr>
-        <tr><td style="padding:14px 30px 4px;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Einen guten Unterrichtstag!<br><b>deutschoderwas club</b>
-        </td></tr>`;
-  return _shell(inner, `Dein Plan für morgen: ${items.length} Stunde(n).`);
+  const rows = items.map(_stundeZeile).join('');
+  const inhalt = kicker(dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)) + titel('🗓️ Dein Plan für morgen')
+    + absatz(`Hallo ${_esc(teacherName)}, das steht morgen bei dir an:`)
+    + _tabelle(rows)
+    + absatz(`Wer genau gebucht hat, siehst du jederzeit im ${link('Lehrerbereich', LEHRERBEREICH)}.
+          Etwa 1 Std. vor jeder Stunde bekommst du nochmal eine kurze Erinnerung.`, `font-size:15px;color:${FARBE.grau}`)
+    + absatz('Einen guten Unterrichtstag!<br><b>deutschoderwas club</b>');
+  return _shell(inhalt, `Dein Plan für morgen: ${items.length} Stunde(n).`);
 }
 
 function teacherWeekPlanEmail({ teacherName, weekLabel, days, site }) {
   const total = days.reduce((n, d) => n + d.items.length, 0);
-  const dayBlocks = days.map(d => {
-    const rows = d.items.map(it => {
-      const accent = it.club?.color || '#7ED8EA';
-      const chip = it.club?.name ? `<span style="display:inline-block;background:${accent};color:#fff;font-family:${_FF};font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:30px">${_esc(it.club.emoji || '')} ${_esc(it.club.name)}</span>` : '';
-      return `
-        <tr><td style="padding:6px 0">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid ${accent};border-radius:12px">
-            <tr><td style="padding:11px 14px;font-family:${_FF}">
-              <div style="font-size:15px;font-weight:800;color:#1A1A1A">🕒 ${_esc(it.time)} Uhr <span style="font-weight:600;color:#6B7280;font-size:13px">· ${_esc(it.cls.level)}</span></div>
-              <div style="margin:4px 0 3px">${chip}</div>
-              <div style="font-size:14px;font-weight:700;color:#1A1A1A">${_esc(it.cls.title)}${it.cls.topic ? ` <span style="color:#6B7280;font-weight:500">· ${_esc(it.cls.topic)}</span>` : ''}</div>
-              <div style="font-size:12px;color:#6B7280;margin-top:3px">👥 ${it.count}/${it.cls.capacity || 0} gebucht</div>
-            </td></tr>
-          </table>
-        </td></tr>`;
-    }).join('');
-    return `
-      <tr><td style="padding:10px 30px 0;font-family:${_FF};font-size:15px;font-weight:800;color:#1A1A1A;text-transform:capitalize">${_esc(d.dayLabel)}</td></tr>
-      <tr><td style="padding:0 30px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table></td></tr>`;
-  }).join('');
-  const inner = `
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${_FF};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🗓️</div>
-          <h1 style="margin:6px 0 0;font-family:${_FF};font-size:24px;font-weight:800;color:#1A1A1A">Dein Plan für nächste Woche</h1>
-          <div style="font-family:${_FF};font-size:14px;color:#6B7280;margin-top:4px">${_esc(weekLabel)} · ${total} Stunde${total > 1 ? 'n' : ''}</div>
-        </td></tr>
-        <tr><td style="padding:10px 30px 0;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0">Hallo ${_esc(teacherName)}, hier dein Überblick für die kommende Woche:</p>
-        </td></tr>
-        ${dayBlocks}
-        <tr><td style="padding:14px 30px 4px;font-family:${_FF};font-size:13px;line-height:1.6;color:#6B7280">
-          Details &amp; wer gebucht hat: jederzeit im
-          <a href="${_esc('https://deutschoderwas-club.de/admin.html')}" style="color:#DD0000;font-weight:700;text-decoration:none">Lehrerbereich</a>.
-          Du bekommst zusätzlich am Vorabend und ~1 Std. vor jeder Stunde eine Erinnerung.
-        </td></tr>
-        <tr><td style="padding:14px 30px 4px;font-family:${_FF};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Eine gute Woche!<br><b>deutschoderwas club</b>
-        </td></tr>`;
-  return _shell(inner, `Dein Plan für nächste Woche: ${total} Stunde(n).`);
+  const dayBlocks = days.map(d =>
+    `<p style="margin:14px 0 0 0;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:${FARBE.ink};text-transform:capitalize">${_esc(d.dayLabel)}</p>`
+    + _tabelle(d.items.map(_stundeZeile).join(''))).join('');
+  const inhalt = kicker(`${weekLabel} · ${total} Stunde${total > 1 ? 'n' : ''}`) + titel('🗓️ Dein Plan für nächste Woche')
+    + absatz(`Hallo ${_esc(teacherName)}, hier dein Überblick für die kommende Woche:`)
+    + dayBlocks
+    + absatz(`Details &amp; wer gebucht hat: jederzeit im ${link('Lehrerbereich', LEHRERBEREICH)}.
+          Du bekommst zusätzlich am Vorabend und ~1 Std. vor jeder Stunde eine Erinnerung.`, `font-size:15px;color:${FARBE.grau}`)
+    + absatz('Eine gute Woche!<br><b>deutschoderwas club</b>');
+  return _shell(inhalt, `Dein Plan für nächste Woche: ${total} Stunde(n).`);
 }

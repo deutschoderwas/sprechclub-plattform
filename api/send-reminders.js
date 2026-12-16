@@ -5,7 +5,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { erinnerungenSenden } from './_testzeit-mail.js';
 
-import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, gruss, esc as mEsc, FARBE } from './_mail-design.js';
+import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, link, gruss, esc as mEsc } from './_mail-design.js';
 const FMT = new Intl.DateTimeFormat('de-DE', { timeZone:'Europe/Berlin', weekday:'long', hour:'2-digit', minute:'2-digit' });
 
 export default async function handler(req, res) {
@@ -71,21 +71,21 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, sent, errors });
 }
 
-// ---- deutschoderwas-Markendesign (Rot #DD0000 · Gold #FFCE00 · Creme #FFF8E0 · Petrol #7ED8EA) ----
 function brandedReminderEmail({ vorname, cls, when, site, clubName, clubEmoji, clubColor }) {
-  /* 09.12.2026: deutschoderwas-Maildesign. Knopf führt direkt in den Klassenraum dieser Stunde (seit 31.10.2026). */
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+     Knopf führt direkt in den Klassenraum dieser Stunde (seit 31.10.2026). */
   const raumUrl = site + '/klassenraum.html?stunde=' + encodeURIComponent(cls.id) + '&titel=' + encodeURIComponent(cls.title || '');
-  const chips = (clubName ? etikett(clubName, FARBE.tuerkis, '#fff') + ' ' : '') + (cls.level ? etikett(cls.level) : '');
+  const chips = [clubName, cls.level].filter(Boolean).map(etikett).join(' · ');
   const thema = cls.topic || cls.title;
-  const mat = cls.material_pre ? absatz(`Noch kurz vorbereiten? <a href="${mEsc(cls.material_pre)}" style="color:${FARBE.tuerkisDunkel};font-weight:700">Material ansehen</a> – 5 Minuten reichen.`, `color:${FARBE.grau};font-size:14px`) : '';
+  const mat = cls.material_pre ? absatz(`Noch kurz vorbereiten? ${link('Material ansehen', cls.material_pre)} – 5 Minuten reichen.`) : '';
   return rahmen({
     vorschau: `In etwa einer Stunde geht es los – hier ist dein Link zum Klassenzimmer.`,
     grund: 'Du bekommst diese Mail, weil du diese Stunde gebucht hast.',
-    inhalt: kicker('Gleich geht es los', FARBE.rot) + titel(`Gleich *sprechen* wir, ${vorname}!`)
+    inhalt: kicker('Gleich geht es los') + titel(`Gleich *sprechen* wir, ${vorname}!`)
       + absatz('Deine Stunde beginnt in etwa einer Stunde – sei pünktlich dabei.')
-      + karte(`${chips ? `<div style="margin-bottom:10px">${chips}</div>` : ''}<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:0 0 6px">${mEsc(thema)}</div><div style="font-weight:700">${mEsc(when)} Uhr</div>`, FARBE.rot)
-      + knopf('Jetzt zum Klassenzimmer', raumUrl, 'rot')
-      + zuruf('Kamera an, Mikro an – los geht’s!', FARBE.tuerkisDunkel)
+      + karte(`${chips ? `<div>${chips}</div>` : ''}<div style="font-weight:700">${mEsc(thema)}</div><div>${mEsc(when)} Uhr</div>`)
+      + knopf('Jetzt zum Klassenzimmer', raumUrl)
+      + zuruf('Kamera an, Mikro an – los geht’s!')
       + mat
       + gruss(),
   });

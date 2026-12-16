@@ -388,18 +388,28 @@
       }
     }
     /* Endkarte */
+    /* Julia 16.12.: „wenn ich auf 6 Monate gehe zeigt es mir wieder 97 Euro“ -
+       die Endkarte hat den Umschalter (tarif.js) nicht beachtet und immer das
+       Monatsabo verkauft. Jetzt Preis, Text und Kasse nach der Wahl. */
+    document.querySelectorAll('.tf-spar').forEach(function (e) { if (e.textContent !== '−' + J.halb.prozent + ' %') e.textContent = '−' + J.halb.prozent + ' %'; });
     var ekN = document.getElementById('ekNeu');
     if (ekN) {
       stilLink();
-      var ekA = document.getElementById('ekAlt'); if (ekA && ekA.textContent !== euro(J.monat.alt)) ekA.textContent = euro(J.monat.alt);
-      if (ekN.textContent !== euro(J.monat.preis)) ekN.textContent = euro(J.monat.preis);
-      var abr = document.querySelector('.ek-abr'); var aT = 'Start ab dem 02.01.2027 · monatlich kündbar';
+      var eh = istHalb(), et = eh ? J.halb : J.monat;
+      var ekA = document.getElementById('ekAlt');
+      if (ekA) { if (ekA.textContent !== euro(et.alt)) ekA.textContent = euro(et.alt); if (ekA.style.display) ekA.style.display = ''; }
+      if (ekN.textContent !== euro(et.preis)) ekN.textContent = euro(et.preis);
+      var ekT = document.querySelector('.ek-zahl i'); var tT = eh ? 'für 6 Monate' : 'im Monat';
+      if (ekT && ekT.textContent !== tT) { ekT.removeAttribute('data-i18n'); ekT.textContent = tT; }
+      var abr = document.querySelector('.ek-abr');
+      var aT = eh ? '−50 % · Start ab dem 02.01.2027 · eine Zahlung für 6 Monate' : '−30 % · Start ab dem 02.01.2027 · monatlich kündbar';
       if (abr && abr.textContent !== aT) abr.textContent = aT;
       var ekK = document.getElementById('ekBtnK'); if (ekK && ekK.textContent !== 'Jetzt mitmachen') { ekK.removeAttribute('data-i18n'); ekK.textContent = 'Jetzt mitmachen'; }
       var ekB = document.querySelector('.ek-btn');
-      if (ekB && !ekB.dataset.js) { ekB.dataset.js = '1'; ekB.removeAttribute('onclick'); ekB.onclick = function () { kaufen(J.monat.id, true, null); }; }
+      if (ekB && !ekB.dataset.js) { ekB.dataset.js = '1'; ekB.removeAttribute('onclick'); ekB.onclick = function () { kaufen(istHalb() ? J.halb.id : J.monat.id, true, null); }; }
     }
   }
+  function istHalb() { return !!(window.TARIF && window.TARIF.gewaehlt && window.TARIF.gewaehlt.id === 'premium_6m'); }
   /* Julia 16.12. (Marketing): Preis pro Tag, echte Platzzahl, echte Stimmen. */
   function proTag(halb) { return halb ? '2,29 €' : '3,23 €'; }   /* 97 € / 30 Tage, 417 € / 182 Tage */
   function extraZeile(halb) {

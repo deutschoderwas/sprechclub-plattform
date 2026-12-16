@@ -4,6 +4,7 @@
 // eine gebrandete Glückwunsch-Mail. email_log (kind:'birthday', ref:'<id>:<jahr>')
 // stellt sicher: max. 1 Mail pro Schüler und Jahr.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, gruss } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (!process.env.BREVO_API_KEY) return res.status(200).json({ ok: false, skipped: 'BREVO_API_KEY fehlt' });
@@ -53,39 +54,14 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, sent, errors });
 }
 
+/* 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) */
 function birthdayEmail({ vorname, site }) {
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Herzlichen Glückwunsch zum Geburtstag! 🎂💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;background:#FFCE00">&nbsp;</td></tr>
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:54px;line-height:1;margin:14px 0 4px">🎂</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:26px;font-weight:800;color:#1A1A1A">Alles Gute, ${esc(vorname)}!</h1>
-        </td></tr>
-        <tr><td style="padding:12px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A;text-align:center">
-          <p style="margin:0 0 10px">Heute ist dein Tag – und das ganze deutschoderwas-Team gratuliert dir von Herzen zum Geburtstag! 🥳</p>
-          <p style="margin:0 0 10px">Wir wünschen dir ein wunderbares neues Lebensjahr voller Freude, Gesundheit und natürlich vieler schöner Momente beim Deutschlernen. 💛</p>
-          <p style="margin:0 0 10px">Feier schön – wir sehen uns im Club!</p>
-        </td></tr>
-        <tr><td style="padding:8px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A;text-align:center">
-          Herzliche Grüße<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: 'Herzlichen Glückwunsch zum Geburtstag! 🎂💛',
+    inhalt: titel(`🎂 Alles Gute, ${vorname}!`)
+      + absatz('Heute ist dein Tag – und das ganze deutschoderwas-Team gratuliert dir von Herzen zum Geburtstag! 🥳')
+      + absatz('Wir wünschen dir ein wunderbares neues Lebensjahr voller Freude, Gesundheit und natürlich vieler schöner Momente beim Deutschlernen. 💛')
+      + absatz('Feier schön – wir sehen uns im Club!')
+      + gruss(),
+  });
 }

@@ -6,6 +6,7 @@
 // email_log (kind:'credit_offer') verhindert Spam: max. 1 Mail pro Schüler in 30 Tagen.
 import { createClient } from '@supabase/supabase-js';
 import Stripe from 'stripe';
+import { rahmen, titel, absatz, karte, knopf, gruss } from './_mail-design.js';
 
 export default async function handler(req, res) {
   /* ---------------------------------------------------------------------
@@ -106,117 +107,36 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok:true, sent, errors });
 }
 
-// ---- deutschoderwas-Markendesign (Rot #DD0000 · Gold #FFCE00 · Creme #FFF8E0 · Petrol #7ED8EA) ----
+// ---- 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) ----
 function brandedOfferEmail({ vorname, site, paketeUrl }) {
   const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Du hast nur noch 1 Stunde – sichere dir dein neues Stundenpaket und erzähl mir, wie es war. 💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">⏳</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">Nur noch 1 Stunde übrig</h1>
-        </td></tr>
-
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 10px">Hallo ${esc(vorname)},</p>
-          <p style="margin:0 0 10px">du hast aktuell <b>nur noch 1 Stunde Guthaben</b> im Club. Damit es für dich nahtlos weitergeht, kannst du dir jetzt ein neues Stundenpaket sichern.</p>
-        </td></tr>
-
-        <tr><td style="padding:8px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #7ED8EA;border-radius:16px">
-            <tr><td style="padding:16px 20px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-              <b>Welches Paket passt zu dir?</b><br>
-              Vom Ab und zu Pass bis zum monatlichen Profi-Pass – mit jedem Paket besuchst du <b>alle Clubs</b> (Sprechen, Grammatik, Wortschatz, Aussprache &amp; Sprachspiele).
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <tr><td align="center" style="padding:18px 30px 6px">
-          <a href="${esc(paketeUrl)}" style="display:inline-block;background:#DD0000;color:#ffffff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">🎟️ Stundenpaket wählen</a>
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 6px"><b>Und noch eine Bitte:</b> Wie war es bisher für dich im Club? 🥰</p>
-          <p style="margin:0">Antworte einfach kurz auf diese E-Mail – schreib mir, <b>wie viele Stunden</b> du als Nächstes möchtest und wie dir der Unterricht gefällt. Dein Feedback hilft mir sehr!</p>
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Bis bald im Club!<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: 'Du hast nur noch 1 Stunde – sichere dir dein neues Stundenpaket und erzähl mir, wie es war. 💛',
+    inhalt: titel('⏳ Nur noch 1 Stunde übrig')
+      + absatz(`Hallo ${esc(vorname)},`)
+      + absatz('du hast aktuell <b>nur noch 1 Stunde Guthaben</b> im Club. Damit es für dich nahtlos weitergeht, kannst du dir jetzt ein neues Stundenpaket sichern.')
+      + karte('<b>Welches Paket passt zu dir?</b><br>Vom Ab und zu Pass bis zum monatlichen Profi-Pass – mit jedem Paket besuchst du <b>alle Clubs</b> (Sprechen, Grammatik, Wortschatz, Aussprache &amp; Sprachspiele).')
+      + knopf('🎟️ Stundenpaket wählen', paketeUrl)
+      + absatz('<b>Und noch eine Bitte:</b> Wie war es bisher für dich im Club? 🥰')
+      + absatz('Antworte einfach kurz auf diese E-Mail – schreib mir, <b>wie viele Stunden</b> du als Nächstes möchtest und wie dir der Unterricht gefällt. Dein Feedback hilft mir sehr!')
+      + absatz('Bis bald im Club!')
+      + gruss(),
+  });
 }
 
 // ---- 0-Guthaben-Erinnerung: freundlicher Hinweis + Aufruf, ein Stundenpaket zu wählen ----
 function brandedZeroEmail({ vorname, site, paketeUrl }) {
   const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Such dir dein Stundenpaket aus und nutze die ganze Plattform – Live-Unterricht, Material, Community, Amanda &amp; Üben. 💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🎟️</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">Werde aktiv im Club</h1>
-        </td></tr>
-
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 10px">Hallo ${esc(vorname)},</p>
-          <p style="margin:0 0 10px">schön, dass du im deutschoderwas club dabei bist! Aktuell hast du <b>noch kein Stundenguthaben</b> – damit ist die Plattform für dich noch gesperrt.</p>
-          <p style="margin:0 0 10px"><b>Such dir gerne dein Stundenpaket aus, um aktiv am Unterricht teilzunehmen und die ganze Plattform aktiv zu nutzen.</b></p>
-        </td></tr>
-
-        <tr><td style="padding:8px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #7ED8EA;border-radius:16px">
-            <tr><td style="padding:16px 20px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-              <b>Das schaltest du frei:</b><br>
-              🎤 LIVE-Unterricht in allen Clubs · 📚 Material zu jeder Stunde · 💬 Community · 🤖 Amanda (KI-Sprechpartnerin) · 🎮 Üben &amp; Quizze
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <tr><td align="center" style="padding:18px 30px 6px">
-          <a href="${esc(paketeUrl)}" style="display:inline-block;background:#DD0000;color:#ffffff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">🎟️ Stundenpaket aussuchen</a>
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Fragen? Antworte einfach kurz auf diese E-Mail – ich helfe dir gern weiter. 🥰<br><br>
-          Bis bald im Club!<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: 'Such dir dein Stundenpaket aus und nutze die ganze Plattform – Live-Unterricht, Material, Community, Amanda & Üben. 💛',
+    inhalt: titel('🎟️ Werde aktiv im Club')
+      + absatz(`Hallo ${esc(vorname)},`)
+      + absatz('schön, dass du im deutschoderwas club dabei bist! Aktuell hast du <b>noch kein Stundenguthaben</b> – damit ist die Plattform für dich noch gesperrt.')
+      + absatz('<b>Such dir gerne dein Stundenpaket aus, um aktiv am Unterricht teilzunehmen und die ganze Plattform aktiv zu nutzen.</b>')
+      + karte('<b>Das schaltest du frei:</b><br>🎤 LIVE-Unterricht in allen Clubs · 📚 Material zu jeder Stunde · 💬 Community · 🤖 Amanda (KI-Sprechpartnerin) · 🎮 Üben &amp; Quizze')
+      + knopf('🎟️ Stundenpaket aussuchen', paketeUrl)
+      + absatz('Fragen? Antworte einfach kurz auf diese E-Mail – ich helfe dir gern weiter. 🥰')
+      + absatz('Bis bald im Club!')
+      + gruss(),
+  });
 }

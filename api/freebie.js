@@ -24,7 +24,7 @@ import { createClient } from '@supabase/supabase-js';
 import { LISTE_WEBSEITE } from './_brevo.js';
 import { FREEBIES, UNBEKANNT, BIBLIOTHEK, UEBEN, freebieVon } from './_freebies.js';
 
-import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, liste, gruss, esc as mEsc, FARBE } from './_mail-design.js';
+import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, liste, gruss, link as mLink, esc as mEsc, FARBE } from './_mail-design.js';
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const esc = (s) => String(s == null ? '' : s)
@@ -50,12 +50,12 @@ function mailHtml(vorname, f, link) {
   return rahmen({
     vorschau: 'Hier ist dein Spickzettel – druck ihn aus und sprich die Sätze laut.',
     grund: 'Du bekommst diese Mail, weil du dir einen Spickzettel aus der kostenlosen Lernbibliothek auf deutschoderwas-club.de geholt hast.',
-    inhalt: kicker('Dein Geschenk', FARBE.rot) + titel(`Hier ist dein *Geschenk*, ${vorname || 'du'}`)
-      + karte(etikett('Gratis') + `<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:8px 0 2px">${mEsc(name)}</div><div style="color:${FARBE.grau}">PDF zum Ausdrucken</div>`, FARBE.goldDunkel, FARBE.creme)
+    inhalt: kicker('Dein Geschenk') + titel(`Hier ist dein *Geschenk*, ${vorname || 'du'}`)
+      + karte(etikett('Gratis') + `<br><b>${mEsc(name)}</b><br>PDF zum Ausdrucken`)
       + knopf(/\.html(\?|#|$)/.test(f.datei || '') ? 'Spickzettel öffnen & üben' : 'PDF öffnen', link)
-      + zuruf('Unser Tipp: Sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
+      + zuruf('Unser Tipp: Sprich jeden Satz einmal laut!')
       + absatz('Druck es aus und leg es neben dich. Was du laut sagst, bleibt im Kopf.')
-      + absatz('Noch mehr Spickzettel findest du in der <a href="https://www.deutschoderwas-club.de/freebie-bibliothek" style="color:#0E6D85;font-weight:700">deiner kostenlosen Lernbibliothek</a>.')
+      + absatz('Noch mehr Spickzettel findest du in der ' + mLink('deiner kostenlosen Lernbibliothek', 'https://www.deutschoderwas-club.de/freebie-bibliothek') + '.')
       + gruss('Julia'),
   });
 }
@@ -65,10 +65,10 @@ function bibMailHtml(vorname, link) {
   return rahmen({
     vorschau: 'Alle Spickzettel zum Herunterladen – auch später und auf jedem Gerät.',
     grund: 'Du bekommst diese Mail, weil du dich für deine kostenlose Lernbibliothek auf deutschoderwas-club.de angemeldet hast.',
-    inhalt: kicker('Deine kostenlose Lernbibliothek', FARBE.rot) + titel(`Deine *Bibliothek* ist offen, ${vorname || 'du'}!`)
+    inhalt: kicker('Deine kostenlose Lernbibliothek') + titel(`Deine *Bibliothek* ist offen, ${vorname || 'du'}!`)
       + absatz('Alle Spickzettel kannst du dir jetzt herunterladen – auch später und auf jedem Gerät, mit diesem Knopf:')
       + knopf('Zu deiner Lernbibliothek', link)
-      + zuruf('Druck dir einen aus und sprich jeden Satz einmal laut!', FARBE.tuerkisDunkel)
+      + zuruf('Druck dir einen aus und sprich jeden Satz einmal laut!')
       + absatz('Neue Spickzettel kommen regelmäßig dazu – du bekommst Bescheid.')
       + gruss('Julia'),
   });

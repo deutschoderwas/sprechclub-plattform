@@ -15,6 +15,8 @@
 //  Auftrag auf 'fertig' und kann sich nicht wiederholen.
 // ============================================================
 
+import { rahmen, titel, absatz, knopf } from './_mail-design.js';
+
 const PAKETE = 'https://www.deutschoderwas-club.de/index.html#preise';
 
 /* Wie die Stufe in der Mail heisst. Bis zum 29.10.2026 stand hier
@@ -44,66 +46,32 @@ function E(s) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/* 16.12.2026: im schlichten Newsletter-Design (api/_mail-design.js).
+   Texte unveraendert; der eigene Impressum-Fuss entfaellt, weil
+   rahmen() das Impressum schon mitbringt. */
 export function abloufHtml(vorname, datum, stufe) {
   const d = E(datum);
   const st = E(stufe || 'Premium');
-  return `<!doctype html><html lang="de"><body style="margin:0;background:#FFF8E0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 12px;">
-<tr><td align="center">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-         style="max-width:560px;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:18px;
-                font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#1A1A1A;">
-    <tr><td style="padding:26px 28px 6px;">
-      <div style="font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:20px;">
-        <span style="color:#1A1A1A;">deutsch</span><span style="color:#14B8A6;">oderwas</span>
-      </div>
-    </td></tr>
-    <tr><td style="padding:14px 28px 0;">
-      <h1 style="margin:0 0 14px;font-family:'Space Grotesk',Inter,sans-serif;
-                 font-size:23px;line-height:1.3;color:#1A1A1A;">
-        Dein ${st} läuft am ${d} aus
-      </h1>
-      <p style="margin:0 0 14px;font-size:16px;line-height:1.65;">Hallo ${E(vorname)},</p>
-      <p style="margin:0 0 14px;font-size:16px;line-height:1.65;">
-        eine kurze Nachricht, damit es dich nicht überrascht: Dein ${st}
-        läuft am <b>${d}</b> aus.
-      </p>
-      <p style="margin:0 0 14px;font-size:16px;line-height:1.65;">
-        Bis dahin ändert sich nichts. Du buchst weiter Unterricht wie bisher,
-        und alles bleibt, wo es ist.
-      </p>
-      <p style="margin:0 0 14px;font-size:16px;line-height:1.65;">
-        Danach bleibt dein Konto bestehen, und die Materialien, mit denen du
+  return rahmen({
+    vorschau: `Dein ${stufe || 'Premium'} läuft am ${datum} aus`,
+    titelTag: `Dein ${stufe || 'Premium'} läuft am ${datum} aus`,
+    inhalt:
+      titel(`Dein ${stufe || 'Premium'} läuft am ${datum} aus`) +
+      absatz(`Hallo ${E(vorname)},`) +
+      absatz(`eine kurze Nachricht, damit es dich nicht überrascht: Dein ${st}
+        läuft am <b>${d}</b> aus.`) +
+      absatz(`Bis dahin ändert sich nichts. Du buchst weiter Unterricht wie bisher,
+        und alles bleibt, wo es ist.`) +
+      absatz(`Danach bleibt dein Konto bestehen, und die Materialien, mit denen du
         gearbeitet hast, kannst du weiter ansehen. Was wegfällt, ist das Buchen
-        von Live-Unterricht und der volle Zugang zur Lernplattform.
-      </p>
-      <p style="margin:0 0 20px;font-size:16px;line-height:1.65;">
-        Magst du weitermachen?
-      </p>
-      <p style="margin:0 0 22px;">
-        <a href="${PAKETE}" style="display:inline-block;background:#2DD4BF;color:#06403A;
-           font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">
-          Pakete ansehen
-        </a>
-      </p>
-      <p style="margin:0 0 18px;font-size:16px;line-height:1.65;">
-        Und falls du eine Pause brauchst: Das ist völlig in Ordnung. Antworte
-        einfach auf diese Mail, dann finden wir etwas, das passt.
-      </p>
-      <p style="margin:0 0 26px;font-size:16px;line-height:1.65;">
-        Bis bald,<br>Julia
-      </p>
-    </td></tr>
-    <tr><td style="padding:0 28px 26px;border-top:1px solid #F0E5D8;">
-      <p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#6B7280;">
-        deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen, Deutschland<br>
-        E-Mail: deutschoderwas@gmail.com · USt-ID: DE676677898<br>
-        Du bekommst diese Nachricht, weil du ein Abo bei deutschoderwas hast.
-      </p>
-    </td></tr>
-  </table>
-</td></tr></table>
-</body></html>`;
+        von Live-Unterricht und der volle Zugang zur Lernplattform.`) +
+      absatz('Magst du weitermachen?') +
+      knopf('Pakete ansehen', PAKETE) +
+      absatz(`Und falls du eine Pause brauchst: Das ist völlig in Ordnung. Antworte
+        einfach auf diese Mail, dann finden wir etwas, das passt.`) +
+      absatz('Bis bald,<br>Julia'),
+    grund: 'Du bekommst diese Nachricht, weil du ein Abo bei deutschoderwas hast.',
+  });
 }
 
 /* Verschickt genau eine Mail an die Person aus auftrag.ziel_user.

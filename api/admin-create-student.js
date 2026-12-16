@@ -21,6 +21,7 @@ import { createClient } from '@supabase/supabase-js';
 /* Die WhatsApp-Gruppe gehoert seit dem 31.10.2026 in jede
    Begruessungsmail — Julia: "Das ist ganz wichtig." */
 import { gruppeBlockHtml } from './_whatsapp-gruppe-mail.js';
+import { rahmen, kicker, titel, absatz, knopf, link as textLink, liste, gruss, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -172,87 +173,41 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, user_id: userId, existed, mailed });
 }
 
-function welcomeEmail({ vorname, site, actionLink }) {
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Willkommen! Richte jetzt dein Passwort ein und leg los. 💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;background:#FFCE00">&nbsp;</td></tr>
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🎉</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">Willkommen, ${esc(vorname)}!</h1>
-        </td></tr>
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 10px">Julia hat dir einen Zugang zum <b>deutschoderwas Club</b> eingerichtet. Richte jetzt in einem Schritt dein eigenes Passwort ein – danach kannst du dich jederzeit einloggen und Stunden buchen.</p>
-        </td></tr>
-        <tr><td align="center" style="padding:18px 30px 6px">
-          <a href="${esc(actionLink)}" style="display:inline-block;background:#DD0000;color:#fff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">🔐 Passwort einrichten & loslegen</a>
-        </td></tr>
-        <tr><td style="padding:14px 30px 4px;font-family:${ff};font-size:13px;line-height:1.6;color:#5C4E3E">
-          <p style="margin:0">Der Link ist aus Sicherheitsgründen zeitlich begrenzt. Falls er abgelaufen ist, gehe auf <a href="${esc(site)}" style="color:#DD0000">deutschoderwas-club.de</a> und klicke auf „Passwort vergessen".</p>
-        </td></tr>
-        <tr><td style="padding:16px 30px 4px">${gruppeBlockHtml()}</td></tr>
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Bis bald im Club!<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+/* 16.12.2026: beide Einladungen im schlichten Newsletter-Design
+   (api/_mail-design.js). Texte unveraendert; keine Streifen, keine
+   Konturen, kein eigener Fuss — rahmen() bringt Logo und Impressum mit. */
+export function welcomeEmail({ vorname, site, actionLink }) {
+  return rahmen({
+    vorschau: 'Willkommen! Richte jetzt dein Passwort ein und leg los. 💛',
+    titelTag: 'Willkommen im deutschoderwas Club',
+    inhalt:
+      titel(`Willkommen, ${vorname}! 🎉`) +
+      absatz('Julia hat dir einen Zugang zum <b>deutschoderwas Club</b> eingerichtet. Richte jetzt in einem Schritt dein eigenes Passwort ein – danach kannst du dich jederzeit einloggen und Stunden buchen.') +
+      knopf('🔐 Passwort einrichten & loslegen', actionLink) +
+      absatz(`Der Link ist aus Sicherheitsgründen zeitlich begrenzt. Falls er abgelaufen ist, gehe auf ${textLink('deutschoderwas-club.de', site)} und klicke auf „Passwort vergessen".`, `font-size:15px;color:${FARBE.grau}`) +
+      gruppeBlockHtml() +
+      absatz('Bis bald im Club!') +
+      gruss(),
+  });
 }
 
-/* Einladung fuer Lehrkraefte – im neuen deutschoderwas-Design (08.12.2026) */
-function lehrerEmail({ vorname, site, actionLink }) {
-  const esc = (x) => String(x == null ? '' : x).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const punkt = (t) => `<tr><td style="padding:4px 0;font-family:${ff};font-size:15px;line-height:1.5;color:#14181B"><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:#1B9BC0;color:#fff;text-align:center;font-size:12px;line-height:20px;font-weight:800;margin-right:8px">✓</span>${t}</td></tr>`;
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FAF6EC;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Dein Lehrerzugang ist bereit – richte jetzt dein Passwort ein.</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF6EC;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:1.5px solid #14181B;border-radius:20px;overflow:hidden">
-        <tr><td style="height:5px;background:#14181B;font-size:0">&nbsp;</td></tr>
-        <tr><td style="height:5px;background:#D42A21;font-size:0">&nbsp;</td></tr>
-        <tr><td style="height:5px;background:#FFCE00;font-size:0">&nbsp;</td></tr>
-        <tr><td style="padding:26px 30px 4px;font-family:${ff}">
-          <div style="font-weight:800;font-size:15px;color:#14181B">deutschoderwas <span style="color:#1B9BC0">club</span></div>
-          <div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1B9BC0;margin:20px 0 6px">Dein Lehrerzugang</div>
-          <h1 style="margin:0;font-size:27px;font-weight:900;line-height:1.15;color:#14181B">Willkommen im Team, ${esc(vorname)}!</h1>
-        </td></tr>
-        <tr><td style="padding:12px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#39424B">
-          Schön, dass du dabei bist. Julia hat dir einen <b style="color:#14181B">Lehrerzugang</b> im deutschoderwas club eingerichtet. Richte jetzt dein eigenes Passwort ein – danach meldest du dich jederzeit auf deutschoderwas-club.de an.
-        </td></tr>
-        <tr><td style="padding:20px 30px 8px">
-          <a href="${esc(actionLink)}" style="display:inline-block;background:#D42A21;color:#fff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:999px;border:1.5px solid #14181B">Passwort einrichten</a>
-        </td></tr>
-        <tr><td style="padding:16px 30px 0"><table role="presentation" cellpadding="0" cellspacing="0">
-          ${punkt('Im <b>Lehrerbereich</b> siehst du deine Stunden und die Teilnehmer.')}
-          ${punkt('Über den <b>Klassenraum</b> startest du die Stunde mit Präsentation, Tafel und Gruppen.')}
-          ${punkt('Fragen? Schreib Julia einfach direkt.')}
-        </table></td></tr>
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:13px;line-height:1.6;color:#5F6B76">
-          Der Link ist aus Sicherheitsgründen nur begrenzt gültig. Ist er abgelaufen, klick auf <a href="${esc(site)}" style="color:#1B9BC0">deutschoderwas-club.de</a> beim Anmelden auf „Passwort vergessen“.
-        </td></tr>
-        <tr><td style="padding:16px 30px 26px;font-family:${ff};font-size:15px;line-height:1.6;color:#14181B">
-          Bis bald im Klassenraum!<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+/* Einladung fuer Lehrkraefte (08.12.2026) */
+export function lehrerEmail({ vorname, site, actionLink }) {
+  return rahmen({
+    vorschau: 'Dein Lehrerzugang ist bereit – richte jetzt dein Passwort ein.',
+    titelTag: 'Dein Lehrerzugang',
+    inhalt:
+      kicker('Dein Lehrerzugang') +
+      titel(`Willkommen im Team, ${vorname}!`) +
+      absatz('Schön, dass du dabei bist. Julia hat dir einen <b>Lehrerzugang</b> im deutschoderwas club eingerichtet. Richte jetzt dein eigenes Passwort ein – danach meldest du dich jederzeit auf deutschoderwas-club.de an.') +
+      knopf('Passwort einrichten', actionLink) +
+      liste([
+        'Im <b>Lehrerbereich</b> siehst du deine Stunden und die Teilnehmer.',
+        'Über den <b>Klassenraum</b> startest du die Stunde mit Präsentation, Tafel und Gruppen.',
+        'Fragen? Schreib Julia einfach direkt.',
+      ]) +
+      absatz(`Der Link ist aus Sicherheitsgründen nur begrenzt gültig. Ist er abgelaufen, klick auf ${textLink('deutschoderwas-club.de', site)} beim Anmelden auf „Passwort vergessen“.`, `font-size:15px;color:${FARBE.grau}`) +
+      absatz('Bis bald im Klassenraum!') +
+      gruss(),
+  });
 }

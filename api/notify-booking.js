@@ -3,7 +3,7 @@
 // POST { class_id } + Authorization: Bearer <Supabase-Access-Token des Schülers>
 import { createClient } from '@supabase/supabase-js';
 
-import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, gruss, esc as mEsc, FARBE } from './_mail-design.js';
+import { rahmen, titel, kicker, absatz, karte, etikett, knopf, link, gruss, esc as mEsc, FARBE } from './_mail-design.js';
 const FMT = new Intl.DateTimeFormat('de-DE', { timeZone:'Europe/Berlin', weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' });
 
 export default async function handler(req, res) {
@@ -83,33 +83,16 @@ export async function notifyAdmin(sb, { type, prof, cls, when, clubName }) {
   const emoji = isCancel ? '⚠️' : '✅';
   const head = isCancel ? 'Stornierung' : 'Neue Buchung';
   const verb = isCancel ? 'hat storniert' : 'hat gebucht';
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const accent = isCancel ? '#DD0000' : '#0a7a5c';
-  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:5px;background:${accent}"></td></tr>
-      <tr><td style="padding:22px 26px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#9CA3AF;text-transform:uppercase">Admin-Info · deutschoderwas club</div>
-        <h1 style="margin:8px 0 0;font-size:22px;color:#1A1A1A">${emoji} ${head}</h1>
-      </td></tr>
-      <tr><td style="padding:10px 26px 0;font-size:15px;line-height:1.6;color:#1A1A1A">
-        <b>${esc(prof?.name || 'Ein:e Schüler:in')}</b> ${verb}${prof?.email ? ` <span style="color:#6B7280">(${esc(prof.email)})</span>` : ''}:
-      </td></tr>
-      <tr><td style="padding:14px 26px 4px">
-        <table role="presentation" width="100%" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:4px solid ${accent};border-radius:14px"><tr><td style="padding:14px 16px">
-          ${clubName ? `<div style="font-size:12px;font-weight:800;color:${accent};text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px">${esc(clubName)}</div>` : ''}
-          <div style="font-size:17px;font-weight:800;color:#1A1A1A">${esc(cls?.title || '')}</div>
-          <div style="font-size:13px;color:#6B7280;margin:2px 0 8px">${esc(cls?.level || '')}</div>
-          <div style="font-size:14px;font-weight:700;color:#1A1A1A">🗓️ ${esc(when)} Uhr</div>
-        </td></tr></table>
-      </td></tr>
-      <tr><td style="padding:18px 26px 26px;font-size:12px;color:#9CA3AF;text-align:center">Automatische Benachrichtigung · deutschoderwas-club.de</td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const html = rahmen({
+    vorschau: `${head}: ${cls?.title || ''} — ${prof?.name || ''}`,
+    grund: 'Automatische Benachrichtigung · deutschoderwas-club.de',
+    inhalt: kicker('Admin-Info · deutschoderwas club') + titel(`${emoji} ${head}`)
+      + absatz(`<b>${mEsc(prof?.name || 'Ein:e Schüler:in')}</b> ${verb}${prof?.email ? ` <span style="color:${FARBE.grau}">(${mEsc(prof.email)})</span>` : ''}:`)
+      + karte(`${clubName ? `<div>${etikett(clubName)}</div>` : ''}<div style="font-weight:700">${mEsc(cls?.title || '')}</div>`
+        + `<div style="color:${FARBE.grau}">${mEsc(cls?.level || '')}</div>`
+        + `<div style="font-weight:700">🗓️ ${mEsc(when)} Uhr</div>`),
+  });
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -123,22 +106,21 @@ export async function notifyAdmin(sb, { type, prof, cls, when, clubName }) {
   if (!r.ok) { await sb.from('email_log').delete().eq('kind', kind).eq('ref', ref); }
 }
 
-// ---- deutschoderwas-Markendesign (Rot #DD0000 · Gold #FFCE00 · Creme #FFF8E0 · Petrol #7ED8EA) ----
 function brandedBookingEmail({ vorname, cls, when, site, clubName, clubEmoji, clubColor }) {
-  /* 09.12.2026: deutschoderwas-Maildesign (api/_mail-design.js) – Inhalt wie vorher. */
-  const chips = (clubName ? etikett(clubName, FARBE.tuerkis, '#fff') + ' ' : '') + (cls.level ? etikett(cls.level) : '');
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const chips = [clubName, cls.level].filter(Boolean).map(etikett).join(' · ');
   const thema = cls.topic || cls.title;
-  const mat = cls.material_pre ? absatz(`<a href="${mEsc(cls.material_pre)}" style="color:${FARBE.tuerkisDunkel};font-weight:700">Material zur Vorbereitung ansehen</a>`, 'text-align:center;font-size:14px') : '';
+  const mat = cls.material_pre ? absatz(link('Material zur Vorbereitung ansehen', cls.material_pre)) : '';
   return rahmen({
     vorschau: `Deine Stunde ist reserviert – ${cls.title} am ${when} Uhr.`,
     grund: 'Du bekommst diese Mail, weil du eine Stunde im deutschoderwas club gebucht hast.',
     inhalt: kicker('Buchung bestätigt') + titel(`Du bist dabei, *${vorname}!*`)
       + absatz('Schön, dass du dabei bist – deine Stunde ist fest für dich reserviert.')
-      + karte(`${chips ? `<div style="margin-bottom:10px">${chips}</div>` : ''}<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1.2;margin:0 0 6px">${mEsc(thema)}</div><div style="font-weight:700">${mEsc(when)} Uhr</div>`, clubColor && /^#/.test(clubColor) ? FARBE.tuerkis : FARBE.tuerkis)
+      + karte(`${chips ? `<div>${chips}</div>` : ''}<div style="font-weight:700">${mEsc(thema)}</div><div>${mEsc(when)} Uhr</div>`)
       + knopf('Zu meinem Schülerbereich', `${site}/schuelerbereich`)
       + mat
-      + absatz('Eine Stunde vorher bekommst du eine Erinnerung mit dem Link zum Klassenzimmer.', `color:${FARBE.grau};font-size:14px`)
-      + absatz(`Kannst du doch nicht? Bitte <a href="${mEsc(site)}/schuelerbereich" style="color:${FARBE.rot};font-weight:700">storniere</a> rechtzeitig – dann bekommt jemand anderes deinen Platz.`, `color:${FARBE.grau};font-size:14px`)
+      + absatz('Eine Stunde vorher bekommst du eine Erinnerung mit dem Link zum Klassenzimmer.')
+      + absatz(`Kannst du doch nicht? Bitte ${link('storniere', `${site}/schuelerbereich`)} rechtzeitig – dann bekommt jemand anderes deinen Platz.`)
       + gruss(),
   });
 }

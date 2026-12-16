@@ -6,7 +6,7 @@
 import Stripe from 'stripe';
 import { TESTZEIT_AB } from './_tueren.js';
 
-import { rahmen, titel, kicker, absatz, zuruf, karte, etikett, knopf, gruss, esc as mEsc, FARBE } from './_mail-design.js';
+import { rahmen, titel, kicker, absatz, zuruf, karte, knopf, gruss, FARBE } from './_mail-design.js';
 export const KUENDIGEN_LINK = 'https://www.deutschoderwas-club.de/konto.html#abo';
 export const KUENDIGEN_PORTAL = 'https://billing.stripe.com/p/login/cNi8wP2DQcez5av6Yd5Rm00';
 
@@ -25,19 +25,20 @@ export function testzeitMailHtml({ hallo, kicker: k, titel: t, absaetze, schritt
     vorschau: istStart ? 'Deine 3 kostenlosen Tage laufen – wichtig: vorher kündigen, wenn du nicht weitermachen willst.'
                        : 'Morgen wird abgebucht – wenn du nicht weitermachen willst, kündige heute.',
     grund: 'Du bekommst diese Mail, weil du den Sprechclub 3 Tage kostenlos testest.',
-    inhalt: kicker(k, istStart ? FARBE.tuerkisDunkel : FARBE.rot) + titel(istStart ? t.replace('Sprechclub', '*Sprechclub*') : t.replace(/(\d+ €)/, '*$1*'))
+    inhalt: kicker(k) + titel(istStart ? t.replace('Sprechclub', '*Sprechclub*') : t.replace(/(\d+ €)/, '*$1*'))
       + absatz(hallo)
       + absaetze.map(x => absatz(x)).join('')
       /* 10.12.2026 Julia: „In der Bestätigungsmail muss eine kurze Anweisung folgen, wie man
-         mit dem Unterricht startet, wie die Plattform funktioniert und WIE man im Kalender bucht.“ */
+         mit dem Unterricht startet, wie die Plattform funktioniert und WIE man im Kalender bucht.“
+         16.12.2026: schlicht im Newsletter-Design – nummerierte Liste ohne farbige Kreise. */
       + (schritte && schritte.length ? karte(
-          '<p style="margin:0 0 10px;font-weight:900;font-size:17px;color:' + FARBE.ink + '">So startest du – in 4 Schritten</p>'
-          + '<table role="presentation" cellpadding="0" cellspacing="0">' + schritte.map((x, i) =>
-            '<tr><td valign="top" style="padding:5px 12px 5px 0"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:' + FARBE.gold + ';border:1.5px solid ' + FARBE.ink + ';font-weight:900;font-size:14px;color:' + FARBE.ink + '">' + (i + 1) + '</span></td>'
-            + '<td style="padding:5px 0;font-size:15px;line-height:1.5;color:#2A3138">' + x + '</td></tr>').join('') + '</table>',
-          FARBE.tuerkis) : '')
-      + knopf(knopfText, knopfLink, istStart ? 'gold' : 'rot')
-      + (istStart ? zuruf('Viel Spaß beim Sprechen!', FARBE.tuerkisDunkel) : '')
+          '<b>So startest du – in 4 Schritten</b>'
+          + '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:6px">' + schritte.map((x, i) =>
+            '<tr><td valign="top" style="padding:3px 10px 3px 0;font-weight:700;color:' + FARBE.ink + '">' + (i + 1) + '.</td>'
+            + '<td style="padding:3px 0;line-height:1.55;color:' + FARBE.ink + '">' + x + '</td></tr>').join('') + '</table>'
+        ) : '')
+      + knopf(knopfText, knopfLink)
+      + (istStart ? zuruf('Viel Spaß beim Sprechen!') : '')
       + gruss(),
   });
 }

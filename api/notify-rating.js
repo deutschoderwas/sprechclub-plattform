@@ -2,6 +2,7 @@
 // Wird automatisch von einem DB-Trigger auf der Tabelle "ratings" aufgerufen (pg_net -> POST).
 // POST { ratingId }.  Speichern passiert schon im Schülerbereich; hier nur die Benachrichtigung.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, karte, esc, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method_not_allowed' });
@@ -37,27 +38,16 @@ export default async function handler(req, res) {
 }
 
 function ratingMail({ prof, cls, stars, comment }) {
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
   const sterne = '★'.repeat(stars) + '☆'.repeat(5 - stars);
   const wann = cls.starts_at ? new Date(cls.starts_at).toLocaleString('de-DE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '';
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:6px;background:linear-gradient(135deg,#DD0000,#FFCE00)"></td></tr>
-      <tr><td style="padding:24px 28px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#9CA3AF;text-transform:uppercase">deutschoderwas club · Bewertung</div>
-        <h1 style="margin:8px 0 0;font-size:22px;color:#1a1a1a">⭐ Neue Stunden-Bewertung</h1>
-      </td></tr>
-      <tr><td style="padding:14px 28px 0;font-size:32px;letter-spacing:4px;color:#FFB800">${sterne} <span style="font-size:16px;color:#6B7280">${stars}/5</span></td></tr>
-      <tr><td style="padding:10px 28px 0;font-size:15px;line-height:1.6;color:#1a1a1a">
-        <b>Stunde:</b> ${esc(cls.topic || cls.title || '—')}${cls.level ? ` (${esc(cls.level)})` : ''}${wann ? `<br><b>Wann:</b> ${esc(wann)}` : ''}<br>
-        <b>Von:</b> ${esc(prof.name || prof.email || 'Schüler:in')}
-        ${comment ? `<div style="margin-top:12px;background:#F2FBFA;border:1px solid #CDEEEA;border-radius:12px;padding:12px 14px;font-style:italic">„${esc(comment)}"</div>` : ''}
-      </td></tr>
-      <tr><td style="padding:18px 28px 26px;font-size:12px;color:#9CA3AF;text-align:center">Antworte einfach auf diese Mail, um der Person zu schreiben · deutschoderwas-club.de</td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+  return rahmen({
+    vorschau: `Neue Stunden-Bewertung: ${stars}/5`,
+    grund: 'Antworte einfach auf diese Mail, um der Person zu schreiben · deutschoderwas-club.de',
+    inhalt: kicker('deutschoderwas club · Bewertung') + titel('⭐ Neue Stunden-Bewertung')
+      + absatz(`<span style="font-size:28px;letter-spacing:3px;color:${FARBE.gold}">${sterne}</span> <span style="color:${FARBE.grau}">${stars}/5</span>`)
+      + absatz(`<b>Stunde:</b> ${esc(cls.topic || cls.title || '—')}${cls.level ? ` (${esc(cls.level)})` : ''}${wann ? `<br><b>Wann:</b> ${esc(wann)}` : ''}<br>`
+        + `<b>Von:</b> ${esc(prof.name || prof.email || 'Schüler:in')}`)
+      + (comment ? karte(`<i>„${esc(comment)}"</i>`) : ''),
+  });
 }

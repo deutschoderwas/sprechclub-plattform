@@ -7,6 +7,7 @@
 // email_log (kind:'miss_you') verhindert Spam: max. 1 Mail pro Schüler in 30 Tagen.
 import { createClient } from '@supabase/supabase-js';
 import { GESPERRT } from './_zugang.js';
+import { rahmen, titel, absatz, karte, knopf, gruss } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (!process.env.BREVO_API_KEY) return res.status(200).json({ ok:false, skipped:'BREVO_API_KEY fehlt' });
@@ -87,58 +88,19 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok:true, sent, errors });
 }
 
-// ---- deutschoderwas-Markendesign (Rot #DD0000 · Gold #FFCE00 · Creme #FFF8E0 · Petrol #7ED8EA) ----
+// ---- 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) ----
 function brandedMissYouEmail({ vorname, site, planUrl }) {
   const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Wir haben dich im Club vermisst – komm zurück und sprich wieder Deutsch mit uns. 💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">💛</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">Ich vermisse dich!</h1>
-        </td></tr>
-
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 10px">Hallo ${esc(vorname)},</p>
-          <p style="margin:0 0 10px">uns ist aufgefallen, dass du schon eine Weile nicht mehr im Unterricht warst – und ehrlich: <b>wir vermissen dich im Club!</b> 🥹</p>
-          <p style="margin:0 0 10px">Deutsch sprechen klappt am besten, wenn man dranbleibt. Komm einfach wieder in eine Stunde – in lockerer Runde, ohne Druck, mit ganz viel Spaß.</p>
-        </td></tr>
-
-        <tr><td style="padding:8px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #7ED8EA;border-radius:16px">
-            <tr><td style="padding:16px 20px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-              <b>Das wartet auf dich:</b><br>
-              🗣️ Sprechclub · 📝 Grammatik · 🧠 Wortschatz · 🔊 Aussprache – such dir einfach eine Stunde aus, die zu dir passt.
-            </td></tr>
-          </table>
-        </td></tr>
-
-        <tr><td align="center" style="padding:18px 30px 6px">
-          <a href="${esc(planUrl)}" style="display:inline-block;background:#DD0000;color:#ffffff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(221,0,0,.28)">📅 Zum Stundenplan</a>
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Schreib uns gern kurz zurück, wenn du Fragen hast oder nicht weiterweißt – wir freuen uns, von dir zu hören. 🥰<br><br>
-          Bis ganz bald im Club!<br><b>Julia</b> &amp; das deutschoderwas-Team
-        </td></tr>
-
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: 'Wir haben dich im Club vermisst – komm zurück und sprich wieder Deutsch mit uns. 💛',
+    inhalt: titel('💛 Ich vermisse dich!')
+      + absatz(`Hallo ${esc(vorname)},`)
+      + absatz('uns ist aufgefallen, dass du schon eine Weile nicht mehr im Unterricht warst – und ehrlich: <b>wir vermissen dich im Club!</b> 🥹')
+      + absatz('Deutsch sprechen klappt am besten, wenn man dranbleibt. Komm einfach wieder in eine Stunde – in lockerer Runde, ohne Druck, mit ganz viel Spaß.')
+      + karte('<b>Das wartet auf dich:</b><br>🗣️ Sprechclub · 📝 Grammatik · 🧠 Wortschatz · 🔊 Aussprache – such dir einfach eine Stunde aus, die zu dir passt.')
+      + knopf('📅 Zum Stundenplan', planUrl)
+      + absatz('Schreib uns gern kurz zurück, wenn du Fragen hast oder nicht weiterweißt – wir freuen uns, von dir zu hören. 🥰')
+      + absatz('Bis ganz bald im Club!')
+      + gruss(),
+  });
 }

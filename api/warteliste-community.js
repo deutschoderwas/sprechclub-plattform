@@ -15,42 +15,22 @@
 //          POST /api/warteliste-community?test=a@b.c -> beide Fassungen nur dorthin
 // ---------------------------------------------------------------------------
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, karte, knopf as mKnopf, gruss } from './_mail-design.js';
 
 const SITE = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
 const ABSENDER = process.env.BREVO_SENDER_EMAIL || 'deutschlernen@deutschoderwas.de';
 
-const KASTEN = (inhalt) =>
-  `<div style="background:#fff;border-left:4px solid #7ED8EA;border-radius:10px;padding:12px 16px;margin:4px 0 16px;font-size:15px;line-height:1.65">${inhalt}</div>`;
+/* 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js). */
+const KASTEN = (inhalt) => karte(inhalt);
 
 function huelle({ eyebrow, h1, absaetze, knopf, link, ps }) {
-  const text = absaetze.map((a) => `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">${a}</p>`).join('');
-  const nach = ps ? `<tr><td style="padding:0 32px 8px"><p style="font-size:14px;line-height:1.6;color:#6B7280;margin:0">${ps}</p></td></tr>` : '';
-  return `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:22px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span></span>
-        <span style="display:block;font-size:12px;color:#6B7280;margin-top:2px">Deutsch lernen mit Spa&szlig; &amp; Leichtigkeit</span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">${eyebrow}</span>
-        <h1 style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:8px 0 14px;color:#1A1A1A">${h1}</h1>
-        ${text}
-      </td></tr>
-      <tr><td align="center" style="padding:10px 32px 4px">
-        <a href="${link}" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">${knopf}</a>
-      </td></tr>
-      ${nach}
-      <tr><td style="padding:14px 32px 22px">
-        <p style="font-size:16px;line-height:1.6;margin:0">Bis gleich!<br><strong>Julia</strong> &#128155;</p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-        <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">deutschoderwas &middot; <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+  const text = absaetze.map((a) => a.startsWith('<table') ? a : absatz(a)).join('');
+  return rahmen({
+    vorschau: h1,
+    inhalt: kicker(eyebrow) + titel(h1) + text + mKnopf(knopf, link)
+      + (ps ? absatz(ps) : '')
+      + absatz('Bis gleich!') + gruss(),
+  });
 }
 
 function mailCommunity(hallo) {
@@ -58,14 +38,14 @@ function mailCommunity(hallo) {
     subject: 'Es ist so weit \u{1F49B} der Lernclub ist offen',
     html: huelle({
       eyebrow: 'Die Warteliste ist vorbei',
-      h1: 'Der Lernclub ist offen &#128155;',
+      h1: 'Der Lernclub ist offen 💛',
       absaetze: [
         hallo,
         'du stehst seit ein paar Tagen auf der Warteliste &ndash; und jetzt kann ich dir endlich schreiben: <b>der Lernclub ist offen.</b> Ab sofort, ohne Wartezeit.',
         KASTEN('Die ganze Kursbibliothek <b>A1 bis C1</b><br>Vokabeltrainer, regelm&auml;&szlig;iger Podcast und &Uuml;bungen<br><b>Community-Chat</b> mit den anderen Lernenden<br><b>Amanda</b> beantwortet dir rund um die Uhr jede Frage'),
         '<b>12 &euro; im Monat</b> bei j&auml;hrlicher Zahlung, 16 &euro; wenn du monatlich zahlst. K&uuml;ndbar, wann du willst.',
       ],
-      knopf: '&#128155; Jetzt Mitglied werden',
+      knopf: '💛 Jetzt Mitglied werden',
       link: SITE + '/#preise',
       ps: 'Du bist in zwei Minuten drin und kannst heute noch anfangen.',
     }),
@@ -85,7 +65,7 @@ function mailPremium(hallo) {
         KASTEN('Kursbibliothek <b>A1 bis C1</b>, Vokabeltrainer, Podcast<br>Community-Chat und <b>Amanda</b> rund um die Uhr<br><b>12 &euro; im Monat</b> &middot; jederzeit k&uuml;ndbar'),
         'Im November wechselst du mit einem Klick zum Sprechclub &ndash; und alles, was du bis dahin gelernt hast, bleibt.',
       ],
-      knopf: '&#128155; Jetzt im Lernclub anfangen',
+      knopf: '💛 Jetzt im Lernclub anfangen',
       link: SITE + '/#preise',
       ps: 'Wenn du lieber bis November wartest, ist das auch v&ouml;llig in Ordnung &ndash; dein Platz bleibt.',
     }),

@@ -5,6 +5,7 @@
 // Dedupe via email_log kind='teacher_weekly' ref='<teacherId>:<montag>'.
 // ENV: BREVO_API_KEY, BREVO_SENDER_EMAIL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, FARBE } from './_mail-design.js';
 
 const TZ = 'Europe/Berlin';
 
@@ -86,47 +87,37 @@ async function sendPlan(teacher, mine, counts, startUTC, endUTC) {
     const vorname = (teacher.name || '').split(' ')[0] || '';
     const hallo = vorname ? `Hallo ${vorname},` : 'Hallo,';
     const range = fmtRange(startUTC, endUTC);
+    /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+       Tabelle bleibt, nur mit duennen grauen Linien. */
+    const zelle = 'padding:10px 8px;border-bottom:1px solid #E5E7EB;font-size:15px;line-height:1.45;vertical-align:top';
+    const kopfZelle = `padding:8px;border-bottom:1px solid #D1D5DB;font-size:12px;font-weight:700;color:${FARBE.grau};text-transform:uppercase`;
     const rows = mine.map((c) => {
       const titel = c.title || c.topic || 'Stunde';
       const lvl = c.level ? ` &middot; ${c.level}` : '';
       const n = counts[c.id] || 0;
       return `<tr>
-        <td style="padding:10px 12px;border-bottom:1px solid #F0E5D8;font-size:14px;white-space:nowrap"><b>${fmtDay(c.starts_at)}</b><br><span style="color:#0F766E;font-weight:700">${fmtTime(c.starts_at)} Uhr</span></td>
-        <td style="padding:10px 12px;border-bottom:1px solid #F0E5D8;font-size:14px">${titel}${lvl}</td>
-        <td style="padding:10px 12px;border-bottom:1px solid #F0E5D8;font-size:14px;text-align:center;white-space:nowrap">${n} &#128101;</td>
+        <td style="${zelle};white-space:nowrap"><b>${fmtDay(c.starts_at)}</b><br><span style="font-weight:700">${fmtTime(c.starts_at)} Uhr</span></td>
+        <td style="${zelle}">${titel}${lvl}</td>
+        <td style="${zelle};text-align:center;white-space:nowrap">${n} &#128101;</td>
       </tr>`;
     }).join('');
 
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="620" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:22px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span> <span style="font-size:13px;color:#6B7280">club</span></span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Dein Wochenplan</span>
-        <h1 style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:24px;line-height:1.2;margin:8px 0 6px;color:#1A1A1A">Deine Stunden vom ${range} &#128197;</h1>
-        <p style="font-size:15px;line-height:1.6;margin:0 0 14px">${hallo} hier ist dein Unterrichtsplan f&uuml;r die kommende Woche. Insgesamt <b>${mine.length} ${mine.length === 1 ? 'Stunde' : 'Stunden'}</b>:</p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #F0E5D8;border-radius:14px;overflow:hidden;border-collapse:separate;border-spacing:0">
-          <tr style="background:#F2FBFA">
-            <td style="padding:10px 12px;font-size:12px;font-weight:700;color:#0F766E;text-transform:uppercase">Wann</td>
-            <td style="padding:10px 12px;font-size:12px;font-weight:700;color:#0F766E;text-transform:uppercase">Unterricht</td>
-            <td style="padding:10px 12px;font-size:12px;font-weight:700;color:#0F766E;text-transform:uppercase;text-align:center">Gebucht</td>
+    const html = rahmen({
+      vorschau: `Deine Stunden vom ${range}`,
+      grund: 'Interne Lehrer-Info · deutschoderwas club',
+      inhalt: kicker('Dein Wochenplan') + titel(`Deine Stunden vom ${range} 📅`)
+        + absatz(`${hallo} hier ist dein Unterrichtsplan f&uuml;r die kommende Woche. Insgesamt <b>${mine.length} ${mine.length === 1 ? 'Stunde' : 'Stunden'}</b>:`)
+        + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px 0;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;color:${FARBE.ink}">
+          <tr>
+            <td style="${kopfZelle}">Wann</td>
+            <td style="${kopfZelle}">Unterricht</td>
+            <td style="${kopfZelle};text-align:center">Gebucht</td>
           </tr>
           ${rows}
-        </table>
-        <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:14px 0 0">Die Zahlen zeigen die aktuell gebuchten Pl&auml;tze &ndash; sie k&ouml;nnen sich bis zur Stunde noch &auml;ndern.</p>
-      </td></tr>
-      <tr><td style="padding:16px 32px 22px">
-        <p style="font-size:15px;line-height:1.6;margin:0">Eine sch&ouml;ne Woche &amp; viel Freude beim Unterrichten! &#128156;<br><strong>deutschoderwas club</strong></p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:16px 32px;text-align:center">
-        <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">Interne Lehrer-Info &middot; deutschoderwas club</p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+        </table>`
+        + absatz('Die Zahlen zeigen die aktuell gebuchten Pl&auml;tze &ndash; sie k&ouml;nnen sich bis zur Stunde noch &auml;ndern.', `font-size:15px;color:${FARBE.grau}`)
+        + absatz('Eine sch&ouml;ne Woche &amp; viel Freude beim Unterrichten! &#128156;<br><strong>deutschoderwas club</strong>'),
+    });
 
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',

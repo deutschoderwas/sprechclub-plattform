@@ -12,6 +12,8 @@ import { jahresstartFakten, jahresstartKastenHtml, htmlEnt } from './_jahresstar
 
 // Roh-Body für die Signaturprüfung (kein JSON-Parsing durch Vercel)
 import { testzeitMail } from './_testzeit-mail.js';
+/* 16.12.2026: alle Mails im Newsletter-Design (Julia: „ganz schlicht mit dem Logo, fertig.“) */
+import { rahmen, titel as mTitel, kicker as mKicker, absatz as mAbsatz, karte as mKarte, knopf as mKnopf, link as mLink, gruss as mGruss } from './_mail-design.js';
 export const config = { api: { bodyParser: false } };
 
 function rawBody(req) {
@@ -34,38 +36,19 @@ async function sendAmandaAccess(s) {
     if (!process.env.BREVO_API_KEY) { console.error('amanda: BREVO_API_KEY fehlt'); return; }
     const name = ((s.customer_details?.name || '').trim().split(' ')[0]) || '';
     const hallo = name ? `Hallo ${name},` : 'Hallo,';
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:24px 12px">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-        <tr><td style="padding:24px 32px 8px">
-          <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:22px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span></span>
-          <span style="display:block;font-size:12px;color:#6B7280;margin-top:2px">Deutsch lernen mit Spaß &amp; Leichtigkeit</span>
-        </td></tr>
-        <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-        <tr><td style="padding:22px 32px 4px">
-          <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Dein Zugang ist da</span>
-          <h1 style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:8px 0 14px;color:#1A1A1A">Zeit, mit <span style="color:#DD0000">Amanda</span> zu sprechen 🎉</h1>
-          <p style="font-size:16px;line-height:1.6;margin:0 0 14px">${hallo}</p>
-          <p style="font-size:16px;line-height:1.6;margin:0 0 16px">vielen Dank für dein Abo! 💛 Ab jetzt kannst du <strong>rund um die Uhr &amp; ohne Zeitlimit</strong> mit Amanda, deiner KI-Deutschtutorin, sprechen — so lange und so oft du willst.</p>
-        </td></tr>
-        <tr><td align="center" style="padding:6px 32px 10px">
-          <a href="${AMANDA_UNLOCK}" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:15px 34px;border-radius:999px">🔓 Amanda jetzt öffnen</a>
-        </td></tr>
-        <tr><td style="padding:8px 32px 4px">
-          <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:0 0 6px">Tipp: <strong>Speichere dir diese E-Mail.</strong> Über den Button kommst du <strong>jederzeit wieder</strong> zu Amanda. Monatlich kündbar — <a href="${AMANDA_PORTAL}" style="color:#35AFD0">Abo verwalten/kündigen</a>.</p>
-          <p style="font-size:12px;line-height:1.5;color:#6B7280;margin:0;word-break:break-all">Falls der Button nicht geht: <a href="${AMANDA_UNLOCK}" style="color:#35AFD0">${AMANDA_UNLOCK}</a></p>
-        </td></tr>
-        <tr><td style="padding:16px 32px 22px">
-          <p style="font-size:16px;line-height:1.6;margin:0">Viel Spaß beim Sprechen,<br><strong>Julia</strong> 💛</p>
-        </td></tr>
-        <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-          <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">deutschoderwas · <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const html = rahmen({
+      vorschau: 'Dein Zugang zu Amanda Plus ist da.',
+      grund: 'Du bekommst diese Mail, weil du Amanda Plus abonniert hast.',
+      inhalt: mKicker('Dein Zugang ist da')
+        + mTitel('Zeit, mit *Amanda* zu sprechen 🎉')
+        + mAbsatz(hallo)
+        + mAbsatz('vielen Dank für dein Abo! 💛 Ab jetzt kannst du <strong>rund um die Uhr &amp; ohne Zeitlimit</strong> mit Amanda, deiner KI-Deutschtutorin, sprechen — so lange und so oft du willst.')
+        + mKnopf('🔓 Amanda jetzt öffnen', AMANDA_UNLOCK)
+        + mAbsatz(`Tipp: <strong>Speichere dir diese E-Mail.</strong> Über den Button kommst du <strong>jederzeit wieder</strong> zu Amanda. Monatlich kündbar — ${mLink('Abo verwalten/kündigen', AMANDA_PORTAL)}.`, 'font-size:14px;line-height:1.6;color:#6B7280')
+        + mAbsatz(`Falls der Button nicht geht: ${mLink(AMANDA_UNLOCK, AMANDA_UNLOCK)}`, 'font-size:13px;line-height:1.5;color:#6B7280;word-break:break-all')
+        + mAbsatz('Viel Spaß beim Sprechen,<br><strong>Julia</strong> 💛'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -118,43 +101,19 @@ async function sendGoodbyeMail(email, name) {
     const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
     const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
     const vorname = (name || '').trim().split(' ')[0] || 'du';
-    const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Schade, dass du gehst – wir sehen uns hoffentlich bald wieder im Sprechclub. 💛</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-      <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-      <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-      <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-      <tr><td align="center" style="padding:26px 28px 4px">
-        <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-        <div style="font-size:46px;line-height:1;margin:14px 0 4px">💛</div>
-        <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">Schade, dass du gehst</h1>
-      </td></tr>
-      <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-        <p style="margin:0 0 10px">Hallo ${esc(vorname)},</p>
-        <p style="margin:0 0 10px">oh schade, dass du gehst! Dein Abo ist beendet. Wir hoffen sehr, dass wir uns <b>bald wieder im Sprechclub</b> sehen. 💛</p>
-        <p style="margin:0 0 10px">Du bist jederzeit herzlich willkommen zurück — die Tür steht dir immer offen.</p>
-      </td></tr>
-      <tr><td style="padding:8px 30px 4px">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #7ED8EA;border-radius:16px">
-          <tr><td style="padding:16px 20px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-            <b>Magst du uns kurz Feedback geben?</b><br>
-            Was hat dir gefallen, was können wir besser machen? <b>Antworte einfach auf diese E-Mail</b> — dein Feedback hilft uns riesig. 🙏
-          </td></tr>
-        </table>
-      </td></tr>
-      <tr><td style="padding:18px 30px 6px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-        Bis hoffentlich bald,<br><b>Julia</b> &amp; das deutschoderwas-Team
-      </td></tr>
-      <tr><td style="padding:18px 30px 26px">
-        <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-          <a href="https://www.deutschoderwas-club.de" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-        </div>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const html = rahmen({
+      vorschau: 'Schade, dass du gehst – wir sehen uns hoffentlich bald wieder im Sprechclub. 💛',
+      grund: 'Du bekommst diese Mail, weil dein Abo beim deutschoderwas club beendet wurde.',
+      inhalt: mAbsatz('💛', 'font-size:40px;line-height:1;margin-bottom:10px')
+        + mTitel('Schade, dass du gehst')
+        + mAbsatz(`Hallo ${esc(vorname)},`)
+        + mAbsatz('oh schade, dass du gehst! Dein Abo ist beendet. Wir hoffen sehr, dass wir uns <b>bald wieder im Sprechclub</b> sehen. 💛')
+        + mAbsatz('Du bist jederzeit herzlich willkommen zurück — die Tür steht dir immer offen.')
+        + mKarte('<b>Magst du uns kurz Feedback geben?</b><br>Was hat dir gefallen, was können wir besser machen? <b>Antworte einfach auf diese E-Mail</b> — dein Feedback hilft uns riesig. 🙏')
+        + mAbsatz('Bis hoffentlich bald,', 'margin-bottom:0')
+        + mGruss(),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -190,38 +149,18 @@ async function sendTrialWelcome(s) {
     const plan = s.metadata?.plan || '';
     const info = PLAN_INFO[plan] || { h: parseInt(s.metadata?.stunden || '0', 10), p: 0 };
     const preisTxt = info.p ? `${info.p} €/Monat` : 'dein Monatsbeitrag';
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:22px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span></span>
-        <span style="display:block;font-size:12px;color:#6B7280;margin-top:2px">Deutsch lernen mit Spaß &amp; Leichtigkeit</span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Deine Probestunde ist da</span>
-        <h1 style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:8px 0 14px;color:#1A1A1A">Willkommen im Club 🎉</h1>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 12px">${hallo}</p>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">schön, dass du dabei bist! Du hast jetzt <b>7 Tage Zeit, in Ruhe zu testen</b> – mit deiner <b>1 Gratis-Probestunde</b>. Du musst nichts weiter tun: Nach 7 Tagen startet dein Abo automatisch (${preisTxt}). Innerhalb der 7 Tage jederzeit kündbar.</p>
-      </td></tr>
-      <tr><td style="padding:4px 32px 4px">
-        <div style="background:#F2FBFA;border:1px solid #CFEFEA;border-radius:14px;padding:16px 18px">
-          <div style="font-weight:700;font-size:15px;color:#0F766E">⚡ Du willst sofort mehr als die Probestunde?</div>
-          <p style="font-size:14px;line-height:1.6;margin:8px 0 14px;color:#1A1A1A">Kein Problem – starte dein Abo <b>sofort voll</b>. Die Zahlung wird dann gleich fällig und du bekommst deine <b>${info.h} Stunden + die Gratis-Probestunde sofort</b> gutgeschrieben. So kannst du direkt mehrere Stunden in dieser Woche nutzen.</p>
-          <p style="text-align:center;margin:0">
-            <a href="${START_NOW_URL}" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">🚀 Jetzt voll starten</a>
-          </p>
-        </div>
-      </td></tr>
-      <tr><td style="padding:16px 32px 22px">
-        <p style="font-size:15px;line-height:1.6;margin:0">Bis bald im Club &amp; viel Spaß beim Sprechen,<br><strong>Julia</strong> 💛</p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-        <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">deutschoderwas · <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const html = rahmen({
+      vorschau: 'Deine Gratis-Probestunde ist da – willkommen im Club!',
+      grund: 'Du bekommst diese Mail, weil du dich beim deutschoderwas club angemeldet hast.',
+      inhalt: mKicker('Deine Probestunde ist da')
+        + mTitel('Willkommen im Club 🎉')
+        + mAbsatz(hallo)
+        + mAbsatz(`schön, dass du dabei bist! Du hast jetzt <b>7 Tage Zeit, in Ruhe zu testen</b> – mit deiner <b>1 Gratis-Probestunde</b>. Du musst nichts weiter tun: Nach 7 Tagen startet dein Abo automatisch (${preisTxt}). Innerhalb der 7 Tage jederzeit kündbar.`)
+        + mKarte(`<b>⚡ Du willst sofort mehr als die Probestunde?</b><br>Kein Problem – starte dein Abo <b>sofort voll</b>. Die Zahlung wird dann gleich fällig und du bekommst deine <b>${info.h} Stunden + die Gratis-Probestunde sofort</b> gutgeschrieben. So kannst du direkt mehrere Stunden in dieser Woche nutzen.`)
+        + mKnopf('🚀 Jetzt voll starten', START_NOW_URL)
+        + mAbsatz('Bis bald im Club &amp; viel Spaß beim Sprechen,<br><strong>Julia</strong> 💛'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -244,17 +183,10 @@ async function sendTrialWelcome(s) {
    kein Browserrahmen, ein Tippen statt Adresse eintippen. Wer das
    einmal gemacht hat, kommt deutlich oefter zurueck - deshalb steht der
    Hinweis in jeder Willkommensmail, fuer iPhone und Android getrennt. */
-const APP_BLOCK = `
-      <tr><td style="padding:16px 32px 4px">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2FBFD;border:1px solid #C7E9F1;border-radius:16px">
-          <tr><td style="padding:16px 18px">
-            <p style="margin:0 0 8px;font-weight:700;font-size:15.5px;color:#1A1A1A">&#128241; Leg dir den Club auf den Startbildschirm</p>
-            <p style="margin:0 0 10px;font-size:14.5px;line-height:1.6;color:#3f4650">Dann hast du ihn wie eine App: eigenes Symbol, kein Browserrahmen, ein Tippen und du bist drin.</p>
-            <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#3f4650"><b>iPhone:</b> Seite in Safari &ouml;ffnen, unten auf das Teilen-Symbol tippen, dann <b>&bdquo;Zum Home-Bildschirm&ldquo;</b>.</p>
-            <p style="margin:0;font-size:14px;line-height:1.6;color:#3f4650"><b>Android:</b> Seite in Chrome &ouml;ffnen, oben rechts auf die drei Punkte, dann <b>&bdquo;App installieren&ldquo;</b> oder &bdquo;Zum Startbildschirm hinzuf&uuml;gen&ldquo;.</p>
-          </td></tr>
-        </table>
-      </td></tr>`;
+const APP_BLOCK = mAbsatz('<b>&#128241; Leg dir den Club auf den Startbildschirm</b>', 'margin-bottom:8px')
+  + mAbsatz('Dann hast du ihn wie eine App: eigenes Symbol, kein Browserrahmen, ein Tippen und du bist drin.')
+  + mAbsatz('<b>iPhone:</b> Seite in Safari &ouml;ffnen, unten auf das Teilen-Symbol tippen, dann <b>&bdquo;Zum Home-Bildschirm&ldquo;</b>.', 'margin-bottom:8px')
+  + mAbsatz('<b>Android:</b> Seite in Chrome &ouml;ffnen, oben rechts auf die drei Punkte, dann <b>&bdquo;App installieren&ldquo;</b> oder &bdquo;Zum Startbildschirm hinzuf&uuml;gen&ldquo;.');
 
 async function sendPaymentMail(sub, inv) {
   try {
@@ -327,90 +259,39 @@ async function sendPaymentMail(sub, inv) {
        Knopf, ein Satz zum Schluss. Drei Faelle, weil drei verschiedene
        Dinge gekauft werden koennen. */
     const kopf = abo ? 'Du bist dabei!' : (community ? 'Willkommen in der Community!' : `Deine ${stunden} Stunden sind da!`);
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js) – keine farbigen Kästen mehr. Text unverändert. */
     const kasten1 = (abo && startAbMeta && !laeuftSchon) ? jahresstartKastenHtml(plan) : abo
-      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
-          <tr><td style="padding:16px 18px">
-            <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">${laeuftSchon ? '&#128483;&#65039; Du kannst sofort buchen' : '&#128197; Dein Unterricht startet am ' + abDatum}</div>
-            <div style="font-size:15px;line-height:1.55;color:#06403A">${laeuftSchon
-              ? 'Der Sprechclub l&auml;uft t&auml;glich von Montag bis Sonntag &ndash; <b>jeden Tag eine Stunde</b>. Such dir im Stundenplan eine aus; die erste kann heute sein. Die ganze Lernplattform ist inklusive.'
-              : 'Ab dann buchst du so viele Stunden, wie du willst &ndash; ohne Guthaben, ohne Limit. Deine Pl&auml;tze kannst du dir <b>schon jetzt</b> im Stundenplan reservieren.'}</div>
-            ${naechsteAbbuchung ? `<div style="font-size:15px;line-height:1.55;color:#06403A;margin-top:10px;padding-top:10px;border-top:1px solid rgba(6,64,58,.18)">Bezahlt hast du schon &ndash; das n&auml;chste Mal erst am <b>${naechsteAbbuchung}</b>.${(laeuftSchon || startAbMeta) ? '' : ' <b>Im November wird nichts abgebucht.</b>'}</div>` : ''}
-          </td></tr></table>`
+      ? mKarte(`<b>${laeuftSchon ? '&#128483;&#65039; Du kannst sofort buchen' : '&#128197; Dein Unterricht startet am ' + abDatum}</b><br>`
+          + (laeuftSchon
+            ? 'Der Sprechclub l&auml;uft t&auml;glich von Montag bis Sonntag &ndash; <b>jeden Tag eine Stunde</b>. Such dir im Stundenplan eine aus; die erste kann heute sein. Die ganze Lernplattform ist inklusive.'
+            : 'Ab dann buchst du so viele Stunden, wie du willst &ndash; ohne Guthaben, ohne Limit. Deine Pl&auml;tze kannst du dir <b>schon jetzt</b> im Stundenplan reservieren.')
+          + (naechsteAbbuchung ? `<br><br>Bezahlt hast du schon &ndash; das n&auml;chste Mal erst am <b>${naechsteAbbuchung}</b>.${(laeuftSchon || startAbMeta) ? '' : ' <b>Im November wird nichts abgebucht.</b>'}` : ''))
       : (community
-      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
-          <tr><td style="padding:16px 18px">
-            <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">&#9989; Die Lernplattform ist ab sofort offen</div>
-            <div style="font-size:15px;line-height:1.55;color:#06403A">Kurse von A1 bis C1, &Uuml;bungen, regelm&auml;&szlig;iger Podcast und Amanda, mit der du sprechen kannst, wann du willst.</div>
-          </td></tr></table>`
-      : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#A7F3D0;border-radius:14px;margin-bottom:12px">
-          <tr><td style="padding:16px 18px">
-            <div style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:17px;color:#06403A;margin-bottom:4px">&#127919; ${stunden} LIVE-Stunden sind auf deinem Konto</div>
-            <div style="font-size:15px;line-height:1.55;color:#06403A">Such dir im Stundenplan aus, worauf du Lust hast, und buch deine erste Stunde.</div>
-          </td></tr></table>`);
+      ? mKarte('<b>&#9989; Die Lernplattform ist ab sofort offen</b><br>Kurse von A1 bis C1, &Uuml;bungen, regelm&auml;&szlig;iger Podcast und Amanda, mit der du sprechen kannst, wann du willst.')
+      : mKarte(`<b>&#127919; ${stunden} LIVE-Stunden sind auf deinem Konto</b><br>Such dir im Stundenplan aus, worauf du Lust hast, und buch deine erste Stunde.`));
     const kasten2 = community
-      ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1px solid #F0E5D8;border-radius:14px;margin-bottom:18px">
-          <tr><td style="padding:14px 18px">
-            <div style="font-weight:700;font-size:15.5px;margin-bottom:3px">&#128172; Live-Stunden sind in der Community nicht dabei</div>
-            <div style="font-size:14.5px;line-height:1.55;color:#6B7280">Wenn du im Sprechclub mitreden willst, wechselst du jederzeit auf Premium.</div>
-          </td></tr></table>`
-      : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1px solid #F0E5D8;border-radius:14px;margin-bottom:18px">
-          <tr><td style="padding:14px 18px">
-            <div style="font-weight:700;font-size:15.5px;margin-bottom:3px">&#9989; Die Lernplattform ist sofort offen</div>
-            <div style="font-size:14.5px;line-height:1.55;color:#6B7280">Kurse von A1 bis C1, &Uuml;bungen, regelm&auml;&szlig;iger Podcast und Amanda, mit der du sprechen kannst, wann du willst.</div>
-          </td></tr></table>`;
+      ? mKarte('<b>&#128172; Live-Stunden sind in der Community nicht dabei</b><br>Wenn du im Sprechclub mitreden willst, wechselst du jederzeit auf Premium.')
+      : mKarte('<b>&#9989; Die Lernplattform ist sofort offen</b><br>Kurse von A1 bis C1, &Uuml;bungen, regelm&auml;&szlig;iger Podcast und Amanda, mit der du sprechen kannst, wann du willst.');
     const knopf = community ? 'Zur Lernplattform'
       : (abo ? (laeuftSchon ? 'Jetzt erste Stunde buchen' : 'Stundenplan ansehen') : 'Jetzt Stunde buchen');
     const ziel = community ? 'https://www.deutschoderwas-club.de/schuelerbereich' : BOOK;
-    const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${kopf}</title></head>
-<body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:26px 12px"><tr><td align="center">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-
-  <tr><td style="padding:24px 30px 0">
-    <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:20px">deutsch<span style="color:#14B8A6">oderwas</span></span>
-  </td></tr>
-
-  <tr><td style="padding:16px 30px 0">
-    <span style="font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Zahlung angekommen</span>
-    <h1 style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:26px;line-height:1.25;margin:8px 0 12px">${kopf}</h1>
-    <p style="font-size:16px;line-height:1.65;margin:0 0 18px">${hallo} sch&ouml;n, dass du dabei bist. Das Wichtigste auf einen Blick:</p>
-  </td></tr>
-
-  <tr><td style="padding:0 30px">
-    ${kasten1}
-    ${kasten2}
-  </td></tr>
-
-  <tr><td align="center" style="padding:0 30px 18px">
-    <a href="${ziel}" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;font-size:16.5px;text-decoration:none;padding:15px 34px;border-radius:999px">${knopf}</a>
-  </td></tr>
-
-  <tr><td style="padding:0 30px 10px">
-    <p style="font-size:13.5px;line-height:1.6;color:#6B7280;margin:0">
-      <b>Dein Tarif:</b> ${label} &middot; ${abo ? (laeuftSchon ? 'jeden Tag eine Stunde, ab sofort' : 'jeden Tag eine Stunde ab ' + abDatum) : (community ? 'Lernplattform, ohne Live-Stunden' : stunden + ' LIVE-Stunden / Monat')}<br>
-      Dein Abo verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. <a href="${PORTAL}" style="color:#0F766E">Abo verwalten</a>
-    </p>
-  </td></tr>
-
-  <tr><td style="padding:0 30px 16px">${(abo || community) ? gruppeBlockHtml() : ''}</td></tr>
-
-  ${APP_BLOCK}
-
-  <tr><td style="padding:10px 30px 24px">
-    <p style="font-size:15.5px;line-height:1.65;margin:0">
-      Fragen? Antworte einfach auf diese Mail. Wir lesen alle Nachrichten und beantworten sie.<br>
-      <b>Julia &amp; Team</b> &#128156;
-    </p>
-  </td></tr>
-
-  <tr><td style="background:#1A1A1A;padding:18px 30px">
-    <p style="font-size:11.5px;line-height:1.6;color:#b9b9b9;margin:0">
-      deutschoderwas &middot; Julia Karackov &middot; Wiesenstra&szlig;e 38, 58119 Hagen, Deutschland &middot; deutschoderwas@gmail.com &middot; USt-ID: DE676677898
-    </p>
-  </td></tr>
-
-</table></td></tr></table></body></html>`;
+    const html = rahmen({
+      titelTag: kopf,
+      vorschau: `${kopf} Das Wichtigste auf einen Blick.`,
+      grund: 'Du bekommst diese Mail, weil du beim deutschoderwas club bezahlt hast.',
+      inhalt: mKicker('Zahlung angekommen')
+        + mTitel(kopf)
+        + mAbsatz(`${hallo} sch&ouml;n, dass du dabei bist. Das Wichtigste auf einen Blick:`)
+        + kasten1
+        + kasten2
+        + mKnopf(knopf, ziel)
+        + mAbsatz(`<b>Dein Tarif:</b> ${label} &middot; ${abo ? (laeuftSchon ? 'jeden Tag eine Stunde, ab sofort' : 'jeden Tag eine Stunde ab ' + abDatum) : (community ? 'Lernplattform, ohne Live-Stunden' : stunden + ' LIVE-Stunden / Monat')}<br>
+      Dein Abo verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. ${mLink('Abo verwalten', PORTAL)}`, 'font-size:14px;line-height:1.6;color:#6B7280')
+        + ((abo || community) ? gruppeBlockHtml() : '')
+        + APP_BLOCK
+        + mAbsatz('Fragen? Antworte einfach auf diese Mail. Wir lesen alle Nachrichten und beantworten sie.')
+        + mGruss(),   /* Impressum mit USt-ID steht im Fuß von rahmen() */
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -448,48 +329,33 @@ async function sendRechnung(inv, email, sub) {
       .map(l => (l.description || '').trim()).filter(Boolean)[0] || 'Mitgliedschaft';
     const name = ((inv.customer_name || '').trim().split(' ')[0]) || '';
     const hallo = name ? `Hallo ${name},` : 'Hallo,';
-    const zeile = (k, v) => `<tr><td style="padding:7px 0;font-size:14px;color:#6B7280">${k}</td>`
-      + `<td style="padding:7px 0;font-size:14px;text-align:right;font-weight:600">${v}</td></tr>`;
-    const knopf = (href, txt, haupt) => href
-      ? `<a href="${href}" style="display:inline-block;margin:4px 6px 0 0;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;`
-        + (haupt ? 'background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A' : 'background:#fff;color:#1A1A1A;border:1.5px solid #E0D8C6')
-        + `">${txt}</a>` : '';
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const zeile = (k, v) => `<tr><td style="padding:7px 0;font-size:15px;color:#6B7280">${k}</td>`
+      + `<td style="padding:7px 0;font-size:15px;text-align:right;font-weight:600">${v}</td></tr>`;
     /* Jahresstart: bei der ersten Rechnung Start und naechste Abbuchung dazu. */
     const jsF = (sub && sub.metadata && sub.metadata.start_ab && inv.billing_reason === 'subscription_create')
       ? jahresstartFakten(sub.metadata.plan) : null;
     const jsBeleg = jsF ? zeile('Dein Sprechclub startet am', jsF.start)
       + zeile(htmlEnt('Nächste Abbuchung'), jsF.naechste + ' <span style="font-weight:400;color:#6B7280">(' + htmlEnt(jsF.danach) + ')</span>') : '';
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-weight:700;font-size:22px">deutsch<span style="color:#35AFD0">oderwas</span></span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Beleg</span>
-        <h1 style="font-size:24px;line-height:1.25;margin:8px 0 14px">Deine Rechnung &uuml;ber ${betrag}</h1>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 16px">${hallo}</p>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 16px">danke dir &#128153; Hier ist dein Beleg &ndash; du kannst ihn dir jederzeit als PDF herunterladen.</p>
-        <table role="presentation" width="100%" style="border-top:1px solid #F0E5D8;border-bottom:1px solid #F0E5D8;margin:6px 0 14px">
+    const html = rahmen({
+      vorschau: `Deine Rechnung ${nr} über ${betrag}`,
+      grund: 'Du bekommst diese Mail, weil du beim deutschoderwas club bezahlt hast.',
+      inhalt: mKicker('Beleg')
+        + mTitel(`Deine Rechnung über ${betrag}`)
+        + mAbsatz(hallo)
+        + mAbsatz('danke dir &#128153; Hier ist dein Beleg &ndash; du kannst ihn dir jederzeit als PDF herunterladen.')
+        + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E8DFCC;border-bottom:1px solid #E8DFCC;margin:6px 0 18px 0;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181A">
           ${zeile('Rechnungsnummer', nr)}
           ${zeile('Datum', datum)}
           ${zeile('Leistung', posten)}
           ${zeile('Betrag', `<span style="font-size:16px">${betrag}</span>`)}
           ${jsBeleg}
-        </table>
-      </td></tr>
-      <tr><td style="padding:0 32px 6px">${knopf(pdf, '&#128196; Rechnung als PDF', true)}${knopf(web, 'Im Browser ansehen', false)}</td></tr>
-      <tr><td style="padding:14px 32px 22px">
-        <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:0 0 12px">Dein Abo verl&auml;ngert sich automatisch und ist jederzeit k&uuml;ndbar.</p>
-        <p style="font-size:16px;line-height:1.6;margin:0">Bis bald!<br><strong>Julia</strong> &#128153;</p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-        <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">deutschoderwas &middot; <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-      </td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+        </table>`
+        + (pdf ? mKnopf('📄 Rechnung als PDF', pdf) : '')
+        + (web ? mAbsatz(mLink('Im Browser ansehen', web)) : '')
+        + mAbsatz('Dein Abo verl&auml;ngert sich automatisch und ist jederzeit k&uuml;ndbar.', 'font-size:14px;line-height:1.6;color:#6B7280')
+        + mAbsatz('Bis bald!<br><strong>Julia</strong> &#128153;'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -516,26 +382,20 @@ async function sendRegisterNow(email, jsPlan) {
   try {
     if (!email || !process.env.BREVO_API_KEY) return false;
     const site = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
-    const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
     const url = site + '/index.html?register=1';
     const safe = String(email).replace(/[<>&]/g, '');
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:6px;background:linear-gradient(90deg,#DD0000 0 33%,#FFCE00 33% 66%,#7ED8EA 66% 100%)"></td></tr>
-      <tr><td style="padding:26px 30px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#0F766E;text-transform:uppercase">Willkommen im Club</div>
-        <h1 style="margin:8px 0 6px;font-size:23px;color:#1A1A1A">Nur noch 1 Schritt &#128275;</h1>
-        <p style="font-size:16px;line-height:1.6;color:#1A1A1A;margin:8px 0 4px">Deine Zahlung ist da &ndash; super! &#127881; Damit du die ganze Lernplattform nutzen kannst, legst du dir jetzt noch schnell ein Konto an.</p>
-        <p style="font-size:15px;line-height:1.6;color:#5B6A70;margin:8px 0 0">Wichtig: Registrier dich mit <b>genau dieser E-Mail-Adresse</b> (${safe}) &ndash; dann wird deine Mitgliedschaft automatisch erkannt und freigeschaltet.</p>
-      </td></tr>
-      ${jsPlan ? `<tr><td style="padding:12px 30px 0">${jahresstartKastenHtml(jsPlan)}</td></tr>` : ''}
-      <tr><td style="padding:14px 30px 8px" align="center">
-        <a href="${url}" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:800;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Jetzt registrieren &amp; loslegen</a>
-      </td></tr>
-      <tr><td style="padding:12px 30px 26px;font-size:12px;color:#9CA3AF">Schon registriert? Dann ignorier diese Mail einfach. &#128153; &middot; deutschoderwas club</td></tr>
-    </table>
-  </td></tr></table></body></html>`;
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const html = rahmen({
+      vorschau: 'Deine Zahlung ist da – jetzt nur noch registrieren.',
+      grund: 'Du bekommst diese Mail, weil du beim deutschoderwas club bezahlt hast.',
+      inhalt: mKicker('Willkommen im Club')
+        + mTitel('Nur noch 1 Schritt 🔓')
+        + mAbsatz(`Deine Zahlung ist da &ndash; super! &#127881; Damit du die ganze Lernplattform nutzen kannst, legst du dir jetzt noch schnell ein Konto an.`)
+        + mAbsatz(`Wichtig: Registrier dich mit <b>genau dieser E-Mail-Adresse</b> (${safe}) &ndash; dann wird deine Mitgliedschaft automatisch erkannt und freigeschaltet.`)
+        + (jsPlan ? jahresstartKastenHtml(jsPlan) : '')
+        + mKnopf('Jetzt registrieren & loslegen', url)
+        + mAbsatz('Schon registriert? Dann ignorier diese Mail einfach. &#128153; &middot; deutschoderwas club', 'font-size:14px;line-height:1.6;color:#6B7280'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -560,40 +420,25 @@ async function sendCommunityWelcome(email, name, abDatum) {
     const site = process.env.SITE_URL || 'https://www.deutschoderwas-club.de';
     const vorname = ((name || '').trim().split(' ')[0]) || '';
     const hallo = vorname ? `Hallo ${vorname},` : 'Hallo,';
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
     const start = abDatum
-      ? `<div style="background:#fff;border-left:4px solid #FFCE00;border-radius:10px;padding:10px 14px;margin:6px 0;font-size:14px"><b>Dein Start:</b> ${abDatum}</div>`
-      : '<div style="background:#fff;border-left:4px solid #7ED8EA;border-radius:10px;padding:10px 14px;margin:6px 0;font-size:14px"><b>Ab sofort freigeschaltet</b> &ndash; du kannst direkt loslegen.</div>';
+      ? mKarte(`<b>Dein Start:</b> ${abDatum}`)
+      : mKarte('<b>Ab sofort freigeschaltet</b> &ndash; du kannst direkt loslegen.');
     const PORTAL = 'https://billing.stripe.com/p/login/cNi8wP2DQcez5av6Yd5Rm00';
-    const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-weight:700;font-size:22px">deutsch<span style="color:#35AFD0">oderwas</span></span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        <span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Zahlung erfolgreich</span>
-        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Willkommen in der Community! &#127881;</h1>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 12px">${hallo}</p>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">deine Zahlung ist angekommen &ndash; wie sch&ouml;n, dass du dabei bist! &#128153; Dir steht jetzt die ganze Lernplattform offen: Kursbibliothek von A1 bis C2, Vokabeltrainer, regelm&auml;&szlig;iger Podcast, die Community und Amanda rund um die Uhr.</p>
-        ${start}
-      </td></tr>
-      <tr><td align="center" style="padding:14px 32px 4px">
-        <a href="${site}/schuelerbereich" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Zum Sch&uuml;lerbereich</a>
-      </td></tr>
-      <tr><td style="padding:12px 32px 4px">
-        <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:0">Deine Mitgliedschaft verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. <a href="${PORTAL}" style="color:#35AFD0">Mitgliedschaft verwalten</a></p>
-      </td></tr>
-      <tr><td style="padding:0 32px 16px">${gruppeBlockHtml()}</td></tr>
-      ${APP_BLOCK}
-      <tr><td style="padding:14px 32px 22px">
-        <p style="font-size:16px;line-height:1.6;margin:0">Viel Freude beim Lernen!<br><strong>Julia</strong> &#128153;</p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-        <p style="font-size:12px;color:#b9b9b9;margin:0">deutschoderwas &middot; <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-      </td></tr>
-    </table>
-  </td></tr></table></body></html>`;
+    const html = rahmen({
+      vorschau: 'Deine Zahlung ist angekommen – willkommen in der Community!',
+      grund: 'Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.',
+      inhalt: mKicker('Zahlung erfolgreich')
+        + mTitel('Willkommen in der Community! 🎉')
+        + mAbsatz(hallo)
+        + mAbsatz(`deine Zahlung ist angekommen &ndash; wie sch&ouml;n, dass du dabei bist! &#128153; Dir steht jetzt die ganze Lernplattform offen: Kursbibliothek von A1 bis C2, Vokabeltrainer, regelm&auml;&szlig;iger Podcast, die Community und Amanda rund um die Uhr.`)
+        + start
+        + mKnopf('Zum Schülerbereich', `${site}/schuelerbereich`)
+        + mAbsatz(`Deine Mitgliedschaft verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. ${mLink('Mitgliedschaft verwalten', PORTAL)}`, 'font-size:14px;line-height:1.6;color:#6B7280')
+        + gruppeBlockHtml()
+        + APP_BLOCK
+        + mAbsatz('Viel Freude beim Lernen!<br><strong>Julia</strong> &#128153;'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
@@ -639,54 +484,35 @@ async function sendVerlaengerung(email, name, tier, inv, nachTest) {
     const betrag = cent ? ((cent / 100).toFixed(2).replace('.', ',') + ' ' + zeichen) : '';
     const PORTAL = 'https://billing.stripe.com/p/login/cNi8wP2DQcez5av6Yd5Rm00';
     const istPremium = (tier === 'premium');
-    const summe = betrag
-      ? `<div style="background:#fff;border-left:4px solid #7ED8EA;border-radius:10px;padding:10px 14px;margin:6px 0;font-size:14px"><b>Gezahlt:</b> ${betrag}</div>`
-      : '';
+    /* 16.12.2026: Newsletter-Design (api/_mail-design.js). Text unverändert. */
+    const summe = betrag ? mKarte(`<b>Gezahlt:</b> ${betrag}`) : '';
     const nutzen = istPremium
-      ? `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">Nutz sie auch diesen Monat: die ganze Lernplattform von A1 bis C2, Vokabeltrainer, regelm&auml;&szlig;iger Podcast, die Community und Amanda rund um die Uhr. Und vor allem der <b>Sprechclub</b> &ndash; t&auml;glich von Montag bis Sonntag. Such dir im Wochenplan eine Stunde aus und sprich.</p>`
-      : `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">Nutz sie auch diesen Monat: die Kursbibliothek von A1 bis C2, der Vokabeltrainer, der t&auml;gliche Podcast, die Community und Amanda rund um die Uhr &ndash; alles ist f&uuml;r dich offen.</p>`;
+      ? mAbsatz(`Nutz sie auch diesen Monat: die ganze Lernplattform von A1 bis C2, Vokabeltrainer, regelm&auml;&szlig;iger Podcast, die Community und Amanda rund um die Uhr. Und vor allem der <b>Sprechclub</b> &ndash; t&auml;glich von Montag bis Sonntag. Such dir im Wochenplan eine Stunde aus und sprich.`)
+      : mAbsatz(`Nutz sie auch diesen Monat: die Kursbibliothek von A1 bis C2, der Vokabeltrainer, der t&auml;gliche Podcast, die Community und Amanda rund um die Uhr &ndash; alles ist f&uuml;r dich offen.`);
     const knopf = istPremium
-      ? `<a href="${site}/schuelerbereich#kalender" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Stunde im Sprechclub aussuchen</a>`
-      : `<a href="${site}/schuelerbereich" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Zum Sch&uuml;lerbereich</a>`;
+      ? mKnopf('Stunde im Sprechclub aussuchen', `${site}/schuelerbereich#kalender`)
+      : mKnopf('Zum Schülerbereich', `${site}/schuelerbereich`);
     const kopf = nachTest
-      ? `<span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Willkommen im Club</span>
-        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Sch&ouml;n, dass du nach dem Test dabeibleibst &#128153;</h1>`
-      : `<span style="font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#DD0000">Mitgliedschaft verl&auml;ngert</span>
-        <h1 style="font-size:26px;line-height:1.2;margin:8px 0 14px">Danke, dass du weiterhin im Club bist &#128153;</h1>`;
+      ? mKicker('Willkommen im Club') + mTitel('Schön, dass du nach dem Test dabeibleibst 💙')
+      : mKicker('Mitgliedschaft verlängert') + mTitel('Danke, dass du weiterhin im Club bist 💙');
     const einleitung = nachTest
-      ? `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">deine 3 Testtage sind vorbei &ndash; und du bleibst. Das freut uns sehr! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>`
-      : `<p style="font-size:16px;line-height:1.6;margin:0 0 14px">danke, dass du weiterhin im Club bist! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.</p>`;
-    const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head><body style="margin:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-  <table role="presentation" width="100%" style="padding:24px 12px"><tr><td align="center">
-    <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-      <tr><td style="padding:24px 32px 8px">
-        <span style="font-weight:700;font-size:22px">deutsch<span style="color:#35AFD0">oderwas</span></span>
-      </td></tr>
-      <tr><td style="padding:0 32px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-      <tr><td style="padding:22px 32px 4px">
-        ${kopf}
-        <p style="font-size:16px;line-height:1.6;margin:0 0 12px">${hallo}</p>
-        ${einleitung}
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Deine Zahlung ist angekommen, die Rechnung hast du in einer eigenen Mail bekommen. Du musst nichts weiter tun.</p>
-        ${summe}
-        <div style="background:#E9FBF7;border:1px solid #BDEFE5;border-radius:14px;padding:14px 16px;margin:14px 0">
-          <p style="font-size:15px;line-height:1.6;margin:0 0 10px"><b>Denk an unsere WhatsApp-Gruppe!</b> Falls du noch nicht drin bist, komm gern dazu &ndash; dort gibt es Infos, Tipps und Austausch mit den anderen.</p>
-          <a href="${GRUPPEN_LINK}" style="display:inline-block;background:#2DD4BF;color:#06403A;font-weight:700;font-size:15px;text-decoration:none;padding:11px 22px;border-radius:999px">Zur WhatsApp-Gruppe</a>
-        </div>
-        <p style="font-size:16px;line-height:1.6;margin:0 0 14px">Ansonsten: Viel Spa&szlig; im Unterricht! Und wenn du Fragen hast, melde dich sofort bei uns &ndash; antworte einfach auf diese Mail.</p>
-      </td></tr>
-      <tr><td align="center" style="padding:14px 32px 4px">${knopf}</td></tr>
-      <tr><td style="padding:12px 32px 4px">
-        <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:0">Deine Mitgliedschaft verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. <a href="${PORTAL}" style="color:#35AFD0">Mitgliedschaft verwalten</a></p>
-      </td></tr>
-      <tr><td style="padding:14px 32px 22px">
-        <p style="font-size:16px;line-height:1.6;margin:0">Bis bald!<br><strong>Julia</strong> &#128153;</p>
-      </td></tr>
-      <tr><td style="background:#1A1A1A;padding:18px 32px;text-align:center">
-        <p style="font-size:12px;color:#b9b9b9;margin:0">deutschoderwas &middot; <a href="https://deutschoderwas.de/#impressum" style="color:#FFCE00;text-decoration:none">Impressum</a></p>
-      </td></tr>
-    </table>
-  </td></tr></table></body></html>`;
+      ? mAbsatz(`deine 3 Testtage sind vorbei &ndash; und du bleibst. Das freut uns sehr! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.`)
+      : mAbsatz(`danke, dass du weiterhin im Club bist! Es ist sch&ouml;n, dass du dein Deutsch auf diese Weise verbessern m&ouml;chtest und am Ball bleibst.`);
+    const html = rahmen({
+      vorschau: nachTest ? 'Schön, dass du nach dem Test dabeibleibst' : 'Danke, dass du weiterhin im Club bist',
+      grund: 'Du bekommst diese Mail, weil du Mitglied im deutschoderwas club bist.',
+      inhalt: kopf
+        + mAbsatz(hallo)
+        + einleitung
+        + mAbsatz(`Deine Zahlung ist angekommen, die Rechnung hast du in einer eigenen Mail bekommen. Du musst nichts weiter tun.`)
+        + summe
+        + mAbsatz(`<b>Denk an unsere WhatsApp-Gruppe!</b> Falls du noch nicht drin bist, komm gern dazu &ndash; dort gibt es Infos, Tipps und Austausch mit den anderen.`)
+        + mKnopf('Zur WhatsApp-Gruppe', GRUPPEN_LINK)
+        + mAbsatz(`Ansonsten: Viel Spa&szlig; im Unterricht! Und wenn du Fragen hast, melde dich sofort bei uns &ndash; antworte einfach auf diese Mail.`)
+        + knopf
+        + mAbsatz(`Deine Mitgliedschaft verl&auml;ngert sich automatisch &ndash; jederzeit k&uuml;ndbar. ${mLink('Mitgliedschaft verwalten', PORTAL)}`, 'font-size:14px;line-height:1.6;color:#6B7280')
+        + mAbsatz('Bis bald!<br><strong>Julia</strong> &#128153;'),
+    });
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },

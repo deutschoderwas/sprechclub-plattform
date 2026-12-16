@@ -71,13 +71,13 @@ export function willkommenHtml(vorname, jetzt = Date.now()) {
      vorbei und standen sonst ab dem 10.12. wieder in der Mail. */
   const v = vorname || 'du';
   const zu = tuerenZu(jetzt);
-  const lernclub = karte(`<b>${zu ? 'Bis dahin musst du nicht warten:' : 'Die ganze Lernplattform ist dabei:'}</b> Kurse von A1 bis C1, Übungen, Podcast, Vokabeltrainer und Amanda, mit der du sprechen kannst, wann du willst.${zu ? ' Das ist der <b>Lernclub</b> für 16&nbsp;€ im Monat, monatlich kündbar – wenn die Türen aufgehen, wechselst du mit einem Klick zum Sprechclub.' : ''}`, FARBE.tuerkis, FARBE.soft);
+  const lernclub = karte(`<b>${zu ? 'Bis dahin musst du nicht warten:' : 'Die ganze Lernplattform ist dabei:'}</b> Kurse von A1 bis C1, Übungen, Podcast, Vokabeltrainer und Amanda, mit der du sprechen kannst, wann du willst.${zu ? ' Das ist der <b>Lernclub</b> für 16&nbsp;€ im Monat, monatlich kündbar – wenn die Türen aufgehen, wechselst du mit einem Klick zum Sprechclub.' : ''}`);
   if (zu) return rahmen({
     vorschau: 'Du stehst auf der Liste – wir sagen dir Bescheid, sobald die Anmeldung wieder offen ist.',
     grund: 'Du bekommst diese Mail, weil du dich auf die Warteliste für den Sprechclub eingetragen hast. Keine weiteren Mails? Antworte kurz mit „Stopp“.',
     inhalt: kicker('Warteliste Sprechclub') + titel(`Schön, dass du da bist, *${v}!*`) + zuruf('Du stehst auf der Liste!')
       + absatz('Die Anmeldung für den Sprechclub ist immer nur für eine bestimmte Zeit offen, weil wir begrenzte Plätze haben. <b>Wir sagen dir rechtzeitig Bescheid</b>, damit du deinen Platz sicher bekommst – du musst nichts weiter tun.')
-      + karte('<b style="font-size:16px">Das erwartet dich im Sprechclub</b>' + liste(['Jeden Tag live sprechen – Montag bis Sonntag', 'Kleine Gruppen mit echten Lehrern', 'Mitschrift und Nachbereitung nach jeder Stunde', '3 Tage kostenlos testen']), FARBE.rot)
+      + karte('<b style="font-size:16px">Das erwartet dich im Sprechclub</b>' + liste(['Jeden Tag live sprechen – Montag bis Sonntag', 'Kleine Gruppen mit echten Lehrern', 'Mitschrift und Nachbereitung nach jeder Stunde', '3 Tage kostenlos testen']))
       + lernclub + knopf('Lernclub ansehen', 'https://www.deutschoderwas-club.de/preise') + gruss(),
   });
   return rahmen({
@@ -85,8 +85,8 @@ export function willkommenHtml(vorname, jetzt = Date.now()) {
     grund: 'Du bekommst diese Mail, weil du dich für den Sprechclub eingetragen hast. Keine weiteren Mails? Antworte kurz mit „Stopp“.',
     inhalt: kicker('Sprechclub') + titel(`Schön, dass du da bist, ${v}. Jetzt wird *gesprochen!*`)
       + absatz('Du musst nicht warten: Die Anmeldung ist offen. Sobald du dabei bist, kannst du deine erste Stunde <b>sofort buchen</b>.')
-      + karte('<b style="font-size:16px">So läuft der Sprechclub</b>' + liste(['Jeden Tag live sprechen – Montag bis Sonntag, du suchst dir die Zeit aus', 'Kleine Gruppen mit echten Lehrern', '<b>3 Tage kostenlos testen</b>, danach 139&nbsp;€ im Monat, monatlich kündbar']), FARBE.rot)
-      + lernclub + knopf('Sprechclub 3 Tage testen', 'https://www.deutschoderwas-club.de/preise', 'rot') + gruss(),
+      + karte('<b style="font-size:16px">So läuft der Sprechclub</b>' + liste(['Jeden Tag live sprechen – Montag bis Sonntag, du suchst dir die Zeit aus', 'Kleine Gruppen mit echten Lehrern', '<b>3 Tage kostenlos testen</b>, danach 139&nbsp;€ im Monat, monatlich kündbar']))
+      + lernclub + knopf('Sprechclub 3 Tage testen', 'https://www.deutschoderwas-club.de/preise') + gruss(),
   });
 }
 

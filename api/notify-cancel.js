@@ -59,16 +59,16 @@ export default async function handler(req, res) {
 }
 
 function studentCancelEmail({ vorname, cls, when, clubName, site }) {
-  /* 09.12.2026: deutschoderwas-Maildesign – Inhalt wie vorher. */
-  const chips = (clubName ? etikett(clubName, FARBE.rot, '#fff') + ' ' : '') + (cls.level ? etikett(cls.level) : '');
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const chips = [clubName, cls.level].filter(Boolean).map(etikett).join(' · ');
   return rahmen({
     vorschau: 'Deine Buchung ist storniert – die Stunde ist wieder gutgeschrieben.',
     grund: 'Du bekommst diese Mail, weil du eine Stunde im deutschoderwas club storniert hast.',
-    inhalt: kicker('Stornierung bestätigt', FARBE.rot) + titel(`Alles klar, *${vorname}*`)
+    inhalt: kicker('Stornierung bestätigt') + titel(`Alles klar, *${vorname}*`)
       + absatz('Deine Buchung wurde storniert und deine Stunde wieder gutgeschrieben.')
-      + karte(`${chips ? `<div style="margin-bottom:10px">${chips}</div>` : ''}<div style="font-family:'Cabinet Grotesk','Arial Black',Arial,sans-serif;font-weight:900;font-size:20px;line-height:1.2;margin:0 0 6px">${mEsc(cls.topic || cls.title)}</div><div style="font-weight:700;text-decoration:line-through;color:${FARBE.grau}">${mEsc(when)} Uhr</div>`, FARBE.rot)
+      + karte(`${chips ? `<div>${chips}</div>` : ''}<div style="font-weight:700">${mEsc(cls.topic || cls.title)}</div><div style="text-decoration:line-through;color:${FARBE.grau}">${mEsc(when)} Uhr</div>`)
       + knopf('Neue Stunde buchen', `${site}/schuelerbereich`)
-      + zuruf('Wir sehen uns bald!', FARBE.tuerkisDunkel)
+      + zuruf('Wir sehen uns bald!')
       + gruss(),
   });
 }

@@ -3,6 +3,7 @@
 // Wird von community.js nach dem Senden einer Nachricht aufgerufen.
 // POST { channel } + Authorization: Bearer <Supabase-Access-Token des Schülers>
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, knopf, esc, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -38,29 +39,15 @@ export default async function handler(req, res) {
   const chName = (ch?.emoji ? ch.emoji + ' ' : '') + (ch?.name || channel);
   const who = prof?.name || 'Ein Mitglied';
   const n = count || 1;
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-
-  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:5px;background:#7ED8EA"></td></tr>
-      <tr><td style="padding:22px 26px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#9CA3AF;text-transform:uppercase">Admin-Info · deutschoderwas club</div>
-        <h1 style="margin:8px 0 0;font-size:22px;color:#1A1A1A">💬 Neues in der Community</h1>
-      </td></tr>
-      <tr><td style="padding:12px 26px 0;font-size:15px;line-height:1.6;color:#1A1A1A">
-        Im Kanal <b>${esc(chName)}</b> ${n > 1 ? `gibt es <b>${n} neue Nachrichten</b>` : `gibt es eine neue Nachricht`} (zuletzt von <b>${esc(who)}</b>).
-        <div style="font-size:13px;color:#6B7280;margin-top:6px">Du bekommst pro Kanal höchstens eine solche Mail pro Stunde.</div>
-      </td></tr>
-      <tr><td align="center" style="padding:20px 26px 6px">
-        <a href="${esc(site)}/schuelerbereich" style="display:inline-block;background:#1A1A1A;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:13px 28px;border-radius:50px">💬 Zur Community</a>
-      </td></tr>
-      <tr><td style="padding:18px 26px 26px;font-size:12px;color:#9CA3AF;text-align:center">Automatische Benachrichtigung · deutschoderwas-club.de</td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const html = rahmen({
+    vorschau: `Community: Neues in ${chName}`,
+    grund: 'Automatische Benachrichtigung · deutschoderwas-club.de',
+    inhalt: kicker('Admin-Info · deutschoderwas club') + titel('💬 Neues in der Community')
+      + absatz(`Im Kanal <b>${esc(chName)}</b> ${n > 1 ? `gibt es <b>${n} neue Nachrichten</b>` : `gibt es eine neue Nachricht`} (zuletzt von <b>${esc(who)}</b>).`)
+      + absatz('Du bekommst pro Kanal höchstens eine solche Mail pro Stunde.', `font-size:15px;color:${FARBE.grau}`)
+      + knopf('💬 Zur Community', `${site}/schuelerbereich`),
+  });
 
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
@@ -83,27 +70,14 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, membersNotified: 0 });
 }
 
-// Mitglieder-Mail (Schüler-Sicht) im deutschoderwas-Look
-function communityMemberMail(chName, who, site, ff, esc) {
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:520px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:6px;background:#1A1A1A"></td></tr>
-      <tr><td style="height:4px;background:#DD0000"></td></tr>
-      <tr><td style="height:4px;background:#FFCE00"></td></tr>
-      <tr><td style="padding:22px 26px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#9CA3AF;text-transform:uppercase">deutschoderwas club</div>
-        <h1 style="margin:8px 0 0;font-size:22px;color:#1A1A1A">💬 Neues in der Community</h1>
-      </td></tr>
-      <tr><td style="padding:12px 26px 0;font-size:15px;line-height:1.6;color:#1A1A1A">
-        Im Kanal <b>${esc(chName)}</b> gibt es eine neue Nachricht (zuletzt von <b>${esc(who)}</b>). Schau vorbei und misch mit! 🎉
-      </td></tr>
-      <tr><td align="center" style="padding:20px 26px 6px">
-        <a href="${esc(site)}/schuelerbereich#community" style="display:inline-block;background:linear-gradient(135deg,#7ED8EA,#35AFD0);color:#10627A;font-weight:800;font-size:15px;text-decoration:none;padding:13px 28px;border-radius:50px">💬 Zur Community</a>
-      </td></tr>
-      <tr><td style="padding:18px 26px 26px;font-size:12px;color:#9CA3AF;text-align:center">Du bekommst höchstens eine solche Mail pro Kanal und Stunde · deutschoderwas-club.de</td></tr>
-    </table>
-  </td></tr></table>
-</body></html>`;
+// Mitglieder-Mail (Schüler-Sicht) – 16.12.2026 schlicht wie der Newsletter.
+// (Derzeit nicht im Einsatz, siehe oben: Mitglieder-Mails sind deaktiviert.)
+function communityMemberMail(chName, who, site) {
+  return rahmen({
+    vorschau: `Neues in der Community: ${chName}`,
+    grund: 'Du bekommst höchstens eine solche Mail pro Kanal und Stunde · deutschoderwas-club.de',
+    inhalt: kicker('deutschoderwas club') + titel('💬 Neues in der Community')
+      + absatz(`Im Kanal <b>${esc(chName)}</b> gibt es eine neue Nachricht (zuletzt von <b>${esc(who)}</b>). Schau vorbei und misch mit! 🎉`)
+      + knopf('💬 Zur Community', `${site}/schuelerbereich#community`),
+  });
 }

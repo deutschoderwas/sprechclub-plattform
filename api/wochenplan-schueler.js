@@ -26,6 +26,7 @@
 //    GET /api/wochenplan-schueler?trocken=1  zaehlt nur, verschickt nichts
 // ============================================================
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, knopf, link, gruss, FARBE } from './_mail-design.js';
 
 const TZ = 'Europe/Berlin';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -156,55 +157,28 @@ export default async function handler(req, res) {
 }
 
 export function planHtml(vorname, liste, site) {
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher.
+     Liste bleibt, nur mit duennen grauen Linien. */
+  const ff = "Inter,'Segoe UI',Helvetica,Arial,sans-serif";
   const zeilen = liste.map((c) => {
     const raum = site + '/klassenraum.html?stunde=' + encodeURIComponent(c.id) + '&titel=' + encodeURIComponent(c.title || '');
-    return `<tr><td style="padding:12px 0;border-bottom:1px solid #F0E5D8">
-      <div style="font-family:${ff};font-size:13px;font-weight:700;color:#0F766E;text-transform:uppercase;letter-spacing:.04em">${esc(tagLang(c.starts_at))} · ${esc(uhr(c.starts_at))} Uhr</div>
-      <div style="font-family:${ff};font-size:16px;font-weight:700;color:#1A1A1A;margin:3px 0 6px">${esc(c.title || 'Sprechclub')}</div>
-      ${c.topic ? `<div style="font-family:${ff};font-size:14px;color:#5C4E3E;margin-bottom:8px">${esc(c.topic)}</div>` : ''}
-      <a href="${esc(raum)}" style="font-family:${ff};font-size:14px;font-weight:700;color:#0F766E;text-decoration:none">Zum Klassenzimmer →</a>
+    return `<tr><td style="padding:12px 0;border-bottom:1px solid #E5E7EB">
+      <div style="font-family:${ff};font-size:13px;font-weight:700;color:${FARBE.grau};text-transform:uppercase;letter-spacing:.04em">${esc(tagLang(c.starts_at))} · ${esc(uhr(c.starts_at))} Uhr</div>
+      <div style="font-family:${ff};font-size:17px;font-weight:700;color:${FARBE.ink};margin:3px 0 6px">${esc(c.title || 'Sprechclub')}</div>
+      ${c.topic ? `<div style="font-family:${ff};font-size:15px;color:${FARBE.grau};margin-bottom:8px">${esc(c.topic)}</div>` : ''}
+      <div style="font-family:${ff};font-size:15px">${link('Zum Klassenzimmer →', raum)}</div>
     </td></tr>`;
   }).join('');
 
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#FFF8E0">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:26px 14px"><tr><td align="center">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-
-  <tr><td style="padding:24px 30px 0">
-    <span style="font-family:${ff};font-weight:800;font-size:20px;color:#1A1A1A">deutsch<span style="color:#14B8A6">oderwas</span></span>
-  </td></tr>
-
-  <tr><td style="padding:16px 30px 0">
-    <h1 style="font-family:${ff};font-weight:800;font-size:24px;line-height:1.25;margin:0 0 10px;color:#1A1A1A">Deine Woche, ${esc(vorname)}</h1>
-    <p style="font-family:${ff};font-size:16px;line-height:1.6;margin:0 0 6px;color:#1A1A1A">
-      ${liste.length === 1 ? 'Eine Stunde hast du dir vorgenommen:' : 'Das hast du dir für diese Woche vorgenommen:'}
-    </p>
-  </td></tr>
-
-  <tr><td style="padding:6px 30px 0">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${zeilen}</table>
-  </td></tr>
-
-  <tr><td align="center" style="padding:20px 30px 4px">
-    <a href="${esc(site)}/schuelerbereich" style="display:inline-block;background:#2DD4BF;color:#06403A;font-family:${ff};font-weight:800;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Noch eine Stunde dazubuchen</a>
-  </td></tr>
-
-  <tr><td style="padding:14px 30px 4px;font-family:${ff};font-size:13.5px;line-height:1.6;color:#6B7280">
-    Eine Stunde vorher bekommst du noch einmal eine Erinnerung mit dem Link.
-    Klappt es doch nicht? Bis zwei Stunden vor Beginn kannst du im Schülerbereich stornieren.
-  </td></tr>
-
-  <tr><td style="padding:16px 30px 24px;font-family:${ff};font-size:15.5px;line-height:1.6;color:#1A1A1A">
-    Bis bald im Club,<br><b>Julia &amp; Team</b> 💛
-  </td></tr>
-
-  <tr><td style="background:#1A1A1A;padding:16px 30px;text-align:center">
-    <p style="font-family:${ff};font-size:11.5px;line-height:1.6;color:#b9b9b9;margin:0">
-      deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen, Deutschland · deutschoderwas@gmail.com
-    </p>
-  </td></tr>
-
-</table></td></tr></table></body></html>`;
+  return rahmen({
+    vorschau: liste.length === 1 ? 'Deine Stunde in dieser Woche' : `Deine ${liste.length} Stunden in dieser Woche`,
+    inhalt: titel(`Deine Woche, ${vorname}`)
+      + absatz(liste.length === 1 ? 'Eine Stunde hast du dir vorgenommen:' : 'Das hast du dir für diese Woche vorgenommen:')
+      + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px 0">${zeilen}</table>`
+      + knopf('Noch eine Stunde dazubuchen', `${site}/schuelerbereich`)
+      + absatz(`Eine Stunde vorher bekommst du noch einmal eine Erinnerung mit dem Link.
+    Klappt es doch nicht? Bis zwei Stunden vor Beginn kannst du im Schülerbereich stornieren.`)
+      + absatz('Bis bald im Club,')
+      + gruss(),
+  });
 }

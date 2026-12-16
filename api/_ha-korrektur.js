@@ -5,7 +5,7 @@
 // Lehrer können die Korrektur danach in der Nachbereitung weiter ändern und neu senden.
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001';
-import { rahmen, titel, kicker, absatz, knopf, gruss, esc as mEsc } from './_mail-design.js';
+import { rahmen, titel, kicker, absatz, knopf, gruss, liste, link, esc as mEsc } from './_mail-design.js';
 const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
 
 async function abschreiben(sb, pfad) {
@@ -146,16 +146,16 @@ export async function sammelMails(sb, seit) {
     ]);
     if (!prof || !prof.email || prof.email_optout) { ergebnis.push({ uid, gemailt: false }); continue; }
     const vorname = (prof.name || '').split(' ')[0] || 'du';
-    const liste = (kl || []).sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at)).map(c => {
+    const punkte = (kl || []).sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at)).map(c => {
       const d = c.starts_at ? new Date(c.starts_at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Berlin' }) : '';
-      return `<li style="margin:6px 0"><a href="${site}/nachbereitung.html?id=${c.id}&tab=hausaufgabe" style="color:#0E6D85;font-weight:700">${mEsc(c.topic || c.title || 'Stunde')}</a>${d ? ' · ' + d : ''}</li>`;
-    }).join('');
+      return link(c.topic || c.title || 'Stunde', `${site}/nachbereitung.html?id=${c.id}&tab=hausaufgabe`) + (d ? ' · ' + d : '');
+    });
     const n = ids.length;
     const html = rahmen({
       vorschau: n > 1 ? `${n} Hausaufgaben sind korrigiert` : 'Deine Hausaufgabe ist korrigiert',
       inhalt: kicker('Hausaufgaben') + titel(n > 1 ? `Deine *${n} Hausaufgaben* sind korrigiert!` : 'Deine Hausaufgabe ist *korrigiert*!')
         + absatz(`Hallo ${mEsc(vorname)}, danke für deine Geduld! ${n > 1 ? 'Deine Hausaufgaben sind jetzt alle korrigiert' : 'Deine Hausaufgabe ist jetzt korrigiert'} – mit deiner verbesserten Version, den wichtigsten Tipps und einer kurzen Rückmeldung. Ab jetzt bekommst du deine Korrektur immer direkt nach dem Einreichen.`)
-        + `<ul style="padding-left:20px;font-size:15px;line-height:1.5;margin:8px 0 16px">${liste}</ul>`
+        + liste(punkte)
         + gruss('Julia'),
     });
     let ok = false;

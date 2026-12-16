@@ -4,6 +4,7 @@
 // Schickt eine E-Mail im Marken-Design UND legt die Nachricht ins Postfach
 // auf der Plattform. email_log (kind:'challenge_lob') verhindert Doppelversand.
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, absatz, karte, etikett, knopf, gruss, FARBE } from './_mail-design.js';
 
 const FMT = new Intl.DateTimeFormat('de-DE', { timeZone:'Europe/Berlin', weekday:'long', day:'numeric', month:'long' });
 
@@ -80,67 +81,24 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok:true });
 }
 
-// Gleiches Markendesign wie die Buchungsbestätigung, nur in Gold statt Petrol.
+// 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) – Inhalt wie vorher.
 function lobEmail({ vorname, lob, cls, wann, site }) {
   const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<':'&lt;','>':'&gt;','&':'&amp;' }[c]));
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  const karte = cls ? `
-        <tr><td style="padding:18px 30px 4px">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;border:1px solid #F0E5D8;border-left:5px solid #FFCE00;border-radius:16px">
-            <tr><td style="padding:18px 20px;font-family:${ff}">
-              <span style="display:inline-block;background:#FFCE00;color:#1A1A1A;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 11px;border-radius:30px">🏆 8-Wochen-Challenge</span>
-              <div style="font-size:18px;font-weight:800;color:#1A1A1A;margin:10px 0 2px">${esc(cls.title)}</div>
-              <div style="font-size:14px;color:#6B7280">${esc(cls.level || '')}${cls.topic ? ' · '+esc(cls.topic) : ''}</div>
-              <div style="font-size:15px;font-weight:700;color:#1A1A1A;margin-top:9px">🗓️ ${esc(wann)}</div>
-            </td></tr>
-          </table>
-        </td></tr>` : '';
+  const stunde = cls ? karte(
+    etikett('🏆 8-Wochen-Challenge') + '<br>'
+    + `<b>${esc(cls.title)}</b><br>`
+    + `<span style="font-size:15px;color:${FARBE.grau}">${esc(cls.level || '')}${cls.topic ? ' · '+esc(cls.topic) : ''}</span><br>`
+    + `🗓️ ${esc(wann)}`) : '';
 
-  return `<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(lob.kopf)} Du warst heute im Unterricht. 🏆</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:28px 14px">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)">
-
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#1A1A1A">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#DD0000">&nbsp;</td></tr>
-        <tr><td style="height:6px;line-height:6px;font-size:0;background:#FFCE00">&nbsp;</td></tr>
-
-        <tr><td align="center" style="padding:26px 28px 6px">
-          <div style="font-family:${ff};font-weight:800;font-size:15px;letter-spacing:.04em;color:#1A1A1A">deutschoderwas <span style="color:#DD0000">club</span></div>
-          <div style="font-size:46px;line-height:1;margin:14px 0 4px">🏆</div>
-          <h1 style="margin:6px 0 0;font-family:${ff};font-size:25px;font-weight:800;color:#1A1A1A">${esc(lob.kopf)}</h1>
-        </td></tr>
-
-        <tr><td style="padding:10px 30px 0;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          <p style="margin:0 0 4px">Hallo ${esc(vorname)},</p>
-          <p style="margin:0">${esc(lob.text)}</p>
-        </td></tr>
-
-        ${karte}
-
-        <tr><td align="center" style="padding:16px 30px 4px">
-          <a href="${esc(site)}/schuelerbereich" style="display:inline-block;background:#1A1A1A;color:#ffffff;font-family:${ff};font-weight:800;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:50px;box-shadow:0 6px 16px rgba(26,26,26,.22)">📋 Nächste Stunde buchen</a>
-        </td></tr>
-
-        <tr><td style="padding:14px 30px 4px;font-family:${ff};font-size:13px;line-height:1.6;color:#6B7280">
-          Die Nachbereitung zur Stunde findest du in deinem Schülerbereich. Und wenn du zwischendurch üben willst: der Vokabeltrainer wartet.
-        </td></tr>
-
-        <tr><td style="padding:16px 30px 4px;font-family:${ff};font-size:15px;line-height:1.6;color:#1A1A1A">
-          Bis zur nächsten Stunde!<br><b>Julia</b>
-        </td></tr>
-
-        <tr><td style="padding:20px 30px 26px">
-          <div style="border-top:1px solid #F0E5D8;padding-top:14px;font-family:${ff};font-size:12px;color:#9CA3AF;text-align:center">
-            <a href="${esc(site)}" style="color:#9CA3AF;text-decoration:none">deutschoderwas-club.de</a> · Deutsch lernen, das Spaß macht 🇩🇪
-          </div>
-        </td></tr>
-
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  return rahmen({
+    vorschau: `${lob.kopf} Du warst heute im Unterricht. 🏆`,
+    inhalt: titel(`🏆 ${lob.kopf}`)
+      + absatz(`Hallo ${esc(vorname)},`)
+      + absatz(esc(lob.text))
+      + stunde
+      + knopf('📋 Nächste Stunde buchen', `${site}/schuelerbereich`)
+      + absatz('Die Nachbereitung zur Stunde findest du in deinem Schülerbereich. Und wenn du zwischendurch üben willst: der Vokabeltrainer wartet.', `color:${FARBE.grau};font-size:15px`)
+      + absatz('Bis zur nächsten Stunde!')
+      + gruss(),
+  });
 }

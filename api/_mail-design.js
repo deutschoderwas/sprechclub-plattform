@@ -1,95 +1,122 @@
 // ============================================================
-//  api/_mail-design.js — EIN Design für alle Mails (09.12.2026)
+//  api/_mail-design.js — EIN Design für alle Mails
 //
-//  Julia: „Die Mails … müssen unserem Design angepasst werden …
-//  ist alles einheitlich?“ – bisher hatte jede Mail ihr eigenes
-//  Aussehen (Flaggen-Karte, Minz-Knopf, ganz ohne Design).
+//  16.12.2026, Julia: „Die Emails MÜSSEN alle ganz normal wie der
+//  Newsletter design sein, ganz schlicht mit dem Logo, fertig."
 //
-//  deutschoderwas-Stil, mailtauglich (Tabellen, Inline-Styles):
-//  - Logo-Zeile „deutschoderwas club“ mit Schwarz-Rot-Gold-Strich
-//  - große, dicke Überschrift (Cabinet Grotesk, sonst Arial Black)
-//    mit gelbem Textmarker für das wichtige Wort
-//  - Karten mit schwarzer Kontur, Knopf gelb mit schwarzer Kontur
-//  - Zuruf in Handschrift, warmes Off-White, dunkler Fuß mit Impressum
-//  Keine Emojis in Überschriften (Design-Regel).
+//  Vorbild ist der Brevo-Newsletter (z. B. Kampagne 117, Jahresstart):
+//  - weißer Hintergrund, Text linksbündig, max. 540 px breit
+//  - oben das Club-Logo: rundes Julia-Foto + „deutschoderwas club“
+//    + Strich schwarz-rot-gold
+//  - normaler Fließtext, fette Stellen mit <b>
+//  - ein türkiser Knopf (Pille), Gruß „Liebe Grüße – Julia“
+//  - unten wieder das Logo, Links, Impressum
+//  Keine Kästen mit Kontur, keine Farbverläufe, kein dunkler Fuß.
+//
+//  Jede Mail baut sich aus diesen Bausteinen. Wer eine neue Mail
+//  schreibt: rahmen({ vorschau, inhalt, grund }) + absatz/knopf/gruss.
 // ============================================================
 
 export const FARBE = {
-  ink: '#14181B', grund: '#FAF6EC', weiss: '#FFFFFF', tuerkis: '#1B9BC0', tuerkisDunkel: '#0E6D85',
-  gold: '#FFCE00', goldDunkel: '#E0A800', rot: '#D42A21', grau: '#5F6B76', soft: '#E6F8FC', creme: '#FFF6D6',
+  ink: '#14181A', grund: '#FFFFFF', weiss: '#FFFFFF', tuerkis: '#1B9BC0', tuerkisDunkel: '#0E6D85',
+  gold: '#D7AA39', goldDunkel: '#D7AA39', rot: '#C33B2D', grau: '#6B7280', soft: '#F3F4F6', creme: '#FFFFFF',
+  hell: '#9CA3AF', linie: '#E8DFCC', petrol: '#316B82',
 };
-const F_TITEL = "'Cabinet Grotesk','Arial Black','Helvetica Neue',Arial,sans-serif";
-const F_TEXT = "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif";
+const F_TITEL = "'Space Grotesk','Arial Black',Helvetica,Arial,sans-serif";
+const F_TEXT = "Inter,'Segoe UI',Helvetica,Arial,sans-serif";
 const F_HAND = "'Caveat Brush','Comic Sans MS',cursive";
 export const SITE = 'https://www.deutschoderwas-club.de';
+export const LOGO = SITE + '/start-bilder/01-deutschoderwas-logo.png';
 
 export const esc = (s) => String(s == null ? '' : s)
   .replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/* Überschrift: Teil in *Sternchen* bekommt den gelben Marker. */
-export function titel(text) {
-  const t = esc(text).replace(/\*(.+?)\*/g,
-    `<span style="background:linear-gradient(transparent 55%,${FARBE.gold} 55%);padding:0 2px">$1</span>`);
-  return `<h1 style="margin:0 0 14px;font-family:${F_TITEL};font-weight:900;font-size:30px;line-height:1.12;letter-spacing:-.5px;color:${FARBE.ink}">${t}</h1>`;
+/* Strich schwarz-rot-gold unter der Wortmarke */
+function strich(breite = '100%', rand = 'margin-top:6px') {
+  const z = (farbe, r) => `<td height="5" bgcolor="${farbe}" style="background:${farbe};height:5px;line-height:5px;font-size:0;${r}">&nbsp;</td>`;
+  return `<table role="presentation" width="${breite}" cellpadding="0" cellspacing="0" style="${rand}"><tr>${z(FARBE.ink, 'border-radius:3px 0 0 3px')}${z(FARBE.rot, '')}${z(FARBE.gold, 'border-radius:0 3px 3px 0')}</tr></table>`;
 }
-export function kicker(text, farbe = FARBE.tuerkisDunkel) {
-  return `<p style="margin:0 0 8px;font-family:${F_TEXT};font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${farbe}">— ${esc(text)}</p>`;
+
+/* Das Club-Logo oben links – genau wie im Newsletter */
+export function logo() {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 30px 0"><tr>
+<td valign="middle" style="padding-right:11px"><a href="${SITE}/" style="text-decoration:none"><img src="${LOGO}" width="44" height="44" alt="deutschoderwas" style="width:44px;height:44px;border-radius:50%;display:block;border:0"></a></td>
+<td valign="middle"><div style="font-family:${F_TITEL};font-size:21px;font-weight:700;color:${FARBE.ink};letter-spacing:-0.5px;line-height:1.15;white-space:nowrap">deutschoderwas <span style="color:${FARBE.petrol}">club</span></div>${strich()}</td>
+</tr></table>`;
+}
+
+/* Überschrift: Teil in *Sternchen* wird rot hervorgehoben (wie „−30 % Rabatt“ im Newsletter). */
+export function titel(text) {
+  const t = esc(text).replace(/\*(.+?)\*/g, `<span style="color:${FARBE.rot}">$1</span>`);
+  return `<p style="margin:0 0 16px 0;font-family:${F_TITEL};font-size:26px;font-weight:700;line-height:1.2;color:${FARBE.ink}">${t}</p>`;
+}
+/* Kleine Zeile über der Überschrift – schlicht, grau */
+export function kicker(text) {
+  return `<p style="margin:0 0 6px 0;font-family:${F_TEXT};font-size:14px;font-weight:600;color:${FARBE.grau}">${esc(text)}</p>`;
 }
 export function absatz(html, stil = '') {
-  return `<p style="margin:0 0 14px;font-family:${F_TEXT};font-size:16px;line-height:1.6;color:#2A3138;${stil}">${html}</p>`;
+  return `<p style="margin:0 0 16px 0;font-family:${F_TEXT};font-size:18px;line-height:1.65;color:${FARBE.ink};${stil}">${html}</p>`;
 }
-export function zuruf(text, farbe = FARBE.rot) {
-  return `<p style="margin:4px 0 16px;font-family:${F_HAND};font-size:24px;line-height:1.2;color:${farbe};transform:rotate(-1deg)">${esc(text)}</p>`;
+/* Früher Handschrift-Zuruf – jetzt einfach ein fetter Satz */
+export function zuruf(text) {
+  return `<p style="margin:0 0 16px 0;font-family:${F_TEXT};font-size:18px;line-height:1.5;font-weight:700;color:${FARBE.ink}">${esc(text)}</p>`;
 }
-/* Karte mit schwarzer Kontur und farbigem Balken links */
-export function karte(inhalt, akzent = FARBE.tuerkis, grund = FARBE.weiss) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border-collapse:separate">
-<tr><td style="background:${grund};border:2px solid ${FARBE.ink};border-left:8px solid ${akzent};border-radius:14px;padding:16px 18px;font-family:${F_TEXT};font-size:15px;line-height:1.55;color:${FARBE.ink}">${inhalt}</td></tr>
-<tr><td style="height:4px;line-height:4px;font-size:0;padding:0 0 0 6px"><div style="height:4px;background:${FARBE.ink};border-radius:0 0 10px 10px;margin-left:6px"></div></td></tr></table>`;
+/* Früher Karte mit Kontur – jetzt ein schlichter Absatz mit dünner Linie links */
+export function karte(inhalt) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px 0"><tr>
+<td style="border-left:3px solid ${FARBE.linie};padding:2px 0 2px 14px;font-family:${F_TEXT};font-size:17px;line-height:1.6;color:${FARBE.ink}">${inhalt}</td></tr></table>`;
 }
-/* Kleines Etikett (z. B. Niveau, „Sprechclub“) */
-export function etikett(text, grund = FARBE.gold, farbe = FARBE.ink) {
-  return `<span style="display:inline-block;font-family:${F_TEXT};font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:${grund};color:${farbe};border:1.5px solid ${FARBE.ink};border-radius:6px;padding:2px 8px">${esc(text)}</span>`;
+/* Kleines Etikett – nur noch fetter Text */
+export function etikett(text) {
+  return `<b style="font-family:${F_TEXT};font-size:14px;color:${FARBE.tuerkisDunkel}">${esc(text)}</b>`;
 }
-/* Hauptknopf: gelb mit schwarzer Kontur (rot für „jetzt handeln“) */
-export function knopf(text, href, art = 'gold') {
-  const g = art === 'rot' ? FARBE.rot : art === 'tuerkis' ? FARBE.tuerkis : FARBE.gold;
-  const f = art === 'gold' ? FARBE.ink : '#FFFFFF';
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px auto 20px"><tr>
-<td style="background:${g};border:2px solid ${FARBE.ink};border-radius:12px;box-shadow:3px 3px 0 ${FARBE.ink}">
-<a href="${esc(href)}" style="display:inline-block;padding:14px 26px;font-family:${F_TEXT};font-weight:800;font-size:16px;color:${f};text-decoration:none">${esc(text)} &rarr;</a></td></tr></table>`;
+/* Der Knopf aus dem Newsletter: türkise Pille, weiße Schrift */
+export function knopf(text, href) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 26px 0"><tr><td bgcolor="${FARBE.tuerkis}" style="background:${FARBE.tuerkis};border-radius:999px">
+<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;font-family:${F_TEXT};font-size:18px;font-weight:700;color:#FFFFFF;text-decoration:none">${esc(text)}</a></td></tr></table>`;
 }
-export function liste(punkte, farbe = FARBE.tuerkis) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px">${punkte.map(p =>
-    `<tr><td valign="top" style="padding:3px 10px 3px 0;font-family:${F_TEXT};font-weight:900;color:${farbe};font-size:16px">&#10003;</td><td style="padding:3px 0;font-family:${F_TEXT};font-size:15px;line-height:1.5;color:#2A3138">${p}</td></tr>`).join('')}</table>`;
+/* Textlink im Newsletter-Stil */
+export function link(text, href) {
+  return `<a href="${esc(href)}" style="color:${FARBE.tuerkisDunkel};font-weight:700">${esc(text)}</a>`;
 }
-export function gruss(name = 'Julia & das deutschoderwas-Team') {
-  return `<p style="margin:18px 0 0;font-family:${F_TEXT};font-size:15px;line-height:1.5;color:#2A3138">Bis bald!<br><b style="color:${FARBE.ink}">${esc(name)}</b></p>`;
+export function liste(punkte) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px 0">${punkte.map(p =>
+    `<tr><td valign="top" style="padding:2px 10px 2px 0;font-family:${F_TEXT};font-weight:700;color:${FARBE.tuerkisDunkel};font-size:17px">&#10003;</td><td style="padding:2px 0;font-family:${F_TEXT};font-size:17px;line-height:1.55;color:${FARBE.ink}">${p}</td></tr>`).join('')}</table>`;
+}
+/* Gruß wie im Newsletter: „Liebe Grüße“ + Julia in Handschrift */
+export function gruss(name = 'Julia') {
+  const n = /^julia\b/i.test(String(name)) || /deutschoderwas-Team/.test(String(name)) ? 'Julia' : name;
+  return `<p style="margin:8px 0 2px 0;font-family:${F_TEXT};font-size:18px;color:${FARBE.ink}">Liebe Grüße</p>
+<p style="margin:0 0 24px 0;font-family:${F_HAND};font-size:32px;line-height:1.1;color:${FARBE.tuerkisDunkel}">${esc(n)}</p>`;
+}
+/* Fuß wie im Newsletter: Logo mittig, Satz, Links, Impressum */
+function fuss({ grund = '', abmelden = '' }) {
+  const a = (t, h) => `<a href="${h}" style="color:${FARBE.tuerkisDunkel};text-decoration:none;font-weight:600">${t}</a>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 22px 0;border-top:1px solid ${FARBE.linie}"><tr><td align="center" style="padding:26px 0 0 0">
+<a href="${SITE}/" style="text-decoration:none"><img src="${LOGO}" width="52" height="52" alt="deutschoderwas" style="width:52px;height:52px;border-radius:50%;display:block;margin:0 auto 10px auto;border:0"></a>
+<div style="font-family:${F_TITEL};font-size:18px;font-weight:700;color:${FARBE.ink};letter-spacing:-0.4px">deutschoderwas <span style="color:${FARBE.petrol}">club</span></div>
+${strich('150', 'margin:7px auto 10px auto')}
+<div style="font-family:${F_TEXT};font-size:16px;color:#4B5563;margin:0 0 10px 0">Deutsch sprechen mit Spaß &amp; Leichtigkeit – jeden Tag live.</div>
+<div style="font-family:${F_TEXT};font-size:15px">${a('Webseite', SITE + '/')} &nbsp;·&nbsp; ${a('Instagram', 'https://www.instagram.com/deutschoderwas/')} &nbsp;·&nbsp; ${a('YouTube', 'https://www.youtube.com/@deutschoderwas')}</div>
+</td></tr></table>
+<p style="margin:0;font-family:${F_TEXT};font-size:12px;line-height:1.6;color:${FARBE.hell};text-align:center">${grund ? esc(grund) + '<br>' : ''}Fragen? Antworte einfach auf diese Mail – wir lesen jede Nachricht.<br>
+deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen · USt-ID: DE676677898 · <a href="https://deutschoderwas.de/" style="color:${FARBE.hell}">Impressum</a> · <a href="${SITE}/datenschutz.html" style="color:${FARBE.hell}">Datenschutz</a>${abmelden ? ` · <a href="${esc(abmelden)}" style="color:${FARBE.hell}">Abmelden</a>` : ''}</p>`;
 }
 
 /* Der Rahmen um jede Mail.
    vorschau: Text, den das Postfach neben dem Betreff zeigt.
    grund: warum bekommt man die Mail (rechtlich + Vertrauen). */
-export function rahmen({ vorschau = '', inhalt = '', grund = '', abmelden = '' }) {
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light only"><title>deutschoderwas club</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Caveat+Brush&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&display=swap" rel="stylesheet"></head>
-<body style="margin:0;padding:0;background:${FARBE.grund}">
+export function rahmen({ vorschau = '', inhalt = '', grund = '', abmelden = '', titelTag = 'deutschoderwas club' }) {
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="color-scheme" content="light"><title>${esc(titelTag)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&family=Caveat+Brush&display=swap" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:#FFFFFF">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(vorschau)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${FARBE.grund}"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td style="height:6px;font-size:0;line-height:0">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
- <td style="height:6px;background:${FARBE.ink};border-radius:6px 0 0 0"></td><td style="height:6px;background:${FARBE.rot}"></td><td style="height:6px;background:${FARBE.goldDunkel}"></td><td style="height:6px;background:${FARBE.tuerkis};border-radius:0 6px 0 0"></td></tr></table></td></tr>
-<tr><td style="background:${FARBE.weiss};border:2px solid ${FARBE.ink};border-top:0;border-radius:0 0 22px 22px;padding:26px 28px 28px">
- <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr><td style="font-family:${F_TITEL};font-weight:900;font-size:20px;letter-spacing:-.3px;color:${FARBE.ink};padding-bottom:4px">deutschoderwas <span style="color:${FARBE.tuerkis}">club</span></td></tr>
- <tr><td style="font-size:0;line-height:0"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td style="height:3px;background:${FARBE.ink}"></td><td style="height:3px;background:${FARBE.rot}"></td><td style="height:3px;background:${FARBE.goldDunkel}"></td></tr></table></td></tr></table>
- ${inhalt}
-</td></tr>
-<tr><td style="height:6px;font-size:0;line-height:0"><div style="height:6px;margin:0 10px 0 14px;background:${FARBE.ink};border-radius:0 0 14px 14px"></div></td></tr>
-<tr><td style="padding:18px 20px 0;font-family:${F_TEXT};font-size:12px;line-height:1.6;color:${FARBE.grau};text-align:center">
- ${grund ? esc(grund) + '<br>' : ''}Fragen? Antworte einfach auf diese Mail – wir lesen jede Nachricht.<br>
- deutschoderwas · Julia Karackov · Wiesenstraße 38, 58119 Hagen · <a href="${SITE}/datenschutz.html" style="color:${FARBE.grau}">Datenschutz</a>${abmelden ? ` · <a href="${esc(abmelden)}" style="color:${FARBE.grau}">Abmelden</a>` : ''}
-</td></tr></table></td></tr></table></body></html>`;
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF"><tr><td align="left" style="padding:24px 20px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px"><tr><td style="font-family:${F_TEXT};font-size:18px;line-height:1.65;color:${FARBE.ink}">
+${logo()}
+${inhalt}
+${fuss({ grund, abmelden })}
+</td></tr></table>
+</td></tr></table></body></html>`;
 }

@@ -2,6 +2,7 @@
 // POST { mc_date:'YYYY-MM-DD', topic } mit Authorization: Bearer <Access-Token>.
 // Speichert die Anmeldung + schickt eine Bestätigung mit Kalender-Datei (.ics, inkl. Erinnerung).
 import { createClient } from '@supabase/supabase-js';
+import { rahmen, titel, kicker, absatz, karte, esc } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -77,27 +78,18 @@ function buildICS(mc_date, topic) {
   ].join('\r\n');
 }
 
+/* 16.12.2026: schlichtes Newsletter-Design (api/_mail-design.js) */
 function mail(name, mc_date, topic) {
   const vorname = (name || '').split(' ')[0];
-  const hallo = vorname ? `Hallo ${vorname},` : 'Hallo,';
-  const ff = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-  return `<!DOCTYPE html><html lang="de"><body style="margin:0;background:#FFF8E0;font-family:${ff}">
-  <table role="presentation" width="100%" style="padding:24px 14px"><tr><td align="center">
-    <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08)">
-      <tr><td style="height:6px;background:linear-gradient(90deg,#DD0000 0 33%,#FFCE00 33% 66%,#7ED8EA 66% 100%)"></td></tr>
-      <tr><td style="padding:26px 30px 6px">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;color:#0F766E;text-transform:uppercase">Live-Masterclass</div>
-        <h1 style="margin:8px 0 4px;font-size:23px;color:#1A1A1A">Du bist dabei! 🎉</h1>
-        <p style="font-size:16px;line-height:1.6;color:#1A1A1A;margin:10px 0 6px">${hallo} wir erinnern dich rechtzeitig an deine nächste Live-Masterclass:</p>
-      </td></tr>
-      <tr><td style="padding:6px 30px 8px">
-        <div style="background:#F2FBFA;border:1px solid #CFEFEA;border-radius:14px;padding:16px 18px">
-          <div style="font-size:15px;font-weight:800;color:#0F766E">📅 ${deDate(mc_date)} · 19:00 Uhr</div>
-          ${topic ? `<div style="font-size:15px;color:#1A1A1A;margin-top:6px"><b>Thema:</b> ${topic.replace(/[<>&]/g, '')}</div>` : ''}
-        </div>
-        <p style="font-size:14px;line-height:1.6;color:#5B6A70;margin:14px 0 0">Wir haben dir eine Kalender-Datei angehängt – so hast du den Termin direkt im Kalender, inklusive Erinnerung. Am Tag davor bekommst du von uns nochmal eine kurze Erinnerung per Mail.</p>
-      </td></tr>
-      <tr><td style="padding:8px 30px 26px;font-size:12px;color:#9CA3AF">Bis bald im Club 💛 · deutschoderwas club</td></tr>
-    </table>
-  </td></tr></table></body></html>`;
+  const hallo = vorname ? `Hallo ${esc(vorname)},` : 'Hallo,';
+  return rahmen({
+    vorschau: `Live-Masterclass am ${deDate(mc_date)} · 19:00 Uhr`,
+    inhalt: kicker('Live-Masterclass')
+      + titel('Du bist *dabei!* 🎉')
+      + absatz(`${hallo} wir erinnern dich rechtzeitig an deine nächste Live-Masterclass:`)
+      + karte(`<b>📅 ${deDate(mc_date)} · 19:00 Uhr</b>`
+        + (topic ? `<br><b>Thema:</b> ${topic.replace(/[<>&]/g, '')}` : ''))
+      + absatz('Wir haben dir eine Kalender-Datei angehängt – so hast du den Termin direkt im Kalender, inklusive Erinnerung. Am Tag davor bekommst du von uns nochmal eine kurze Erinnerung per Mail.')
+      + absatz('Bis bald im Club 💛'),
+  });
 }

@@ -9,8 +9,7 @@
 // Nur Admin oder Lehrkraft. email_log (kind:'chat_broadcast') sorgt
 // dafür, dass dieselbe Nachricht nie zweimal verschickt wird.
 import { createClient } from '@supabase/supabase-js';
-
-const esc = (s) => String(s == null ? '' : s).replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+import { rahmen, kicker, absatz, karte, knopf, esc, FARBE } from './_mail-design.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
@@ -67,39 +66,19 @@ export default async function handler(req, res) {
   const chName = (ch?.emoji ? ch.emoji + ' ' : '') + (ch?.name || msg.channel);
   const wer = msg.author_name || me.name || 'Julia';
   const text = msg.kind === 'text' ? String(msg.body || '') : '📎 Ein Bild oder eine Sprachnachricht';
-  const absatz = esc(text).split(/\n{2,}/).map((p) => p.replace(/\n/g, '<br>'))
-    .map((p) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.65;color:#1A1A1A">${p}</p>`).join('');
+  const absaetze = esc(text).split(/\n{2,}/).map((p) => p.replace(/\n/g, '<br>'))
+    .map((p) => `<p style="margin:0 0 12px">${p}</p>`).join('');
 
-  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#FFF8E0;font-family:'Inter','Segoe UI',system-ui,sans-serif;color:#1A1A1A">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E0;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFCF5;border:1px solid #F0E5D8;border-radius:20px;overflow:hidden">
-  <tr><td style="padding:22px 30px 6px">
-    <span style="font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:700;font-size:21px;color:#1A1A1A">deutsch<span style="color:#35AFD0">oderwas</span></span>
-  </td></tr>
-  <tr><td style="padding:0 30px"><div style="height:3px;background:linear-gradient(135deg,#7ED8EA,#35AFD0);border-radius:999px"></div></td></tr>
-  <tr><td style="padding:20px 30px 0">
-    <span style="display:inline-block;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#35AFD0;margin-bottom:10px">Neu im Community-Chat &middot; ${esc(chName)}</span>
-    <p style="margin:0 0 14px;font-size:14px;color:#6B7280"><b style="color:#1A1A1A">${esc(wer)}</b> schreibt:</p>
-  </td></tr>
-  <tr><td style="padding:0 30px">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1px solid #ECE8E0;border-radius:16px">
-      <tr><td style="padding:16px 18px 6px">${absatz}</td></tr>
-    </table>
-  </td></tr>
-  <tr><td align="center" style="padding:22px 30px 6px">
-    <a href="${esc(link)}" style="display:inline-block;background:#10627A;color:#FFFFFF;font-weight:700;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:999px">Zum Community-Chat &rarr;</a>
-  </td></tr>
-  <tr><td style="padding:10px 30px 24px">
-    <p style="margin:0;font-size:13.5px;line-height:1.6;color:#6B7280;text-align:center">Ein Klick bringt dich direkt zu dieser Nachricht im Community-Chat — angemeldet kannst du sofort antworten.</p>
-  </td></tr>
-  <tr><td style="background:#1A1A1A;padding:22px 30px">
-    <p style="font-size:13px;line-height:1.6;color:#FFFCF5;margin:0 0 8px;font-weight:600">deutschoderwas &middot; Julia Karackov</p>
-    <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0 0 8px">Wiesenstra&szlig;e 38, 58119 Hagen, Deutschland &middot; deutschoderwas@gmail.com &middot; USt-ID: DE676677898</p>
-    <p style="font-size:12px;line-height:1.6;color:#b9b9b9;margin:0">Du bekommst diese E-Mail als Mitglied im deutschoderwas club. Chat-Mails kannst du in deinem Profil abschalten.</p>
-  </td></tr>
-</table></td></tr></table></body></html>`;
+  /* 16.12.2026: schlicht wie der Newsletter (api/_mail-design.js) – Inhalt wie vorher. */
+  const html = rahmen({
+    vorschau: `${wer} schreibt im Community-Chat (${chName})`,
+    grund: 'Du bekommst diese E-Mail als Mitglied im deutschoderwas club. Chat-Mails kannst du in deinem Profil abschalten.',
+    inhalt: kicker(`Neu im Community-Chat · ${chName}`)
+      + absatz(`<b>${esc(wer)}</b> schreibt:`)
+      + karte(absaetze)
+      + knopf('Zum Community-Chat →', link)
+      + absatz('Ein Klick bringt dich direkt zu dieser Nachricht im Community-Chat — angemeldet kannst du sofort antworten.', `font-size:15px;color:${FARBE.grau}`),
+  });
 
   // Brevo nimmt pro Aufruf bis zu 1000 Versionen; wir gehen in 300er-Schritten,
   // damit eine einzelne schlechte Adresse nicht den ganzen Versand kippt.
