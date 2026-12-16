@@ -7218,12 +7218,12 @@ if(T.bloecke){
   T.bloecke.forEach((b,bi)=>{
     SL.push(()=>`<div class="slide g-regel">
       <span class="kicker">${T.wortschatz?'Wörter':'Regel'} ${bi+1} von ${T.bloecke.length}</span>
-      <div class="s-h">${b.titel}</div>
-      <p class="s-sub">${b.kurz}</p>
+      <div class="s-h">${(GM&&GM.ws)?String(b.titel).split(':')[0]:b.titel}</div>
+      ${(GM&&GM.ws)?'':`<p class="s-sub">${b.kurz}</p>`}
       ${b.bau?gBau(b.bau)+legende:''}
       ${b.tabelle?gTab(b.tabelle):''}
-      ${b.beispiele?`<div class="g-bsps${b.beispiele.some(x=>x&&x.bild)?' g-bk-grid':''}">${b.beispiele.map(x=>(x&&x.bild)?`<div class="g-bk">${foto(x.bild,'')}${gSatz(x.satz)}</div>`:gSatz(x)).join('')}</div>`:''}
-      ${b.merk?`<div class="dow-hand g-merk">${b.merk}</div>`:''}</div>`);
+      ${(b.beispiele&&!(GM&&GM.ws))?`<div class="g-bsps${b.beispiele.some(x=>x&&x.bild)?' g-bk-grid':''}">${b.beispiele.map(x=>(x&&x.bild)?`<div class="g-bk">${foto(x.bild,'')}${gSatz(x.satz)}</div>`:gSatz(x)).join('')}</div>`:''}
+      ${(b.merk&&!(GM&&GM.ws))?`<div class="dow-hand g-merk">${b.merk}</div>`:''}</div>`);
     if(GM&&GM.ws){ const r='b'+bi;
       GM[r]={titel:'Sprecht über die Wörter',karten:[...(b.sprechen&&b.sprechen.fragen||[]).map(f=>({f:f.f,nach:f.folge||[],bsp:f.a})),...(b.extraFragen||[]).map(q=>({f:q}))]};
       if(GM[r].karten.length) SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
