@@ -309,7 +309,8 @@
     setz('pZahl', euro(t.preis));
     var je = document.querySelector('#pZahl + .je'); if (je) je.textContent = halb ? '(für 6 Monate)' : '(monatlich)';
     var hw = document.getElementById('pHinweis');
-    if (hw) { hw.className = 'hinweis js-hinweis'; hw.innerHTML = '<b>−' + t.prozent + ' % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027'; }
+    var hwH = '<b>−' + t.prozent + ' % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027' + extraZeile(halb);
+    if (hw && hw.innerHTML !== hwH) { hw.className = 'hinweis js-hinweis'; hw.innerHTML = hwH; }
     document.querySelectorAll('.tf-spar').forEach(function (e) { e.textContent = '−' + J.halb.prozent + ' %'; });
     k.textContent = 'Jetzt mitmachen';
     k.className = 'knopf rot puls';
@@ -368,7 +369,7 @@
       }
       if (pr) { var b = pr.querySelector('b'); if (b) b.textContent = euro(J.monat.preis); var sp = pr.querySelector('span'); if (sp) sp.textContent = '(monatlich)'; }
       var f = document.getElementById('dprFein');
-      var fH = '<b>−30 % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027';
+      var fH = '<b>−30 % Rabatt</b> bis zum 31.12. · Start ab dem 02.01.2027' + extraZeile(false);
       if (f && f.innerHTML !== fH) { f.className = 'dpr-fein js-hinweis'; f.innerHTML = fH; }
       var k = document.getElementById('dprSprech');
       if (k) {
@@ -399,7 +400,42 @@
       if (ekB && !ekB.dataset.js) { ekB.dataset.js = '1'; ekB.removeAttribute('onclick'); ekB.onclick = function () { kaufen(J.monat.id, true, null); }; }
     }
   }
-  function umbau() { startKarten(); heroUmbau(); karteUmbau(); }
+  /* Julia 16.12. (Marketing): Preis pro Tag, echte Platzzahl, echte Stimmen. */
+  function proTag(halb) { return halb ? '2,29 €' : '3,23 €'; }   /* 97 € / 30 Tage, 417 € / 182 Tage */
+  function extraZeile(halb) {
+    var n = window.jsPlaetze || 0;
+    return '<br><span class="js-tag">= nur ' + proTag(halb) + ' pro Tag fürs tägliche Sprechen</span>'
+      + (n >= 10 ? '<br><span class="js-platz">🔥 Schon ' + n + ' Plätze zum Jahresstart vergeben</span>' : '');
+  }
+  if (!window.jsPlaetzeHolen) {
+    window.jsPlaetzeHolen = true;
+    try { fetch('/api/jahresstart-zahl').then(function (r) { return r.json(); }).then(function (j) { if (j && j.anzahl) { window.jsPlaetze = j.anzahl; try { umbau(); } catch (e) {} } }).catch(function () {}); } catch (e) {}
+  }
+  var STIMMEN = [
+    'Die mündliche Prüfung fiel mir unglaublich leicht, und das vor allem dank deines Sprechclubs.',
+    'Bei ihr fühlt man sich einfach wohl und gleichzeitig lernt man sehr viel.',
+    'Die Stimmung ist sehr angenehm und die Zeit läuft sehr schnell.'
+  ];
+  function stimmenBlock() {
+    if (document.getElementById('jsStimmen')) return;
+    var nach = document.querySelector('.pakete') || document.querySelector('#mitgliedschaft .dpr-grid');
+    if (!nach) return;
+    if (!document.getElementById('js-stimmen-stil')) {
+      var st = document.createElement('style'); st.id = 'js-stimmen-stil';
+      st.textContent = '.js-tag{display:inline-block;margin-top:4px;font-size:13.5px;color:#39424B;font-weight:600}'
+        + '.js-platz{display:inline-block;margin-top:4px;font-size:13.5px;color:#D42A21;font-weight:800}'
+        + '#jsStimmen{max-width:900px;margin:26px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}'
+        + '#jsStimmen figure{margin:0;background:#fff;border:1.5px solid #E6E9EC;border-radius:18px;padding:16px 18px;font-size:14.5px;line-height:1.5;color:#14181B}'
+        + '#jsStimmen figure::before{content:"★★★★★";display:block;color:#F5B400;letter-spacing:2px;font-size:13px;margin-bottom:6px}'
+        + '#jsStimmen figcaption{margin-top:8px;font-size:12.5px;color:#5F6B76}'
+        + '@media(max-width:760px){#jsStimmen{grid-template-columns:1fr}}';
+      document.head.appendChild(st);
+    }
+    var box = document.createElement('div'); box.id = 'jsStimmen';
+    box.innerHTML = STIMMEN.map(function (t) { return '<figure>„' + t + '“<figcaption>Mitglied im Sprechclub</figcaption></figure>'; }).join('');
+    nach.parentNode.insertBefore(box, nach.nextSibling);
+  }
+  function umbau() { startKarten(); heroUmbau(); karteUmbau(); stimmenBlock(); }
 
   function start() {
     bauen(); leiste(); umbau();

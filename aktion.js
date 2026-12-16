@@ -170,7 +170,11 @@
       a.id = 'offen-leiste';
       a.href = '/preise.html';
       a.setAttribute('aria-label', 'Jahresstart: 30 Prozent Rabatt bis zum 31. Dezember, Start ab dem 2. Januar 2027. Jetzt Platz sichern.');
-      a.innerHTML = '<span class="oz-rot">−30 % Rabatt</span> bis zum 31.12.'
+      /* Julia 16.12. (Marketing): Endspurt ab 29.12. - "Nur noch 3 Tage". */
+      var rest = Math.ceil((Date.parse('2027-01-01T00:00:00+01:00') - Date.now()) / 86400000);
+      var spurt = rest <= 0 ? 'Letzter Tag: ' : (rest <= 3 ? 'Nur noch ' + rest + (rest === 1 ? ' Tag' : ' Tage') + ': ' : '');
+      a.innerHTML = (spurt ? '<b>' + spurt + '</b>' : '') + '<span class="oz-rot">−30 % Rabatt</span>'
+        + (spurt ? '<span class="oz-lang"> bis zum 31.12.</span>' : ' bis zum 31.12.')
         + '<span class="oz-lang"> · Start ab dem 02.01.2027</span> · <span class="oz-los">Jetzt Platz sichern →</span>';
       a.addEventListener('click', function (e) {
         if (/preise/.test(location.pathname)) {
