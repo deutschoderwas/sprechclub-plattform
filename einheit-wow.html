@@ -833,6 +833,25 @@ body.direkt .to-themen{display:none!important}
 .th-s{font-size:1.15rem}.th-chips span{font-size:1.08rem}
 .th-knoepfe{margin-top:12px}
 .th-rm[hidden]{display:none}
+.sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp-grid .th-img{height:clamp(70px,13vh,130px)}
+.gm-det.sp{display:grid;grid-template-columns:minmax(0,36%) 1fr;column-gap:24px;align-items:start}
+.gm-det.sp>.gm-bild{grid-row:1 / span 8;height:clamp(150px,34vh,300px);aspect-ratio:auto}
+.gm-det.sp>*:not(.gm-bild){grid-column:2}
+.gm-det.sp .gm-q{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+.sp-kn{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.sp-kn .ghost.an{background:#FFCE00}
+.sp-hilfe[hidden]{display:none}
+.sp-hilfe{margin-top:12px;background:#FAF6EC;border:1.5px solid var(--ink,#14181B);border-radius:14px;padding:10px 14px}
+.sp-hilfe .lbl{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#0E6D85;margin:4px 0}
+.sp-hilfe ul{margin:2px 0 6px;padding-left:1.1em;font-size:1.12rem;line-height:1.5}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}.sp-chips span{background:#fff;border:1.5px dashed #B9B1A0;border-radius:12px;padding:6px 12px;font-size:1.05rem}
+.bi-wrap{display:grid;grid-template-columns:minmax(0,48%) 1fr;gap:24px;align-items:center;margin-top:12px}
+.bi-wrap img{width:100%;height:clamp(180px,44vh,380px);object-fit:cover;border-radius:18px;border:1.5px solid var(--ink,#14181B);box-shadow:3px 3px 0 var(--ink,#14181B)}
+.bi-fr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bi-fr li{background:#fff;border:1.5px solid var(--ink,#14181B);border-radius:16px;box-shadow:3px 3px 0 var(--ink,#14181B);padding:12px 16px;font-family:"Cabinet Grotesk","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(1.1rem,2vw,1.5rem)}
+@media(max-width:700px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-det.sp,.bi-wrap{grid-template-columns:1fr}.gm-det.sp>*{grid-column:1!important}.gm-det.sp>.gm-bild{grid-row:auto}}
+.hw[hidden]{display:none}
 .th-rm{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .th-rmg{background:#FAF6EC;border:1.5px solid var(--ink,#14181B);border-radius:14px;padding:10px 14px}
 .th-rmg .lbl{font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#0E6D85;margin-bottom:4px}
@@ -7087,17 +7106,46 @@ function wsFrageBild(b,q){ const z=(b.tabelle&&b.tabelle.zeilen)||[]; const ql=S
   return ''; }
 function wsKarten(b){ const z=b.tabelle.zeilen; return `<div class="ws-grid">${z.map((r,i)=>{const w=String(r[0]).replace(/<[^>]+>/g,'');
   return `<div class="ws-k"><img src="${wsBild(b,i,w)}" alt="" onerror="this.remove()"><div class="ws-in"><div class="ws-w">${r[0]}</div><div class="ws-b">${r[1]||''}</div><div class="ws-s">${r[2]||''}</div></div></div>`;}).join('')}</div>`; }
+function spNorm(x){ return String(x||'').toLowerCase().replace(/<[^>]+>/g,'').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss'); }
+function spPool(){ if(spPool.c&&spPool.t===curThema) return spPool.c; let j=''; try{ j=JSON.stringify(T); }catch(e){}
+  const L=[...new Set((j.match(/[\w\/.-]+\.(?:jpg|webp|png)/g)||[]).filter(x=>x.indexOf('bilder/')===0&&!/\/(icon|illu)\//.test(x)))];
+  spPool.t=curThema; spPool.c=L; return L; }
+function spBildFuer(text,used){ const P=spPool(); if(!P.length) return titelBild()||''; const t=spNorm(text);
+  let best=''; for(const b of P){ if(used&&used.has(b)) continue; const st=b.split('/').pop().replace(/\.\w+$/,'').replace(/^(a2|b1|b2|c1)-/,'').split('-').filter(w=>w.length>=4).map(w=>w.slice(0,6));
+    if(st.some(w=>t.includes(w))){ best=b; break; } }
+  if(!best) best=P.find(b=>!(used&&used.has(b))) || P[(used?used.size:0)%P.length];
+  used&&used.add(best); return best; }
+const SP_HILFE={
+ erz:{ab:['Letzte Woche / Letztes Jahr …','Zuerst … Dann … Am Ende …','Es war …, weil …'],bb:['Ich erinnere mich gut an …','Das Problem war, dass …','Zum Glück …','Am Ende …'],bc:['Was mir besonders in Erinnerung geblieben ist: …','Im Nachhinein würde ich …','Erst als … wurde mir klar, dass …']},
+ mein:{ab:['Ich finde …, weil …','Für mich ist … wichtig.','Ich glaube, …'],bb:['Meiner Meinung nach …','Einerseits … andererseits …','Ich sehe das anders, weil …'],bc:['Ich bin fest davon überzeugt, dass …','Man darf nicht vergessen, dass …','Das hängt stark davon ab, ob …']},
+ tipp:{ab:['Du musst …','Am besten …','Vergiss nicht …'],bb:['Ich würde dir raten, …','Wichtig ist, dass …','Es lohnt sich, …'],bc:['Mein wichtigster Rat wäre, …','Entscheidend ist, dass …','Man sollte unbedingt vermeiden, …']},
+ rolle:{ab:['Entschuldigung, …','Ich hätte gern …','Können Sie …?'],bb:['Könnten Sie mir bitte sagen, …?','Ich habe ein Problem mit …','Wäre es möglich, dass …?'],bc:['Ich würde gern klären, ob …','Ich verstehe Ihren Punkt, aber …','Könnten wir uns darauf einigen, dass …?']}};
+function spTyp(f){ const t=String(f); if(/^(Spielt|Spiel|Rollenspiel)/i.test(t)) return 'rolle'; if(/^(Gib|Erklär|Erkläre|Nenn)/i.test(t)) return 'tipp'; if(/^(Überzeug|Diskutier)/i.test(t)||/(sollte|besser|Meinung|finde|findest|wichtiger|Zukunft|fair)/i.test(t)) return 'mein'; return 'erz'; }
+function spHilfe(k){ const n=['ab','bb','bc'].includes(curNiv)?curNiv:'bb', typ=spTyp(k.f); let L=(SP_HILFE[typ]||SP_HILFE.erz)[n];
+  if(typ==='rolle'&&T.redemittel&&T.redemittel.length){ const r=[]; T.redemittel.slice(0,3).forEach(g=>(g.items||[]).slice(0,2).forEach(x=>r.push(mk(x.s)))); if(r.length) L=r; }
+  return `<div class="lbl">So kannst du anfangen</div><div class="sp-chips">${L.map(x=>`<span>${x}</span>`).join('')}</div>${k.bsp?`<div class="lbl">Zum Beispiel</div><div style="font-size:1.08rem;font-style:italic">„${k.bsp}“</div>`:''}`; }
+function spAuf(b,id){ const el=document.getElementById(id); if(!el) return; el.hidden=!el.hidden; b.classList.toggle('an',!el.hidden); fitBald(); }
+function biInit(){ ST.bi=ST.bi||0; biZeig(); }
+function biBilder(){ const P=spPool(), rk=b=>/\/dialog\//.test(b)?0:/\/sprechkarten\//.test(b)?1:/\/thema\//.test(b)?2:/\/wort\//.test(b)?4:3; return P.slice().sort((x,y)=>rk(x)-rk(y)).slice(0,8); }
+function biZeig(){ const el=document.getElementById('bi'); if(!el) return; const B=biBilder(); if(!B.length){ el.innerHTML=''; return; } const i=ST.bi%B.length, n=['ab','bb','bc'].includes(curNiv)?curNiv:'bb';
+  const F={ab:['Wer ist auf dem Bild?','Wo sind die Personen?','Was sagen sie gerade?'],bb:['Was ist hier gerade passiert?','Was sagt die Person als Nächstes?','Wie geht es weiter?'],bc:['Beschreibt die Situation genau.','Was denken die Personen gerade?','Spielt die nächsten 30 Sekunden.']}[n];
+  const H={ab:['Auf dem Bild sehe ich …','Ich glaube, sie …','Vielleicht sagt sie: „…“'],bb:['Auf dem Bild sieht man …','Wahrscheinlich hat … gerade …','Ich vermute, dass …'],bc:['Es scheint, als ob …','Die Körpersprache verrät, dass …','Vermutlich ist kurz vorher …']}[n];
+  el.innerHTML=`<div class="bi-wrap"><img src="${B[i]}" alt="" onerror="this.remove()"><div><ul class="bi-fr">${F.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="sp-kn" style="margin-top:14px"><button class="ghost" onclick="spAuf(this,'bi-h')">Hilfe</button>${B.length>1?`<button class="done-btn" onclick="ST.bi++;biZeig()">Anderes Bild ›</button>`:''}</div>
+   <div class="sp-hilfe" id="bi-h" hidden><div class="lbl">So kannst du anfangen</div><div class="sp-chips">${H.map(x=>`<span>${x}</span>`).join('')}</div></div></div></div>`; fitBald(); }
 function gmDaten(){ try{ const g=window.GESPRAECH&&window.GESPRAECH[curThema]; return (g&&g[curNiv])||null; }catch(e){ return null; } }
 function gmInit(){ const sl=stage.querySelector('[data-init="gmInit"]'); if(!sl) return; gmListe(sl.dataset.r); }
 function gmListe(r){ const el=document.getElementById('gm'); if(!el||!GM||!GM[r]) return; ST.gm=ST.gm||{}; const K=GM[r].karten;
-  el.innerHTML=`<div class="gm-grid">${K.map((k,i)=>`<button class="gm-k ${ST.gm[r+i]?'fertig':''}" onclick="gmZeig('${r}',${i})"><span class="gm-n">${i+1}</span><span class="gm-s">${ST.gm[r+i]?'besprochen':'Karte umdrehen'}</span></button>`).join('')}</div>`; }
+  if(!GM[r]._b){ const u=new Set(); K.forEach(k=>{ if(k.bild) u.add(k.bild); }); K.forEach(k=>{ if(!k.bild) k.bild=spBildFuer(k.f,u); }); GM[r]._b=1; }
+  el.innerHTML=`<div class="gm-grid th-grid sp-grid">${K.map((k,i)=>`<button class="gm-k th-k ${ST.gm[r+i]?'fertig':''}" onclick="gmZeig('${r}',${i})">${k.bild?`<img class="th-img" src="${k.bild}" alt="" onerror="this.remove()">`:''}<span class="th-t">${k.f}</span><span class="gm-s">${ST.gm[r+i]?'✓ besprochen':'Los ›'}</span></button>`).join('')}</div>`; fitBald(); }
 function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i]; ST.gm[r+i]=1;
   el.innerHTML=`<button class="back" onclick="gmListe('${r}')">‹ Alle Karten</button>
-  <div class="gm-det${k.bild?' mit-bild':''}">${k.bild?`<img class="gm-bild" src="${k.bild}" alt="" onerror="this.remove()">`:''}<div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
+  <div class="gm-det sp">${k.bild?`<img class="gm-bild" src="${k.bild}" alt="" onerror="this.remove()">`:''}<div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
    <div class="gm-q">${k.f}</div>
-   ${(k.nach&&k.nach.length)?`<div class="gm-nach"><div class="lbl">Fragt nach</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
-   ${k.bsp?`<button class="ghost gm-bb" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">Beispiel zeigen</button><div class="fr-bsp" hidden><span class="fr-bl">Zum Beispiel</span>„${k.bsp}“</div>`:''}
-   <div class="btnrow">${i+1<GM[r].karten.length?`<button class="done-btn" onclick="gmZeig('${r}',${i+1})">Nächste Karte ›</button>`:`<button class="done-btn" onclick="gmListe('${r}')">Alle besprochen ✓</button>`}</div></div>`; }
+   <div class="sp-kn">${(k.nach&&k.nach.length)?`<button class="ghost" onclick="spAuf(this,'sp-n')">Weiterfragen</button>`:''}<button class="ghost" onclick="spAuf(this,'sp-h')">Hilfe</button></div>
+   ${(k.nach&&k.nach.length)?`<div class="sp-hilfe" id="sp-n" hidden><div class="lbl">Fragt weiter</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+   <div class="sp-hilfe" id="sp-h" hidden>${spHilfe(k)}</div>
+   <div class="btnrow">${i+1<GM[r].karten.length?`<button class="done-btn" onclick="gmZeig('${r}',${i+1})">Nächste Karte ›</button>`:`<button class="done-btn" onclick="gmListe('${r}')">Alle besprochen ✓</button>`}</div></div>`; fitBald(); }
 function thInit(){ thListe(); }
 function thListe(){ const el=document.getElementById('th'); if(!el||!GM||!GM.thesen) return; ST.th=ST.th||{};
   el.innerHTML=`<div class="gm-grid th-grid">${GM.thesen.map((t,i)=>`<button class="gm-k th-k ${ST.th[i]?'fertig':''}" onclick="thZeig(${i})"><img class="th-img" src="${t.bild||titelBild()||''}" alt="" onerror="this.remove()"><span class="th-t">${t.t}</span><span class="gm-s">${ST.th[i]?'✓ debattiert':'Debattieren ›'}</span></button>`).join('')}</div>`; }
@@ -7113,7 +7161,8 @@ function thRm(b){ const p=b.parentElement.nextElementSibling; p.hidden=!p.hidden
 function eoInit(){ ST.eo=ST.eo||0; eoZeig(); }
 function eoZeig(){ const el=document.getElementById('eo'); if(!el||!GM||!GM.eo) return; const n=GM.eo.length, i=Math.min(ST.eo,n-1), p=GM.eo[i];
   el.innerHTML=`<div class="eo-zahl">${i+1} von ${n}</div><div class="eo-paar"><div class="eo-a">${p[0]}</div><div class="eo-oder">oder</div><div class="eo-a">${p[1]}</div></div>
-  <div class="btnrow" style="justify-content:center">${i>0?`<button class="ghost" onclick="ST.eo--;eoZeig()">‹ Zurück</button>`:''}${i+1<n?`<button class="done-btn" onclick="ST.eo++;eoZeig()">Nächstes Paar ›</button>`:''}</div>`; }
+  <div class="sp-hilfe" id="eo-h" hidden style="text-align:center"><div class="sp-chips" style="justify-content:center"><span>Ich nehme lieber …, weil …</span><span>Für mich ist … besser, denn …</span><span>Kommt drauf an: Wenn …, dann …</span></div></div>
+  <div class="btnrow" style="justify-content:center"><button class="ghost" onclick="spAuf(this,'eo-h')">Hilfe</button>${i>0?`<button class="ghost" onclick="ST.eo--;eoZeig()">‹ Zurück</button>`:''}${i+1<n?`<button class="done-btn" onclick="ST.eo++;eoZeig()">Nächstes Paar ›</button>`:''}</div>`; }
 function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STANDARD[k]||[]);
   if(!qq.length) return;
   if(qq.some(x=>typeof x==='object'&&(x.bsp||x.folge||x.achtung))) return anwEinzel(qq.map(x=>typeof x==='string'?{f:x}:x),'Jetzt ihr!');
@@ -7351,6 +7400,9 @@ if(T.redemittel && T.redemittel.length) anw('redemittel');
 if(GM && GM.thesen){ SL.push(()=>`<div class="slide" data-init="thInit">
   <span class="kicker">Debatte</span><div class="s-h" style="margin-top:4px">Wählt eine These – und debattiert!</div>
     <div id="th"></div></div>`); }
+if(GM && !GM.thesen && !GM.ws && (GM.r1||GM.r2)) SL.push(()=>`<div class="slide" data-init="biInit">
+  <span class="kicker">Bild</span><div class="s-h" style="margin-top:4px">Was passiert hier?</div>
+  <div id="bi"></div></div>`);
 if(GM){ ['r1','r2','r3'].forEach(r=>{ if(!GM[r]) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
   <span class="kicker">${r==='r3'?'Sprechaufgaben':'Sprechkarten · Runde '+(r==='r1'?1:2)}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>
   ${sg(GM[r].tipp||(r==='r3'?'Karte umdrehen – los geht’s.':'Karte umdrehen, vorlesen – alle antworten.'))}
@@ -7456,8 +7508,8 @@ if(!GM && T.chunks && !T.redemittel){ SL.push(()=>`<div class="slide">
 // 12 90-Sekunden-Challenge
 if(!(GM&&GM.thesen) && T.challenge && T.challenge.length){ SL.push(()=>`<div class="slide">
   <span class="zusatz-badge">⏱️ Challenge</span><div class="s-h" style="margin-top:4px">⏱️ 90 Sekunden sprechen</div>
-  ${sg('Eine Person wählt eine Frage und tippt <b>Start</b>. Sprich 90 Sekunden – die Wörter helfen dir.')}
-  <div class="ch-list">${T.challenge.map((c,i)=>`<div class="ch"><div><div class="q">${c.frage}</div><div class="hw">${(c.hilfe||[]).map(h=>`<span>${h}</span>`).join('')}</div></div><button class="go2" onclick="chStart(this)">▶ Start</button></div>`).join('')}</div></div>`); }
+  ${sg(GM?'Eine Person wählt eine Frage und tippt <b>Start</b>. 90 Sekunden sprechen.':'Eine Person wählt eine Frage und tippt <b>Start</b>. Sprich 90 Sekunden – die Wörter helfen dir.')}
+  <div class="ch-list">${T.challenge.map((c,i)=>`<div class="ch"><div><div class="q">${c.frage}</div>${GM?`<div class="hw" id="chh${i}" hidden>${(c.hilfe||[]).map(h=>`<span>${h}</span>`).join('')}</div>`:`<div class="hw">${(c.hilfe||[]).map(h=>`<span>${h}</span>`).join('')}</div>`}</div>${GM&&(c.hilfe||[]).length?`<button class="ghost" onclick="spAuf(this,'chh${i}')">Hilfe</button>`:''}<button class="go2" onclick="chStart(this)">▶ Start</button></div>`).join('')}</div></div>`); }
 
 // (alt) Vokabeln
 if(T.vokabeln && !T.redemittel){ SL.push(()=>`<div class="slide">
