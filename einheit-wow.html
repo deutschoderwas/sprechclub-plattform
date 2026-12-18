@@ -873,6 +873,16 @@ body.direkt .to-themen{display:none!important}
 .gm-dlg{margin:12px 0 6px;display:flex;flex-direction:column;gap:6px;text-align:left}.gm-z{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:12px;background:rgba(45,212,191,.10);max-width:92%;font-size:1rem;line-height:1.45}
 .gm-z.b{align-self:flex-end;background:rgba(255,206,0,.16)}.gm-z b{flex:none;width:1.4em;height:1.4em;border-radius:50%;display:inline-grid;place-items:center;background:#1A1A1A;color:#fff;font-size:.78rem}
 .gm-wh{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}.gm-whk{display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-radius:14px;background:#FFFCF5;border:1px solid #F0E5D8;font-size:1.02rem;line-height:1.45}.gm-whk .nr{flex:none;font-weight:700;color:#DD0000}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:12px}
+.bs-k{position:relative;border:2px solid #F0E5D8;background:#fff;border-radius:16px;padding:6px 6px 8px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,box-shadow .15s,opacity .2s}
+.bs-k img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}.bs-k b{font-size:.92rem}
+.bs-k:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.bs-k.drin{opacity:.45;transform:scale(.94)}.bs-k.drin::after{content:'📦';position:absolute;top:6px;right:8px;font-size:1.3rem}
+.bs-k.lauf{border-color:#FFCE00;box-shadow:0 0 0 4px rgba(255,206,0,.45)}
+.bs-k.treffer{border-color:#2DD4BF;box-shadow:0 0 0 5px rgba(45,212,191,.5);transform:scale(1.12);z-index:2}
+.bs-kiste{margin-top:14px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:#FFF8E0;border:2px dashed #E8C66A;font-weight:600;line-height:1.5}.bs-kiste span:first-child{font-size:1.6rem}
+.bs-dreh{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 28px;border:0;border-radius:999px;background:linear-gradient(135deg,#2DD4BF,#14B8A6);color:#06403A;cursor:pointer;box-shadow:0 4px 0 #0F766E}.bs-dreh:disabled{opacity:.6}
+.sp-satz{margin-top:6px;font-size:1.08rem;font-weight:600}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
@@ -7185,8 +7195,8 @@ function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i];
   el.innerHTML=`<button class="back" onclick="gmListe('${r}')">‹ Alle Karten</button>
   <div class="gm-det sp">${k.bild?`<img class="gm-bild" src="${k.bild}" alt="" onerror="this.remove()">`:''}<div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
    <div class="gm-q">${k.f}</div>
-   ${k.st?`<div class="gm-st"><span class="lbl">Übt diese Struktur</span> ${mk(k.st)}</div>`:''}
-   ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">Beispielgespräch – erst lesen, dann selbst</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
+   ${k.st?`<div class="gm-st"><span class="lbl">Struktur</span> ${mk(k.st)}</div>`:''}
+   ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">Beispielgespräch</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
    <div class="sp-kn">${(k.nach&&k.nach.length)?`<button class="ghost" onclick="spAuf(this,'sp-n')">Weiterfragen</button>`:''}<button class="ghost" onclick="spAuf(this,'sp-h')">Hilfe</button></div>
    ${(k.nach&&k.nach.length)?`<div class="sp-hilfe" id="sp-n" hidden><div class="lbl">Fragt weiter</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    <div class="sp-hilfe" id="sp-h" hidden>${spHilfe(k)}</div>
@@ -7245,6 +7255,9 @@ function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STAND
   else { mitte=kopf('Zettel an der Wand','Sucht euch einen Zettel aus. Erzählt – die anderen stellen eine Frage dazu.')
     +`<div class="anw-zettel">${qs.map((x,i)=>`<div class="zt z${i%3}">${gloss(x)}</div>`).join('')}</div>`; }
   return `<div class="slide anw fmt-${f}${reich?' reich':''}"><div class="anw-grid2"><div>${mitte}</div>${reich?'':anwHilfe()}</div></div>`;}); }
+function bsKarton(k){const ki=document.getElementById('bsKiste');if(k.classList.contains('drin'))return;k.classList.add('drin');const d=[...document.querySelectorAll('.bs-k.drin b')].map(x=>x.textContent);ki.textContent=d.join(' · ');}
+function bsDreh(btn){const ks=[...document.querySelectorAll('#bsRad .bs-k')];if(!ks.length||btn.disabled)return;btn.disabled=true;ks.forEach(k=>k.classList.remove('treffer'));let n=0,i=0;const ziel=18+Math.floor(Math.random()*ks.length);
+ const t=()=>{ks.forEach(k=>k.classList.remove('lauf'));i=n%ks.length;ks[i].classList.add('lauf');n++;if(n<ziel)setTimeout(t,60+n*9);else{ks[i].classList.remove('lauf');ks[i].classList.add('treffer');btn.disabled=false;}};t();}
 function anwUhr(btn,sek){if(btn.dataset.l)return;btn.dataset.l=1;let t=sek;const sp=btn.querySelector('span'),sm=btn.querySelector('small');sm.textContent='läuft …';
   const iv=setInterval(()=>{t--;sp.textContent=t;btn.style.setProperty('--p',(1-t/sek)*360+'deg');if(t<=0){clearInterval(iv);sm.textContent='Zeit!';winPts(3);}},1000);}
 function anwWuerfel(id,btn){const fs=[...document.querySelectorAll('#'+id+' .anw-f2')];if(!fs.length)return;let n=0;btn.classList.add('rollt');
@@ -7301,7 +7314,21 @@ if(T.nivWahl && !T.bloecke && !BIB){ NW_IDX=SL.length; SL.push(()=>`<div class="
     <p class="nw-hinweis" id="nwHinweis">Bitte erst euer Niveau antippen 👆</p>
     <div class="nw-grid">${['ab','bb','bc'].filter(k=>EINHEITEN[curThema]&&EINHEITEN[curThema][k]).map(k=>`<button class="nw-k ${k}${(NIV_OK&&k===curNiv)?' sel':''}" onclick="waehleNiv('${k}')">
       <span class="nw-lv">${NIV[k].label}</span><b class="nw-name">${NIV_NAME[k]}</b><span class="nw-t">${(EINHEITEN[curThema][k].nivText||'')}</span><span class="nw-go">${(NIV_OK&&k===curNiv)?'✓ gewählt – weiter':'Los ›'}</span></button>`).join('')}</div></div>`); }
-if(RP){ SL.push(()=>{ const nR=T.rollen.length, hatCh=T.challenge&&T.challenge.length, drei=T.dialog.zeilen.some(z=>z.wer==='C');
+/* Bilder-Spiele für die Wohnungsbesichtigung (Julia 18.12.: „etwas lockerer, gemeinsam spielen … mit schönen Bildchen“) */
+const WSP = curThema==='sp-wohnung' ? {
+ karton: [['das Sofa','bilder/wort/sofa.jpg'],['das Bett','bilder/wort/bett.jpg'],['die Lampe','bilder/wort/lampe.jpg'],['der Tisch','bilder/wort-ki/tisch.webp'],['der Stuhl','bilder/wort/stuhl.jpg'],['der Schrank','bilder/wort/schrank.jpg'],['die Pflanze','bilder/wort/pflanze.jpg'],['der Teppich','bilder/wort/teppich.jpg'],['der Spiegel','bilder/wort-ki/spiegel.webp'],['das Regal','bilder/wort-ki/regal.webp'],['das Fahrrad','bilder/wort/fahrrad.jpg'],['der Karton','bilder/wort-ki/karton.webp']],
+ rad: [['der Balkon','bilder/wort/balkon.jpg'],['die Küche','bilder/wort/kueche.jpg'],['das Bad','bilder/wort/bad.jpg'],['der Keller','bilder/wort-ki/keller.webp'],['die Heizung','bilder/wort-ki/heizung.webp'],['der Schimmel','bilder/wort-ki/schimmel.webp'],['das Fenster','bilder/wort/fenster.jpg'],['der Aufzug','bilder/tabu/aufzug.jpg'],['das Treppenhaus','bilder/wort-ki/treppenhaus.webp'],['der Lärm','bilder/wort-ki/laerm.webp'],['der Müll','bilder/wort/muell.jpg'],['die Kaution','bilder/wort-ki/kaution.webp']],
+ kSatz: {ab:'In meine neue Wohnung nehme ich <m>den / die / das</m> … mit.', bb:'Ich nehme … mit, <m>weil</m> ich … <m>brauche</m>.', bc:'Ich nehme … mit, <m>den / die / das</m> ich … <m>habe</m>.'},
+ rSatz: {ab:'<m>Gibt es</m> …? · <m>Ist</m> … neu? · <m>Darf man</m> …?', bb:'<m>Könnten Sie mir sagen, ob</m> … <m>ist</m>?', bc:'<m>Mich würde interessieren, wie</m> … <m>ist</m>.'}
+} : null;
+if(RP && WSP){
+ SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">📦 Der Umzugskarton</div>
+  ${sg('Reihum: Alles wiederholen und ein Ding dazu. Wer etwas vergisst, fängt neu an!')}
+  <div class="sp-satz">${mk(WSP.kSatz[curNiv]||WSP.kSatz.ab)}</div>
+  <div class="bs-grid">${WSP.karton.map(([w,b])=>`<button class="bs-k" onclick="bsKarton(this)"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></button>`).join('')}</div>
+  <div class="bs-kiste"><span>📦</span><span id="bsKiste">Noch leer – wer fängt an?</span></div></div>`);
+}
+/* Julia 18.12.: „ohne So läuft die Stunde“ – Folie aus. */ if(false){ SL.push(()=>{ const nR=T.rollen.length, hatCh=T.challenge&&T.challenge.length, drei=T.dialog.zeilen.some(z=>z.wer==='C');
   const st=[['Sätze für die Situation','ca. 5 Min.','Jede Person liest zwei Sätze laut vor. Tippt einen Satz an, dann seht ihr ein Beispiel.'],
    ['Beispieldialog','ca. 10 Min.',(drei?'Drei':'Zwei')+' Personen lesen die Rollen, die anderen hören zu. Dann noch einmal mit getauschten Rollen.'],
    ['Rollenspiele','ca. 25 Min.',nR+' Situationen. A und B spielen, C beobachtet und sagt danach: Was war gut? Welcher Satz hat gefehlt? Nach jeder Karte wechseln die Rollen.'],
@@ -7450,7 +7477,7 @@ if(T.merk && !T.redemittel && !T.bloecke){ SL.push(()=>`<div class="slide" style
 
 // 4 Redemittel nach Funktion
 if((!GM||RP) && T.redemittel && T.redemittel.length){ SL.push(()=>`<div class="slide">
-  ${RP?'<span class="kicker">Schritt 1 · Sätze für die Situation</span>':''}<div class="s-h">🧩 So sagt man das</div>
+  ${RP?'':''}<div class="s-h">🧩 So sagt man das</div>
   ${sg('Lest die Sätze laut. Tippt einen Satz an: Erklärung, Beispiel, andere Möglichkeiten und wie man es <b>locker</b> sagt.')}
   <div class="rm-grid">${T.redemittel.map((g,i)=>`<div class="rm-box ${g.farbe==='tuerkis'?'':g.farbe}"><div class="rm-f">${g.funktion}</div>
     ${g.items.map((it,j)=>`<button class="rm-i" onclick="openRM(${i},${j})">${mk(it.s)}${it.ugs?'<span class="rm-locker">+ locker</span>':''}</button>`).join('')}
@@ -7465,7 +7492,7 @@ if(GM && !RP && !GM.thesen && !GM.ws && (GM.r1||GM.r2)) SL.push(()=>`<div class=
   <span class="kicker">Bild</span><div class="s-h" style="margin-top:4px">Was passiert hier?</div>
   <div id="bi"></div></div>`);
 const gmRunden=()=>{ if(GM){ ['r1','r2','r3'].forEach(r=>{ if(!GM[r]||(RP&&r==='r3')) return; SL.push(()=>`<div class="slide" data-init="gmInit" data-r="${r}">
-  <span class="kicker">${RP?'Schritt 4 · Gespräch · Runde '+(r==='r1'?1:2):(GM[r].kick||(r==='r3'?'Sprechaufgaben':'Sprechkarten · Runde '+(r==='r1'?1:2)))}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>${GM[r].pr?`<div class="pr-chip">${GM[r].pr}</div>`:''}
+  <span class="kicker">${RP?'Runde '+(r==='r1'?1:2):(GM[r].kick||(r==='r3'?'Sprechaufgaben':'Sprechkarten · Runde '+(r==='r1'?1:2)))}</span><div class="s-h" style="margin-top:4px">${GM[r].titel}</div>${GM[r].pr?`<div class="pr-chip">${GM[r].pr}</div>`:''}
   ${sg(GM[r].tipp||(r==='r3'?'Karte umdrehen – los geht’s.':'Karte umdrehen, vorlesen – alle antworten.'))}
   <div id="gm"></div></div>`); });
   if(GM.eo&&GM.eo.length) SL.push(()=>`<div class="slide" data-init="eoInit">
@@ -7482,7 +7509,7 @@ if(!GM && T.satzbau){ SL.push(()=>{const s=T.satzbau, leg=s.legende||[['Satzanfa
   <div id="sb"></div></div>`;}); }
 // 5 Beispieldialog (Zeile für Zeile)
 if((!GM||RP) && T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" data-init="dialogInit">
-  ${RP?'<span class="kicker">Schritt 2 · Beispieldialog</span>':''}<div class="s-h">💬 So klingt das</div>
+  ${RP?'':''}<div class="s-h">💬 So klingt das</div>
   <p class="s-sub" style="margin-top:8px">${T.dialog.situation||''}</p>
   ${T.dialog.zeilen.some(z=>z.wer==='C')?sg('Drei Personen lesen die Rollen <b>A</b>, <b>B</b> und <b>C</b>. Tippt „Nächste Zeile“.'):sg('Zwei Personen lesen die Rollen <b>A</b> und <b>B</b>. Tippt „Nächste Zeile“.')}
   <div class="chat" id="chat"></div>
@@ -7490,9 +7517,9 @@ if((!GM||RP) && T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" da
 
 if(T.dialog) anw('dialog');
 // 6 „Was sagst du hier?“
-if(!GM && T.wassagen && T.wassagen.length){ SL.push(()=>`<div class="slide" data-init="wsInit">
-  <span class="zusatz-badge">🎯 Üben</span><div class="s-h" style="margin-top:4px">🗨️ Was sagst du hier?</div>
-  ${sg('Lest die Situation. Sagt zuerst laut, was ihr sagen würdet. Dann tippt.')}
+if((!GM||RP) && T.wassagen && T.wassagen.length){ SL.push(()=>`<div class="slide" data-init="wsInit">
+  <span class="zusatz-badge">${RP?'🎮 Spiel':'🎯 Üben'}</span><div class="s-h" style="margin-top:4px">🗨️ Was sagst du hier?</div>
+  ${sg(RP?'Erst laut sagen, dann tippen.':'Lest die Situation. Sagt zuerst laut, was ihr sagen würdet. Dann tippt.')}
   <div id="ws" style="margin-top:18px;max-width:860px"></div></div>`); }
 
 if(T.wassagen && T.wassagen.length) anw('wassagen');
@@ -7522,16 +7549,22 @@ if(T.mission && T.vokabeln){ SL.push(()=>`<div class="slide">
   <div class="mwords">${T.vokabeln.map(v=>`<button class="mword" onclick="missionTap(this)"><span class="chk">○</span>${v.w}</button>`).join('')}</div>
   <div class="mgoal" id="mgoal">Schafft ihr alle Wörter? → <b>+${T.mission.pts} Punkte</b> 🎉</div></div>`); }
 
+if(RP && WSP) SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">🎡 Das Besichtigungs-Rad</div>
+  ${sg('Drehen! Du fragst den Vermieter – die Person rechts von dir antwortet.')}
+  <div class="sp-satz">${mk(WSP.rSatz[curNiv]||WSP.rSatz.ab)}</div>
+  <div class="bs-grid" id="bsRad">${WSP.rad.map(([w,b])=>`<div class="bs-k"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></div>`).join('')}</div>
+  <div style="text-align:center;margin-top:14px"><button class="bs-dreh" onclick="bsDreh(this)">🎡 Drehen</button></div></div>`);
 // 9 Rollenspiel mit Situationskarten
 if(!(GM&&GM.thesen) && T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpInit">
-  ${RP?'<span class="kicker">Schritt 3 · Rollenspiele</span>':'<span class="zusatz-badge">🎭 Spiel-Station</span>'}<div class="s-h" style="margin-top:4px">🎭 Rollenspiel</div>
-  ${sg(RP?'Fangt mit Karte 1 an. <b>A</b> und <b>B</b> lesen still ihre Rolle (1 Minute), dann spielt ihr ohne abzulesen. <b>C</b> hört zu und sagt danach einen guten Satz und einen Tipp. Dann wechseln die Rollen – nächste Karte.':'Wählt eine Karte. Zwei spielen, die dritte Person hört zu und hilft. Dann tauschen.')}
+  ${RP?'':'<span class="zusatz-badge">🎭 Spiel-Station</span>'}<div class="s-h" style="margin-top:4px">🎭 Rollenspiel</div>
+  ${sg(RP?'A und B spielen, C hört zu. Dann wechseln.':'Wählt eine Karte. Zwei spielen, die dritte Person hört zu und hilft. Dann tauschen.')}
   <div id="rp"></div></div>`); }
 if(RP) gmRunden();
 if(RP){ const WH=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).forEach(k=>{ if(k.st&&!WH.includes(k.st)) WH.push(k.st); }));
-  if(WH.length) SL.push(()=>`<div class="slide"><span class="kicker">Schritt 5 · Wiederholung</span><div class="s-h">Diese Strukturen habt ihr heute geübt</div>
-  ${sg('Runde 1: Reihum nimmt jede Person eine Struktur und sagt einen <b>eigenen</b> Satz zur Wohnungssuche. Runde 2: noch einmal – schneller und ohne Pause. Wer hängt, bekommt Hilfe von den anderen.')}
-  <div class="gm-wh">${WH.map((x,i)=>`<div class="gm-whk"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div>`); }
+
+  if(WH.length) SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">🎲 Struktur-Würfel</div>
+  ${sg('Würfeln, eigenen Satz sagen, weitergeben.')}
+  <div class="anw-wuerfel-wrap"><button class="anw-wuerfel" onclick="anwWuerfel('whw',this)">?</button><div class="anw-liste" id="whw">${WH.map((x,i)=>`<div class="anw-f2" data-i="${i}"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div></div>`); }
 
 // 10 Fragen zum Reden
 (GM?[]:(T.fragen||[])).forEach((fr,i)=>SL.push(()=>`<div class="slide">
