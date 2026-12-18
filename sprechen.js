@@ -37684,3 +37684,8 @@ window.SPRECHEN={
 }
 }
 };
+
+/* Wohnungsbesichtigung: echte Fotos statt KI-Bilder (Julia 18.12.2026) */
+(function(){const W=window.SPRECHEN&&window.SPRECHEN['sp-wohnung'];if(!W)return;
+ const B={ab:['bilder/wort/wohnung.jpg','bilder/wort/vermieter.jpg','bilder/wort/miete.jpg'],bb:['bilder/wort/wohnzimmer.jpg','bilder/wort/kueche.jpg','bilder/wort/bad.jpg'],bc:['bilder/wort/vertrag.jpg','bilder/wort/vermieter.jpg','bilder/wort/stadt.jpg']};
+ Object.keys(B).forEach(n=>(W[n].rollen||[]).forEach((r,i)=>{if(B[n][i])r.bild=B[n][i];}));})();

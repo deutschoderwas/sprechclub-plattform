@@ -880,15 +880,20 @@ body.direkt .to-themen{display:none!important}
 .bs-k.drin{opacity:.45;transform:scale(.94)}.bs-k.drin::after{content:'📦';position:absolute;top:6px;right:8px;font-size:1.3rem}
 .bs-k.lauf{border-color:#FFCE00;box-shadow:0 0 0 4px rgba(255,206,0,.45)}
 .bs-k.treffer{border-color:#2DD4BF;box-shadow:0 0 0 5px rgba(45,212,191,.5);transform:scale(1.12);z-index:2}
-.bs-kiste{margin-top:14px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:#FFF8E0;border:2px dashed #E8C66A;font-weight:600;line-height:1.5}.bs-kiste span:first-child{font-size:1.6rem}
+.bs-kiste{margin-top:14px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:#FFF8E0;border:2px dashed #E8C66A;font-weight:600;line-height:1.5}
 .bs-dreh{font:inherit;font-weight:700;font-size:1.1rem;padding:12px 28px;border:0;border-radius:999px;background:linear-gradient(135deg,#2DD4BF,#14B8A6);color:#06403A;cursor:pointer;box-shadow:0 4px 0 #0F766E}.bs-dreh:disabled{opacity:.6}
 .sp-satz{margin-top:6px;font-size:1.08rem;font-weight:600}
+.foto.leer{display:none!important}
+.rp-det .foto{aspect-ratio:auto;height:200px}.rp-det .foto img{height:200px}
+.bs-bsp{margin-top:14px;max-width:760px}.bs-bsp .gm-z b{min-width:1.4em;width:auto;padding:0 6px;border-radius:999px}
+.bs-kette{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}.bs-kette .gl{padding:10px 16px;border-radius:999px;background:#fff;border:2px solid #F0E5D8;font-weight:700;font-size:1.08rem}.bs-kette .gl em{font-style:normal;color:#DD0000}.bs-kette .gl.leer{border-style:dashed;color:#9CA3AF}.bs-kette .pf{color:#14B8A6;font-weight:700;font-size:1.2rem}
+.bs-zaehl{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:16px}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
 <script src="grammatik-themen.js?v=1"></script>
-<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=5"><\/script>');</script>
+<script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=6"><\/script>');</script>
 <script src="gespraech.js?v=2"></script>
 </head>
 <body>
@@ -7316,17 +7321,27 @@ if(T.nivWahl && !T.bloecke && !BIB){ NW_IDX=SL.length; SL.push(()=>`<div class="
       <span class="nw-lv">${NIV[k].label}</span><b class="nw-name">${NIV_NAME[k]}</b><span class="nw-t">${(EINHEITEN[curThema][k].nivText||'')}</span><span class="nw-go">${(NIV_OK&&k===curNiv)?'✓ gewählt – weiter':'Los ›'}</span></button>`).join('')}</div></div>`); }
 /* Bilder-Spiele für die Wohnungsbesichtigung (Julia 18.12.: „etwas lockerer, gemeinsam spielen … mit schönen Bildchen“) */
 const WSP = curThema==='sp-wohnung' ? {
- karton: [['das Sofa','bilder/wort/sofa.jpg'],['das Bett','bilder/wort/bett.jpg'],['die Lampe','bilder/wort/lampe.jpg'],['der Tisch','bilder/wort-ki/tisch.webp'],['der Stuhl','bilder/wort/stuhl.jpg'],['der Schrank','bilder/wort/schrank.jpg'],['die Pflanze','bilder/wort/pflanze.jpg'],['der Teppich','bilder/wort/teppich.jpg'],['der Spiegel','bilder/wort-ki/spiegel.webp'],['das Regal','bilder/wort-ki/regal.webp'],['das Fahrrad','bilder/wort/fahrrad.jpg'],['der Karton','bilder/wort-ki/karton.webp']],
- rad: [['der Balkon','bilder/wort/balkon.jpg'],['die Küche','bilder/wort/kueche.jpg'],['das Bad','bilder/wort/bad.jpg'],['der Keller','bilder/wort-ki/keller.webp'],['die Heizung','bilder/wort-ki/heizung.webp'],['der Schimmel','bilder/wort-ki/schimmel.webp'],['das Fenster','bilder/wort/fenster.jpg'],['der Aufzug','bilder/tabu/aufzug.jpg'],['das Treppenhaus','bilder/wort-ki/treppenhaus.webp'],['der Lärm','bilder/wort-ki/laerm.webp'],['der Müll','bilder/wort/muell.jpg'],['die Kaution','bilder/wort-ki/kaution.webp']],
+ karton: [['das Sofa','bilder/wort/sofa.jpg'],['das Bett','bilder/wort/bett.jpg'],['die Lampe','bilder/wort/lampe.jpg'],['der Stuhl','bilder/wort/stuhl.jpg'],['der Schrank','bilder/wort/schrank.jpg'],['die Pflanze','bilder/wort/pflanze.jpg'],['der Teppich','bilder/wort/teppich.jpg'],['das Fahrrad','bilder/wort/fahrrad.jpg'],['der Koffer','bilder/wort/koffer.jpg'],['der Topf','bilder/wort/topf.jpg'],['die Pfanne','bilder/wort/pfanne.jpg'],['der Teller','bilder/wort/teller.jpg']],
+ rad: [['der Balkon','bilder/wort/balkon.jpg'],['die Küche','bilder/wort/kueche.jpg'],['der Herd','bilder/wort/herd.jpg'],['das Bad','bilder/wort/bad.jpg'],['die Dusche','bilder/tabu/dusche.jpg'],['das Fenster','bilder/wort/fenster.jpg'],['das Schlafzimmer','bilder/wort/schlafzimmer.jpg'],['das Wohnzimmer','bilder/wort/wohnzimmer.jpg'],['der Aufzug','bilder/tabu/aufzug.jpg'],['der Müll','bilder/wort/muell.jpg'],['die Miete','bilder/wort/miete.jpg'],['der Vermieter','bilder/wort/vermieter.jpg']],
  kSatz: {ab:'In meine neue Wohnung nehme ich <m>den / die / das</m> … mit.', bb:'Ich nehme … mit, <m>weil</m> ich … <m>brauche</m>.', bc:'Ich nehme … mit, <m>den / die / das</m> ich … <m>habe</m>.'},
+ kBsp: {ab:[['A','In meine neue Wohnung nehme ich <m>das</m> Sofa mit.'],['B','… nehme ich <m>das</m> Sofa und <m>die</m> Lampe mit.'],['C','… nehme ich <m>das</m> Sofa, <m>die</m> Lampe und <m>den</m> Teppich mit.'],['A','… das Sofa, die Lampe, den Teppich und <m>das</m> Fahrrad mit!']],
+  bb:[['A','Ich nehme das Bett mit, <m>weil</m> ich gut schlafen <m>will</m>.'],['B','Ich nehme das Bett und die Pflanze mit, <m>weil</m> ich Grün <m>brauche</m>.'],['C','Ich nehme das Bett, die Pflanze und den Topf mit, <m>weil</m> ich gern <m>koche</m>.']],
+  bc:[['A','Ich nehme den Teppich mit, <m>den</m> ich von meiner Oma geerbt <m>habe</m>.'],['B','… den Teppich und das Fahrrad, <m>mit dem</m> ich jeden Tag zur Arbeit <m>fahre</m>.'],['C','… den Teppich, das Fahrrad und die Lampe, <m>die</m> ich auf dem Flohmarkt gefunden <m>habe</m>.']]},
+ rBsp: {ab:[['Rad','Das Rad stoppt bei: das Bad'],['A','<m>Gibt es</m> im Bad eine Dusche?'],['B','Ja, und auch eine Badewanne.'],['A','Super! <m>Darf man</m> hier eine Waschmaschine haben?']],
+  bb:[['Rad','Das Rad stoppt bei: der Herd'],['A','<m>Könnten Sie mir sagen, ob</m> der Herd zur Wohnung <m>gehört</m>?'],['B','Ja, die ganze Küche bleibt drin.'],['A','Und <m>wie alt</m> ist die Küche?']],
+  bc:[['Rad','Das Rad stoppt bei: das Schlafzimmer'],['A','<m>Mich würde interessieren, wie</m> laut es nachts im Schlafzimmer <m>ist</m>.'],['B','Es geht zum Hof, also sehr ruhig.'],['A','Das klingt gut. Wäre es möglich, es noch einmal abends anzuschauen?']]},
+ kette: {ab:{regel:'Der letzte Buchstabe ist der erste Buchstabe vom nächsten Wort. Nur Wörter rund ums Wohnen!', w:['Balkon','Nebenkosten','Nachbar','Regal','Lampe','Einzug','Garten']},
+  bb:{regel:'Letzter Buchstabe = erster Buchstabe. Zum Wort sagst du einen kurzen Satz.', w:['Besichtigung','Gehaltsnachweis','Schufa','Ablöse','Einbauküche','Energieausweis'], satz:[['A','<b>Schufa</b> – Der Vermieter will meine Schufa sehen.'],['B','<b>Ablöse</b> – Die Ablöse für die Küche ist zu hoch.'],['C','<b>Einbauküche</b> – Ich hätte gern eine Einbauküche.']]},
+  bc:{regel:'Letzter Buchstabe = erster Buchstabe. Erklärt euer Wort, ohne es zu sagen – die anderen raten.', w:['Mietspiegel','Lärmschutz','Zweckentfremdung','Gentrifizierung','Grundsteuer','Renovierung'], satz:[['A','Das ist eine Tabelle. Da steht, wie viel Miete in einem Viertel üblich ist.'],['B','Der Mietspiegel! Mein Wort fängt mit L an: Das braucht man, wenn die Wohnung an der Autobahn liegt.'],['C','Lärmschutz! Jetzt bin ich dran – mit Z …']]}},
  rSatz: {ab:'<m>Gibt es</m> …? · <m>Ist</m> … neu? · <m>Darf man</m> …?', bb:'<m>Könnten Sie mir sagen, ob</m> … <m>ist</m>?', bc:'<m>Mich würde interessieren, wie</m> … <m>ist</m>.'}
 } : null;
 if(RP && WSP){
- SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">📦 Der Umzugskarton</div>
+ SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Der Umzugskarton</div>
   ${sg('Reihum: Alles wiederholen und ein Ding dazu. Wer etwas vergisst, fängt neu an!')}
   <div class="sp-satz">${mk(WSP.kSatz[curNiv]||WSP.kSatz.ab)}</div>
   <div class="bs-grid">${WSP.karton.map(([w,b])=>`<button class="bs-k" onclick="bsKarton(this)"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></button>`).join('')}</div>
-  <div class="bs-kiste"><span>📦</span><span id="bsKiste">Noch leer – wer fängt an?</span></div></div>`);
+  <div class="bs-kiste"><span id="bsKiste">Der Karton ist noch leer – wer fängt an?</span></div>
+  <div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${(WSP.kBsp[curNiv]||WSP.kBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div></div>`);
 }
 /* Julia 18.12.: „ohne So läuft die Stunde“ – Folie aus. */ if(false){ SL.push(()=>{ const nR=T.rollen.length, hatCh=T.challenge&&T.challenge.length, drei=T.dialog.zeilen.some(z=>z.wer==='C');
   const st=[['Sätze für die Situation','ca. 5 Min.','Jede Person liest zwei Sätze laut vor. Tippt einen Satz an, dann seht ihr ein Beispiel.'],
@@ -7518,7 +7533,7 @@ if((!GM||RP) && T.dialog && T.dialog.zeilen){ SL.push(()=>`<div class="slide" da
 if(T.dialog) anw('dialog');
 // 6 „Was sagst du hier?“
 if((!GM||RP) && T.wassagen && T.wassagen.length){ SL.push(()=>`<div class="slide" data-init="wsInit">
-  <span class="zusatz-badge">${RP?'🎮 Spiel':'🎯 Üben'}</span><div class="s-h" style="margin-top:4px">🗨️ Was sagst du hier?</div>
+  <span class="zusatz-badge">${RP?'Spiel':'🎯 Üben'}</span><div class="s-h" style="margin-top:4px">${RP?'':'🗨️ '}Was sagst du hier?</div>
   ${sg(RP?'Erst laut sagen, dann tippen.':'Lest die Situation. Sagt zuerst laut, was ihr sagen würdet. Dann tippt.')}
   <div id="ws" style="margin-top:18px;max-width:860px"></div></div>`); }
 
@@ -7549,22 +7564,30 @@ if(T.mission && T.vokabeln){ SL.push(()=>`<div class="slide">
   <div class="mwords">${T.vokabeln.map(v=>`<button class="mword" onclick="missionTap(this)"><span class="chk">○</span>${v.w}</button>`).join('')}</div>
   <div class="mgoal" id="mgoal">Schafft ihr alle Wörter? → <b>+${T.mission.pts} Punkte</b> 🎉</div></div>`); }
 
-if(RP && WSP) SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">🎡 Das Besichtigungs-Rad</div>
+if(RP && WSP) SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Das Besichtigungs-Rad</div>
   ${sg('Drehen! Du fragst den Vermieter – die Person rechts von dir antwortet.')}
   <div class="sp-satz">${mk(WSP.rSatz[curNiv]||WSP.rSatz.ab)}</div>
   <div class="bs-grid" id="bsRad">${WSP.rad.map(([w,b])=>`<div class="bs-k"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></div>`).join('')}</div>
-  <div style="text-align:center;margin-top:14px"><button class="bs-dreh" onclick="bsDreh(this)">🎡 Drehen</button></div></div>`);
+  <div style="text-align:center;margin-top:14px"><button class="bs-dreh" onclick="bsDreh(this)">Drehen</button></div>
+  <div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${(WSP.rBsp[curNiv]||WSP.rBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div></div>`);
 // 9 Rollenspiel mit Situationskarten
 if(!(GM&&GM.thesen) && T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpInit">
-  ${RP?'':'<span class="zusatz-badge">🎭 Spiel-Station</span>'}<div class="s-h" style="margin-top:4px">🎭 Rollenspiel</div>
+  ${RP?'':'<span class="zusatz-badge">🎭 Spiel-Station</span>'}<div class="s-h" style="margin-top:4px">${RP?'':'🎭 '}Rollenspiel</div>
   ${sg(RP?'A und B spielen, C hört zu. Dann wechseln.':'Wählt eine Karte. Zwei spielen, die dritte Person hört zu und hilft. Dann tauschen.')}
   <div id="rp"></div></div>`); }
 if(RP) gmRunden();
-if(RP){ const WH=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).forEach(k=>{ if(k.st&&!WH.includes(k.st)) WH.push(k.st); }));
+if(RP){ const WH=[], WB=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).forEach(k=>{ if(k.st&&!WH.includes(k.st)){ WH.push(k.st); WB.push(k.bsp||''); } }));
 
-  if(WH.length) SL.push(()=>`<div class="slide"><span class="zusatz-badge">🎮 Spiel</span><div class="s-h" style="margin-top:4px">🎲 Struktur-Würfel</div>
+  if(WSP) SL.push(()=>{ const K=WSP.kette[curNiv]||WSP.kette.ab; return `<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Die Wohnungs-Wortkette</div>
+  ${sg(K.regel)}
+  <div class="bs-kette">${K.w.map((w,i)=>`${i?'<span class="pf">→</span>':''}<span class="gl">${i?`<em>${w[0]}</em>`:w[0]}${w.slice(1,-1)}<em>${w.slice(-1)}</em></span>`).join('')}<span class="pf">→</span><span class="gl leer">?</span></div>
+  ${K.satz?`<div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${K.satz.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}
+  <div class="bs-zaehl"><button class="bs-dreh" onclick="const x=this.querySelector('span');x.textContent=+x.textContent+1">Kette: <span>0</span></button><button class="anw-uhr" onclick="anwUhr(this,90)"><span>90</span><small>Sekunden starten</small></button></div>
+  <div class="sp-satz" style="text-align:center;margin-top:8px">Wie lang wird eure Kette?</div></div>`; });
+  if(WH.length) SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Struktur-Würfel</div>
   ${sg('Würfeln, eigenen Satz sagen, weitergeben.')}
-  <div class="anw-wuerfel-wrap"><button class="anw-wuerfel" onclick="anwWuerfel('whw',this)">?</button><div class="anw-liste" id="whw">${WH.map((x,i)=>`<div class="anw-f2" data-i="${i}"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div></div>`); }
+  <div class="anw-wuerfel-wrap"><button class="anw-wuerfel" onclick="anwWuerfel('whw',this)">?</button><div class="anw-liste" id="whw">${WH.map((x,i)=>`<div class="anw-f2" data-i="${i}"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div>
+  ${WB[3]?`<div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div><div class="gm-z"><b>4</b><span>Der Würfel zeigt 4: ${mk(WH[3])}</span></div><div class="gm-z b"><b>A</b><span>${mk(WB[3])}</span></div><div class="gm-z"><b>→</b><span>Jetzt würfelt die nächste Person.</span></div></div>`:''}</div>`); }
 
 // 10 Fragen zum Reden
 (GM?[]:(T.fragen||[])).forEach((fr,i)=>SL.push(()=>`<div class="slide">
