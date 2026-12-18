@@ -933,6 +933,12 @@ body.ruhig .rk,body.ruhig .task-card,body.ruhig .ziel,body.ruhig .rp-card,body.r
 body.ruhig .ziel{background:none!important;border:0!important;border-left:3px solid #14B8A6!important;border-radius:0!important;padding:4px 0 4px 12px!important}
 body.ruhig .foto{box-shadow:none!important;border:0!important;border-radius:6px}
 body.ruhig .anw-uhr{box-shadow:none!important}
+.sk-schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 16px}.sk-schritte div{display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.4}.sk-schritte span{flex:none;width:30px;height:30px;border-radius:50%;background:#1A1A1A;color:#fff;display:grid;place-items:center;font-weight:700}
+.sk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.sk-k{position:relative;padding:0;border:1px solid #D1D5DB;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;aspect-ratio:1;transition:transform .15s}
+.sk-k:hover{transform:translateY(-3px)}.sk-k img{width:100%;height:100%;object-fit:cover;display:block}.sk-k .nr{position:absolute;left:6px;top:6px;background:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700}
+.sk-k.weg{opacity:.35}.sk-k.jetzt{opacity:1;outline:3px solid #14B8A6;outline-offset:2px}
+.sk-auf{display:grid;grid-template-columns:240px 1fr;gap:20px;margin-top:18px;padding:18px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;scroll-margin-top:20px}.sk-foto{width:240px;height:240px;object-fit:cover;border-radius:6px}.sk-nr{font-size:.85rem;color:#6B7280;font-weight:600}
+@media (max-aspect-ratio:6/5){.sk-grid{grid-template-columns:repeat(4,1fr)}.sk-auf{grid-template-columns:1fr}.sk-foto{width:100%;height:180px}.sk-schritte{grid-template-columns:1fr}}
 .bk-w.mb{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px}.bk-w img{width:44px;height:44px;object-fit:cover;border-radius:4px}
 .bs-kette .gl{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.bs-kette .gl img{width:84px;height:64px;object-fit:cover;border-radius:4px}
 body.ruhig .slide *{box-shadow:none!important}
@@ -7256,7 +7262,7 @@ function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i];
    <div class="gm-q">${k.f}</div>
    ${k.st?`<div class="gm-st"><span class="lbl">Struktur</span> ${mk(k.st)}</div>`:''}
    ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">1 · Beispiel – zusammen lesen</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
-   ${k.bk?(()=>{let n=0;const T2=k.bk.t.replace(/___/g,()=>`<span class="bk-l" data-s="${(n++)}">…</span>`);const sp=[k.bk.a,k.bk.b].filter(Boolean);return `<div class="gm-bk"><div class="lbl">Satzbaukasten – wählt aus und sagt den Satz laut</div><div class="bk-satz">${T2}</div><div class="bk-sp">${sp.map((L,j)=>`<div class="bk-col">${L.map(w=>`<button class="bk-w s${j}${wBild(w)?' mb':''}" onclick="bkSetz(this,${j})">${wBild(w)?`<img src="${wBild(w)}" alt="" onerror="this.remove()">`:''}${w}</button>`).join('')}</div>`).join('')}</div><div class="bk-tipp">Oder: Erzählt es mit euren eigenen Wörtern!</div></div>`;})():''}
+   ${k.bk?bkHTML(k.bk):''}
    <div class="sp-kn">${(k.nach&&k.nach.length)?`<button class="ghost" onclick="spAuf(this,'sp-n')">Weiterfragen</button>`:''}<button class="ghost" onclick="spAuf(this,'sp-h')">Hilfe</button></div>
    ${(k.nach&&k.nach.length)?`<div class="sp-hilfe" id="sp-n" hidden><div class="lbl">Fragt weiter</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    <div class="sp-hilfe" id="sp-h" hidden>${spHilfe(k)}</div>
@@ -7318,6 +7324,11 @@ function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STAND
 /* Fotos zur Erklärung (Julia 18.12.: „mehr Bildchen zur Erklärung, mehr visuell“) – nur echte Fotos */
 const WBILD=[['energieausweis','wort/haus'],['einbauküche','wort/kueche'],['ablöse','wort/kueche'],['schufa','wort/vertrag'],['besichtigung','wort/wohnung'],['nebenkosten','wort/geld'],['nachbar','wort/haus'],['einzug','wort/koffer'],['balkon','wort/balkon'],['küche','wort/kueche'],['herd','wort/herd'],['bad','wort/bad'],['dusche','tabu/dusche'],['fenster','wort/fenster'],['aufzug','tabu/aufzug'],['müll','wort/muell'],['miete','wort/miete'],['vermieter','wort/vermieter'],['schlafzimmer','wort/schlafzimmer'],['wohnzimmer','wort/wohnzimmer'],['sofa','wort/sofa'],['bett','wort/bett'],['lampe','wort/lampe'],['schrank','wort/schrank'],['pflanze','wort/pflanze'],['teppich','wort/teppich'],['fahrrad','wort/fahrrad'],['koffer','wort/koffer'],['katze','wort/tier'],['hund','wort/tier'],['haustier','wort/tier'],['auf dem land','wort/wald'],['grün','wort/wald'],['in der stadt','wort/stadt'],['stadtrand','wort/haus'],['straße','wort/strasse'],['euro','wort/geld'],['gehalt','wort/gehalt'],['internet','wort/internet'],['firma','wort/arbeitgeber'],['koche','wort/kochen'],['köchin','wort/kochen'],['lehrer','wort/lehrerin'],['ausweis','wort/reisepass'],['arbeitsvertrag','wort/vertrag'],['mietvertrag','wort/vertrag'],['unterlagen','wort/bewerbung'],['mappe','wort/bewerbung'],['selbstauskunft','wort/lebenslauf'],['parkplatz','wort/auto'],['garten','wort/wald'],['regal','wort/schrank']];
 const wBild=t=>{const x=String(t).toLowerCase();const h=WBILD.find(([k])=>x.includes(k));return h?'bilder/'+h[1]+'.jpg':'';};
+function bkHTML(bk){const k={bk:bk};let n=0;const T2=k.bk.t.replace(/___/g,()=>`<span class="bk-l" data-s="${(n++)}">…</span>`);const sp=[k.bk.a,k.bk.b].filter(Boolean);return `<div class="gm-bk"><div class="lbl">Satzbaukasten – wählt aus und sagt den Satz laut</div><div class="bk-satz">${T2}</div><div class="bk-sp">${sp.map((L,j)=>`<div class="bk-col">${L.map(w=>`<button class="bk-w s${j}${wBild(w)?' mb':''}" onclick="bkSetz(this,${j})">${wBild(w)?`<img src="${wBild(w)}" alt="" onerror="this.remove()">`:''}${w}</button>`).join('')}</div>`).join('')}</div><div class="bk-tipp">Oder: Erzählt es mit euren eigenen Wörtern!</div></div>`;}
+function skZieh(i){const k=window.SK[i],el=document.getElementById('skAuf');document.querySelectorAll('.sk-k').forEach(x=>x.classList.remove('jetzt'));const c=document.getElementById('sk'+i);c.classList.add('weg','jetzt');
+ el.innerHTML=`<div class="sk-auf"><img class="sk-foto" src="${k.skb}" alt="" onerror="this.remove()"><div><div class="sk-nr">Karte ${i+1}</div><div class="gm-q">${k.f}</div><div class="gm-st"><span class="lbl">Struktur</span> ${mk(k.st)}</div>
+ <div class="gm-dlg"><div class="lbl">1 · Beispiel</div><div class="gm-z"><b>A</b><span>${mk(k.bsp)}</span></div></div>${bkHTML(k.bk)}</div></div>`;
+ el.scrollIntoView({behavior:'smooth',block:'start'});}
 function bkSetz(btn,j){const bx=btn.closest('.gm-bk');const sl=bx.querySelectorAll('.bk-l')[j];if(!sl)return;sl.textContent=btn.textContent;sl.classList.add('voll','s'+j);bx.querySelectorAll('.bk-w.s'+j).forEach(x=>x.classList.toggle('an',x===btn));}
 function selbst(b){const d=b.closest('.gm-dlg');d.classList.toggle('selbst');}
 new MutationObserver(()=>document.querySelectorAll('.gm-dlg:not([data-sb])').forEach(d=>{d.dataset.sb=1;d.insertAdjacentHTML('beforeend','<div class="jetzt"><b>2 · Jetzt ihr!</b> Eigene Antworten, eigene Geschichten – nicht ablesen.</div><button class="sb-btn" onclick="selbst(this)"><span class="a">2 · Jetzt selbst antworten →</span><span class="z">Beispiel noch mal zeigen</span></button>');})).observe(document.documentElement,{childList:true,subtree:true});
@@ -7648,11 +7659,15 @@ if(RP){ const WH=[], WB=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).f
   ${K.satz?`<div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div>${K.satz.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}
   <div class="bs-zaehl"><button class="bs-dreh" onclick="const x=this.querySelector('span');x.textContent=+x.textContent+1">Kette: <span>0</span></button><button class="anw-uhr" onclick="anwUhr(this,90)"><span>90</span><small>Sekunden starten</small></button></div>
   <div class="sp-satz" style="text-align:center;margin-top:8px">Wie lang wird eure Kette?</div></div>`; });
-  if(WH.length) SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Struktur-Würfel</div>
-  ${sg('Würfeln, eigenen Satz sagen, weitergeben.')}
-  ${WB[3]?`<div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div><div class="gm-z"><b>4</b><span>Der Würfel zeigt 4: ${mk(WH[3])}</span></div><div class="gm-z b"><b>A</b><span>${mk(WB[3])}</span></div><div class="gm-z"><b>→</b><span>Jetzt würfelt die nächste Person.</span></div></div>`:''}
-  <div class="anw-wuerfel-wrap"><button class="anw-wuerfel" onclick="anwWuerfel('whw',this)">?</button><div class="anw-liste" id="whw">${WH.map((x,i)=>`<div class="anw-f2" data-i="${i}"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div>
-  </div>`); }
+  /* Julia 18.12.: Würfel unverständlich → Satz-Karten mit Fotos */
+  const WK=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).forEach(k=>{ if(k.st&&k.bk) WK.push(k); })); window.SK=WK;
+  const FB=['wort/wohnung','wort/haus','wort/vermieter','wort/miete','wort/wohnzimmer','wort/kueche','wort/vertrag','wort/stadt'];
+  const FB2=FB.concat(['wort/balkon','wort/bad','wort/fenster','wort/sofa','wort/lampe','wort/pflanze','wort/schlafzimmer','wort/strasse','wort/geld','wort/koffer','wort/bett','wort/schrank']).map(x=>'bilder/'+x+'.jpg');
+  const used=new Set(); WK.forEach(k=>{ const kand=[k.f].concat(k.bk.a||[],k.bk.b||[]).map(wBild).filter(Boolean); k.skb=k.bild||kand.find(x=>!used.has(x))||FB2.find(x=>!used.has(x))||FB2[0]; used.add(k.skb); });
+  if(WK.length) SL.push(()=>`<div class="slide"><div class="s-h">Satz-Karten</div>
+  <div class="sk-schritte"><div><span>1</span>Eine Person dreht eine Karte um.</div><div><span>2</span>Beispiel lesen – dann einen eigenen Satz bauen und laut sagen.</div><div><span>3</span>Die nächste Person ist dran.</div></div>
+  <div class="sk-grid">${WK.map((k,i)=>`<button class="sk-k" id="sk${i}" onclick="skZieh(${i})"><img src="${k.skb}" alt="" onerror="this.remove()"><span class="nr">${i+1}</span></button>`).join('')}</div>
+  <div id="skAuf"></div></div>`); }
 
 // 10 Fragen zum Reden
 (GM?[]:(T.fragen||[])).forEach((fr,i)=>SL.push(()=>`<div class="slide">
