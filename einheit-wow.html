@@ -888,6 +888,10 @@ body.direkt .to-themen{display:none!important}
 .bs-bsp{margin-top:14px;max-width:760px}.bs-bsp .gm-z b{min-width:1.4em;width:auto;padding:0 6px;border-radius:999px}
 .bs-kette{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}.bs-kette .gl{padding:10px 16px;border-radius:999px;background:#fff;border:2px solid #F0E5D8;font-weight:700;font-size:1.08rem}.bs-kette .gl em{font-style:normal;color:#DD0000}.bs-kette .gl.leer{border-style:dashed;color:#9CA3AF}.bs-kette .pf{color:#14B8A6;font-weight:700;font-size:1.2rem}
 .bs-zaehl{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:16px}
+.gm-dlg .jetzt{display:none;padding:14px 16px;border-radius:14px;background:#FFCE00;color:#1A1A1A;font-size:1.12rem;line-height:1.45}
+.gm-dlg.selbst .gm-z,.gm-dlg.selbst>.lbl{display:none}.gm-dlg.selbst .jetzt{display:block}
+.sb-btn{align-self:flex-start;margin-top:4px;font:inherit;font-weight:700;padding:9px 18px;border-radius:999px;border:2px solid #1A1A1A;background:#fff;cursor:pointer}
+.sb-btn .z{display:none}.gm-dlg.selbst .sb-btn .a{display:none}.gm-dlg.selbst .sb-btn .z{display:inline}.gm-dlg.selbst .sb-btn{font-weight:500;border-color:#D1D5DB;font-size:.9rem}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
@@ -7201,7 +7205,7 @@ function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i];
   <div class="gm-det sp">${k.bild?`<img class="gm-bild" src="${k.bild}" alt="" onerror="this.remove()">`:''}<div class="gm-kn">Karte ${i+1} von ${GM[r].karten.length}</div>
    <div class="gm-q">${k.f}</div>
    ${k.st?`<div class="gm-st"><span class="lbl">Struktur</span> ${mk(k.st)}</div>`:''}
-   ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">Beispielgespräch</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
+   ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">1 · Beispiel – zusammen lesen</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
    <div class="sp-kn">${(k.nach&&k.nach.length)?`<button class="ghost" onclick="spAuf(this,'sp-n')">Weiterfragen</button>`:''}<button class="ghost" onclick="spAuf(this,'sp-h')">Hilfe</button></div>
    ${(k.nach&&k.nach.length)?`<div class="sp-hilfe" id="sp-n" hidden><div class="lbl">Fragt weiter</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    <div class="sp-hilfe" id="sp-h" hidden>${spHilfe(k)}</div>
@@ -7260,6 +7264,8 @@ function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STAND
   else { mitte=kopf('Zettel an der Wand','Sucht euch einen Zettel aus. Erzählt – die anderen stellen eine Frage dazu.')
     +`<div class="anw-zettel">${qs.map((x,i)=>`<div class="zt z${i%3}">${gloss(x)}</div>`).join('')}</div>`; }
   return `<div class="slide anw fmt-${f}${reich?' reich':''}"><div class="anw-grid2"><div>${mitte}</div>${reich?'':anwHilfe()}</div></div>`;}); }
+function selbst(b){const d=b.closest('.gm-dlg');d.classList.toggle('selbst');}
+new MutationObserver(()=>document.querySelectorAll('.gm-dlg:not([data-sb])').forEach(d=>{d.dataset.sb=1;d.insertAdjacentHTML('beforeend','<div class="jetzt"><b>2 · Jetzt ihr!</b> Eigene Antworten, eigene Geschichten – nicht ablesen.</div><button class="sb-btn" onclick="selbst(this)"><span class="a">2 · Jetzt selbst antworten →</span><span class="z">Beispiel noch mal zeigen</span></button>');})).observe(document.documentElement,{childList:true,subtree:true});
 function bsKarton(k){const ki=document.getElementById('bsKiste');if(k.classList.contains('drin'))return;k.classList.add('drin');const d=[...document.querySelectorAll('.bs-k.drin b')].map(x=>x.textContent);ki.textContent=d.join(' · ');}
 function bsDreh(btn){const ks=[...document.querySelectorAll('#bsRad .bs-k')];if(!ks.length||btn.disabled)return;btn.disabled=true;ks.forEach(k=>k.classList.remove('treffer'));let n=0,i=0;const ziel=18+Math.floor(Math.random()*ks.length);
  const t=()=>{ks.forEach(k=>k.classList.remove('lauf'));i=n%ks.length;ks[i].classList.add('lauf');n++;if(n<ziel)setTimeout(t,60+n*9);else{ks[i].classList.remove('lauf');ks[i].classList.add('treffer');btn.disabled=false;}};t();}
@@ -7339,9 +7345,10 @@ if(RP && WSP){
  SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Der Umzugskarton</div>
   ${sg('Reihum: Alles wiederholen und ein Ding dazu. Wer etwas vergisst, fängt neu an!')}
   <div class="sp-satz">${mk(WSP.kSatz[curNiv]||WSP.kSatz.ab)}</div>
+  <div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div>${(WSP.kBsp[curNiv]||WSP.kBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>
   <div class="bs-grid">${WSP.karton.map(([w,b])=>`<button class="bs-k" onclick="bsKarton(this)"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></button>`).join('')}</div>
   <div class="bs-kiste"><span id="bsKiste">Der Karton ist noch leer – wer fängt an?</span></div>
-  <div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${(WSP.kBsp[curNiv]||WSP.kBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div></div>`);
+  </div>`);
 }
 /* Julia 18.12.: „ohne So läuft die Stunde“ – Folie aus. */ if(false){ SL.push(()=>{ const nR=T.rollen.length, hatCh=T.challenge&&T.challenge.length, drei=T.dialog.zeilen.some(z=>z.wer==='C');
   const st=[['Sätze für die Situation','ca. 5 Min.','Jede Person liest zwei Sätze laut vor. Tippt einen Satz an, dann seht ihr ein Beispiel.'],
@@ -7567,9 +7574,10 @@ if(T.mission && T.vokabeln){ SL.push(()=>`<div class="slide">
 if(RP && WSP) SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Das Besichtigungs-Rad</div>
   ${sg('Drehen! Du fragst den Vermieter – die Person rechts von dir antwortet.')}
   <div class="sp-satz">${mk(WSP.rSatz[curNiv]||WSP.rSatz.ab)}</div>
+  <div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div>${(WSP.rBsp[curNiv]||WSP.rBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>
   <div class="bs-grid" id="bsRad">${WSP.rad.map(([w,b])=>`<div class="bs-k"><img src="${b}" alt="" onerror="this.remove()"><b>${w}</b></div>`).join('')}</div>
   <div style="text-align:center;margin-top:14px"><button class="bs-dreh" onclick="bsDreh(this)">Drehen</button></div>
-  <div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${(WSP.rBsp[curNiv]||WSP.rBsp.ab).map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div></div>`);
+  </div>`);
 // 9 Rollenspiel mit Situationskarten
 if(!(GM&&GM.thesen) && T.rollen && T.rollen.length){ SL.push(()=>`<div class="slide" data-init="rpInit">
   ${RP?'':'<span class="zusatz-badge">🎭 Spiel-Station</span>'}<div class="s-h" style="margin-top:4px">${RP?'':'🎭 '}Rollenspiel</div>
@@ -7581,13 +7589,14 @@ if(RP){ const WH=[], WB=[]; ['r1','r2'].forEach(r=>((GM[r]&&GM[r].karten)||[]).f
   if(WSP) SL.push(()=>{ const K=WSP.kette[curNiv]||WSP.kette.ab; return `<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Die Wohnungs-Wortkette</div>
   ${sg(K.regel)}
   <div class="bs-kette">${K.w.map((w,i)=>`${i?'<span class="pf">→</span>':''}<span class="gl">${i?`<em>${w[0]}</em>`:w[0]}${w.slice(1,-1)}<em>${w.slice(-1)}</em></span>`).join('')}<span class="pf">→</span><span class="gl leer">?</span></div>
-  ${K.satz?`<div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div>${K.satz.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}
+  ${K.satz?`<div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div>${K.satz.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${z[1]}</span></div>`).join('')}</div>`:''}
   <div class="bs-zaehl"><button class="bs-dreh" onclick="const x=this.querySelector('span');x.textContent=+x.textContent+1">Kette: <span>0</span></button><button class="anw-uhr" onclick="anwUhr(this,90)"><span>90</span><small>Sekunden starten</small></button></div>
   <div class="sp-satz" style="text-align:center;margin-top:8px">Wie lang wird eure Kette?</div></div>`; });
   if(WH.length) SL.push(()=>`<div class="slide"><span class="zusatz-badge">Spiel</span><div class="s-h" style="margin-top:4px">Struktur-Würfel</div>
   ${sg('Würfeln, eigenen Satz sagen, weitergeben.')}
+  ${WB[3]?`<div class="gm-dlg bs-bsp"><div class="lbl">1 · Beispiel – so spielt ihr</div><div class="gm-z"><b>4</b><span>Der Würfel zeigt 4: ${mk(WH[3])}</span></div><div class="gm-z b"><b>A</b><span>${mk(WB[3])}</span></div><div class="gm-z"><b>→</b><span>Jetzt würfelt die nächste Person.</span></div></div>`:''}
   <div class="anw-wuerfel-wrap"><button class="anw-wuerfel" onclick="anwWuerfel('whw',this)">?</button><div class="anw-liste" id="whw">${WH.map((x,i)=>`<div class="anw-f2" data-i="${i}"><span class="nr">${i+1}</span><span>${mk(x)}</span></div>`).join('')}</div></div>
-  ${WB[3]?`<div class="gm-dlg bs-bsp"><div class="lbl">So spielt ihr – Beispiel</div><div class="gm-z"><b>4</b><span>Der Würfel zeigt 4: ${mk(WH[3])}</span></div><div class="gm-z b"><b>A</b><span>${mk(WB[3])}</span></div><div class="gm-z"><b>→</b><span>Jetzt würfelt die nächste Person.</span></div></div>`:''}</div>`); }
+  </div>`); }
 
 // 10 Fragen zum Reden
 (GM?[]:(T.fragen||[])).forEach((fr,i)=>SL.push(()=>`<div class="slide">
