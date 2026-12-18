@@ -892,13 +892,22 @@ body.direkt .to-themen{display:none!important}
 .gm-dlg.selbst .gm-z,.gm-dlg.selbst>.lbl{display:none}.gm-dlg.selbst .jetzt{display:block}
 .sb-btn{align-self:flex-start;margin-top:4px;font:inherit;font-weight:700;padding:9px 18px;border-radius:999px;border:2px solid #1A1A1A;background:#fff;cursor:pointer}
 .sb-btn .z{display:none}.gm-dlg.selbst .sb-btn .a{display:none}.gm-dlg.selbst .sb-btn .z{display:inline}.gm-dlg.selbst .sb-btn{font-weight:500;border-color:#D1D5DB;font-size:.9rem}
+.gm-bk{margin:12px 0 6px;padding:14px 16px;border-radius:16px;background:#fff;border:2px solid #1A1A1A;text-align:left}
+.gm-dlg:not(.selbst) ~ .gm-bk{display:none}
+.bk-satz{font-size:1.25rem;font-weight:600;line-height:1.8;margin:4px 0 10px}
+.bk-l{display:inline-block;min-width:90px;padding:0 10px;border-bottom:3px solid #1A1A1A;color:#9CA3AF;text-align:center}.bk-l.voll{color:#1A1A1A;border-radius:8px 8px 0 0}
+.bk-l.s0{background:#CCFBF1}.bk-l.s1{background:#FEF3C7}
+.bk-sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.bk-col{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.bk-w{font:inherit;font-size:.98rem;padding:7px 13px;border-radius:10px;border:1.5px solid #D1D5DB;background:#FAFAF7;cursor:pointer}
+.bk-w.s0.an{background:#2DD4BF;border-color:#14B8A6}.bk-w.s1.an{background:#FFCE00;border-color:#E8B800}
+.bk-tipp{margin-top:10px;font-size:.92rem;color:#6B7280}
 </style>
 <script src="stimme-ueberall.js?v=1"></script>
 <script src="debatten.js?v=1"></script>
 <script src="pruefungstraining.js?v=1"></script>
 <script src="grammatik-themen.js?v=1"></script>
 <script>/* sprechen.js (650 KB) nur laden, wenn Freies Sprechen gebraucht wird */ if(/[?&]bib=sprechen|[?&]thema=sp-/.test(location.search)) document.write('<script src="sprechen.js?v=6"><\/script>');</script>
-<script src="gespraech.js?v=2"></script>
+<script src="gespraech.js?v=3"></script>
 </head>
 <body>
 <div class="scene"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -7206,6 +7215,7 @@ function gmZeig(r,i){ const el=document.getElementById('gm'), k=GM[r].karten[i];
    <div class="gm-q">${k.f}</div>
    ${k.st?`<div class="gm-st"><span class="lbl">Struktur</span> ${mk(k.st)}</div>`:''}
    ${(k.dlg&&k.dlg.length)?`<div class="gm-dlg"><div class="lbl">1 · Beispiel – zusammen lesen</div>${k.dlg.map(z=>`<div class="gm-z ${z[0]==='B'?'b':''}"><b>${z[0]}</b><span>${mk(z[1])}</span></div>`).join('')}</div>`:''}
+   ${k.bk?(()=>{let n=0;const T2=k.bk.t.replace(/___/g,()=>`<span class="bk-l" data-s="${(n++)}">…</span>`);const sp=[k.bk.a,k.bk.b].filter(Boolean);return `<div class="gm-bk"><div class="lbl">Satzbaukasten – wählt aus und sagt den Satz laut</div><div class="bk-satz">${T2}</div><div class="bk-sp">${sp.map((L,j)=>`<div class="bk-col">${L.map(w=>`<button class="bk-w s${j}" onclick="bkSetz(this,${j})">${w}</button>`).join('')}</div>`).join('')}</div><div class="bk-tipp">Oder: Erzählt es mit euren eigenen Wörtern!</div></div>`;})():''}
    <div class="sp-kn">${(k.nach&&k.nach.length)?`<button class="ghost" onclick="spAuf(this,'sp-n')">Weiterfragen</button>`:''}<button class="ghost" onclick="spAuf(this,'sp-h')">Hilfe</button></div>
    ${(k.nach&&k.nach.length)?`<div class="sp-hilfe" id="sp-n" hidden><div class="lbl">Fragt weiter</div><ul>${k.nach.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    <div class="sp-hilfe" id="sp-h" hidden>${spHilfe(k)}</div>
@@ -7264,6 +7274,7 @@ function anw(k){ if(GM) return; const qq=((T.anwenden&&T.anwenden[k])||ANW_STAND
   else { mitte=kopf('Zettel an der Wand','Sucht euch einen Zettel aus. Erzählt – die anderen stellen eine Frage dazu.')
     +`<div class="anw-zettel">${qs.map((x,i)=>`<div class="zt z${i%3}">${gloss(x)}</div>`).join('')}</div>`; }
   return `<div class="slide anw fmt-${f}${reich?' reich':''}"><div class="anw-grid2"><div>${mitte}</div>${reich?'':anwHilfe()}</div></div>`;}); }
+function bkSetz(btn,j){const bx=btn.closest('.gm-bk');const sl=bx.querySelectorAll('.bk-l')[j];if(!sl)return;sl.textContent=btn.textContent;sl.classList.add('voll','s'+j);bx.querySelectorAll('.bk-w.s'+j).forEach(x=>x.classList.toggle('an',x===btn));}
 function selbst(b){const d=b.closest('.gm-dlg');d.classList.toggle('selbst');}
 new MutationObserver(()=>document.querySelectorAll('.gm-dlg:not([data-sb])').forEach(d=>{d.dataset.sb=1;d.insertAdjacentHTML('beforeend','<div class="jetzt"><b>2 · Jetzt ihr!</b> Eigene Antworten, eigene Geschichten – nicht ablesen.</div><button class="sb-btn" onclick="selbst(this)"><span class="a">2 · Jetzt selbst antworten →</span><span class="z">Beispiel noch mal zeigen</span></button>');})).observe(document.documentElement,{childList:true,subtree:true});
 function bsKarton(k){const ki=document.getElementById('bsKiste');if(k.classList.contains('drin'))return;k.classList.add('drin');const d=[...document.querySelectorAll('.bs-k.drin b')].map(x=>x.textContent);ki.textContent=d.join(' · ');}

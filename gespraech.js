@@ -328,3 +328,52 @@ W.bc.r2 = { titel: 'Verhandeln und überzeugen', karten: [
    bsp: '<m>Je</m> zentraler die Wohnung <m>ist</m>, <m>desto</m> kleiner <m>ist</m> sie leider.',
    dlg: [['A','Welche nimmst du?'],['B','<m>Einerseits</m> ist die Altbauwohnung schöner, <m>andererseits</m> ist der Neubau billiger.'],['A','Und der Arbeitsweg?'],['B','<m>Je</m> näher an der Arbeit, <m>desto</m> besser – also der Neubau.']] } ] };
 })();
+
+/* Wohnungsbesichtigung: Satzbaukasten pro Karte (Julia 18.12.: „Mir ist … wichtig, weil …? Was sollen sie da antworten???“)
+   t = Satz mit Lücken (___), a/b = konkrete Wörter zum Einsetzen. */
+(function(){ const W=window.GESPRAECH&&window.GESPRAECH['sp-wohnung']; if(!W) return;
+const BK={
+ ab:{r1:[
+  {t:'Ich habe die Wohnung ___ gefunden. Ich habe ___ gesucht.',a:['im Internet','über Freunde','in der Zeitung','über meine Firma'],b:['zwei Wochen','drei Monate','ein ganzes Jahr','sehr lange']},
+  {t:'Meine Wohnung hat ___. Sie ist ___ groß.',a:['ein Zimmer','zwei Zimmer','drei Zimmer','vier Zimmer'],b:['30 Quadratmeter','55 Quadratmeter','70 Quadratmeter','90 Quadratmeter']},
+  {t:'Ich zahle ___ Euro ___.',a:['450','650','800','1.100'],b:['warm','kalt','mit Nebenkosten','ohne Nebenkosten']},
+  {t:'___ ___ ich gern.',a:['In der Küche','Im Wohnzimmer','Auf dem Balkon','Im Schlafzimmer'],b:['koche','lese','trinke Kaffee','schlafe']},
+  {t:'Ich bin ___ zur Besichtigung gegangen. Da waren ___.',a:['allein','mit meinem Mann','mit meiner Frau','mit einer Freundin'],b:['fünf Leute','zwanzig Leute','sehr viele Leute','nur wir']},
+  {t:'Ich nehme ___ und ___ mit.',a:['meinen Ausweis','meinen Arbeitsvertrag','meine Gehaltsnachweise'],b:['einen Stift','mein Handy','eine Mappe','meinen Partner']}],
+ r2:[
+  {t:'___ ist ___?',a:['Wie hoch','Wie groß','Wie alt','Wie warm'],b:['die Miete','die Küche','die Heizung','das Bad']},
+  {t:'Darf man hier ___? Gibt es ___?',a:['eine Katze haben','Musik machen','rauchen','grillen'],b:['einen Keller','einen Aufzug','einen Parkplatz','einen Balkon']},
+  {t:'Ich arbeite als ___. Ich bin ___.',a:['Krankenpfleger/in','Koch/Köchin','Lehrer/in','Busfahrer/in'],b:['ruhig','zuverlässig','ordentlich','Nichtraucher/in']},
+  {t:'Mir ist ___ wichtig, weil ich ___.',a:['ein Balkon','eine ruhige Lage','ein Aufzug','eine große Küche'],b:['gern draußen sitze','nachts arbeite','ein kleines Kind habe','gern koche']},
+  {t:'Ich wohne lieber ___, weil es dort ___ ist.',a:['in der Stadt','auf dem Land','am Stadtrand'],b:['ruhig','billiger','praktisch','schön grün']},
+  {t:'Leider ist ___ zu ___.',a:['die Küche','das Bad','die Straße','die Miete'],b:['klein','laut','dunkel','teuer']}]},
+ bb:{r1:[
+  {t:'Es waren ___ da. Es gab ___.',a:['zehn Leute','über dreißig Leute','nur zwei Paare'],b:['eine lange Schlange','keine Zeit für Fragen','viel Stress','einen netten Makler']},
+  {t:'Ich musste ___ abgeben. Das war ___.',a:['eine Schufa-Auskunft','drei Gehaltsnachweise','eine Mieterselbstauskunft','eine Kopie vom Ausweis'],b:['neu für mich','ziemlich kompliziert','schnell erledigt','teuer']},
+  {t:'Mir ist aufgefallen, dass ___ ___.',a:['das Fenster','die Heizung','der Boden','die Tür'],b:['nicht richtig schloss','nicht funktionierte','ganz alt war','kaputt war']},
+  {t:'Ich habe ein sicheres Einkommen, da ich ___ ___.',a:['seit drei Jahren bei der Post','unbefristet bei Siemens','seit fünf Jahren im Krankenhaus'],b:['arbeite','angestellt bin']},
+  {t:'Das Schlimmste war, dass ___ ___.',a:['die Heizung','die Nachbarn','das Fenster','der Vermieter'],b:['nie funktionierte','jede Nacht laut waren','nicht dicht war','nie erreichbar war']},
+  {t:'Mich hat überrascht, dass man ___ ___ muss.',a:['ab 22 Uhr','den Müll','die Treppe','am Sonntag'],b:['leise sein','trennen','putzen','ruhig sein']}],
+ r2:[
+  {t:'Könnten Sie mir sagen, ___?',a:['wie hoch die Nebenkosten sind','ob die Wohnung einen Keller hat','ab wann die Wohnung frei ist','ob Haustiere erlaubt sind']},
+  {t:'Wird ___ vor dem Einzug noch ___?',a:['das Fenster','die Wand','der Boden','das Bad'],b:['repariert','gestrichen','renoviert','geputzt']},
+  {t:'Wäre es möglich, ___? Ich würde ___ zahlen.',a:['beim Preis runterzugehen','nur den Herd zu kaufen','in Raten zu zahlen'],b:['1.500 Euro','2.000 Euro','die Hälfte']},
+  {t:'Bevor ich unterschreibe, möchte ich ___ sehen.',a:['den Keller','die Heizung','die Nebenkostenabrechnung','den Energieausweis']},
+  {t:'Gern kann ich Ihnen ___ zuschicken.',a:['alle Unterlagen','meine Gehaltsnachweise','die Schufa-Auskunft','eine Bürgschaft meiner Eltern']},
+  {t:'Darf ich fragen, ___?',a:['warum Sie sich anders entschieden haben','was ich besser machen kann','ob Sie noch andere Wohnungen haben']}]},
+ bc:{r1:[
+  {t:'Hätte ich ___, hätte ich ___.',a:['früher gesucht','den Mietspiegel gekannt','meine Mappe vorbereitet'],b:['weniger bezahlt','die erste Wohnung bekommen','viel Stress gespart']},
+  {t:'Um einen guten Eindruck zu machen, ___.',a:['bringe ich eine komplette Mappe mit','komme ich zehn Minuten früher','lese ich die Anzeige vorher genau','schreibe ich danach eine kurze E-Mail']},
+  {t:'Viele übersehen ___ ___.',a:['undichte','feuchte','veraltete','beschädigte'],b:['Fenster','Wände','Heizungen','Böden']},
+  {t:'Laut ___ ___.',a:['Mietvertrag','Mietspiegel','Hausordnung'],b:['muss der Vermieter die Heizung warten','ist die Miete zu hoch','darf man im Hof grillen']},
+  {t:'Während man hier ___ braucht, zählen bei uns ___.',a:['Gehaltsnachweise','eine Schufa-Auskunft','viele Unterlagen'],b:['vor allem Kontakte','Empfehlungen','persönliche Gespräche']},
+  {t:'Ich fand es unangemessen, dass er nach ___ gefragt hat.',a:['meiner Religion','meiner Familienplanung','meiner Herkunft','meinem Partner']}],
+ r2:[
+  {t:'Mich würde interessieren, ___.',a:['wie hoch die Heizkosten sind','wie alt die Fenster sind','wann zuletzt renoviert wurde','wer im Haus wohnt']},
+  {t:'Unter der Voraussetzung, dass ___, wäre ich bereit, ___.',a:['das Bad renoviert wird','die Fenster erneuert werden','die Ablöse sinkt'],b:['früher einzuziehen','sofort zu unterschreiben','selbst zu streichen']},
+  {t:'Ich halte ___ für überzogen, da ___.',a:['4.000 Euro Ablöse','die hohe Kaution','die Mieterhöhung'],b:['die Küche alt ist','der Mietspiegel niedriger liegt','die Geräte kaputt sind']},
+  {t:'Was mich von anderen Bewerbern unterscheidet, ist, ___.',a:['dass ich lange bleiben will','dass ich handwerklich geschickt bin','dass ich die Gegend gut kenne','dass ich sehr zuverlässig zahle']},
+  {t:'Könnten Sie mir erklären, ___?',a:['woran es lag','welche Unterlagen gefehlt haben','was den Ausschlag gegeben hat']},
+  {t:'Einerseits ___, andererseits ___.',a:['ist der Altbau schöner','liegt die erste Wohnung zentral','ist die Miete günstig'],b:['ist der Neubau billiger','ist die zweite Wohnung ruhiger','ist der Weg zur Arbeit weit']}]}};
+Object.keys(BK).forEach(n=>['r1','r2'].forEach(r=>BK[n][r].forEach((bk,i)=>{const k=W[n]&&W[n][r]&&W[n][r].karten[i]; if(k) k.bk=bk;})));
+})();
