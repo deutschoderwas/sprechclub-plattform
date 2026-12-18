@@ -446,7 +446,12 @@
      alten Weg zurueck - und erst wenn auch der nicht kommt, auf die
      Stimme des Geraets. Kein Zustand, den jemand von Hand umlegen
      muss. */
-  var ANBIETER = 'gemini';
+  /* 18.12.2026: In Vercel steht kein GEMINI_API_KEY. Jeder Start lief
+     darum erst gegen die Wand (503) und dann neu ueber ElevenLabs -
+     eine unnoetige Runde vor jedem Gespraech. Amanda spricht jetzt
+     direkt ueber ElevenLabs. Kommt der Gemini-Schluessel, hier
+     wieder 'gemini' eintragen. */
+  var ANBIETER = 'eleven';
 
   /* Wann ein Fehler welchen Satz bekommt. Jeder Fehler bekommt einen
      verstaendlichen Satz – und der rohe Grund landet in der Konsole

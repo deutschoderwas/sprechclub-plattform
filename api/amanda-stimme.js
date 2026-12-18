@@ -348,7 +348,13 @@ export default async function handler(req, res) {
   /* Steht beim Agenten noch eine alte Anweisung (oder der feste erste
      Satz), wird er jetzt einmal aufgefrischt. Klappt das nicht, laeuft
      das Gespraech trotzdem. */
-  if (!willGemini) {
+  /* Julia 18.12.2026: "Amanda hakt, die Stimme stimmt nicht." Amanda wird
+     jetzt direkt bei ElevenLabs eingestellt (Stimme "Julia original",
+     Claude Sonnet 5). Das automatische Auffrischen scheiterte seit dem
+     15.12. bei jedem Gespraech (HTTP 400) und haette, waere es
+     durchgegangen, Stimme, Modell und Anweisung mit einem alten Stand
+     ueberschrieben. Darum aus - nur noch mit AMANDA_AUTO_AUFFRISCHEN=1. */
+  if (!willGemini && process.env.AMANDA_AUTO_AUFFRISCHEN === '1') {
     try {
       await agentAuffrischen(admin, AGENT, KEY, bauplan(
         process.env.ELEVEN_VOICE_JULIA || process.env.ELEVEN_VOICE_F || '',
