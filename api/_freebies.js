@@ -241,6 +241,24 @@ export const FREEBIES = {
     knopf:  'Schick mir den Spickzettel',
     listen: [30, 10],
   },
+  /* Julius 19.12.2026: Quiz-Spickzettel Mo 21.12. (Nr. 23). Link fürs Reel/ManyChat: deutschoderwas-club.de/f/familie */
+  'familie': {
+    augen:  'Dein Spickzettel zum Quiz',
+    titel:  'Familie & Feiertage',
+    zeile2: 'Schwiegereltern, Verwandtschaft,',
+    stark:  'zu Besuch sein.',
+    zitat:  '„Die Schwiegereltern kommen – Hilfe!“',
+    unter:  'Trag dich ein – dann kannst du sofort loslegen.',
+    punkte: [
+      '18 Wörter für Familie und Feiertage mit Beispielsätzen',
+      'Wer ist wer? 6 Karten von Schwiegermutter bis Nichte',
+      'Mini-Übung mit Lösung – zum Ausdrucken',
+    ],
+    bild:   '/freebies/deutschoderwas_familie-feiertage-1.jpg',
+    datei:  '/freebies/deutschoderwas_familie-feiertage.pdf',
+    knopf:  'Schick mir den Spickzettel',
+    listen: [30, 10],
+  },
 };
 
 /* Julia, 06.12.2026: Die Freebie-Bibliothek (/freebie-bibliothek) –
